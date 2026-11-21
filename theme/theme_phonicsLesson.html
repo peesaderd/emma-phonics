@@ -298,17 +298,6 @@
         <!-- Rendered dynamically -->
       </div>
 
-      <!-- Teacher Feedback & Audio Hint Toast -->
-      <div id="sound-hint-pill" class="hidden transition-all duration-300">
-        <div class="bg-[#FFF8E6] border border-[#FFE58F] text-[#8C6D1F] px-3.5 py-2 rounded-xl text-xs font-bold flex items-center justify-between shadow-sm">
-          <span class="flex items-center gap-1.5">
-            <span class="animate-bounce">🔊</span>
-            <span id="hint-text">กำลังเล่นเสียง...</span>
-          </span>
-          <span class="text-[10px] bg-[#FFE58F] text-[#5c4308] px-1.5 py-0.5 rounded font-extrabold">EMMA API</span>
-        </div>
-      </div>
-
       <!-- Interactive Learning Canvas Area -->
       <div class="bg-white rounded-[28px] border-2 border-[#EAE3F7] p-5 shadow-sm text-center relative overflow-hidden" id="step-canvas">
         <div id="step-box">
@@ -677,14 +666,7 @@
     });
 
     function showSoundBadge(txt) {
-      const hint = document.getElementById('sound-hint-pill');
-      const hintT = document.getElementById('hint-text');
-      if (hint && hintT) {
-        hintT.textContent = txt;
-        hint.classList.remove('hidden');
-        clearTimeout(window.__badgeTimer);
-        window.__badgeTimer = setTimeout(() => hint.classList.add('hidden'), 2200);
-      }
+      // Disabled
     }
 
     function stopAllAudio() {
@@ -1266,11 +1248,7 @@
               ล้างตัวอักษร ↺
             </button>
           </div>
-          ${isCorrect ? `
-            <div class="mt-3 p-2 bg-[#E8FFF0] border border-[#BDE8CC] rounded-xl text-xs font-extrabold text-[#1B9A62] animate-bounce">
-              🎉 ถูกต้อง! +10 เหรียญ
-            </div>
-          ` : ''}
+          
         `;
       } else if (step === 2) {
         // STEP 2: เรียงตัวอักษร (Segment)
