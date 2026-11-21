@@ -287,7 +287,7 @@
       </div>
 
       <!-- Step Navigation Tabs (Pills) -->
-      <div class="flex items-center gap-2 overflow-x-auto custom-scroll py-1" id="step-tabs">
+      <div class="flex items-center justify-between gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-1.5 px-2" id="step-tabs">
         <!-- Rendered dynamically -->
       </div>
 
@@ -1164,9 +1164,18 @@
         const doneBg = "bg-[#D9F8E7] text-[#1B9A62] border border-[#BDE8CC] hover:bg-[#c2f3d6]";
         const idleBg = "bg-white border border-[#EBE3F5] text-[#5B4B8A] hover:bg-[#F4F1FA]";
 
+        const stateBg = isActive ? activeBg : isDone ? doneBg : idleBg;
+        const sizing = isActive 
+          ? "px-3.5 py-1.5 rounded-full" 
+          : "w-8 h-8 sm:w-auto sm:px-3 sm:py-1.5 rounded-full flex items-center justify-center";
+
+        const label = isActive 
+          ? `${stepNum}. ${s}` 
+          : `<span class="inline sm:hidden">${stepNum}${isDone ? '✓' : ''}</span><span class="hidden sm:inline">${stepNum}. ${s} ${isDone ? '✓' : ''}</span>`;
+
         return `
-          <button onclick="jumpToStep(${stepNum})" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold cursor-pointer transition active:scale-95 ${isActive ? activeBg : isDone ? doneBg : idleBg}">
-            ${stepNum}. ${s} ${isDone ? '✓' : ''}
+          <button onclick="jumpToStep(${stepNum})" class="shrink-0 ${sizing} text-xs font-extrabold cursor-pointer transition-all duration-200 active:scale-95 ${stateBg}" title="ขั้นที่ ${stepNum}: ${s}">
+            ${label}
           </button>
         `;
       }).join('');
