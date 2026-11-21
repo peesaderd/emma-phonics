@@ -11,6 +11,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Prompt:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
+    html, body {
+      height: 100%;
+      overflow: hidden !important;
+      margin: 0;
+      padding: 0;
+    }
     body {
       font-family: 'Prompt', 'Noto Sans Thai', sans-serif;
       -webkit-tap-highlight-color: transparent;
@@ -218,201 +224,163 @@
 </head>
 <body class="bg-gradient-to-br from-[#F5E6FF] via-[#EDE9FE] to-[#FCE7F3] min-h-screen flex items-center justify-center p-0 sm:p-4 text-[#2E2A3B]">
 
-  <!-- Mobile Screen Container (430px) -->
-  <div class="w-full max-w-[430px] h-[100dvh] sm:h-[890px] bg-white sm:rounded-[36px] shadow-2xl flex flex-col overflow-hidden relative border border-[#EDE8F5]">
+  <!-- Mobile Screen Container (Responsive Single-Screen No Scroll) -->
+  <div class="w-full max-w-[430px] sm:max-w-xl h-[100dvh] max-h-[100dvh] bg-white sm:rounded-[36px] shadow-2xl flex flex-col justify-between overflow-hidden relative border border-[#EDE8F5]">
 
-
-
-    <!-- Top Status Bar & Navigation -->
-    <header class="pt-3 px-4 pb-2 bg-white/95 backdrop-blur-sm z-20 shrink-0 border-b border-[#F4EFFF]">
+    <!-- 1. FLAT COMPACT TOP BAR -->
+    <header class="pt-10 sm:pt-4 px-3.5 pb-2 bg-white shrink-0 border-b border-slate-100 flex flex-col gap-2 z-20">
+      <!-- Top Action Row (Left & Right spaced to leave center open for Dynamic Island) -->
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-1.5">
-          <a href="javascript:void(0)" onclick="goBackToLevel()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F5F0FF] text-[#6C5CE7] font-extrabold text-xs hover:bg-[#EBE2FF] active:scale-95 transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <a href="javascript:void(0)" onclick="goBackToLevel()" class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F5F0FF] text-[#6C5CE7] font-black text-xs hover:bg-[#EBE2FF] active:scale-95 transition" title="กลับหน้าระดับ">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/>
             </svg>
-            บทเรียน
+            <span>บทเรียน</span>
           </a>
-          <button onclick="restartLessonFromBeginning()" class="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-bold text-slate-500 active:scale-95 transition" title="เริ่มต้นใหม่ตั้งแต่ต้น">
-            ↺ เริ่มใหม่
+          <span id="hero-icon" class="text-sm">🐱</span>
+          <span id="badge-code" class="px-2 py-0.5 rounded-md bg-purple-100 text-[#6C5CE7] font-black text-[11px]">
+            L1.01
+          </span>
+        </div>
+
+        <div class="flex items-center gap-1">
+          <button onclick="replayCurrentScript()" class="p-1.5 rounded-full bg-slate-50 hover:bg-slate-100 text-slate-600 active:scale-95 transition" title="ฟังเสียงนำ">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+          </button>
+          <button onclick="restartLessonFromBeginning()" class="p-1.5 rounded-full bg-slate-50 hover:bg-slate-100 text-slate-400 hover:text-slate-600 active:scale-95 transition" title="เริ่มต้นใหม่">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
           </button>
         </div>
-        <div class="flex items-center gap-2 text-xs font-extrabold">
-          <span class="flex items-center gap-1 bg-[#FFF5EA] text-[#E67E22] px-2.5 py-1 rounded-full border border-[#FFE3C2]">
-            🔥 <span id="stat-streak">7</span>
-          </span>
-          <span class="flex items-center gap-1 bg-[#EBF8FF] text-[#2B6CB0] px-2.5 py-1 rounded-full border border-[#CEE8FF]">
-            💎 <span id="stat-gems">1/26</span>
-          </span>
-          <span class="flex items-center gap-1 bg-[#FFFBEA] text-[#B7791F] px-2.5 py-1 rounded-full border border-[#FEEBC8]">
-            🪙 <span id="stat-coins">240</span>
-          </span>
-          <span class="flex items-center gap-1 bg-[#E8FFF0] text-[#1B9A62] px-2.5 py-1 rounded-full border border-[#BDE8CC]">
-            <span class="w-2 h-2 rounded-full bg-[#2ECC71] animate-ping"></span>
-            ครูเอ็มม่าสด
-          </span>
-        </div>
+      </div>
+
+      <!-- Second Row: Title & Step Label (Cleanly below Dynamic Island) -->
+      <div class="flex items-center justify-between px-0.5">
+        <h1 id="hero-title" class="font-black text-xs sm:text-sm text-slate-800 truncate">
+          Letter Sounds
+        </h1>
+        <p id="step-progress-label" class="text-[11px] font-bold text-slate-500 shrink-0">
+          ขั้นที่ 1/5 • ผสมเสียง
+        </p>
+      </div>
+
+      <!-- Slim Flat Progress Bar -->
+      <div class="w-full bg-slate-100 h-1 rounded-full overflow-hidden">
+        <div id="step-progress-bar" class="h-full bg-gradient-to-r from-[#8B7CFF] to-[#6C5CE7] rounded-full transition-all duration-300" style="width: 20%;"></div>
       </div>
     </header>
 
-    <!-- Scrollable Lesson Body -->
-    <main class="flex-1 overflow-y-auto pb-24 custom-scroll px-4 pt-3 pb-24 space-y-3.5">
-
-      <!-- Lesson Hero Card -->
-      <div id="lesson-hero" class="bg-gradient-to-br from-[#8B7CFF] to-[#6C5CE7] rounded-[24px] p-4 text-white shadow-md relative overflow-hidden">
-        <div class="absolute -right-6 -bottom-6 w-28 h-28 bg-white/10 rounded-full blur-sm"></div>
-        <div class="relative z-10 flex items-center gap-3">
-          <div id="hero-icon" class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-3xl shadow-inner shrink-0">
-            🐱
-          </div>
-          <div class="flex-1 min-w-0">
-            <h1 id="hero-title" class="font-extrabold text-base tracking-tight leading-snug">
-              ระดับ 1 • บทที่ 1 - Listening for first sounds
-            </h1>
-            <p id="hero-th" class="text-xs text-white/90 font-medium mt-0.5 truncate">
-              ฟังและระบุเสียงต้นคำ
-            </p>
-            <div class="flex items-center gap-2 mt-2">
-              <span id="badge-code" class="px-2.5 py-0.5 rounded-full bg-white/25 text-white font-extrabold text-[11px]">
-                L1.01
-              </span>
-              <button onclick="replayCurrentScript()" class="px-2.5 py-0.5 rounded-full bg-white/25 hover:bg-white/40 text-white font-extrabold text-[11px] flex items-center gap-1 active:scale-95 transition">
-                🎧 มีเสียง • ฟังเสียงครูนำ
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Progress Bar inside Hero -->
-        <div class="mt-3.5 pt-2 border-t border-white/20 flex items-center justify-between text-[11px] font-bold text-white/90">
-          <span>ความคืบหน้า</span>
-          <span id="step-progress-label">ขั้นที่ 1/5 (ผสมเสียง)</span>
-        </div>
-        <div class="w-full bg-black/20 h-2 rounded-full mt-1.5 overflow-hidden p-0.5">
-          <div id="step-progress-bar" class="h-full bg-[#FFD966] rounded-full transition-all duration-300" style="width: 20%;"></div>
-        </div>
-      </div>
-
-      <!-- Step Navigation Tabs (Pills) -->
-      <div class="flex items-center gap-2 overflow-x-auto custom-scroll py-1" id="step-tabs">
+    <!-- 2. STEP TABS -->
+    <div class="px-3 pt-1 shrink-0">
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5" id="step-tabs">
         <!-- Rendered dynamically -->
       </div>
+    </div>
 
-      <!-- Teacher Feedback & Audio Hint Toast -->
-      <div id="sound-hint-pill" class="hidden transition-all duration-300">
-        <div class="bg-[#FFF8E6] border border-[#FFE58F] text-[#8C6D1F] px-3.5 py-2 rounded-xl text-xs font-bold flex items-center justify-between shadow-sm">
-          <span class="flex items-center gap-1.5">
-            <span class="animate-bounce">🔊</span>
-            <span id="hint-text">กำลังเล่นเสียง...</span>
-          </span>
-          <span class="text-[10px] bg-[#FFE58F] text-[#5c4308] px-1.5 py-0.5 rounded font-extrabold">EMMA API</span>
-        </div>
-      </div>
-
-      <!-- Interactive Learning Canvas Area -->
-      <div class="bg-white rounded-[28px] border-2 border-[#EAE3F7] p-5 shadow-sm text-center relative overflow-hidden" id="step-canvas">
-        <div id="step-box">
+    <!-- 3. MAIN INTERACTIVE CANVAS -->
+    <main class="flex-1 flex flex-col justify-between px-3 pt-1 pb-[76px] sm:pb-3 min-h-0 overflow-hidden">
+      <div class="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 p-2.5 sm:p-4 text-center flex-1 flex flex-col justify-between overflow-hidden shadow-xs" id="step-canvas">
+        <div id="step-box" class="h-full flex flex-col justify-between">
           <!-- Step UI dynamically rendered based on Backend API -->
-          <div class="py-12 flex flex-col items-center justify-center gap-3">
-            <div class="w-8 h-8 border-4 border-[#8B7CFF] border-t-transparent rounded-full animate-spin"></div>
+          <div class="py-8 flex flex-col items-center justify-center gap-3">
+            <div class="w-7 h-7 border-4 border-[#8B7CFF] border-t-transparent rounded-full animate-spin"></div>
             <p class="text-xs font-bold text-[#8E869E]">กำลังเตรียมบทเรียน...</p>
           </div>
         </div>
       </div>
 
-      <!-- Bottom Step Prev / Next Buttons -->
-      <div class="flex items-center justify-between gap-3 pt-1">
-        <button id="btn-prev" onclick="handlePrev()" class="flex-1 py-3 rounded-2xl bg-[#F5F1FF] text-[#5B4B8A] font-extrabold text-sm hover:bg-[#EBE2FF] active:scale-95 transition disabled:opacity-30 disabled:pointer-events-none">
+      <!-- Step Prev / Next Buttons -->
+      <div class="flex items-center justify-between gap-2.5 pt-1.5 pb-0.5 shrink-0">
+        <button id="btn-prev" onclick="handlePrev()" class="flex-1 py-2 rounded-xl bg-slate-100 text-slate-700 font-extrabold text-xs hover:bg-slate-200 active:scale-95 transition disabled:opacity-30 disabled:pointer-events-none">
           ‹ ก่อนหน้า
         </button>
-        <button id="btn-next" onclick="handleNext()" class="flex-1 py-3 rounded-2xl bg-[#8B7CFF] text-white font-extrabold text-sm shadow-md shadow-[#8B7CFF]/30 hover:bg-[#7A6AE6] active:scale-95 transition">
+        <button id="btn-next" onclick="handleNext()" class="flex-1 py-2 rounded-xl bg-[#8B7CFF] text-white font-extrabold text-xs shadow-md shadow-[#8B7CFF]/20 hover:bg-[#7A6AE6] active:scale-95 transition">
           ต่อไป ›
         </button>
       </div>
-
     </main>
-
-
 
     <!-- Bottom Navigation Bar (Matches Screenshot 1 & 2) -->
       <!-- Floating Bottom Navigation (Kidobits Theme Standard - 6 Tabs with Phonics Active) -->
-  <nav class="fixed bottom-3 left-3 right-3 max-w-[430px] mx-auto bg-white shadow-[0_10px_30px_rgba(60,30,90,.18)] rounded-full px-2 py-2 flex justify-between border border-[#F3EDF8] z-50" aria-label="Main navigation">
+    <!-- ================= FLOATING BOTTOM NAV (RESPONSIVE 6 TABS) ================= -->
+  <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-[430px] bg-white/95 backdrop-blur-md shadow-[0_10px_30px_rgba(60,30,90,.18)] rounded-full px-1.5 py-2 flex items-center justify-between border border-[#F3EDF8] z-50 transition-all duration-200" aria-label="Main navigation">
     <!-- 1. Home -->
-    <button onclick="window.location.href='theme_home.html'" class="flex flex-col items-center gap-0.5 min-w-[52px]" aria-label="Home">
-      <span class="w-10 h-10 grid place-items-center rounded-full transition text-[#9A8FA8] hover:bg-slate-50">
-        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path>
-          <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+    <button onclick="window.location.href='theme_home.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5" aria-label="Home">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full text-[#9A8FA8] hover:bg-slate-50 hover:text-black transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
         </svg>
       </span>
-      <span class="text-[10px] font-extrabold text-[#9A8FA8]">Home</span>
+      <span class="text-[10px] font-extrabold text-[#9A8FA8] truncate max-w-full text-center">Home</span>
     </button>
 
-    <!-- 2. Phonics (Active: Dark Pill) -->
-    <button onclick="goBackToLevel()" class="flex flex-col items-center gap-0.5 min-w-[52px]" aria-label="Phonics">
-      <span class="w-10 h-10 grid place-items-center rounded-full transition bg-[#1A1A1A] text-white shadow">
-        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 7v14"></path>
-          <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path>
+    <!-- 2. Phonics -->
+    <button onclick="window.location.href='theme_phonics_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5" aria-label="Phonics">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-[#1A1A1A] text-white shadow-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/>
+          <path d="M6 6h10"/>
+          <path d="M6 10h10"/>
         </svg>
       </span>
-      <span class="text-[10px] font-extrabold text-black">Phonics</span>
+      <span class="text-[10px] font-black text-black truncate max-w-full text-center">Phonics</span>
     </button>
 
-    <!-- 3. Math -->
-    <button onclick="window.location.href='theme_math_lobby.html'" class="flex flex-col items-center gap-0.5 min-w-[52px]" aria-label="Math">
-      <span class="w-10 h-10 grid place-items-center rounded-full transition text-[#9A8FA8] hover:bg-slate-50">
-        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect width="16" height="20" x="4" y="2" rx="2"></rect>
-          <line x1="8" x2="16" y1="6" y2="6"></line>
-          <line x1="16" x2="16" y1="14" y2="18"></line>
-          <path d="M16 10h.01"></path>
-          <path d="M12 10h.01"></path>
-          <path d="M8 10h.01"></path>
-          <path d="M12 14h.01"></path>
-          <path d="M8 14h.01"></path>
-          <path d="M12 18h.01"></path>
-          <path d="M8 18h.01"></path>
+    <!-- 3. Math (Links directly to theme_math_map.html) -->
+    <button onclick="window.location.href='theme_math_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5" aria-label="Math">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full text-[#9A8FA8] hover:bg-slate-50 hover:text-[#FF7A00] transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="16" height="20" x="4" y="2" rx="2"/>
+          <line x1="8" x2="16" y1="6" y2="6"/>
+          <line x1="16" x2="16" y1="14" y2="18"/>
+          <path d="M16 10h.01"/>
+          <path d="M12 10h.01"/>
+          <path d="M8 10h.01"/>
+          <path d="M12 14h.01"/>
+          <path d="M8 14h.01"/>
+          <path d="M12 18h.01"/>
+          <path d="M8 18h.01"/>
         </svg>
       </span>
-      <span class="text-[10px] font-extrabold text-[#9A8FA8]">Math</span>
+      <span class="text-[10px] font-extrabold text-[#9A8FA8] truncate max-w-full text-center">Math</span>
     </button>
 
     <!-- 4. Chinese -->
-    <button onclick="window.location.href='theme_chinese_lobby.html'" class="flex flex-col items-center gap-0.5 min-w-[52px]" aria-label="Chinese">
-      <span class="w-10 h-10 grid place-items-center rounded-full transition text-[#9A8FA8] hover:bg-slate-50">
-        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="10"></circle>
-          <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
-          <path d="M2 12h20"></path>
+    <button onclick="window.location.href='theme_chinese_lobby.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5" aria-label="Chinese">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full text-[#9A8FA8] hover:bg-slate-50 hover:text-[#E53935] transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
+          <path d="M2 12h20"/>
         </svg>
       </span>
-      <span class="text-[10px] font-extrabold text-[#9A8FA8]">Chinese</span>
+      <span class="text-[10px] font-extrabold text-[#9A8FA8] truncate max-w-full text-center">Chinese</span>
     </button>
 
     <!-- 5. Games -->
-    <button onclick="window.location.href='theme_games.html'" class="flex flex-col items-center gap-0.5 min-w-[52px]" aria-label="Games">
-      <span class="w-10 h-10 grid place-items-center rounded-full transition text-[#9A8FA8] hover:bg-slate-50">
-        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="6" x2="10" y1="11" y2="11"></line>
-          <line x1="8" x2="8" y1="9" y2="13"></line>
-          <line x1="15" x2="15.01" y1="12" y2="12"></line>
-          <line x1="18" x2="18.01" y1="10" y2="10"></line>
-          <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"></path>
+    <button onclick="window.location.href='theme_games.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5" aria-label="Games">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full text-[#9A8FA8] hover:bg-slate-50 hover:text-black transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="6" x2="10" y1="11" y2="11"/>
+          <line x1="8" x2="8" y1="9" y2="13"/>
+          <line x1="15" x2="15.01" y1="12" y2="12"/>
+          <line x1="18" x2="18.01" y1="10" y2="10"/>
+          <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/>
         </svg>
       </span>
-      <span class="text-[10px] font-extrabold text-[#9A8FA8]">Games</span>
+      <span class="text-[10px] font-extrabold text-[#9A8FA8] truncate max-w-full text-center">Games</span>
     </button>
 
     <!-- 6. Profile -->
-    <button onclick="window.location.href='theme_profile.html'" class="flex flex-col items-center gap-0.5 min-w-[52px]" aria-label="Profile">
-      <span class="w-10 h-10 grid place-items-center rounded-full transition text-[#9A8FA8] hover:bg-slate-50">
-        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-          <circle cx="12" cy="7" r="4"></circle>
+    <button onclick="window.location.href='theme_profile.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5" aria-label="Profile">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full text-[#9A8FA8] hover:bg-slate-50 hover:text-black transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
         </svg>
       </span>
-      <span class="text-[10px] font-extrabold text-[#9A8FA8]">Profile</span>
+      <span class="text-[10px] font-extrabold text-[#9A8FA8] truncate max-w-full text-center">Profile</span>
     </button>
   </nav>
   </div>
@@ -422,7 +390,7 @@
        KIDOBITS BACKEND API INTEGRATION (/kidobits/api/session/*)
        ========================================================================== */
     const API_BASE = '/kidobits/api';
-    const STEPS = ["ผสมเสียง", "เรียงตัวอักษร", "ฟังเลือกรูป", "อ่านเอง", "อ่านประโยค"];
+    const STEPS = ["ผสมเสียง", "เรียงคำ", "ฟังเลือก", "ฟังอ่านตาม", "ประโยค"];
 
     const WORD_EMOJIS = {
       "air": "💨", "all": "🌐", "ant": "🐜", "apple": "🍎", "at": "🎯", "august": "📅", "ax": "🪓",
@@ -515,7 +483,7 @@
     else if (lvNum === 5) heroEmoji = "🐬";
     else if (lvNum === 6) heroEmoji = "🦄";
 
-    document.getElementById('hero-icon').textContent = heroEmoji;
+    const _hi = document.getElementById('hero-icon'); if (_hi) _hi.textContent = heroEmoji;
     const _ca = document.getElementById('cover-avatar'); if (_ca) _ca.textContent = heroEmoji;
     document.getElementById('badge-code').textContent = LID;
 
@@ -622,25 +590,27 @@
 
     const curMeta = LESSON_META[LID] || { n: parseInt(LID.split('.')[1] || '1', 10), title: LID, th: "บทเรียน Phonics" };
     document.getElementById('hero-title').textContent = `ระดับ ${lvNum} • บทที่ ${curMeta.n} - ${curMeta.title}`;
-    document.getElementById('hero-th').textContent = curMeta.th;
+    const _hth = document.getElementById('hero-th'); if (_hth) _hth.textContent = curMeta.th;
     const _ct = document.getElementById('cover-title'); if (_ct) _ct.textContent = `${LID} • ${curMeta.title}`;
     const _cth = document.getElementById('cover-th'); if (_cth) _cth.textContent = curMeta.th;
 
+    const lh = document.getElementById('lesson-hero');
+    const spb = document.getElementById('step-progress-bar');
     if (isLv2) {
-      document.getElementById('lesson-hero').className = "bg-gradient-to-br from-[#7ED9A8] to-[#4EB87E] rounded-[24px] p-4 text-white shadow-md relative overflow-hidden";
-      document.getElementById('step-progress-bar').className = "h-full bg-[#7ED9A8] rounded-full transition-all duration-300";
+      if (lh) lh.className = "bg-gradient-to-br from-[#7ED9A8] to-[#4EB87E] rounded-[24px] p-4 text-white shadow-md relative overflow-hidden";
+      if (spb) spb.className = "h-full bg-[#7ED9A8] rounded-full transition-all duration-300";
     } else if (isLv3) {
-      document.getElementById('lesson-hero').className = "bg-gradient-to-br from-[#6C5CE7] to-[#4834D4] rounded-[24px] p-4 text-white shadow-md relative overflow-hidden";
-      document.getElementById('step-progress-bar').className = "h-full bg-[#6C5CE7] rounded-full transition-all duration-300";
+      if (lh) lh.className = "bg-gradient-to-br from-[#6C5CE7] to-[#4834D4] rounded-[24px] p-4 text-white shadow-md relative overflow-hidden";
+      if (spb) spb.className = "h-full bg-[#6C5CE7] rounded-full transition-all duration-300";
     } else if (isLv4) {
-      document.getElementById('lesson-hero').className = "bg-gradient-to-br from-[#FF9F43] to-[#EE5253] rounded-[24px] p-4 text-white shadow-md relative overflow-hidden";
-      document.getElementById('step-progress-bar').className = "h-full bg-[#FF9F43] rounded-full transition-all duration-300";
+      if (lh) lh.className = "bg-gradient-to-br from-[#FF9F43] to-[#EE5253] rounded-[24px] p-4 text-white shadow-md relative overflow-hidden";
+      if (spb) spb.className = "h-full bg-[#FF9F43] rounded-full transition-all duration-300";
     } else if (isLv5) {
-      document.getElementById('lesson-hero').className = "bg-gradient-to-br from-[#00CEC9] to-[#0984E3] rounded-[24px] p-4 text-white shadow-md relative overflow-hidden";
-      document.getElementById('step-progress-bar').className = "h-full bg-[#00CEC9] rounded-full transition-all duration-300";
+      if (lh) lh.className = "bg-gradient-to-br from-[#00CEC9] to-[#0984E3] rounded-[24px] p-4 text-white shadow-md relative overflow-hidden";
+      if (spb) spb.className = "h-full bg-[#00CEC9] rounded-full transition-all duration-300";
     } else if (isLv6) {
-      document.getElementById('lesson-hero').className = "bg-gradient-to-br from-[#A29BFE] to-[#FD79A8] rounded-[24px] p-4 text-white shadow-md relative overflow-hidden";
-      document.getElementById('step-progress-bar').className = "h-full bg-[#A29BFE] rounded-full transition-all duration-300";
+      if (lh) lh.className = "bg-gradient-to-br from-[#A29BFE] to-[#FD79A8] rounded-[24px] p-4 text-white shadow-md relative overflow-hidden";
+      if (spb) spb.className = "h-full bg-[#A29BFE] rounded-full transition-all duration-300";
     }
 
     function goBackToLevel() {
@@ -677,14 +647,7 @@
     });
 
     function showSoundBadge(txt) {
-      const hint = document.getElementById('sound-hint-pill');
-      const hintT = document.getElementById('hint-text');
-      if (hint && hintT) {
-        hintT.textContent = txt;
-        hint.classList.remove('hidden');
-        clearTimeout(window.__badgeTimer);
-        window.__badgeTimer = setTimeout(() => hint.classList.add('hidden'), 2200);
-      }
+      // Disallow layout shift banner completely
     }
 
     function stopAllAudio() {
@@ -907,9 +870,9 @@
           if (currentItem && currentItem.step === 1) {
             runTeacherSpellDemo();
           } else if (currentItem && currentItem.step === 4) {
-            setTimeout(startMicStep4, 400);
+            playTargetWord(() => setTimeout(startMicStep4, 400));
           } else if (currentItem && currentItem.step === 5) {
-            setTimeout(startMicStep5, 400);
+            playSentenceAudio(() => setTimeout(startMicStep5, 400));
           }
         });
       } catch (err) {
@@ -932,7 +895,7 @@
         if (data.correct) {
           isCorrect = true;
           coins += 10;
-          document.getElementById('stat-coins').textContent = coins;
+          const _sc = document.getElementById('stat-coins'); if (_sc) _sc.textContent = coins;
 
           const isLastItemOfStep = currentItem && ((currentItem.index + 1) >= (currentItem.total || 5));
           if (data.done || (data.next && data.next.step !== currentItem.step) || isLastItemOfStep) {
@@ -1031,9 +994,9 @@
           if (currentItem && currentItem.step === 1) {
             runTeacherSpellDemo();
           } else if (currentItem && currentItem.step === 4) {
-            setTimeout(startMicStep4, 400);
+            playTargetWord(() => setTimeout(startMicStep4, 400));
           } else if (currentItem && currentItem.step === 5) {
-            setTimeout(startMicStep5, 400);
+            playSentenceAudio(() => setTimeout(startMicStep5, 400));
           }
         });
       } catch (err) {
@@ -1080,9 +1043,9 @@
           if (currentItem && currentItem.step === 1) {
             runTeacherSpellDemo();
           } else if (currentItem && currentItem.step === 4) {
-            setTimeout(startMicStep4, 400);
+            playTargetWord(() => setTimeout(startMicStep4, 400));
           } else if (currentItem && currentItem.step === 5) {
-            setTimeout(startMicStep5, 400);
+            playSentenceAudio(() => setTimeout(startMicStep5, 400));
           }
         });
       } catch (err) {
@@ -1256,21 +1219,15 @@
           <div class="flex justify-center gap-3 my-4">
             ${letterButtons}
           </div>
-          <div>
-            <button onclick="runTeacherSpellDemo()" class="bg-[#FFC93C] text-black px-7 py-2.5 rounded-full font-extrabold text-sm shadow hover:bg-[#FFB82E] active:scale-95 transition cursor-pointer">
-              🔊 ฟังครูสะกด
+          <div class="flex items-center justify-center gap-3 mt-1.5">
+            <button onclick="runTeacherSpellDemo()" class="bg-[#FFC93C] text-black px-5 py-2 rounded-full font-black text-xs shadow hover:bg-[#FFB82E] active:scale-95 transition cursor-pointer flex items-center gap-1.5">
+              <span>🔊</span><span>ฟังครูสะกด</span>
+            </button>
+            <button onclick="clearLetters()" class="text-xs font-bold text-slate-400 hover:text-slate-600 px-3 py-1.5 rounded-lg border border-slate-200 active:scale-95 transition">
+              ล้าง ↺
             </button>
           </div>
-          <div class="mt-3">
-            <button onclick="clearLetters()" class="text-xs font-bold text-[#8E869E] hover:underline">
-              ล้างตัวอักษร ↺
-            </button>
-          </div>
-          ${isCorrect ? `
-            <div class="mt-3 p-2 bg-[#E8FFF0] border border-[#BDE8CC] rounded-xl text-xs font-extrabold text-[#1B9A62] animate-bounce">
-              🎉 ถูกต้อง! +10 เหรียญ
-            </div>
-          ` : ''}
+
         `;
       } else if (step === 2) {
         // STEP 2: เรียงตัวอักษร (Segment)
