@@ -892,8 +892,62 @@
       }
     }
 
+    // Preloaded instant praise audio for 0ms zero-latency feedback (like A-Z)
+    const praiseAudioFast = new Audio('/kidobits/v2/audio/praise_great.mp3');
+    praiseAudioFast.preload = 'auto';
+
+    function playInstantPraise(onEnd) {
+      try {
+        stopAllAudio();
+        praiseAudioFast.currentTime = 0;
+        const p = praiseAudioFast.play();
+        let endedCalled = false;
+        const done = () => {
+          if (!endedCalled) {
+            endedCalled = true;
+            if (onEnd) onEnd();
+          }
+        };
+        praiseAudioFast.onended = done;
+        if (p && p.catch) {
+          p.catch(() => done());
+        }
+        // Safety timeout so it never hangs
+        setTimeout(done, 1200);
+      } catch(e) {
+        if (onEnd) onEnd();
+      }
+    }
+
     async function submitAnswer(givenInput, extraPayload = {}) {
       if (!currentSessionId) return;
+
+      // INSTANT CLIENT CHECK: Draft answer already in memory (like A-Z)
+      const target = (currentItem && currentItem.word) ? currentItem.word.toLowerCase() : '';
+      const isClientHit = (target && givenInput.toLowerCase() === target) || extraPayload.fuzzy_ok || extraPayload.passed;
+
+      if (isClientHit) {
+        // Immediate local response: 0ms
+        isCorrect = true;
+        coins += 10;
+        const scEl = document.getElementById('stat-coins');
+        if (scEl) scEl.textContent = coins;
+        renderCurrentStep();
+
+        // 1. Play "Great job!" INSTANTLY without waiting for network or word audio
+        playInstantPraise(() => {
+          // 2. Educational reinforcement: Speak target word after praise in Steps 1 & 2
+          if (currentItem && (currentItem.step === 1 || currentItem.step === 2)) {
+            playTargetWord(() => {
+              setTimeout(advanceNextItem, 300);
+            });
+          } else {
+            setTimeout(advanceNextItem, 300);
+          }
+        });
+      }
+
+      // Synchronize session progress in background
       try {
         const payload = Object.assign({ session: currentSessionId, input: givenInput }, extraPayload);
         const res = await fetch(`${API_BASE}/session/answer`, {
@@ -905,10 +959,6 @@
         if (!data || !data.ok) return;
 
         if (data.correct) {
-          isCorrect = true;
-          coins += 10;
-          document.getElementById('stat-coins').textContent = coins;
-
           const isLastItemOfStep = currentItem && ((currentItem.index + 1) >= (currentItem.total || 5));
           if (data.done || (data.next && data.next.step !== currentItem.step) || isLastItemOfStep) {
             markStepCompleted(currentItem.step);
@@ -916,28 +966,8 @@
           if (Array.isArray(data.completed_steps)) {
             data.completed_steps.forEach(st => markStepCompleted(st));
           }
-
           renderStepTabs();
-          renderCurrentStep();
-
-          // In Step 1 (Blending) & Step 2 (Spelling): Speak the target word first, then play praise!
-          if (currentItem && (currentItem.step === 1 || currentItem.step === 2)) {
-            setTimeout(() => {
-              playTargetWord(() => {
-                setTimeout(() => {
-                  playAudioScript(data.script, () => {
-                    setTimeout(advanceNextItem, 800);
-                  });
-                }, 300);
-              });
-            }, 300);
-          } else {
-            // Steps 2-5: Play praise audio script directly
-            playAudioScript(data.script, () => {
-              setTimeout(advanceNextItem, 800);
-            });
-          }
-        } else {
+        } else if (!isClientHit) {
           showSoundBadge('ลองอีกครั้งนะ 🙂');
           playAudioScript(data.script);
         }
@@ -1475,12 +1505,8 @@
 
       if (currentItem && currentItem.word) {
         if (typedLetters.join('') === currentItem.word) {
-          // Allow final letter sound to ring out naturally without being cut off
-          setTimeout(() => {
-            if (typedLetters.join('') === currentItem.word) {
-              submitAnswer(currentItem.word);
-            }
-          }, 350);
+          // Instant check like A-Z: 0ms delay!
+          submitAnswer(currentItem.word);
         }
       }
     }
