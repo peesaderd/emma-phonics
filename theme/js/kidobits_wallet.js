@@ -212,6 +212,7 @@
           done: true,
           percent: 100
         });
+        this._pushLessonScore(user, lessonMeta, starsEarned);
       }
 
       this.saveUser(user);
@@ -406,6 +407,44 @@
       const name = (authUser && (authUser.student_name || authUser.studentName || authUser.name)) || user.name || '';
       const avatarUrl = (authUser && (authUser.student_avatar_url || authUser.avatar_url || authUser.social_avatar_url)) || user.avatarUrl || '';
       return { userId, name, avatarUrl };
+    },
+
+    // Report a genuinely completed lesson to the leaderboard. Each
+    // (user_id, lesson_id) is pushed at most once so replaying a lesson never
+    // inflates the ranking. Anonymous/stale identities are never reported.
+    _pushLessonScore(user, lessonMeta, starsEarned) {
+      try {
+        const identity = this._leaderboardIdentity();
+        const uid = identity.userId;
+        const lid = String((lessonMeta && lessonMeta.lessonId) || '');
+        if (!uid || uid === 'guest' || !lid) return;
+        const key = 'kidobits_score_pushed_v1';
+        let pushed = {};
+        try { pushed = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (e) {}
+        const dedupeKey = uid + ':' + lid;
+        if (pushed[dedupeKey]) return;
+        pushed[dedupeKey] = Date.now();
+        localStorage.setItem(key, JSON.stringify(pushed));
+
+        const raw = String((lessonMeta && lessonMeta.subject) || 'phonics').toLowerCase();
+        const subject = raw.indexOf('math') > -1 ? 'math'
+          : (raw.indexOf('chin') > -1 || raw.indexOf('中文') > -1) ? 'chinese' : 'phonics';
+        fetch('/api/v1/leaderboard/score', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            user_id: uid,
+            name: identity.name || user.name || 'นักเรียน',
+            avatar_url: identity.avatarUrl || '',
+            subject: subject,
+            stars_added: Math.max(1, Number(starsEarned) || 1),
+            streak_days: Number(user.streak) || 1
+          })
+        }).then(r => {
+          if (!r.ok) console.warn('KidobitsWallet: leaderboard score rejected', r.status);
+          return r.json().catch(() => ({}));
+        }).catch(e => console.warn('KidobitsWallet: leaderboard score unavailable', e.message));
+      } catch (e) {}
     },
 
     _localLeaderboard() {

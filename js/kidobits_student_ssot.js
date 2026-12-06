@@ -1,13 +1,13 @@
 /**
  * Kidobits Student Profile SSOT (Single Source of Truth)
  * Centralizes student identity, name, age, and grade across all themes and modules.
- * Default / Fallback Student Name: 'Putter'
+ * Default / Fallback Student Name: 'นักเรียน' (generic, never a fake person)
  */
 (function() {
   'use strict';
 
   var KEY = 'kidobits_student_profile';
-  var FALLBACK = 'Putter';
+  var FALLBACK = 'นักเรียน';
 
   var KidobitsStudent = {
     KEY: KEY,
@@ -21,7 +21,7 @@
         if (raw) student = JSON.parse(raw);
       } catch (e) {}
 
-      // If missing or holds legacy hardcoded dummy names, upgrade to Putter
+      // If missing or holds legacy hardcoded dummy names, use a generic label
       if (!student || !student.name || student.name === 'น้องเอ็มม่า' || student.name === 'Marion') {
         student = student || {};
         // Check if auth cache has a custom student name

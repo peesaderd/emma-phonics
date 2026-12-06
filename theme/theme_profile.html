@@ -180,7 +180,7 @@
               </span>
             </div>
             <h2 id="profileDisplayName" class="text-xl sm:text-2xl font-black text-white leading-tight truncate">
-              Putter
+              …
             </h2>
             <p class="text-xs text-indigo-200 mt-0.5 flex items-center gap-1.5 font-medium">
               <span>Grade 1 · Early Explorer</span>
@@ -213,7 +213,7 @@
               <span class="text-[10px] font-bold text-slate-400 font-label">TOTAL</span>
             </div>
             <div>
-              <span id="metricStars" class="text-2xl font-black text-slate-900 font-label">28</span>
+              <span id="metricStars" class="text-2xl font-black text-slate-900 font-label">0</span>
               <span class="text-[11px] text-slate-500 block font-medium">Stars Earned</span>
             </div>
           </div>
@@ -225,7 +225,7 @@
               <span class="text-[10px] font-bold text-orange-600 bg-orange-50 px-1.5 py-0.5 rounded font-label">BEST</span>
             </div>
             <div>
-              <span id="metricStreak" class="text-2xl font-black text-slate-900 font-label">7</span>
+              <span id="metricStreak" class="text-2xl font-black text-slate-900 font-label">0</span>
               <span class="text-[11px] text-slate-500 block font-medium">Days Streak</span>
             </div>
           </div>
@@ -237,7 +237,7 @@
               <span class="text-[10px] font-bold text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded font-label">DONE</span>
             </div>
             <div>
-              <span id="metricLessonsDone" class="text-2xl font-black text-slate-900 font-label">42</span>
+              <span id="metricLessonsDone" class="text-2xl font-black text-slate-900 font-label">0</span>
               <span class="text-[11px] text-slate-500 block font-medium">Lessons Done</span>
             </div>
           </div>
@@ -654,21 +654,21 @@
         <div class="text-4xl">🏆</div>
         <h3 class="text-lg font-black text-slate-900">Certificate of Achievement</h3>
         <p class="text-xs text-slate-500 font-medium">ขอมอบเกียรติบัตรนี้เพื่อแสดงว่า</p>
-        <div id="certStudentName" class="text-2xl font-black text-indigo-700 py-1 border-b-2 border-amber-200 inline-block px-4">Putter</div>
+        <div id="certStudentName" class="text-2xl font-black text-indigo-700 py-1 border-b-2 border-amber-200 inline-block px-4">…</div>
         <p class="text-xs text-slate-600 font-semibold leading-relaxed">
           ได้ตั้งใจฝึกฝนทักษะทั้ง 6 โลกการเรียนรู้ (Phonics, Math, Chinese, Brain Gym, Coding, Science &amp; Life Skills) อย่างสม่ำเสมอ
         </p>
         <div class="grid grid-cols-3 gap-2 pt-2 text-center">
           <div class="bg-white rounded-xl p-2 border border-amber-200">
-            <div id="certStars" class="text-sm font-black text-amber-600">⭐ 1,240</div>
+            <div id="certStars" class="text-sm font-black text-amber-600">⭐ 0</div>
             <div class="text-[9px] text-slate-500 font-bold">Stars</div>
           </div>
           <div class="bg-white rounded-xl p-2 border border-indigo-200">
-            <div id="certLessons" class="text-sm font-black text-indigo-700">42</div>
+            <div id="certLessons" class="text-sm font-black text-indigo-700">0</div>
             <div class="text-[9px] text-slate-500 font-bold">Lessons</div>
           </div>
           <div class="bg-white rounded-xl p-2 border border-emerald-200">
-            <div id="certStreak" class="text-sm font-black text-emerald-600">🔥 7 วัน</div>
+            <div id="certStreak" class="text-sm font-black text-emerald-600">🔥 0 วัน</div>
             <div class="text-[9px] text-slate-500 font-bold">Streak</div>
           </div>
         </div>
@@ -686,14 +686,14 @@
   <script>
     function syncDashboard() {
       // 1. Sync Student Name
-      let displayName = 'Putter';
+      let displayName = 'นักเรียน';
       if (window.KidobitsStudent && KidobitsStudent.getName) {
         displayName = KidobitsStudent.getName();
       }
       document.getElementById('profileDisplayName').textContent = displayName;
 
       // 2. Sync Avatar
-      let avatarUrl = "https://sprofile.line-scdn.net/0h-f75F-i3ckkaTGHqoZMMNmoccSM5PStbNn47fHhJeXAldD0XMnhqKS4YKy4uemYdZSM7KicfeHwWXwUvBBqOfR18L3gmdDIXPyI9qg";
+      let avatarUrl = '';
       const box = document.getElementById('profileAvatarBox');
       try {
         const conf = JSON.parse(localStorage.getItem('kidobits_avatar_config') || '{}');
@@ -713,8 +713,11 @@
         const w = KidobitsWallet.getUser();
         const starsEl = document.getElementById('metricStars');
         const streakEl = document.getElementById('metricStreak');
-        if (starsEl && w.stars) starsEl.textContent = w.stars;
-        if (streakEl && w.streak) streakEl.textContent = w.streak;
+        // walletUpdatedAt === 0 is the untouched demo seed (1240 stars / 7
+        // days), not a real balance. Never display it as the student's data.
+        const real = Number(w.walletUpdatedAt || 0) > 0;
+        if (starsEl) starsEl.textContent = real ? (Number(w.stars) || 0).toLocaleString() : '0';
+        if (streakEl) streakEl.textContent = real ? String(Number(w.streak) || 0) : '0';
       }
 
       // 4. Sync Live Progress Across New Learning Worlds
@@ -745,7 +748,9 @@
 
       const lessonsEl = document.getElementById('metricLessonsDone');
       if (lessonsEl) {
-        lessonsEl.textContent = 42 + brainDone + codingDone + scienceDone + lifeDone;
+        const w = window.KidobitsWallet ? KidobitsWallet.getUser() : null;
+        const coreLessons = Array.isArray(w && w.completedLessons) ? w.completedLessons.length : 0;
+        lessonsEl.textContent = coreLessons + brainDone + codingDone + scienceDone + lifeDone;
       }
       renderParentWeeklyReport({ brainDone, codingDone, scienceDone, lifeDone });
       syncBypassButton();
@@ -760,8 +765,8 @@
       const infBest = Number(localStorage.getItem('kidobits_math_infinity_best_v1') || 0);
       const enStoriesDone = Object.keys(safeJson('kidobits_en_reading_done_v1', {})).length;
       const zhCharsDone = Object.keys(safeJson('kidobits_zh_writing_done_v1', {})).length;
-      const w = window.KidobitsWallet ? KidobitsWallet.getUser() : { streak: 7, stars: 28 };
-      const streak = Number(w.streak || 7);
+      const w = window.KidobitsWallet ? KidobitsWallet.getUser() : { streak: 0, stars: 0 };
+      const streak = Number(w.streak || 0);
 
       const subjects = [
         { name: 'Speed Math (คิดเลขเร็ว)', score: mathLessonsDone + (infBest > 0 ? 2 : 0), url: 'theme_math_lessons.html', cta: 'ฝึกคิดเลขเร็ว 20 บท ›' },
@@ -853,10 +858,10 @@
     }
 
     function downloadCertificatePng() {
-      const name = document.getElementById('certStudentName')?.textContent || 'Putter';
+      const name = document.getElementById('certStudentName')?.textContent || 'นักเรียน';
       const stars = document.getElementById('certStars')?.textContent || '⭐ 0';
-      const lessons = document.getElementById('certLessons')?.textContent || '42';
-      const streak = document.getElementById('certStreak')?.textContent || '🔥 7 วัน';
+      const lessons = document.getElementById('certLessons')?.textContent || '0';
+      const streak = document.getElementById('certStreak')?.textContent || '🔥 0 วัน';
       const dateStr = document.getElementById('certDate')?.textContent || '';
 
       const cv = document.createElement('canvas');
@@ -890,10 +895,10 @@
     }
 
     function openCertificateModal() {
-      const name = document.getElementById('profileDisplayName')?.textContent || 'Putter';
-      const stars = document.getElementById('metricStars')?.textContent || '1,240';
-      const lessons = document.getElementById('metricLessonsDone')?.textContent || '42';
-      const streak = document.getElementById('metricStreak')?.textContent || '7';
+      const name = document.getElementById('profileDisplayName')?.textContent || 'นักเรียน';
+      const stars = document.getElementById('metricStars')?.textContent || '0';
+      const lessons = document.getElementById('metricLessonsDone')?.textContent || '0';
+      const streak = document.getElementById('metricStreak')?.textContent || '0';
       document.getElementById('certStudentName').textContent = name;
       document.getElementById('certStars').textContent = `⭐ ${stars}`;
       document.getElementById('certLessons').textContent = lessons;
@@ -915,7 +920,7 @@
     }
 
     function switchStudentModal() {
-      const newName = prompt("ใส่ชื่อนักเรียนที่ต้องการเปลี่ยน:", "Putter");
+      const newName = prompt("ใส่ชื่อนักเรียนที่ต้องการเปลี่ยน:", displayName);
       if (newName && window.KidobitsStudent) {
         KidobitsStudent.setName(newName.trim());
         syncDashboard();

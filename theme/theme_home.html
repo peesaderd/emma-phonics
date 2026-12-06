@@ -183,7 +183,7 @@
         <!-- Greeting & Info -->
         <div class="flex-1 min-w-0">
           <h2 id="homeGreetingName" class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight truncate">
-            Hello, Putter 👋
+            Hello, นักเรียน 👋
           </h2>
           <p class="text-xs font-label font-bold text-slate-500 flex items-center gap-2 mt-0.5 flex-wrap">
             <span>⭐ <b class="text-purple-600" id="homeStarsCounter">0</b> Stars</span>
@@ -627,7 +627,7 @@
         const avatarBox = document.getElementById('homeAvatarInner');
 
         // 1. Single Source of Truth (SSOT) Student Name
-        let displayName = (window.KidobitsStudent && KidobitsStudent.getName) ? KidobitsStudent.getName() : 'Putter';
+        let displayName = (window.KidobitsStudent && KidobitsStudent.getName) ? KidobitsStudent.getName() : 'นักเรียน';
 
         if (nameEl && displayName) {
           nameEl.textContent = `Hello, ${displayName} 👋`;
