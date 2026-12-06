@@ -5,16 +5,50 @@
   <meta name="theme-color" content="#FFFFFF">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Open Graph / Facebook / LINE -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kidobits.m2igen.com/theme/theme_phonicsLesson.html">
+  <meta property="og:title" content="Kidobits Phonics — บทเรียนสดและฝึกออกเสียง">
+  <meta property="og:description" content="บทเรียน Phonics พร้อมแบบฝึกหัดผสมเสียง 5 ขั้นตอน โค้ช AI ครูเอ็มม่า และตรวจจับเสียงอ่านสด">
+  <meta property="og:image" content="https://kidobits.m2igen.com/assets/og/og_phonics.png">
+  <meta property="og:image:secure_url" content="https://kidobits.m2igen.com/assets/og/og_phonics.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kidobits Phonics — บทเรียนสดและฝึกออกเสียง">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://kidobits.m2igen.com/theme/theme_phonicsLesson.html">
+  <meta name="twitter:title" content="Kidobits Phonics — บทเรียนสดและฝึกออกเสียง">
+  <meta name="twitter:description" content="บทเรียน Phonics พร้อมแบบฝึกหัดผสมเสียง 5 ขั้นตอน โค้ช AI ครูเอ็มม่า และตรวจจับเสียงอ่านสด">
+  <meta name="twitter:image" content="https://kidobits.m2igen.com/assets/og/og_phonics.png">
+
+  <!-- Open Graph / Facebook / LINE -->
+
+  <!-- Twitter Card -->
+
+  <!-- Open Graph / Facebook / LINE -->
+
+  <!-- Twitter Card -->
+
   <title>Kidobits Phonics — บทเรียนสด</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Prompt:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
     body {
-      font-family: 'Prompt', 'Noto Sans Thai', sans-serif;
+      font-family: 'Prompt', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
       -webkit-tap-highlight-color: transparent;
       user-select: none;
+      background: #F8FAFC;
     }
     .custom-scroll::-webkit-scrollbar {
       display: none;
@@ -224,67 +258,86 @@
 
 
     <!-- Top Status Bar & Navigation -->
-    <header class="pt-3 px-4 pb-2 bg-white/95 backdrop-blur-sm z-20 shrink-0 border-b border-[#F4EFFF]">
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-1.5">
-          <a href="javascript:void(0)" onclick="goBackToLevel()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F5F0FF] text-[#6C5CE7] font-extrabold text-xs hover:bg-[#EBE2FF] active:scale-95 transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/>
-            </svg>
-            บทเรียน
-          </a>
+    <header class="px-4 sm:px-5 pt-10 pb-2.5 bg-white/95 backdrop-blur-md sticky top-0 z-30 border-b border-slate-100 flex items-center justify-between gap-2 shadow-sm">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button onclick="goBackToLevel()" 
+                class="px-2.5 sm:px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1 whitespace-nowrap shrink-0 active:scale-95 transition cursor-pointer"
+                title="ย้อนกลับ">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+          </svg>
+          <span>บทเรียน</span>
+        </button>
+
+        <button onclick="window.location.href='theme_phonicsHome.html'" 
+                class="px-2.5 sm:px-3 py-1.5 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold flex items-center gap-1 whitespace-nowrap shrink-0 active:scale-95 transition cursor-pointer"
+                title="ดู 6 ระดับหลักสูตร">
+          <span>📚</span>
+          <span>6 ระดับ</span>
+        </button>
+      </div>
+
+      <!-- Student Metrics SSOT (Streak, Stars, Teacher Status) -->
+      <div class="flex items-center gap-1.5">
+        <div class="flex items-center gap-1 bg-amber-50 border border-amber-200 px-2 sm:px-2.5 py-1 rounded-full text-xs font-bold text-amber-700 shadow-sm" title="เข้าเรียนต่อเนื่อง">
+          <span>🔥</span>
+          <span id="streakCount">7</span>
+          <span class="text-[10px] text-amber-600 font-semibold hidden sm:inline">วัน</span>
         </div>
-        <div class="flex items-center gap-2 text-xs font-extrabold">
-          <span class="flex items-center gap-1 bg-[#FFF5EA] text-[#E67E22] px-2.5 py-1 rounded-full border border-[#FFE3C2]">
-            🔥 <span id="stat-streak">7</span>
-          </span>
-          <span class="flex items-center gap-1 bg-[#EBF8FF] text-[#2B6CB0] px-2.5 py-1 rounded-full border border-[#CEE8FF]">
-            💎 <span id="stat-gems">1/26</span>
-          </span>
-          <span class="flex items-center gap-1 bg-[#FFFBEA] text-[#B7791F] px-2.5 py-1 rounded-full border border-[#FEEBC8]">
-            🪙 <span id="stat-coins">240</span>
-          </span>
+
+        <div class="flex items-center gap-1 bg-amber-500/10 border border-amber-300 px-2.5 py-1 rounded-full text-xs font-bold text-amber-700 shadow-sm" title="ดาวสะสม Kidobits">
+          <span>⭐</span>
+          <span id="headerStars">1,240</span>
+        </div>
+
+        <div class="hidden sm:flex items-center gap-1 bg-emerald-50 border border-emerald-200 px-2 py-1 rounded-full text-[11px] font-semibold text-emerald-700 shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>ครูเอ็มม่า AI</span>
         </div>
       </div>
     </header>
 
     <!-- Scrollable Lesson Body -->
-    <main class="flex-1 overflow-y-auto pb-24 custom-scroll px-4 pt-3 pb-24 space-y-3.5">
+    <main class="flex-1 overflow-y-auto custom-scroll px-4 pt-3 pb-32 space-y-3.5">
 
-      <!-- Lesson Hero Card -->
-      <div id="lesson-hero" class="bg-gradient-to-br from-[#8B7CFF] to-[#6C5CE7] rounded-[24px] p-4 text-white shadow-md relative overflow-hidden">
-        <div class="absolute -right-6 -bottom-6 w-28 h-28 bg-white/10 rounded-full blur-sm"></div>
-        <div class="relative z-10 flex items-center gap-3">
-          <div id="hero-icon" class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-3xl shadow-inner shrink-0">
+      <!-- Lesson Hero Card (Horizon Modern Design) -->
+      <section id="lesson-hero" class="bg-gradient-to-br from-indigo-600 via-indigo-700 to-purple-800 text-white rounded-[26px] p-4 sm:p-5 shadow-[0_10px_28px_rgba(79,70,229,0.22)] relative overflow-hidden">
+        <div class="absolute -top-10 -right-10 w-36 h-36 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+
+        <div class="relative z-10 flex items-center gap-3.5">
+          <div id="hero-icon" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/15 backdrop-blur-md border border-white/20 flex items-center justify-center text-2xl sm:text-3xl shadow-inner shrink-0">
             🐱
           </div>
           <div class="flex-1 min-w-0">
-            <h1 id="hero-title" class="font-extrabold text-base tracking-tight leading-snug">
-              ระดับ 1 • บทที่ 1 - Listening for first sounds
-            </h1>
-            <p id="hero-th" class="text-xs text-white/90 font-medium mt-0.5 truncate">
-              ฟังและระบุเสียงต้นคำ
-            </p>
-            <div class="flex items-center gap-2 mt-2">
-              <span id="badge-code" class="px-2.5 py-0.5 rounded-full bg-white/25 text-white font-extrabold text-[11px]">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="badge-code" class="px-2 py-0.5 rounded-full bg-white/20 border border-white/25 text-white font-bold text-[10px] tracking-wider uppercase">
                 L1.01
               </span>
-              <button onclick="replayCurrentScript()" class="px-2.5 py-0.5 rounded-full bg-white/25 hover:bg-white/40 text-white font-extrabold text-[11px] flex items-center gap-1 active:scale-95 transition">
-                🎧 มีเสียง • ฟังเสียงครูนำ
+              <button onclick="playUiClick(); replayCurrentScript()" class="px-2.5 py-0.5 rounded-full bg-emerald-400/25 border border-emerald-300/40 text-emerald-200 font-bold text-[11px] flex items-center gap-1 active:scale-95 transition cursor-pointer hover:bg-emerald-400/35">
+                <span>🎧</span>
+                <span>ฟังเสียงครูนำ</span>
               </button>
             </div>
+            <h1 id="hero-title" class="font-bold text-sm sm:text-base tracking-tight leading-snug mt-1 text-white">
+              ระดับ 1 • บทที่ 1 - Listening for first sounds
+            </h1>
+            <p id="hero-th" class="text-xs text-white/80 font-normal mt-0.5 truncate">
+              ฟังและระบุเสียงต้นคำ
+            </p>
           </div>
         </div>
 
         <!-- Progress Bar inside Hero -->
-        <div class="mt-3.5 pt-2 border-t border-white/20 flex items-center justify-between text-[11px] font-bold text-white/90">
-          <span>ความคืบหน้า</span>
-          <span id="step-progress-label">ขั้นที่ 1/5 (ผสมเสียง)</span>
+        <div class="mt-3.5 pt-2.5 border-t border-white/15 relative z-10">
+          <div class="flex items-center justify-between text-xs font-medium text-white/90 mb-1">
+            <span>ความคืบหน้าบทเรียน</span>
+            <span id="step-progress-label" class="font-bold text-white">ขั้นที่ 1/5 (ผสมเสียง)</span>
+          </div>
+          <div class="w-full bg-black/25 h-2 rounded-full overflow-hidden p-0.5">
+            <div id="step-progress-bar" class="h-full bg-gradient-to-r from-amber-300 to-white rounded-full transition-all duration-300" style="width: 20%;"></div>
+          </div>
         </div>
-        <div class="w-full bg-black/20 h-2 rounded-full mt-1.5 overflow-hidden p-0.5">
-          <div id="step-progress-bar" class="h-full bg-[#FFD966] rounded-full transition-all duration-300" style="width: 20%;"></div>
-        </div>
-      </div>
+      </section>
 
       <!-- Step Navigation Tabs (Pills) -->
       <div class="flex items-center justify-between gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-1.5 px-2" id="step-tabs">
@@ -292,7 +345,7 @@
       </div>
 
       <!-- Interactive Learning Canvas Area -->
-      <div class="bg-white rounded-[28px] border-2 border-[#EAE3F7] p-5 shadow-sm text-center relative overflow-hidden" id="step-canvas">
+      <div class="bg-white rounded-[26px] border border-slate-200/90 p-5 shadow-[0_4px_24px_rgba(0,0,0,0.04)] text-center relative overflow-hidden" id="step-canvas">
         <div id="step-box">
           <!-- Step UI dynamically rendered based on Backend API -->
           <div class="py-12 flex flex-col items-center justify-center gap-3">
@@ -303,12 +356,12 @@
       </div>
 
       <!-- Bottom Step Prev / Next Buttons -->
-      <div class="flex items-center justify-between gap-3 pt-1">
-        <button id="btn-prev" onclick="handlePrev()" class="flex-1 py-3 rounded-2xl bg-[#F5F1FF] text-[#5B4B8A] font-extrabold text-sm hover:bg-[#EBE2FF] active:scale-95 transition disabled:opacity-30 disabled:pointer-events-none">
-          ‹ ก่อนหน้า
+      <div class="flex items-center justify-between gap-3 pt-2">
+        <button id="btn-prev" onclick="playUiClick(); handlePrev()" class="flex-1 h-12 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm active:scale-98 transition disabled:opacity-30 disabled:pointer-events-none flex items-center justify-center gap-1.5 shadow-sm">
+          <span>‹ ก่อนหน้า</span>
         </button>
-        <button id="btn-next" onclick="handleNext()" class="flex-1 py-3 rounded-2xl bg-[#8B7CFF] text-white font-extrabold text-sm shadow-md shadow-[#8B7CFF]/30 hover:bg-[#7A6AE6] active:scale-95 transition">
-          ต่อไป ›
+        <button id="btn-next" onclick="playUiClick(); handleNext()" class="flex-1 h-12 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-bold text-sm shadow-md shadow-indigo-500/25 active:scale-98 transition flex items-center justify-center gap-1.5">
+          <span>ต่อไป ›</span>
         </button>
       </div>
 
@@ -318,85 +371,87 @@
 
     <!-- Bottom Navigation Bar (Matches Screenshot 1 & 2) -->
       <!-- Floating Bottom Navigation (Kidobits Theme Standard - 6 Tabs with Phonics Active) -->
-  <nav class="fixed bottom-3 left-3 right-3 max-w-[430px] mx-auto bg-white shadow-[0_10px_30px_rgba(60,30,90,.18)] rounded-full px-2 py-2 flex justify-between border border-[#F3EDF8] z-50" aria-label="Main navigation">
-    <!-- 1. Home -->
-    <button onclick="window.location.href='theme_home.html'" class="flex flex-col items-center gap-0.5 min-w-[52px]" aria-label="Home">
-      <span class="w-10 h-10 grid place-items-center rounded-full transition text-[#9A8FA8] hover:bg-slate-50">
-        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path>
-          <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-        </svg>
-      </span>
-      <span class="text-[10px] font-extrabold text-[#9A8FA8]">Home</span>
-    </button>
+  <nav class="phonics-bottom-nav fixed bottom-3 left-3 right-3 max-w-[440px] mx-auto bg-white/95 backdrop-blur-md shadow-[0_12px_36px_rgba(30,20,50,0.16)] rounded-full px-4 sm:px-5 py-2 flex justify-between border border-slate-100 z-50" aria-label="Main navigation">
+        
+        <!-- Tab 1: Home -->
+        <button onclick="playUiClick(); window.location.href='theme_home.html'" class="flex flex-col items-center gap-0.5 min-w-[50px] cursor-pointer group">
+          <span class="w-10 h-10 grid place-items-center rounded-full transition text-slate-400 group-hover:text-indigo-600 group-hover:bg-slate-50">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path>
+              <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            </svg>
+          </span>
+          <span class="text-[10px] font-medium text-slate-400 group-hover:text-slate-600">Home</span>
+        </button>
 
-    <!-- 2. Phonics (Active: Dark Pill) -->
-    <button onclick="goBackToLevel()" class="flex flex-col items-center gap-0.5 min-w-[52px]" aria-label="Phonics">
-      <span class="w-10 h-10 grid place-items-center rounded-full transition bg-[#1A1A1A] text-white shadow">
-        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 7v14"></path>
-          <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path>
-        </svg>
-      </span>
-      <span class="text-[10px] font-extrabold text-black">Phonics</span>
-    </button>
+        <!-- Tab 2: Phonics (ACTIVE) -->
+        <button onclick="playUiClick(); goBackToLevel()" class="flex flex-col items-center gap-0.5 min-w-[50px] cursor-pointer">
+          <span class="w-10 h-10 grid place-items-center rounded-full transition bg-slate-900 text-white shadow-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 7v14"></path>
+              <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path>
+            </svg>
+          </span>
+          <span class="text-[10px] font-bold text-slate-900">Phonics</span>
+        </button>
 
-    <!-- 3. Math -->
-    <button onclick="window.location.href='theme_math_lobby.html'" class="flex flex-col items-center gap-0.5 min-w-[52px]" aria-label="Math">
-      <span class="w-10 h-10 grid place-items-center rounded-full transition text-[#9A8FA8] hover:bg-slate-50">
-        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect width="16" height="20" x="4" y="2" rx="2"></rect>
-          <line x1="8" x2="16" y1="6" y2="6"></line>
-          <line x1="16" x2="16" y1="14" y2="18"></line>
-          <path d="M16 10h.01"></path>
-          <path d="M12 10h.01"></path>
-          <path d="M8 10h.01"></path>
-          <path d="M12 14h.01"></path>
-          <path d="M8 14h.01"></path>
-          <path d="M12 18h.01"></path>
-          <path d="M8 18h.01"></path>
-        </svg>
-      </span>
-      <span class="text-[10px] font-extrabold text-[#9A8FA8]">Math</span>
-    </button>
+        <!-- Tab 3: Math -->
+        <button onclick="playUiClick(); window.location.href='theme_math_lobby.html'" class="flex flex-col items-center gap-0.5 min-w-[50px] cursor-pointer group">
+          <span class="w-10 h-10 grid place-items-center rounded-full transition text-slate-400 group-hover:text-amber-500 group-hover:bg-slate-50">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="16" height="20" x="4" y="2" rx="2"></rect>
+              <line x1="8" x2="16" y1="6" y2="6"></line>
+              <line x1="16" x2="16" y1="14" y2="18"></line>
+              <path d="M16 10h.01"></path>
+              <path d="M12 10h.01"></path>
+              <path d="M8 10h.01"></path>
+              <path d="M12 14h.01"></path>
+              <path d="M8 14h.01"></path>
+              <path d="M12 18h.01"></path>
+              <path d="M8 18h.01"></path>
+            </svg>
+          </span>
+          <span class="text-[10px] font-medium text-slate-400 group-hover:text-slate-600">Math</span>
+        </button>
 
-    <!-- 4. Chinese -->
-    <button onclick="window.location.href='theme_chinese_lobby.html'" class="flex flex-col items-center gap-0.5 min-w-[52px]" aria-label="Chinese">
-      <span class="w-10 h-10 grid place-items-center rounded-full transition text-[#9A8FA8] hover:bg-slate-50">
-        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="10"></circle>
-          <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
-          <path d="M2 12h20"></path>
-        </svg>
-      </span>
-      <span class="text-[10px] font-extrabold text-[#9A8FA8]">Chinese</span>
-    </button>
+        <!-- Tab 4: Chinese -->
+        <button onclick="playUiClick(); window.location.href='theme_chinese_map.html'" class="flex flex-col items-center gap-0.5 min-w-[50px] cursor-pointer group">
+          <span class="w-10 h-10 grid place-items-center rounded-full transition text-slate-400 group-hover:text-rose-500 group-hover:bg-slate-50">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+              <path d="M2 12h20"></path>
+            </svg>
+          </span>
+          <span class="text-[10px] font-medium text-slate-400 group-hover:text-slate-600">Chinese</span>
+        </button>
 
-    <!-- 5. Games -->
-    <button onclick="window.location.href='theme_games.html'" class="flex flex-col items-center gap-0.5 min-w-[52px]" aria-label="Games">
-      <span class="w-10 h-10 grid place-items-center rounded-full transition text-[#9A8FA8] hover:bg-slate-50">
-        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="6" x2="10" y1="11" y2="11"></line>
-          <line x1="8" x2="8" y1="9" y2="13"></line>
-          <line x1="15" x2="15.01" y1="12" y2="12"></line>
-          <line x1="18" x2="18.01" y1="10" y2="10"></line>
-          <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"></path>
-        </svg>
-      </span>
-      <span class="text-[10px] font-extrabold text-[#9A8FA8]">Games</span>
-    </button>
+        <!-- Tab 5: Games -->
+        <button onclick="playUiClick(); window.location.href='theme_games.html'" class="flex flex-col items-center gap-0.5 min-w-[50px] cursor-pointer group">
+          <span class="w-10 h-10 grid place-items-center rounded-full transition text-slate-400 group-hover:text-emerald-500 group-hover:bg-slate-50">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="6" x2="10" y1="11" y2="11"></line>
+              <line x1="8" x2="8" y1="9" y2="13"></line>
+              <line x1="15" x2="15.01" y1="12" y2="12"></line>
+              <line x1="18" x2="18.01" y1="10" y2="10"></line>
+              <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"></path>
+            </svg>
+          </span>
+          <span class="text-[10px] font-medium text-slate-400 group-hover:text-slate-600">Games</span>
+        </button>
 
-    <!-- 6. Profile -->
-    <button onclick="window.location.href='theme_profile.html'" class="flex flex-col items-center gap-0.5 min-w-[52px]" aria-label="Profile">
-      <span class="w-10 h-10 grid place-items-center rounded-full transition text-[#9A8FA8] hover:bg-slate-50">
-        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-          <circle cx="12" cy="7" r="4"></circle>
-        </svg>
-      </span>
-      <span class="text-[10px] font-extrabold text-[#9A8FA8]">Profile</span>
-    </button>
-  </nav>
+        <!-- Tab 6: Profile -->
+        <button onclick="playUiClick(); window.location.href='theme_profile.html'" class="flex flex-col items-center gap-0.5 min-w-[50px] cursor-pointer group">
+          <span class="w-10 h-10 grid place-items-center rounded-full transition text-slate-400 group-hover:text-purple-600 group-hover:bg-slate-50">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </span>
+          <span class="text-[10px] font-medium text-slate-400 group-hover:text-slate-600">Profile</span>
+        </button>
+
+      </nav>
   </div>
 
   <script>
@@ -673,7 +728,7 @@
       }
     }
 
-    function playAudio(path, label, onEnd) {
+    function playAudio(path, label, onEnd, onError) {
       unlockAudio();
       stopAllAudio();
       const mySeq = scriptSeq;
@@ -694,13 +749,24 @@
           onEnd();
         }
       };
+      const fail = () => {
+        if (finished) return;
+        finished = true;
+        if (mySeq === scriptSeq) {
+          if (typeof onError === 'function') {
+            onError();
+          } else if (typeof onEnd === 'function') {
+            onEnd();
+          }
+        }
+      };
 
       a.addEventListener('ended', done);
-      a.addEventListener('error', done);
+      a.addEventListener('error', fail);
 
       setTimeout(() => {
         if (a.currentTime > 0.05) return;
-        done();
+        fail();
       }, 1500);
 
       const p = a.play();
@@ -708,9 +774,9 @@
         p.catch(() => {
           try {
             unlockAudio();
-            a.play().catch(done);
+            a.play().catch(fail);
           } catch(e) {
-            done();
+            fail();
           }
         });
       }
@@ -898,7 +964,6 @@
 
     function playInstantPraise(onEnd) {
       try {
-        stopAllAudio();
         praiseAudioFast.currentTime = 0;
         const p = praiseAudioFast.play();
         let endedCalled = false;
@@ -927,24 +992,33 @@
       const isClientHit = (target && givenInput.toLowerCase() === target) || extraPayload.fuzzy_ok || extraPayload.passed;
 
       if (isClientHit) {
-        // Immediate local response: 0ms
+        // Immediate local response: 0ms visual update
         isCorrect = true;
         coins += 10;
         const scEl = document.getElementById('stat-coins');
         if (scEl) scEl.textContent = coins;
         renderCurrentStep();
 
-        // 1. Play "Great job!" INSTANTLY without waiting for network or word audio
-        playInstantPraise(() => {
-          // 2. Educational reinforcement: Speak target word after praise in Steps 1 & 2
-          if (currentItem && (currentItem.step === 1 || currentItem.step === 2)) {
+        // Educational reinforcement flow:
+        // When typing/blending a word (Steps 1 & 2):
+        // 1. Wait 400ms so the last letter sound (e.g. /t/) finishes cleanly
+        // 2. Pronounce the target word FIRST ("ant")
+        // 3. AFTER target word is spoken, THEN play praise ("Great job!")
+        // 4. AFTER praise finishes, advance to next item
+        if (currentItem && (currentItem.step === 1 || currentItem.step === 2)) {
+          setTimeout(() => {
             playTargetWord(() => {
-              setTimeout(advanceNextItem, 300);
+              playInstantPraise(() => {
+                setTimeout(advanceNextItem, 300);
+              });
             });
-          } else {
+          }, 400);
+        } else {
+          // For other steps (listening choice, speaking, sentences): play praise then advance
+          playInstantPraise(() => {
             setTimeout(advanceNextItem, 300);
-          }
-        });
+          });
+        }
       }
 
       // Synchronize session progress in background
@@ -1185,14 +1259,14 @@
         const stepNum = idx + 1;
         const isActive = (idx === curStepIdx);
         const isDone = completedSteps.includes(idx);
-        const activeBg = isLv2 ? "bg-[#7ED9A8] text-white shadow-sm ring-2 ring-[#1B9A62]"
-          : isLv3 ? "bg-[#6C5CE7] text-white shadow-sm ring-2 ring-[#4834D4]"
-          : isLv4 ? "bg-[#FF9F43] text-white shadow-sm ring-2 ring-[#EE5253]"
-          : isLv5 ? "bg-[#00CEC9] text-white shadow-sm ring-2 ring-[#0984E3]"
-          : isLv6 ? "bg-[#A29BFE] text-white shadow-sm ring-2 ring-[#FD79A8]"
-          : "bg-[#8B7CFF] text-white shadow-sm ring-2 ring-[#5B4B8A]";
-        const doneBg = "bg-[#D9F8E7] text-[#1B9A62] border border-[#BDE8CC] hover:bg-[#c2f3d6]";
-        const idleBg = "bg-white border border-[#EBE3F5] text-[#5B4B8A] hover:bg-[#F4F1FA]";
+        const activeBg = isLv2 ? "bg-emerald-600 text-white shadow-sm ring-2 ring-emerald-300"
+          : isLv3 ? "bg-orange-500 text-white shadow-sm ring-2 ring-orange-300"
+          : isLv4 ? "bg-rose-500 text-white shadow-sm ring-2 ring-rose-300"
+          : isLv5 ? "bg-sky-600 text-white shadow-sm ring-2 ring-sky-300"
+          : isLv6 ? "bg-teal-600 text-white shadow-sm ring-2 ring-teal-300"
+          : "bg-indigo-600 text-white shadow-sm ring-2 ring-indigo-300";
+        const doneBg = "bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100";
+        const idleBg = "bg-slate-100 border border-slate-200/80 text-slate-600 hover:bg-slate-200";
 
         const stateBg = isActive ? activeBg : isDone ? doneBg : idleBg;
         const sizing = isActive 
@@ -1237,9 +1311,9 @@
       if (step === 1) {
         // STEP 1: ผสมเสียง (Blend)
         const slotsHtml = letters.map((l, i) => `
-          <span class="inline-block w-12 h-12 border-b-4 ${typedLetters[i] ? 'border-[#2ECC71] text-[#1B9A62]' : 'border-[#8B7CFF] text-[#1A1A1A]'} mx-1 text-3xl font-extrabold flex items-center justify-center">
-            ${typedLetters[i] || "_"}
-          </span>
+          <div class="w-12 h-14 rounded-2xl border-2 ${typedLetters[i] ? 'border-emerald-500 bg-emerald-50 text-emerald-700 shadow-sm' : 'border-indigo-300 border-dashed bg-indigo-50/40 text-slate-400'} mx-1 text-2xl font-bold flex items-center justify-center transition-all">
+            ${typedLetters[i] || "•"}
+          </div>
         `).join('');
 
         const letterButtons = letters.map((l, idx) => {
@@ -1247,40 +1321,43 @@
           const typedCount = typedLetters.filter(x => x === l).length;
           const used = occurrenceBefore <= typedCount;
           return `
-            <button id="btn-letter-${l}-${idx}" onclick="handleTypeLetter('${l}')" ${used ? 'disabled' : ''}
-                    class="w-14 h-14 rounded-2xl bg-[#FFF0F5] border-2 border-[#FDE3EC] font-extrabold text-2xl text-[#5B4B8A] shadow-sm hover:bg-[#FFE3EC] active:scale-95 disabled:opacity-25 transition">
+            <button id="btn-letter-${l}-${idx}" onclick="playUiClick(); handleTypeLetter('${l}')" ${used ? 'disabled' : ''}
+                    class="w-14 h-14 rounded-2xl bg-indigo-50 hover:bg-indigo-100 active:bg-indigo-200 border-2 border-indigo-200 text-indigo-900 font-bold text-2xl shadow-sm hover:shadow active:scale-95 disabled:opacity-20 disabled:pointer-events-none transition cursor-pointer flex items-center justify-center">
               ${l}
             </button>
           `;
         }).join('');
 
         box.innerHTML = `
-          <p class="text-xs font-extrabold text-[#8B7CFF]">ขั้นที่ 1 • ผสมเสียง (แตะตามลำดับ ประกอบเป็นคำ)</p>
-          <div class="my-2 flex justify-center">
-            <div class="h-16 w-16 flex items-center justify-center">
-              <img src="/kidobits/v2/images/${targetWord.toLowerCase().trim()}.png?v=5" alt="${targetWord}" class="h-16 w-16 object-contain drop-shadow-sm" onerror="this.style.display='none';" />
+          <span class="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-bold uppercase tracking-wider">
+            ขั้นที่ 1 • ผสมเสียง
+          </span>
+          <div class="my-3 flex justify-center">
+            <div class="h-20 w-20 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center shadow-inner p-2">
+              <img src="/kidobits/v2/images/${targetWord.toLowerCase().trim()}.png?v=5" alt="${targetWord}" class="h-16 w-16 object-contain drop-shadow-sm" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='block';" />
+              <span class="text-4xl" style="display:none;">${WORD_EMOJIS[targetWord.toLowerCase().trim()] || '🎯'}</span>
             </div>
           </div>
-          <div class="mt-1 flex justify-center items-center gap-1">
+          <div class="mt-1 flex justify-center items-center gap-1.5">
             ${slotsHtml}
           </div>
-          <p class="text-xs font-bold text-[#7B7488] mt-2.5">
-            คำที่ ${(currentItem.index || 0) + 1} จาก ${currentItem.total || 5} • ครูสะกดนำก่อน แล้วแตะตาม
+          <p class="text-xs font-medium text-slate-500 mt-2.5">
+            คำที่ ${(currentItem.index || 0) + 1} จาก ${currentItem.total || 5} • ฟังครูสะกดนำก่อน แล้วแตะตามลำดับ
           </p>
           <div class="flex justify-center gap-3 my-4">
             ${letterButtons}
           </div>
           <div>
-            <button onclick="runTeacherSpellDemo()" class="bg-[#FFC93C] text-black px-7 py-2.5 rounded-full font-extrabold text-sm shadow hover:bg-[#FFB82E] active:scale-95 transition cursor-pointer">
-              🔊 ฟังครูสะกด
+            <button onclick="playUiClick(); runTeacherSpellDemo()" class="bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white px-7 py-3 rounded-2xl font-bold text-sm shadow-sm active:scale-95 transition cursor-pointer inline-flex items-center gap-2">
+              <span>🔊</span>
+              <span>ฟังครูสะกด</span>
             </button>
           </div>
           <div class="mt-3">
-            <button onclick="clearLetters()" class="text-xs font-bold text-[#8E869E] hover:underline">
+            <button onclick="playUiClick(); clearLetters()" class="text-xs font-semibold text-slate-400 hover:text-slate-600 cursor-pointer transition">
               ล้างตัวอักษร ↺
             </button>
           </div>
-          
         `;
       } else if (step === 2) {
         // STEP 2: เรียงตัวอักษร (Segment)
@@ -1291,9 +1368,10 @@
               <img src="/kidobits/v2/images/${targetWord.toLowerCase().trim()}.png?v=5" alt="${targetWord}" class="h-16 w-16 object-contain drop-shadow-sm" onerror="this.style.display='none';" />
             </div>
           </div>
-          <div class="my-2">
-            <button onclick="playTargetWord()" class="bg-[#FFC93C] text-black px-6 py-2.5 rounded-full font-extrabold text-sm shadow active:scale-95 transition">
-              🔊 ฟังคำแล้วสะกด
+          <div class="my-3">
+            <button onclick="playUiClick(); playTargetWord()" class="bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white px-7 py-3 rounded-2xl font-bold text-sm shadow-sm active:scale-95 transition cursor-pointer inline-flex items-center gap-2">
+              <span>🔊</span>
+              <span>ฟังคำแล้วสะกด</span>
             </button>
           </div>
           <div class="mt-2 text-2xl font-extrabold text-[#1A1A1A]">
@@ -1307,7 +1385,7 @@
               const used = occurrenceBefore <= typedCount;
               return `
                 <button onclick="handleTypeLetter('${l}')" ${used ? 'disabled' : ''}
-                        class="w-14 h-14 rounded-2xl bg-[#EBF8FF] border border-[#CEE8FF] font-extrabold text-2xl text-[#2B6CB0] shadow-sm active:scale-95 disabled:opacity-25 transition">
+                        class="w-14 h-14 rounded-2xl bg-indigo-50 hover:bg-indigo-100 active:bg-indigo-200 border-2 border-indigo-200 text-indigo-900 font-bold text-2xl shadow-sm hover:shadow active:scale-95 disabled:opacity-20 disabled:pointer-events-none transition cursor-pointer flex items-center justify-center">
                   ${l}
                 </button>
               `;
@@ -1326,7 +1404,7 @@
         box.innerHTML = `
           <p class="text-xs font-extrabold text-[#8B7CFF]">ขั้นที่ 3 • ฟังแล้วเลือกคำที่ถูกต้อง</p>
           <div class="my-4">
-            <button onclick="playTargetWord()" class="bg-[#FFC93C] text-black px-8 py-3 rounded-full font-extrabold text-base shadow active:scale-95 transition cursor-pointer flex items-center justify-center gap-2 mx-auto hover:bg-[#FFB82E]">
+            <button onclick="playTargetWord()" class="bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white px-7 py-3 rounded-2xl font-bold text-sm shadow-sm active:scale-95 transition cursor-pointer inline-flex items-center justify-center gap-2 mx-auto">
               <span>🔊 ฟังคำที่นี่</span>
             </button>
           </div>
@@ -1337,7 +1415,7 @@
               const emoji = (opt && opt.e && opt.e.trim()) ? opt.e : (WORD_EMOJIS[cleanW] || '✨');
               return `
                 <button onclick="submitAnswer('${w}')"
-                        class="p-3 bg-[#FAF5FF] hover:bg-[#F3E8FF] border-2 border-[#E9D8FD] hover:border-[#8B7CFF] rounded-2xl flex flex-col items-center justify-between gap-1.5 active:scale-95 transition shadow-sm cursor-pointer min-h-[135px]">
+                        class="p-3 bg-white hover:bg-indigo-50/70 border-2 border-slate-200/90 hover:border-indigo-400 rounded-2xl flex flex-col items-center justify-between gap-1.5 active:scale-95 transition shadow-sm hover:shadow cursor-pointer min-h-[135px]">
                   <div class="h-16 w-16 flex items-center justify-center">
                     <img src="/kidobits/v2/images/${cleanW}.png?v=5" alt="${cleanW}" class="h-16 w-16 object-contain drop-shadow-sm" onerror="this.style.display='none'; if (this.nextElementSibling) this.nextElementSibling.style.display='block';" />
                     <span class="text-4xl" style="display:none;">${emoji}</span>
@@ -1368,10 +1446,10 @@
             แตะปุ่ม 🎙️ หรือรอระบบเปิดไมค์อัตโนมัติ
           </div>
           <div class="flex justify-center items-center gap-3 my-2">
-            <button onclick="playTargetWord()" class="bg-[#F1EDF9] text-[#5B4B8A] hover:bg-[#E4DCF5] px-5 py-3 rounded-full font-extrabold text-xs active:scale-95 transition flex items-center gap-1.5 cursor-pointer">
+            <button onclick="playTargetWord()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-5 py-3 rounded-2xl font-bold text-xs active:scale-95 transition flex items-center gap-1.5 cursor-pointer">
               <span>🔊 ฟังตัวอย่าง</span>
             </button>
-            <button id="btn-mic-step4" onclick="startMicStep4()" class="bg-[#8B7CFF] hover:bg-[#7867FB] text-white px-7 py-3 rounded-full font-extrabold text-sm shadow-md active:scale-95 transition flex items-center gap-2 cursor-pointer">
+            <button id="btn-mic-step4" onclick="startMicStep4()" class="bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white px-7 py-3 rounded-2xl font-bold text-sm shadow-md shadow-indigo-500/25 active:scale-95 transition flex items-center gap-2 cursor-pointer">
               <span>🎙️ พูดคำนี้</span>
             </button>
           </div>
@@ -1401,15 +1479,15 @@
             ฟังประโยคแล้วแตะปุ่ม 🎙️ เพื่ออ่านตามนะ
           </div>
           <div class="flex flex-wrap justify-center items-center gap-3 my-2">
-            <button onclick="playSentenceAudio()" class="bg-[#FFC93C] text-black hover:bg-[#FFB82E] px-6 py-3 rounded-full font-extrabold text-sm shadow active:scale-95 transition flex items-center gap-1.5 cursor-pointer">
+            <button onclick="playSentenceAudio()" class="bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white px-6 py-3 rounded-2xl font-bold text-sm shadow-sm active:scale-95 transition flex items-center gap-1.5 cursor-pointer">
               <span>🔊 ฟังทั้งประโยค</span>
             </button>
-            <button id="btn-mic-step5" onclick="startMicStep5()" class="bg-[#1B9A62] hover:bg-[#15803D] text-white px-7 py-3 rounded-full font-extrabold text-sm shadow active:scale-95 transition flex items-center gap-2 cursor-pointer">
+            <button id="btn-mic-step5" onclick="startMicStep5()" class="bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white px-7 py-3 rounded-2xl font-bold text-sm shadow-sm active:scale-95 transition flex items-center gap-2 cursor-pointer">
               <span>🎙️ อ่านประโยคนี้</span>
             </button>
           </div>
           <div class="mt-4">
-            <button onclick="submitAnswer('${sentence}', { passed: true })" class="w-full bg-[#1B9A62] text-white py-3 rounded-full font-extrabold text-sm shadow active:scale-95 transition cursor-pointer">
+            <button onclick="submitAnswer('${sentence}', { passed: true })" class="w-full h-12 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white rounded-2xl font-bold text-sm shadow-md shadow-emerald-600/25 active:scale-98 transition cursor-pointer flex items-center justify-center gap-2">
               อ่านจบแล้ว ดูสรุปผล 🏆
             </button>
           </div>
@@ -2290,5 +2368,58 @@
     }
   </script>
   <script src="/theme/js/kidobits_dynamic_island.js"></script>
+
+  <script>
+    let audioCtx = null;
+    function playUiClick() {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(540, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.08);
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.08);
+      } catch (e) {}
+    }
+
+    // SSOT Wallet sync
+    document.addEventListener('DOMContentLoaded', function() {
+      try {
+        if (window.KidobitsStudentSSOT) {
+          const profile = window.KidobitsStudentSSOT.getProfile();
+          if (profile && profile.stars) {
+            const starEl = document.getElementById('headerStars');
+            if (starEl) starEl.textContent = Number(profile.stars).toLocaleString();
+          }
+          if (profile && profile.streak) {
+            const streakEl = document.getElementById('streakCount');
+            if (streakEl) streakEl.textContent = profile.streak;
+          }
+        } else if (window.KidobitsWallet) {
+          const w = (typeof KidobitsWallet.get === 'function') ? KidobitsWallet.get() : ((typeof KidobitsWallet.getUser === 'function') ? KidobitsWallet.getUser() : {});
+          if (w && w.streak && document.getElementById('streakCount')) {
+            document.getElementById('streakCount').textContent = w.streak;
+          }
+          if (w && w.stars != null && document.getElementById('headerStars')) {
+            document.getElementById('headerStars').textContent = Number(w.stars).toLocaleString();
+          }
+        }
+      } catch (e) {
+        console.error('SSOT sync error:', e);
+      }
+    });
+  </script>
 </body>
+
 </html>

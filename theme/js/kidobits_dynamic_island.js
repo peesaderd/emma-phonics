@@ -62,6 +62,23 @@
   function isExercisePage() {
     const p = window.location.pathname.toLowerCase();
     return p.includes('theme_phonicslesson.html') ||
+           p.includes('theme_phonicslevel.html') ||
+           p.includes('theme_english_reading.html') ||
+           p.includes('theme_english_writing.html') ||
+           p.includes('theme_english_talk.html') ||
+           p.includes('theme_brain_gym.html') ||
+           p.includes('theme_coding_kids.html') ||
+           p.includes('theme_science_world.html') ||
+           p.includes('theme_life_skills.html') ||
+           p.includes('theme_daily_quest.html') ||
+           p.includes('theme_math_lessons.html') ||
+           p.includes('theme_math_infinity.html') ||
+           p.includes('theme_chinese_pinyin.html') ||
+           p.includes('theme_chinese_talk.html') ||
+           p.includes('theme_chinese_writing.html') ||
+           p.includes('theme_mathspeed.html') ||
+           p.includes('theme_math_lobby.html') ||
+           p.includes('theme_math_logic.html') ||
            p.includes('phonics.html') ||
            p.includes('phonics_v2.html') ||
            p.includes('math.html') ||
@@ -307,8 +324,116 @@
       #kidobitsTimerModalBackdrop.open #kidobitsTimerModalBox {
         transform: scale(1) translateY(0);
       }
+      #kidobitsSharePill {
+        position: fixed;
+        top: 6px;
+        left: calc(50% + 69px);
+        z-index: 99990;
+        height: 26px;
+        padding: 0 9px;
+        background: rgba(14, 13, 20, 0.92);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+        border-radius: 9999px;
+        color: #FFFFFF;
+        font-family: 'Prompt', 'Noto Sans Thai', -apple-system, sans-serif;
+        font-size: 10px;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        cursor: pointer;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 0.15s ease, background 0.15s ease;
+      }
+      #kidobitsSharePill:hover {
+        background: #1E1B4B;
+      }
+      #kidobitsSharePill:active {
+        transform: scale(0.94);
+      }
+      #kidobitsShareToast {
+        position: fixed;
+        top: 38px;
+        left: 50%;
+        transform: translateX(-50%) translateY(-6px);
+        z-index: 99995;
+        background: #0F172A;
+        color: #F8FAFC;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 6px 14px;
+        border-radius: 9999px;
+        font-family: 'Prompt', 'Noto Sans Thai', -apple-system, sans-serif;
+        font-size: 11px;
+        font-weight: 800;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+      }
+      #kidobitsShareToast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
     `;
     document.head.appendChild(style);
+  }
+
+  function showShareToast(msg) {
+    let toast = document.getElementById('kidobitsShareToast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'kidobitsShareToast';
+      document.body.appendChild(toast);
+    }
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => toast.classList.remove('show'), 2200);
+  }
+
+  async function shareCurrentPage() {
+    const url = window.location.href;
+    const title = document.title || 'Kidobits';
+    const descMeta = document.querySelector('meta[name="description"], meta[property="og:description"]');
+    const text = (descMeta && descMeta.getAttribute('content')) || title;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title, text, url });
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(url);
+        showShareToast('📋 คัดลอกลิงก์หน้านี้แล้ว! พร้อมส่งต่อ');
+        return;
+      }
+    } catch (e) {}
+    const ta = document.createElement('textarea');
+    ta.value = url;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    showShareToast('📋 คัดลอกลิงก์หน้านี้แล้ว! พร้อมส่งต่อ');
+  }
+
+  function renderSharePill() {
+    if (document.getElementById('kidobitsSharePill')) return;
+    const btn = document.createElement('button');
+    btn.id = 'kidobitsSharePill';
+    btn.type = 'button';
+    btn.setAttribute('aria-label', 'แชร์หน้านี้');
+    btn.title = 'แชร์ลิงก์หน้านี้';
+    btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg><span>แชร์</span>`;
+    btn.onclick = shareCurrentPage;
+    document.body.appendChild(btn);
   }
 
   // Render Dynamic Island Pill
@@ -700,13 +825,16 @@
   document.addEventListener('DOMContentLoaded', () => {
     injectStyles();
     renderPill();
+    renderSharePill();
     setInterval(tick, 1000);
   });
 
+  window.kidobitsSharePage = shareCurrentPage;
   window.KidobitsTimerModal = {
     open: openLargeModal,
     close: closeLargeModal,
     getState: () => state,
-    registerActivity: registerActivity
+    registerActivity: registerActivity,
+    sharePage: shareCurrentPage
   };
 })();

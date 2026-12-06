@@ -102,6 +102,51 @@
       return user;
     },
 
+    addStars(starsEarned = 1, lessonMeta = null) {
+      const s = Number(starsEarned) || 0;
+      return this.addReward(s, s * 2, lessonMeta);
+    },
+
+    addCoins(coinsEarned = 1, lessonMeta = null) {
+      const c = Number(coinsEarned) || 0;
+      return this.addReward(Math.max(1, Math.round(c / 2)), c, lessonMeta);
+    },
+
+    async syncCrossDeviceProgress() {
+      try {
+        const u = this.getUser();
+        const data = await this.getAllProgress(u.userId || 'guest');
+        if (!data || !Array.isArray(data.items)) return;
+        const coding = JSON.parse(localStorage.getItem('kidobits_coding_stars_v1') || '{}');
+        const science = JSON.parse(localStorage.getItem('kidobits_science_done_v1') || '{}');
+        const life = JSON.parse(localStorage.getItem('kidobits_life_done_v1') || '{}');
+        const brain = JSON.parse(localStorage.getItem('kidobits_braingym_done_v1') || '{}');
+        let changed = false;
+        data.items.forEach(it => {
+          const lid = String(it.lesson_id || '');
+          if (lid.startsWith('Coding_L')) {
+            const idx = parseInt(lid.slice(8), 10) - 1;
+            if (idx >= 0 && !coding[idx]) { coding[idx] = 3; changed = true; }
+          } else if (lid.startsWith('Science_L')) {
+            const idx = parseInt(lid.slice(9), 10) - 1;
+            if (idx >= 0 && !science[idx]) { science[idx] = true; changed = true; }
+          } else if (lid.startsWith('Life_L')) {
+            const idx = parseInt(lid.slice(6), 10) - 1;
+            if (idx >= 0 && !life[idx]) { life[idx] = true; changed = true; }
+          } else if (lid.startsWith('Brain_')) {
+            const bid = lid.slice(6);
+            if (bid && !brain[bid]) { brain[bid] = true; changed = true; }
+          }
+        });
+        if (changed) {
+          localStorage.setItem('kidobits_coding_stars_v1', JSON.stringify(coding));
+          localStorage.setItem('kidobits_science_done_v1', JSON.stringify(science));
+          localStorage.setItem('kidobits_life_done_v1', JSON.stringify(life));
+          localStorage.setItem('kidobits_braingym_done_v1', JSON.stringify(brain));
+        }
+      } catch(e) {}
+    },
+
     setLastLesson(lessonMeta) {
       const user = this.getUser();
       const step = lessonMeta.step || 1;

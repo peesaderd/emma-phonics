@@ -31,7 +31,12 @@
       levels: {
         1: { unlockedMax: 1, completed: [] }
       }
-    }
+    },
+    coding: { unlockedLevel: 1, levels: { 1: { unlockedMax: 1, completed: [] } } },
+    science: { unlockedLevel: 1, levels: { 1: { unlockedMax: 1, completed: [] } } },
+    lifeSkills: { unlockedLevel: 1, levels: { 1: { unlockedMax: 1, completed: [] } } },
+    englishExtra: { unlockedLevel: 1, levels: { 1: { unlockedMax: 1, completed: [] } } },
+    mathLessons: { unlockedLevel: 1, levels: { 1: { unlockedMax: 1, completed: [] } } }
   };
 
   let state = JSON.parse(JSON.stringify(defaultState));
@@ -54,7 +59,7 @@
     if (parsed.version === 2) return parsed;
 
     const migrated = JSON.parse(JSON.stringify(defaultState));
-    ['phonics', 'math', 'chinese'].forEach(sub => {
+    ['phonics', 'math', 'chinese', 'coding', 'science', 'lifeSkills', 'englishExtra', 'mathLessons'].forEach(sub => {
       if (parsed[sub]) {
         const oldMax = parseInt(parsed[sub].unlockedMax, 10) || 1;
         const oldComp = Array.isArray(parsed[sub].completed) ? parsed[sub].completed : [];

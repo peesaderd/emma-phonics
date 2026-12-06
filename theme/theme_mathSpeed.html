@@ -3,19 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Kidobits • Mental Math Speed Arena (คิดเลขเร็วอัตโนมัติ)</title>
+  <!-- Open Graph / Facebook / LINE -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kidobits.m2igen.com/theme/theme_mathSpeed.html">
+  <meta property="og:title" content="Kidobits · Speed Math Academy & Arena (สอนคิดเลขเร็ว Basic - Advance)">
+  <meta property="og:description" content="เรียนเทคนิคคิดเลขเร็วทีละขั้น พร้อมโหมดฝึกคิดแบบมีไกด์และสนามประลองความเร็ว ตั้งแต่ระดับพื้นฐานจนถึงขั้นสูง">
+  <meta property="og:image" content="https://kidobits.m2igen.com/assets/og/og_math.png">
+  <meta property="og:image:secure_url" content="https://kidobits.m2igen.com/assets/og/og_math.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:image" content="https://kidobits.m2igen.com/assets/og/og_math.png">
+
+  <title>Kidobits • Speed Math Academy & Arena (สอนคิดเลขเร็ว Basic - Advance)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="/js/kidobits_wallet.js"></script>
+  <script src="/js/kidobits_auth.js"></script>
+  <script src="/theme/js/kidobits_student_ssot.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700;800;900&family=Fredoka:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800;900&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
   <style>
     body {
-      font-family: 'Prompt', sans-serif;
+      font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
       background: #F8FAFC;
       user-select: none;
       -webkit-user-select: none;
       touch-action: manipulation;
+      -webkit-font-smoothing: antialiased;
     }
     .math-font {
       font-family: 'Fredoka', cursive;
@@ -30,39 +47,52 @@
     .ten-frame-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 4px;
+      gap: 6px;
     }
-    @keyframes pulse-fast {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.05); }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(6px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
     }
-    .animate-pulse-fast {
-      animation: pulse-fast 0.6s infinite;
+    .animate-pop {
+      animation: popIn 0.25s ease-out forwards;
     }
   </style>
+  <script src="/theme/js/kidobits_device_orientation.js"></script>
+  <script src="/theme/js/kidobits_dynamic_island.js"></script>
+  <script src="/theme/js/kidobits_curriculum_lock.js"></script>
 </head>
-<body class="min-h-screen bg-gradient-to-b from-indigo-50/60 via-white to-slate-50 text-slate-800 pb-12">
+<body class="min-h-screen bg-gradient-to-b from-indigo-50/70 via-white to-slate-50 text-slate-800 pb-28">
 
   <!-- TOP APP BAR -->
   <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-indigo-100 shadow-sm px-4 py-3">
-    <div class="max-w-xl mx-auto flex items-center justify-between">
+    <div class="max-w-4xl mx-auto flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <a href="/theme/theme_home.html" class="w-10 h-10 rounded-2xl bg-indigo-50 hover:bg-indigo-100 flex items-center justify-center text-indigo-600 transition shadow-sm">
+        <a href="/theme/theme_math_lobby.html" class="w-10 h-10 rounded-2xl bg-indigo-50 hover:bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold text-lg transition shadow-sm">
           ‹
         </a>
         <div>
           <div class="flex items-center gap-2">
-            <span class="text-xs font-black uppercase tracking-wider text-indigo-600 bg-indigo-100 px-2 py-0.5 rounded-full">Mental Math</span>
-            <span class="text-xs font-bold text-amber-500 flex items-center gap-0.5">🔥 <span id="streakCount">1</span> Day Streak</span>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600 bg-indigo-100 px-2 py-0.5 rounded-full">Speed Math</span>
+            <span class="text-xs font-bold text-amber-500 flex items-center gap-0.5">🔥 <span id="streakCount">1</span> วัน</span>
           </div>
-          <h1 class="text-lg font-black text-slate-800 tracking-tight leading-tight">Speed Math Arena</h1>
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-800 tracking-tight leading-tight">Speed Math Academy</h1>
         </div>
       </div>
-      <div class="flex items-center gap-2">
-        <a href="/docs/kidobits_mental_math_curriculum.pdf" target="_blank" class="px-2.5 py-1.5 rounded-xl bg-violet-100 hover:bg-violet-200 text-violet-700 text-xs font-bold flex items-center gap-1 transition">
-          📄 แผนการสอน PDF
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="voiceToggleBtn" onclick="toggleVoiceCoach()" class="px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center gap-1 transition cursor-pointer" title="เปิด/ปิดเสียงครูสอน">
+          <span id="voiceToggleIcon">🔊</span>
+          <span class="hidden sm:inline" id="voiceToggleLabel">เสียงเปิด</span>
+        </button>
+        <a href="theme_math_lessons.html" class="px-2.5 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 text-xs font-extrabold flex items-center gap-1 transition shrink-0">
+          📖 <span class="hidden sm:inline">20 บทสอน</span>
         </a>
-        <div class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 text-xs font-extrabold flex items-center gap-1">
+        <a href="theme_math_infinity.html" class="px-2.5 py-1.5 rounded-xl bg-fuchsia-50 hover:bg-fuchsia-100 text-fuchsia-700 border border-fuchsia-200 text-xs font-extrabold flex items-center gap-1 transition shrink-0">
+          ♾️ <span class="hidden sm:inline">Infinity</span>
+        </a>
+        <a href="/docs/kidobits_mental_math_curriculum.pdf" target="_blank" class="px-2.5 py-1.5 rounded-xl bg-violet-100 hover:bg-violet-200 text-violet-700 text-xs font-bold flex items-center gap-1 transition">
+          📄 <span class="hidden sm:inline">หลักสูตร</span> PDF
+        </a>
+        <div class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 text-xs font-extrabold flex items-center gap-1 shadow-sm">
           ⭐ <span id="totalCoins">0</span>
         </div>
       </div>
@@ -70,251 +100,234 @@
   </header>
 
   <!-- MAIN CONTAINER -->
-  <main class="max-w-xl mx-auto px-4 pt-4">
+  <main class="max-w-4xl mx-auto px-4 pt-4">
 
-    <!-- VIEW 1: STAGE SELECTOR -->
+    <!-- ========================================== -->
+    <!-- VIEW 1: ACADEMY & STAGE SELECTOR           -->
+    <!-- ========================================== -->
     <section id="viewSelector" class="space-y-4">
-      
-      <!-- HERO CARD FOR PUTTER -->
-      <div class="bg-gradient-to-r from-indigo-600 to-violet-600 rounded-3xl p-5 text-white shadow-lg relative overflow-hidden">
+
+      <!-- HERO CARD -->
+      <div class="bg-gradient-to-br from-indigo-600 via-violet-600 to-purple-700 rounded-3xl p-5 text-white shadow-lg relative overflow-hidden">
+        <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-white/10 blur-xl pointer-events-none"></div>
         <div class="relative z-10">
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-bold mb-2">
-            🎯 โหมดพิเศษ: หยุดนับนิ้ว คิดเลขไวใน 2 วิ
+            🎓 เรียนเทคนิค ➔ ฝึกมีไกด์ ➔ ลุยสปีด!
           </div>
-          <h2 class="text-xl font-black">ภารกิจคิดเลขเร็วประจำวัน</h2>
-          <p class="text-xs text-indigo-100 mt-1">วันละ 15 ข้อ · สมองสร้างวงจรคิดเลขอัตโนมัติ ป.3 สปีดเทพ ⚡</p>
-          <div class="mt-4 flex items-center gap-3">
-            <button id="heroResumeBtn" onclick="resumeStage()" class="px-5 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-black text-sm shadow-md active:scale-95 transition flex items-center gap-2">
-              <span class="text-base">▶️</span>
+          <h2 class="text-xl font-extrabold leading-snug">โรงเรียนฝึกคิดเลขเร็ว 3 ระดับ</h2>
+          <p class="text-xs text-indigo-100 mt-1">ปูพื้นฐานเลิกนับนิ้ว สู่เทคนิคคูณไวระดับแข่งขัน (12 บทเรียน)</p>
+          <div class="mt-4 flex flex-wrap items-center gap-2">
+            <button id="heroResumeBtn" onclick="resumeStage()" class="px-4 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold text-xs sm:text-sm shadow-md active:scale-95 transition flex items-center gap-2 cursor-pointer">
+              <span>▶️</span>
               <span id="heroResumeLabel">เล่นต่อ: Stage 1 (Friends of 10)</span>
             </button>
-            <button onclick="openStrategyModal(currentSelectedStage || 1)" class="px-3.5 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs backdrop-blur-sm transition">
-              💡 ดูกลยุทธ์ 15 วิ
+            <button onclick="openLesson(currentSelectedStage || 1)" class="px-3.5 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs backdrop-blur-sm transition cursor-pointer">
+              🎓 เรียนเทคนิคบทนี้
             </button>
+            <a href="/theme/theme_mathSpeed_classic.html" class="px-3 py-2.5 rounded-2xl bg-black/20 hover:bg-black/30 text-indigo-100 font-bold text-xs backdrop-blur-sm transition">
+              ⚡ เวอร์ชันเดิม (Classic)
+            </a>
           </div>
         </div>
       </div>
 
-      <!-- STAGES LIST -->
-      <div class="space-y-2.5">
-        <h3 class="text-xs font-black uppercase tracking-wider text-slate-400 px-1">เลือกระดับกลยุทธ์ (Stages)</h3>
-
-        <!-- Stage 1 -->
-        <div onclick="startStage(1)" id="stageCard-1" class="p-4 rounded-2xl bg-white border-2 border-indigo-500 shadow-sm cursor-pointer transition flex items-center justify-between">
-          <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-black text-xl shadow-inner">
-              1
-            </div>
-            <div>
-              <div class="flex items-center gap-2">
-                <h4 class="font-bold text-slate-800 text-sm">Friends of 10 (คู่ 10 มหัศจรรย์)</h4>
-                <span class="text-[10px] font-black bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">แนะนำ</span>
-              </div>
-              <p class="text-xs text-slate-500 mt-0.5">จำคู่บวกสิบให้ขึ้นใจ ไม่ต้องนับ (7+3, 6+4, 8+2...)</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-2.5 shrink-0">
-            <div class="text-right hidden sm:block">
-              <span class="text-xs font-black text-indigo-600 block">&lt; 1.5 วินาที</span>
-              <span class="text-[10px] text-slate-400">เป้าหมาย</span>
-            </div>
-            <span class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs shadow-sm flex items-center gap-1 transition">
-              เริ่มเล่น ›
-            </span>
-          </div>
-        </div>
-
-        <!-- Stage 2 -->
-        <div onclick="startStage(2)" id="stageCard-2" class="p-4 rounded-2xl bg-white border-2 border-transparent hover:border-slate-200 shadow-sm cursor-pointer transition flex items-center justify-between">
-          <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 rounded-2xl bg-violet-100 text-violet-700 flex items-center justify-center font-black text-xl shadow-inner">
-              2
-            </div>
-            <div>
-              <h4 class="font-bold text-slate-800 text-sm">Make 10 Strategy (บวกข้ามสิบ)</h4>
-              <p class="text-xs text-slate-500 mt-0.5">ใช้ Ten-Frame แยกเลขมาเติมเต็มสิบ (8+5 = 10+3 = 13)</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-2.5 shrink-0">
-            <div class="text-right hidden sm:block">
-              <span class="text-xs font-black text-violet-600 block">&lt; 2.0 วินาที</span>
-              <span class="text-[10px] text-slate-400">เป้าหมาย</span>
-            </div>
-            <span class="px-3 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-extrabold text-xs shadow-sm flex items-center gap-1 transition">
-              เริ่มเล่น ›
-            </span>
-          </div>
-        </div>
-
-        <!-- Stage 3 -->
-        <div onclick="startStage(3)" id="stageCard-3" class="p-4 rounded-2xl bg-white border-2 border-transparent hover:border-slate-200 shadow-sm cursor-pointer transition flex items-center justify-between">
-          <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 rounded-2xl bg-pink-100 text-pink-700 flex items-center justify-center font-black text-xl shadow-inner">
-              3
-            </div>
-            <div>
-              <h4 class="font-bold text-slate-800 text-sm">Doubles & Near-Doubles (คู่แฝด)</h4>
-              <p class="text-xs text-slate-500 mt-0.5">จำ 7+7=14 ดังนั้น 7+8 = 15 ทันที</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-2.5 shrink-0">
-            <div class="text-right hidden sm:block">
-              <span class="text-xs font-black text-pink-600 block">&lt; 2.0 วินาที</span>
-              <span class="text-[10px] text-slate-400">เป้าหมาย</span>
-            </div>
-            <span class="px-3 py-1.5 rounded-xl bg-pink-600 hover:bg-pink-700 text-white font-extrabold text-xs shadow-sm flex items-center gap-1 transition">
-              เริ่มเล่น ›
-            </span>
-          </div>
-        </div>
-
-        <!-- Stage 4 -->
-        <div onclick="startStage(4)" id="stageCard-4" class="p-4 rounded-2xl bg-white border-2 border-transparent hover:border-slate-200 shadow-sm cursor-pointer transition flex items-center justify-between">
-          <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center font-black text-xl shadow-inner">
-              4
-            </div>
-            <div>
-              <h4 class="font-bold text-slate-800 text-sm">Bridging Tens (กระโดดข้ามหลักสิบ)</h4>
-              <p class="text-xs text-slate-500 mt-0.5">38+5 = (38+2)+3 = 43 ไวโดยไม่ต้องตั้งทด</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-2.5 shrink-0">
-            <div class="text-right hidden sm:block">
-              <span class="text-xs font-black text-amber-600 block">&lt; 2.5 วินาที</span>
-              <span class="text-[10px] text-slate-400">เป้าหมาย</span>
-            </div>
-            <span class="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-xs shadow-sm flex items-center gap-1 transition">
-              เริ่มเล่น ›
-            </span>
-          </div>
-        </div>
-
-        <!-- Stage 5 -->
-        <div onclick="startStage(5)" id="stageCard-5" class="p-4 rounded-2xl bg-white border-2 border-transparent hover:border-slate-200 shadow-sm cursor-pointer transition flex items-center justify-between">
-          <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 rounded-2xl bg-cyan-100 text-cyan-700 flex items-center justify-center font-black text-xl shadow-inner">
-              5
-            </div>
-            <div>
-              <h4 class="font-bold text-slate-800 text-sm">Round & Adjust (ปัดกลมแล้วทอน)</h4>
-              <p class="text-xs text-slate-500 mt-0.5">49+25 = 50+25 - 1 = 74</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-2.5 shrink-0">
-            <div class="text-right hidden sm:block">
-              <span class="text-xs font-black text-cyan-600 block">&lt; 3.0 วินาที</span>
-              <span class="text-[10px] text-slate-400">เป้าหมาย</span>
-            </div>
-            <span class="px-3 py-1.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-extrabold text-xs shadow-sm flex items-center gap-1 transition">
-              เริ่มเล่น ›
-            </span>
-          </div>
-        </div>
-
-        <!-- Stage 6 -->
-        <div onclick="startStage(6)" id="stageCard-6" class="p-4 rounded-2xl bg-white border-2 border-transparent hover:border-slate-200 shadow-sm cursor-pointer transition flex items-center justify-between">
-          <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-black text-xl shadow-inner">
-              ⚡
-            </div>
-            <div>
-              <h4 class="font-bold text-slate-800 text-sm">Mental Sprint (รวมมิตร 20 ข้อ)</h4>
-              <p class="text-xs text-slate-500 mt-0.5">ทดสอบความเร็วระดับ Grand Champion</p>
-            </div>
-          </div>
-          <div class="text-right">
-            <span class="text-xs font-black text-emerald-600 block">&lt; 40 วินาที</span>
-            <span class="text-[10px] text-slate-400">ทั้งชุด</span>
-          </div>
-        </div>
-
+      <!-- 3-TIER FILTER TABS -->
+      <div class="bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm grid grid-cols-3 gap-1.5">
+        <button onclick="switchTier('basic')" id="tierTab-basic" class="py-2.5 px-2 rounded-xl text-xs font-extrabold transition cursor-pointer bg-indigo-600 text-white shadow-sm">
+          🌱 Basic (ป.1-3)
+        </button>
+        <button onclick="switchTier('intermediate')" id="tierTab-intermediate" class="py-2.5 px-2 rounded-xl text-xs font-extrabold transition cursor-pointer text-slate-600 hover:bg-slate-50">
+          🚀 กลาง (ป.3-5)
+        </button>
+        <button onclick="switchTier('advance')" id="tierTab-advance" class="py-2.5 px-2 rounded-xl text-xs font-extrabold transition cursor-pointer text-slate-600 hover:bg-slate-50">
+          👑 Advance (เทพ)
+        </button>
       </div>
+
+      <!-- TIER DESCRIPTION BANNER -->
+      <div id="tierBanner" class="px-4 py-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs flex items-center justify-between">
+        <div>
+          <span class="font-extrabold block text-sm" id="tierBannerTitle">🌱 ระดับ Basic: หยุดนับนิ้ว & สร้างภาพจำ</span>
+          <span class="text-emerald-700" id="tierBannerDesc">ปูพื้นฐานคู่ 10, บวกข้ามสิบ, คู่แฝด และลบไวภายใน 2 วินาที</span>
+        </div>
+        <span id="tierProgressPill" class="px-2.5 py-1 rounded-full bg-white text-emerald-700 font-extrabold text-[11px] border border-emerald-200 shrink-0">0/4 ผ่าน</span>
+      </div>
+
+      <!-- STAGES LIST (Dynamic by Tier) -->
+      <div id="stageListContainer" class="space-y-3"></div>
 
     </section>
 
-    <!-- VIEW 2: DRILL ARENA (GAMEPLAY) -->
+    <!-- ========================================== -->
+    <!-- VIEW 2: INTERACTIVE LESSON & GUIDED TRY    -->
+    <!-- ========================================== -->
+    <section id="viewLesson" class="hidden space-y-4 animate-pop">
+      <!-- LESSON TOP BAR -->
+      <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm flex items-center justify-between">
+        <button onclick="backToSelector()" class="text-xs font-bold text-slate-600 hover:text-slate-900 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
+          ‹ กลับหน้าหลัก
+        </button>
+        <span id="lessonTierBadge" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700">
+          Basic • Stage 1
+        </span>
+      </div>
+
+      <!-- CONCEPT CARD -->
+      <div class="bg-white rounded-3xl p-5 border border-indigo-100 shadow-md space-y-4">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-500">บทเรียนเทคนิคคิดเลขเร็ว</span>
+            <button onclick="speakCurrentRule()" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-3 py-1 rounded-full flex items-center gap-1 transition cursor-pointer">
+              <span>🔊</span>
+              <span>ฟังครูอธิบาย</span>
+            </button>
+          </div>
+          <h2 id="lessonTitle" class="text-xl font-extrabold text-slate-800 mt-0.5">Friends of 10 (คู่ 10 มหัศจรรย์)</h2>
+          <p id="lessonCoreRule" class="text-sm text-slate-600 mt-1.5 bg-indigo-50/80 border border-indigo-100 p-3 rounded-2xl leading-relaxed"></p>
+        </div>
+
+        <!-- INTERACTIVE STEP-BY-STEP VISUALIZER -->
+        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-slate-700">🎬 ดูตัวอย่างวิธีคิดทีละขั้น</span>
+            <button onclick="nextDemoExample()" class="text-[11px] font-bold text-indigo-600 hover:text-indigo-800 bg-indigo-50 px-2.5 py-1 rounded-lg cursor-pointer">
+              เปลี่ยนโจทย์ตัวอย่าง ↻
+            </button>
+          </div>
+
+          <div id="lessonDemoProblem" class="math-font text-3xl sm:text-4xl font-bold text-center text-slate-800 py-2 bg-white rounded-xl border border-slate-200 shadow-inner">
+            8 + 5 = ?
+          </div>
+
+          <!-- Visual Ten-Frame or Step Boxes -->
+          <div id="lessonVisualBox" class="space-y-2"></div>
+
+          <!-- Stepper Buttons -->
+          <div class="flex items-center justify-between pt-1">
+            <div id="lessonStepDots" class="flex items-center gap-1.5"></div>
+            <button id="lessonNextStepBtn" onclick="advanceLessonStep()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm active:scale-95 transition cursor-pointer">
+              ดูขั้นต่อไป ›
+            </button>
+          </div>
+        </div>
+
+        <!-- GUIDED PRACTICE (NO TIMER) -->
+        <div class="bg-amber-50/70 rounded-2xl p-4 border border-amber-200 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-amber-900">✍️ ลองทำดูแบบไม่จับเวลา (Guided Practice)</span>
+            <span id="guidedProgressText" class="text-[11px] font-extrabold text-amber-700 bg-white px-2.5 py-0.5 rounded-full border border-amber-200">ข้อ 1 / 3</span>
+          </div>
+
+          <div id="guidedProblemBox" class="text-center py-3 bg-white rounded-2xl border border-amber-200 shadow-sm">
+            <div id="guidedQuestionText" class="math-font text-3xl font-bold text-slate-800"></div>
+            <div id="guidedHintBox" class="hidden mt-2 mx-3 p-2.5 rounded-xl bg-indigo-50 border border-indigo-100 text-xs text-indigo-800 font-medium text-left"></div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <input id="guidedInput" type="number" inputmode="numeric" placeholder="พิมพ์คำตอบ..."
+              class="flex-1 h-12 px-4 rounded-xl bg-white border-2 border-amber-300 focus:border-indigo-500 outline-none text-center math-font text-2xl font-bold text-slate-800">
+            <button onclick="checkGuidedAnswer()" class="h-12 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-sm active:scale-95 transition cursor-pointer">
+              ตรวจ ✓
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <button onclick="toggleGuidedHint()" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 cursor-pointer">
+              💡 ขอดูวิธีคิดข้อนี้
+            </button>
+            <span id="guidedFeedback" class="text-xs font-extrabold"></span>
+          </div>
+        </div>
+
+        <!-- READY FOR SPEED ARENA CTA -->
+        <button onclick="startStage(currentLessonStage)" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-extrabold text-sm shadow-lg active:scale-95 transition flex items-center justify-center gap-2 cursor-pointer">
+          <span>⚡</span>
+          <span>เข้าใจแล้ว! เข้าสู่โหมดประลองความเร็ว</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 3: DRILL ARENA (TIMED GAMEPLAY)       -->
+    <!-- ========================================== -->
     <section id="viewArena" class="hidden space-y-4">
-      
-      <!-- TOP STATUS & PROGRESS -->
       <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm flex items-center justify-between">
         <div class="flex items-center gap-2">
-          <button onclick="exitArena()" class="text-xs font-bold text-slate-400 hover:text-slate-600 px-2 py-1 rounded-lg bg-slate-100">
+          <button onclick="exitArena()" class="text-xs font-bold text-slate-500 hover:text-slate-700 px-2.5 py-1 rounded-lg bg-slate-100 cursor-pointer">
             ✕ ออก
           </button>
-          <span id="arenaStageLabel" class="text-xs font-extrabold text-indigo-600">Stage 1: Friends of 10</span>
+          <span id="arenaStageLabel" class="text-xs font-extrabold text-indigo-600 truncate max-w-[180px] sm:max-w-xs">Stage 1: Friends of 10</span>
         </div>
-        <div class="text-xs font-bold text-slate-600">
+        <div class="text-xs font-bold text-slate-600 shrink-0">
           ข้อ <span id="currentQuestionNum" class="text-indigo-600 font-extrabold">1</span> / <span id="totalQuestionsNum">15</span>
         </div>
       </div>
 
       <!-- TIMER BAR -->
-      <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden shadow-inner">
+      <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden shadow-inner">
         <div id="timerBar" class="bg-emerald-500 h-full w-full transition-all duration-75"></div>
       </div>
 
       <!-- QUESTION DISPLAY BOX -->
       <div class="bg-white rounded-3xl p-6 border-2 border-indigo-100 shadow-md text-center relative overflow-hidden">
-        <div id="speedFeedback" class="absolute top-2.5 left-1/2 -translate-x-1/2 text-xs font-extrabold px-3 py-0.5 rounded-full bg-slate-100 text-slate-400 opacity-0 transition">
+        <div id="speedFeedback" class="absolute top-2.5 left-1/2 -translate-x-1/2 text-xs font-extrabold px-3 py-0.5 rounded-full bg-slate-100 text-slate-400 opacity-0 transition whitespace-nowrap">
           ⚡ 1.2s Lightning Fast!
         </div>
 
-        <!-- VISUAL HINT (Ten-Frame) -->
-        <div id="tenFrameContainer" class="hidden my-2 flex justify-center items-center gap-2">
-          <!-- Dynamically filled with dots -->
-        </div>
-
         <!-- BIG MATH PROBLEM -->
-        <div class="my-3 flex items-center justify-center gap-3">
-          <div id="problemText" class="math-font text-5xl md:text-6xl font-bold text-slate-800 tracking-wider">
+        <div class="my-4 flex items-center justify-center gap-3">
+          <div id="problemText" class="math-font text-4xl sm:text-5xl font-bold text-slate-800 tracking-wider">
             7 + <span class="text-indigo-500">?</span> = 10
           </div>
         </div>
 
-        <!-- INPUT BOX / CURRENT ANSWER -->
+        <!-- VISUAL HINT BOX (Toggleable) -->
+        <div id="arenaHintBox" class="hidden my-3 p-3 rounded-2xl bg-indigo-50 border border-indigo-200 text-xs text-indigo-900 text-left space-y-2">
+          <!-- Filled dynamically -->
+        </div>
+
+        <!-- INPUT DISPLAY -->
         <div class="flex justify-center items-center gap-2 mt-2">
-          <div id="inputDisplay" class="math-font text-4xl font-bold w-24 h-14 bg-indigo-50/80 border-2 border-indigo-300 rounded-2xl flex items-center justify-center text-indigo-700 shadow-inner">
-            
+          <div id="inputDisplay" class="math-font text-3xl sm:text-4xl font-bold min-w-[112px] px-4 h-14 bg-indigo-50/80 border-2 border-indigo-300 rounded-2xl flex items-center justify-center text-indigo-700 shadow-inner">
           </div>
         </div>
 
-        <button onclick="toggleVisualHint()" class="mt-3 text-xs font-bold text-indigo-500 hover:text-indigo-700 flex items-center justify-center gap-1 mx-auto">
-          💡 <span id="hintToggleText">เปิดภาพ Ten-Frame ช่วยจำ</span>
+        <button onclick="toggleVisualHint()" class="mt-3 text-xs font-bold text-indigo-500 hover:text-indigo-700 flex items-center justify-center gap-1 mx-auto cursor-pointer">
+          💡 <span id="hintToggleText">เปิดวิธีคิดช่วยจำ</span>
         </button>
       </div>
 
-      <!-- ON-SCREEN NUMPAD (Optimized for Kids) -->
+      <!-- ON-SCREEN NUMPAD -->
       <div class="grid grid-cols-3 gap-2.5 max-w-sm mx-auto">
-        <button onclick="pressNum(1)" class="numpad-btn h-14 rounded-2xl bg-white border border-slate-200 text-2xl font-black text-slate-700 shadow-sm hover:bg-slate-50 active:bg-indigo-50">1</button>
-        <button onclick="pressNum(2)" class="numpad-btn h-14 rounded-2xl bg-white border border-slate-200 text-2xl font-black text-slate-700 shadow-sm hover:bg-slate-50 active:bg-indigo-50">2</button>
-        <button onclick="pressNum(3)" class="numpad-btn h-14 rounded-2xl bg-white border border-slate-200 text-2xl font-black text-slate-700 shadow-sm hover:bg-slate-50 active:bg-indigo-50">3</button>
+        <button onclick="pressNum(1)" class="numpad-btn h-14 rounded-2xl bg-white border border-slate-200 text-2xl font-black text-slate-700 shadow-sm hover:bg-slate-50 active:bg-indigo-50 cursor-pointer">1</button>
+        <button onclick="pressNum(2)" class="numpad-btn h-14 rounded-2xl bg-white border border-slate-200 text-2xl font-black text-slate-700 shadow-sm hover:bg-slate-50 active:bg-indigo-50 cursor-pointer">2</button>
+        <button onclick="pressNum(3)" class="numpad-btn h-14 rounded-2xl bg-white border border-slate-200 text-2xl font-black text-slate-700 shadow-sm hover:bg-slate-50 active:bg-indigo-50 cursor-pointer">3</button>
 
-        <button onclick="pressNum(4)" class="numpad-btn h-14 rounded-2xl bg-white border border-slate-200 text-2xl font-black text-slate-700 shadow-sm hover:bg-slate-50 active:bg-indigo-50">4</button>
-        <button onclick="pressNum(5)" class="numpad-btn h-14 rounded-2xl bg-white border border-slate-200 text-2xl font-black text-slate-700 shadow-sm hover:bg-slate-50 active:bg-indigo-50">5</button>
-        <button onclick="pressNum(6)" class="numpad-btn h-14 rounded-2xl bg-white border border-slate-200 text-2xl font-black text-slate-700 shadow-sm hover:bg-slate-50 active:bg-indigo-50">6</button>
+        <button onclick="pressNum(4)" class="numpad-btn h-14 rounded-2xl bg-white border border-slate-200 text-2xl font-black text-slate-700 shadow-sm hover:bg-slate-50 active:bg-indigo-50 cursor-pointer">4</button>
+        <button onclick="pressNum(5)" class="numpad-btn h-14 rounded-2xl bg-white border border-slate-200 text-2xl font-black text-slate-700 shadow-sm hover:bg-slate-50 active:bg-indigo-50 cursor-pointer">5</button>
+        <button onclick="pressNum(6)" class="numpad-btn h-14 rounded-2xl bg-white border border-slate-200 text-2xl font-black text-slate-700 shadow-sm hover:bg-slate-50 active:bg-indigo-50 cursor-pointer">6</button>
 
-        <button onclick="pressNum(7)" class="numpad-btn h-14 rounded-2xl bg-white border border-slate-200 text-2xl font-black text-slate-700 shadow-sm hover:bg-slate-50 active:bg-indigo-50">7</button>
-        <button onclick="pressNum(8)" class="numpad-btn h-14 rounded-2xl bg-white border border-slate-200 text-2xl font-black text-slate-700 shadow-sm hover:bg-slate-50 active:bg-indigo-50">8</button>
-        <button onclick="pressNum(9)" class="numpad-btn h-14 rounded-2xl bg-white border border-slate-200 text-2xl font-black text-slate-700 shadow-sm hover:bg-slate-50 active:bg-indigo-50">9</button>
+        <button onclick="pressNum(7)" class="numpad-btn h-14 rounded-2xl bg-white border border-slate-200 text-2xl font-black text-slate-700 shadow-sm hover:bg-slate-50 active:bg-indigo-50 cursor-pointer">7</button>
+        <button onclick="pressNum(8)" class="numpad-btn h-14 rounded-2xl bg-white border border-slate-200 text-2xl font-black text-slate-700 shadow-sm hover:bg-slate-50 active:bg-indigo-50 cursor-pointer">8</button>
+        <button onclick="pressNum(9)" class="numpad-btn h-14 rounded-2xl bg-white border border-slate-200 text-2xl font-black text-slate-700 shadow-sm hover:bg-slate-50 active:bg-indigo-50 cursor-pointer">9</button>
 
-        <button onclick="clearInput()" class="numpad-btn h-14 rounded-2xl bg-rose-50 border border-rose-200 text-sm font-extrabold text-rose-600 shadow-sm hover:bg-rose-100">ลบ ⌫</button>
-        <button onclick="pressNum(0)" class="numpad-btn h-14 rounded-2xl bg-white border border-slate-200 text-2xl font-black text-slate-700 shadow-sm hover:bg-slate-50 active:bg-indigo-50">0</button>
-        <button onclick="submitAnswer()" class="numpad-btn h-14 rounded-2xl bg-indigo-600 border border-indigo-700 text-base font-black text-white shadow-md hover:bg-indigo-700 active:scale-95">ตอบ ↵</button>
+        <button onclick="clearInput()" class="numpad-btn h-14 rounded-2xl bg-rose-50 border border-rose-200 text-sm font-extrabold text-rose-600 shadow-sm hover:bg-rose-100 cursor-pointer">ลบ ⌫</button>
+        <button onclick="pressNum(0)" class="numpad-btn h-14 rounded-2xl bg-white border border-slate-200 text-2xl font-black text-slate-700 shadow-sm hover:bg-slate-50 active:bg-indigo-50 cursor-pointer">0</button>
+        <button onclick="submitAnswer()" class="numpad-btn h-14 rounded-2xl bg-indigo-600 border border-indigo-700 text-base font-black text-white shadow-md hover:bg-indigo-700 active:scale-95 cursor-pointer">ตอบ ↵</button>
       </div>
-
     </section>
 
-    <!-- VIEW 3: SUMMARY REPORT -->
+    <!-- ========================================== -->
+    <!-- VIEW 4: SUMMARY REPORT                     -->
+    <!-- ========================================== -->
     <section id="viewSummary" class="hidden space-y-4">
       <div class="bg-white rounded-3xl p-6 border-2 border-indigo-100 shadow-xl text-center">
         <div class="w-20 h-20 mx-auto rounded-full bg-amber-100 text-amber-500 flex items-center justify-center text-4xl shadow-inner mb-3">
           🏆
         </div>
         <h2 class="text-2xl font-black text-slate-800">Great job! ยอดเยี่ยมมาก</h2>
-        <p class="text-xs text-slate-500 mt-1">น้องพัตเตอร์ทำภารกิจคิดเลขเร็วครบ 15 ข้อแล้ว!</p>
+        <p id="summarySubtext" class="text-xs text-slate-500 mt-1">ทำภารกิจคิดเลขเร็วครบชุดแล้ว!</p>
 
-        <!-- STATS GRID -->
         <div class="grid grid-cols-2 gap-3 my-5">
           <div class="p-3 rounded-2xl bg-indigo-50 border border-indigo-100">
             <span class="text-xs text-indigo-500 font-bold block">เวลาเฉลี่ย/ข้อ</span>
@@ -322,155 +335,535 @@
             <span id="statSpeedRank" class="text-[10px] font-extrabold text-emerald-600 block mt-0.5">⚡ Lightning Fast!</span>
           </div>
           <div class="p-3 rounded-2xl bg-amber-50 border border-amber-100">
-            <span class="text-xs text-amber-500 font-bold block">เหรียญที่ได้</span>
-            <span id="statCoinsEarned" class="text-2xl font-black text-amber-600 math-font">+150</span>
-            <span class="text-[10px] font-extrabold text-amber-600 block mt-0.5">⭐ ความแม่นยำ 100%</span>
+            <span class="text-xs text-amber-500 font-bold block">รางวัลที่ได้</span>
+            <span id="statCoinsEarned" class="text-2xl font-black text-amber-600 math-font">+150 ⭐</span>
+            <span class="text-[10px] font-extrabold text-amber-600 block mt-0.5">ปลดล็อก Master แล้ว!</span>
           </div>
         </div>
 
-        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-left text-xs space-y-1 mb-5">
-          <div class="flex justify-between font-bold text-slate-700">
-            <span>การนับนิ้ว (Counting Trap):</span>
-            <span class="text-emerald-600 font-black">ไม่พบนับนิ้ว (ผ่านเกณฑ์ &lt;2s)</span>
-          </div>
-          <div class="flex justify-between font-bold text-slate-700">
-            <span>ทำซ้ำครั้งถัดไป:</span>
-            <span class="text-indigo-600 font-black">พรุ่งนี้เวลาเดิม</span>
-          </div>
-        </div>
-
-        <div class="flex gap-2.5">
-          <button onclick="startStage(currentSelectedStage)" class="flex-1 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-md transition">
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <button onclick="startStage(currentSelectedStage)" class="flex-1 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-md transition cursor-pointer">
             🔄 ฝึกด่านนี้อีกรอบ
           </button>
-          <button onclick="backToSelector()" class="flex-1 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-sm transition">
-            🏠 กลับหน้าหลัก
+          <button id="summaryNextStageBtn" onclick="goNextStage()" class="flex-1 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-md transition cursor-pointer">
+            เรียนบทถัดไป ›
           </button>
         </div>
+        <button onclick="backToSelector()" class="w-full mt-2.5 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition cursor-pointer">
+          🏠 กลับหน้าเลือกบทเรียน
+        </button>
       </div>
     </section>
 
   </main>
 
-  <!-- STRATEGY MODAL (15-SECOND VISUAL DEMO) -->
-  <div id="strategyModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
-      <button onclick="closeStrategyModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 text-slate-500 font-bold flex items-center justify-center hover:bg-slate-200">✕</button>
-      
-      <div class="text-xs font-black uppercase text-indigo-600 tracking-wider">Visual Strategy Demo</div>
-      <h3 id="modalTitle" class="text-lg font-black text-slate-800 mt-1">กลยุทธ์ Make 10 (เติมเต็มสิบ)</h3>
-      
-      <div id="modalContent" class="my-4 p-4 rounded-2xl bg-indigo-50/60 border border-indigo-100 text-xs text-slate-700 space-y-3">
-        <!-- Content inserted dynamically -->
-      </div>
-
-      <button onclick="closeStrategyModal(); startStage(currentSelectedStage);" class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-md transition">
-        เข้าใจแล้ว ลุยเลย! 🚀
-      </button>
-    </div>
-  </div>
-
-  
-    <!-- ================= FLOATING BOTTOM NAV (MATH ACTIVE) ================= -->
-    <nav id="mathSpeedBottomNav" class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-[406px] bg-white/95 backdrop-blur-md shadow-[0_10px_30px_rgba(60,30,90,.18)] rounded-full px-2 py-2 flex justify-between border border-[#F3EDF8] z-40 transition-all duration-200" aria-label="Main navigation">
-      <!-- Home -->
-      <button onclick="window.location.href='theme_home.html'" class="flex flex-col items-center gap-0.5 min-w-[52px] text-[#9A8FA8] hover:text-black transition">
-        <span class="w-10 h-10 grid place-items-center rounded-full">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-            <polyline points="9 22 9 12 15 12 15 22"></polyline>
-          </svg>
-        </span>
-        <span class="text-[10px] font-extrabold text-[#9A8FA8]">Home</span>
-      </button>
-
-      <!-- Phonics -->
-      <button onclick="window.location.href='theme_phonics_map.html'" class="flex flex-col items-center gap-0.5 min-w-[52px] text-[#9A8FA8] hover:text-[#8B7CFF] transition">
-        <span class="w-10 h-10 grid place-items-center rounded-full">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"></path>
-            <path d="M6 6h10"></path>
-            <path d="M6 10h10"></path>
-          </svg>
-        </span>
-        <span class="text-[10px] font-extrabold text-[#9A8FA8]">Phonics</span>
-      </button>
-
-      <!-- Math (Active) -->
-      <button onclick="window.location.href='theme_math_map.html'" class="flex flex-col items-center gap-0.5 min-w-[52px]">
-        <span class="w-10 h-10 grid place-items-center rounded-full bg-[#FF6633] text-white shadow-sm">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect width="16" height="20" x="4" y="2" rx="2"></rect>
-            <line x1="8" x2="16" y1="6" y2="6"></line>
-            <line x1="16" x2="16" y1="14" y2="18"></line>
-            <path d="M16 10h.01"></path>
-            <path d="M12 10h.01"></path>
-            <path d="M8 10h.01"></path>
-            <path d="M12 14h.01"></path>
-            <path d="M8 14h.01"></path>
-            <path d="M12 18h.01"></path>
-            <path d="M8 18h.01"></path>
-          </svg>
-        </span>
-        <span class="text-[10px] font-black text-[#FF6633]">Math</span>
-      </button>
-
-      <!-- Chinese -->
-      <button onclick="window.location.href='theme_chinese_lobby.html'" class="flex flex-col items-center gap-0.5 min-w-[52px] text-[#9A8FA8] hover:text-[#E53935] transition">
-        <span class="w-10 h-10 grid place-items-center rounded-full">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
-            <path d="M2 12h20"></path>
-          </svg>
-        </span>
-        <span class="text-[10px] font-extrabold text-[#9A8FA8]">Chinese</span>
-      </button>
-
-      <!-- Games -->
-      <button onclick="window.location.href='theme_games.html'" class="flex flex-col items-center gap-0.5 min-w-[52px] text-[#9A8FA8] hover:text-black transition">
-        <span class="w-10 h-10 grid place-items-center rounded-full">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="6" x2="10" y1="12" y2="12"></line>
-            <line x1="8" x2="8" y1="10" y2="14"></line>
-            <line x1="15" x2="15.01" y1="13" y2="13"></line>
-            <line x1="18" x2="18.01" y1="11" y2="11"></line>
-            <rect width="20" height="12" x="2" y="6" rx="2"></rect>
-          </svg>
-        </span>
-        <span class="text-[10px] font-extrabold text-[#9A8FA8]">Games</span>
-      </button>
-    </nav>
+  <!-- FLOATING BOTTOM NAV (MATH ACTIVE) -->
+  <nav id="mathSpeedBottomNav" class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-md md:max-w-lg lg:max-w-xl bg-white/95 backdrop-blur-md shadow-[0_12px_32px_rgba(30,27,75,0.14)] rounded-full px-4 sm:px-5 py-2 flex items-center justify-between border border-slate-100 z-50 transition-all duration-200" aria-label="Main navigation">
+    <button onclick="window.location.href='theme_home.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition" aria-label="Home">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </span>
+      <span class="text-[10px] font-bold text-slate-400 truncate">Home</span>
+    </button>
+    <button onclick="window.location.href='theme_phonics_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition" aria-label="Phonics">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg>
+      </span>
+      <span class="text-[10px] font-bold text-slate-400 truncate">Phonics</span>
+    </button>
+    <button onclick="window.location.href='theme_math_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition" aria-label="Math">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-900 text-white shadow-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><line x1="8" x2="16" y1="12" y2="12"/><line x1="12" x2="12" y1="8" y2="16"/></svg>
+      </span>
+      <span class="text-[10px] font-black text-slate-900 truncate">Math</span>
+    </button>
+    <button onclick="window.location.href='theme_chinese_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition" aria-label="Chinese">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <span class="text-sm font-bold">中</span>
+      </span>
+      <span class="text-[10px] font-bold text-slate-400 truncate">Chinese</span>
+    </button>
+    <button onclick="window.location.href='theme_games.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition" aria-label="Games">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="2"/></svg>
+      </span>
+      <span class="text-[10px] font-bold text-slate-400 truncate">Games</span>
+    </button>
+    <button onclick="window.location.href='theme_profile.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition" aria-label="Profile">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </span>
+      <span class="text-[10px] font-bold text-slate-400 truncate">Profile</span>
+    </button>
+  </nav>
 
   <!-- AUDIO ELEMENTS -->
   <audio id="audioGreatJob" src="/kidobits/audio/great_job.mp3" preload="auto"></audio>
 
   <script>
-    // GAME STATE
-
-    const STAGE_NAMES = {
-      1: "Stage 1 (Friends of 10)",
-      2: "Stage 2 (Make 10 Strategy)",
-      3: "Stage 3 (Doubles & Pairs)",
-      4: "Stage 4 (Bridging Tens)",
-      5: "Stage 5 (Round & Adjust)",
-      6: "Stage 6 (Mental Sprint)"
+    // =========================================================================
+    // 1. 3-TIER CURRICULUM DATA (12 STAGES: BASIC -> INTERMEDIATE -> ADVANCE)
+    // =========================================================================
+    const TIER_META = {
+      basic: {
+        title: "🌱 ระดับ Basic (ป.1-3): หยุดนับนิ้ว & สร้างภาพจำ",
+        desc: "ปูพื้นฐานคู่ 10, บวกข้ามสิบ, คู่แฝด และลบไวภายใน 2 วินาที",
+        bannerClass: "bg-emerald-50 border-emerald-200 text-emerald-900",
+        descClass: "text-emerald-700",
+        stages: [1, 2, 3, 4]
+      },
+      intermediate: {
+        title: "🚀 ระดับกลาง (ป.3-5): บวกลบสองหลัก & สูตรคูณไว",
+        desc: "บวกซ้ายไปขวา ปัดกลมทอนเลข และสูตรลัดคูณ ×5, ×9, ×11, ×25",
+        bannerClass: "bg-blue-50 border-blue-200 text-blue-900",
+        descClass: "text-blue-700",
+        stages: [5, 6, 7, 8]
+      },
+      advance: {
+        title: "👑 ระดับ Advance (ป.5-แข่งขัน): เทคนิคระดับแชมป์",
+        desc: "คูณเลข 2 หลักในใจ ยกกำลังสองลงท้าย 5 และเทคนิคฐาน 100",
+        bannerClass: "bg-amber-50 border-amber-200 text-amber-900",
+        descClass: "text-amber-700",
+        stages: [9, 10, 11, 12]
+      }
     };
 
-    function updateResumeButton() {
-      const lastStage = parseInt(localStorage.getItem('kidobits_last_math_stage') || '1');
-      const label = document.getElementById('heroResumeLabel');
-      if (label) {
-        label.textContent = `เล่นต่อ: ${STAGE_NAMES[lastStage] || 'Stage 1'}`;
+    const STAGES = {
+      1: {
+        id: 1, tier: 'basic', color: 'indigo', targetSec: 1.5, timeLimitMs: 4500,
+        name: "Friends of 10 (คู่ 10 มหัศจรรย์)",
+        shortDesc: "จำคู่บวกสิบให้ขึ้นใจ ไม่ต้องนับนิ้ว (7+3, 6+4, 8+2)",
+        coreRule: "🔑 ตัวเลข 1-9 มีคู่ที่รวมกันได้ 10 เสมอ! เมื่อเห็นตัวเลขให้จินตนาการตาราง 10 ช่อง (Ten-Frame) ว่าขาดอีกกี่ช่องจะเต็ม 10",
+        demos: [
+          {
+            prob: "7 + ? = 10",
+            tenFrame: { filled: 7, missing: 3 },
+            steps: [
+              "มองตาราง 10 ช่อง: มีจุดสีน้ำเงินอยู่แล้ว <b>7 ช่อง</b>",
+              "ช่องว่างที่เหลือมี <b>3 ช่อง</b>",
+              "ดังนั้น คู่ของ 7 คือ <b>3</b> (7 + 3 = 10) ✨"
+            ]
+          },
+          {
+            prob: "4 + ? = 10",
+            tenFrame: { filled: 4, missing: 6 },
+            steps: [
+              "มีจุดอยู่ <b>4 ช่อง</b> (แถวบนขาด 1 ช่อง)",
+              "แถวบนเหลือ 1 + แถวล่างอีก 5 = <b>6 ช่อง</b>",
+              "ดังนั้น คู่ของ 4 คือ <b>6</b> (4 + 6 = 10) ✨"
+            ]
+          }
+        ]
+      },
+      2: {
+        id: 2, tier: 'basic', color: 'violet', targetSec: 2.0, timeLimitMs: 5000,
+        name: "Make 10 Strategy (บวกข้ามสิบ)",
+        shortDesc: "แยกเลขตัวหลังมาเติมตัวหน้าให้เต็ม 10 ก่อน (8+5 = 10+3 = 13)",
+        coreRule: "🔑 อย่าไล่นับ 9, 10, 11, 12, 13! ให้แบ่งเลขตัวหลังมาเติมตัวหน้าให้ครบ 10 ก่อน แล้วค่อยบวกเศษที่เหลือ",
+        demos: [
+          {
+            prob: "8 + 5 = ?",
+            tenFrame: { filled: 8, missing: 2, extra: 3 },
+            steps: [
+              "ดูตัวหน้าคือ <b>8</b> — ขาดอีกแค่ <b>2</b> จะเต็ม 10",
+              "แบ่ง <b>5</b> ออกเป็น <b>(2 + 3)</b>",
+              "เอา 2 ไปเติม 8 เป็น <b>10</b> แล้วบวกเศษ <b>3</b> = <b>13</b> ✨"
+            ]
+          },
+          {
+            prob: "9 + 6 = ?",
+            tenFrame: { filled: 9, missing: 1, extra: 5 },
+            steps: [
+              "ดูตัวหน้าคือ <b>9</b> — ขาดอีกแค่ <b>1</b> จะเต็ม 10",
+              "แบ่ง <b>6</b> ออกเป็น <b>(1 + 5)</b>",
+              "ได้ <b>10 + 5 = 15</b> ทันที! ✨"
+            ]
+          }
+        ]
+      },
+      3: {
+        id: 3, tier: 'basic', color: 'pink', targetSec: 2.0, timeLimitMs: 5000,
+        name: "Doubles & Near-Doubles (คู่แฝด)",
+        shortDesc: "จำเลขเบิ้ลคู่แฝด 6+6=12, 7+7=14 แล้วปรับ +1 ทันที",
+        coreRule: "🔑 จำเลขคู่แฝด (6+6=12, 7+7=14, 8+8=16, 9+9=18) ให้แม่น พอเจอเลขติดกันเช่น 7+8 ให้คิดเป็น (7+7)+1 ทันที",
+        demos: [
+          {
+            prob: "7 + 8 = ?",
+            steps: [
+              "สังเกตว่า 7 กับ 8 เป็นเลขติดกัน (Near-Double)",
+              "ดึงคู่แฝดที่จำได้: <b>7 + 7 = 14</b>",
+              "8 มากกว่า 7 อยู่ 1 ➔ เอา <b>14 + 1 = 15</b> ✨"
+            ]
+          },
+          {
+            prob: "8 + 9 = ?",
+            steps: [
+              "ใช้คู่แฝดของตัวน้อย: <b>8 + 8 = 16</b>",
+              "9 มากกว่า 8 อยู่ 1",
+              "ตอบ <b>16 + 1 = 17</b> ทันที! ✨"
+            ]
+          }
+        ]
+      },
+      4: {
+        id: 4, tier: 'basic', color: 'emerald', targetSec: 2.2, timeLimitMs: 5500,
+        name: "Fast Subtraction (ลบไวแบบกระโดดไป 10)",
+        shortDesc: "ลบข้ามสิบไม่ต้องยืม! เช่น 13 - 8 ให้คิดว่า 8 กระโดดไป 10 (+2) แล้วไป 13 (+3)",
+        coreRule: "🔑 การลบเลขข้ามสิบ (เช่น 13 - 8) ให้คิดแบบ 'กระโดดข้าม 10': จากตัวลบกระโดดไปถึง 10 ก่อน แล้วกระโดดต่อไปถึงตัวตั้ง",
+        demos: [
+          {
+            prob: "13 - 8 = ?",
+            steps: [
+              "เริ่มจาก <b>8</b> กระโดดไปหา <b>10</b> ต้องเพิ่ม <b>+2</b>",
+              "จาก <b>10</b> กระโดดไปหา <b>13</b> ต้องเพิ่มอีก <b>+3</b>",
+              "รวมระยะทางที่กระโดด: <b>2 + 3 = 5</b> ✨"
+            ]
+          },
+          {
+            prob: "15 - 7 = ?",
+            steps: [
+              "เริ่มจาก <b>7</b> กระโดดไป <b>10</b> (+3)",
+              "จาก <b>10</b> กระโดดไป <b>15</b> (+5)",
+              "รวมคำตอบ: <b>3 + 5 = 8</b> ✨"
+            ]
+          }
+        ]
+      },
+      5: {
+        id: 5, tier: 'intermediate', color: 'blue', targetSec: 3.0, timeLimitMs: 6500,
+        name: "Left-to-Right Addition (บวกซ้ายไปขวา)",
+        shortDesc: "บวกเลข 2 หลักในใจจากซ้ายไปขวา 47+36 = (40+30)+(7+6) = 83",
+        coreRule: "🔑 เวลาทดในกระดาษเราบวกจากขวาไปซ้าย แต่คิดในใจต้องบวกจาก 'ซ้ายไปขวา' (รวมหลักสิบก่อน แล้วค่อยรวมหลักหน่วย)",
+        demos: [
+          {
+            prob: "47 + 36 = ?",
+            steps: [
+              "รวมหลักสิบก่อน: <b>40 + 30 = 70</b>",
+              "รวมหลักหน่วย: <b>7 + 6 = 13</b>",
+              "เอาสองก้อนมารวมกัน: <b>70 + 13 = 83</b> ✨"
+            ]
+          },
+          {
+            prob: "58 + 25 = ?",
+            steps: [
+              "รวมหลักสิบ: <b>50 + 20 = 70</b>",
+              "รวมหลักหน่วย: <b>8 + 5 = 13</b>",
+              "รวมในใจ: <b>70 + 13 = 83</b> ✨"
+            ]
+          }
+        ]
+      },
+      6: {
+        id: 6, tier: 'intermediate', color: 'cyan', targetSec: 3.0, timeLimitMs: 6500,
+        name: "Round & Adjust (ปัดกลมแล้วทอน)",
+        shortDesc: "เจอเลขลงท้าย 8 หรือ 9 ให้ปัดเป็นหลักสิบเต็มก่อน แล้วลบ/บวกคืน",
+        coreRule: "🔑 เจอตัวเลขลงท้าย 9 หรือ 8 (เช่น 49, 29, 19) ให้ปัดขึ้นเป็นเลขกลม (50, 30, 20) เพื่อคิดง่ายๆ แล้วค่อยปรับคืนทีหลัง!",
+        demos: [
+          {
+            prob: "49 + 26 = ?",
+            steps: [
+              "ปัด <b>49</b> ขึ้นเป็น <b>50</b> (แอบบวกเกินไป 1)",
+              "คิดง่ายๆ: <b>50 + 26 = 76</b>",
+              "ทอนส่วนที่เกินออก 1: <b>76 - 1 = 75</b> ✨"
+            ]
+          },
+          {
+            prob: "63 - 19 = ?",
+            steps: [
+              "ปัด <b>19</b> ขึ้นเป็น <b>20</b> (ลบเกินไป 1)",
+              "คิดง่ายๆ: <b>63 - 20 = 43</b>",
+              "คืนกลับให้ 1: <b>43 + 1 = 44</b> ✨"
+            ]
+          }
+        ]
+      },
+      7: {
+        id: 7, tier: 'intermediate', color: 'purple', targetSec: 3.5, timeLimitMs: 7500,
+        name: "Magic ×5, ×9, ×11 (สูตรลัดคูณไว)",
+        shortDesc: "คูณ 5 = เติม 0 หาร 2 | คูณ 9 = เติม 0 ลบตัวตั้ง | คูณ 11 = จับบวกแทรกกลาง",
+        coreRule: "🔑 ไม่ต้องตั้งคูณ! ×5 (คูณ 10 หารครึ่ง), ×9 (คูณ 10 ลบตัวเดิม), ×11 เลขสองหลัก (แยกหัวท้ายแล้วบวกกันใส่ตรงกลาง)",
+        demos: [
+          {
+            prob: "24 × 5 = ?",
+            steps: [
+              "สูตร ×5: เปลี่ยนเป็น <b>คูณ 10 แล้วหารครึ่ง</b>",
+              "24 × 10 = <b>240</b>",
+              "หารครึ่ง (240 ÷ 2) = <b>120</b> ✨"
+            ]
+          },
+          {
+            prob: "34 × 11 = ?",
+            steps: [
+              "สูตร ×11: แยกเลขหัว-ท้ายไว้ <b>3 _ 4</b>",
+              "เอาหัว+ท้ายใส่ตรงกลาง: <b>3 + 4 = 7</b>",
+              "ประกอบร่างได้คำตอบ <b>374</b> ทันที! ✨"
+            ]
+          }
+        ]
+      },
+      8: {
+        id: 8, tier: 'intermediate', color: 'teal', targetSec: 3.5, timeLimitMs: 7500,
+        name: "Doubling & Halving (ครึ่ง-สองเท่า)",
+        shortDesc: "หารครึ่งตัวหน้า คูณสองตัวหลัง เพื่อเปลี่ยนโจทย์ยากเป็น ×10 หรือ ×100",
+        coreRule: "🔑 ในการคูณ ถ้าลดตัวหนึ่งลงครึ่งหนึ่ง (÷2) แล้วเพิ่มอีกตัวเป็นสองเท่า (×2) ผลลัพธ์จะเท่าเดิมเป๊ะ แต่คิดง่ายขึ้น 10 เท่า!",
+        demos: [
+          {
+            prob: "16 × 25 = ?",
+            steps: [
+              "ลดครึ่ง 16 ➔ <b>8</b> | เพิ่มสองเท่า 25 ➔ <b>50</b> (ได้ 8 × 50)",
+              "ทำซ้ำอีกครั้ง! ลดครึ่ง 8 ➔ <b>4</b> | เพิ่มสองเท่า 50 ➔ <b>100</b>",
+              "เหลือแค่ <b>4 × 100 = 400</b> ✨"
+            ]
+          },
+          {
+            prob: "14 × 5 = ?",
+            steps: [
+              "ลดครึ่งตัวคู่: 14 ÷ 2 = <b>7</b>",
+              "เพิ่มสองเท่าตัวคี่: 5 × 2 = <b>10</b>",
+              "ตอบทันที <b>7 × 10 = 70</b> ✨"
+            ]
+          }
+        ]
+      },
+      9: {
+        id: 9, tier: 'advance', color: 'amber', targetSec: 4.5, timeLimitMs: 9000,
+        name: "Split Multiplication (คูณ 2 หลักในใจ)",
+        shortDesc: "แตกตัวคูณเป็นหลักสิบ+หลักหน่วย (23 × 14 = 23×10 + 23×4 = 322)",
+        coreRule: "🔑 แตกเลขตัวหลังออกเป็น 'หลักสิบ + หลักหน่วย' คูณทีละก้อนจากซ้ายไปขวา แล้วนำมารวมกันในใจ",
+        demos: [
+          {
+            prob: "23 × 14 = ?",
+            steps: [
+              "แตก 14 เป็น <b>(10 + 4)</b>",
+              "ก้อนแรก: 23 × 10 = <b>230</b> | ก้อนสอง: 23 × 4 = <b>92</b>",
+              "รวมสองก้อน: <b>230 + 92 = 322</b> ✨"
+            ]
+          },
+          {
+            prob: "32 × 12 = ?",
+            steps: [
+              "แตก 12 เป็น <b>(10 + 2)</b>",
+              "ก้อนแรก: 32 × 10 = <b>320</b> | ก้อนสอง: 32 × 2 = <b>64</b>",
+              "รวมคำตอบ: <b>320 + 64 = 384</b> ✨"
+            ]
+          }
+        ]
+      },
+      10: {
+        id: 10, tier: 'advance', color: 'orange', targetSec: 3.0, timeLimitMs: 7000,
+        name: "Square Ending in 5 (ยกกำลังสองลงท้าย 5)",
+        shortDesc: "เช่น 35²: เอา 3×(3+1)=12 แล้วต่อท้ายด้วย 25 ➔ 1225 ใน 1 วิ!",
+        coreRule: "🔑 เลขลงท้ายด้วย 5 ยกกำลังสอง: เอาเลขตัวหน้ามาคูณกับ (ตัวหน้า+1) แล้วต่อท้ายด้วย '25' เสมอ!",
+        demos: [
+          {
+            prob: "35 × 35 = ?",
+            steps: [
+              "ดูเลขตัวหน้าคือ <b>3</b> ➔ คูณตัวถัดไป (3+1 = 4): <b>3 × 4 = 12</b>",
+              "ส่วนท้ายของเลขลงท้ายด้วย 5 ยกกำลังสองจะเป็น <b>25</b> เสมอ",
+              "นำมาต่อกัน: <b>12</b> | <b>25</b> = <b>1225</b> ✨"
+            ]
+          },
+          {
+            prob: "65 × 65 = ?",
+            steps: [
+              "เลขตัวหน้าคือ <b>6</b> ➔ คูณตัวถัดไป (7): <b>6 × 7 = 42</b>",
+              "ต่อท้ายด้วย <b>25</b> เสมอ",
+              "ตอบทันที <b>4225</b> ✨"
+            ]
+          }
+        ]
+      },
+      11: {
+        id: 11, tier: 'advance', color: 'rose', targetSec: 4.5, timeLimitMs: 9000,
+        name: "Base-100 Trick (คูณเลขใกล้ 100)",
+        shortDesc: "เช่น 98×97 (ขาด 2, 3): 98-3 = 95 และ 2×3 = 06 ➔ 9506!",
+        coreRule: "🔑 วิธีคิดเลขใกล้ 100 (เช่น 98×97): หาว่าแต่ละตัวขาดอีกเท่าไรจะถึง 100 → เอาลบไขว้เป็น 2 หลักหน้า แล้วเอาส่วนที่ขาดคูณกันเป็น 2 หลักหลัง!",
+        demos: [
+          {
+            prob: "98 × 97 = ?",
+            steps: [
+              "98 ขาด <b>2</b> จะถึง 100 | 97 ขาด <b>3</b> จะถึง 100",
+              "2 หลักหน้า (ลบไขว้): 98 - 3 = <b>95</b> (หรือ 97 - 2 = 95)",
+              "2 หลักหลัง (คูณส่วนขาด): 2 × 3 = <b>06</b> ➔ รวมเป็น <b>9506</b> ✨"
+            ]
+          },
+          {
+            prob: "96 × 95 = ?",
+            steps: [
+              "96 ขาด <b>4</b> | 95 ขาด <b>5</b>",
+              "2 หลักหน้า: 96 - 5 = <b>91</b>",
+              "2 หลักหลัง: 4 × 5 = <b>20</b> ➔ รวมเป็น <b>9120</b> ✨"
+            ]
+          }
+        ]
+      },
+      12: {
+        id: 12, tier: 'advance', color: 'emerald', targetSec: 3.5, timeLimitMs: 8000,
+        name: "Grandmaster Sprint (รวมมิตร 3 ระดับ 20 ข้อ)",
+        shortDesc: "ทดสอบรวมทุกเทคนิคตั้งแต่ Basic ถึง Advance พิชิตมงกุฎแชมป์",
+        coreRule: "🔑 รวมทุกเทคนิคที่เรียนมา! อ่านโจทย์แล้วเลือกใช้กลยุทธ์ที่เร็วที่สุดในหัวทันที (Make 10, Left-to-Right, ×5/×11, ยกกำลังสอง 5, Base-100)",
+        demos: [
+          {
+            prob: "49 + 25 = ?",
+            steps: [
+              "เห็น 49 ปุ๊บ ➔ ใช้ Round & Adjust (ปัดเป็น 50)",
+              "50 + 25 = 75 แล้วลบออก 1",
+              "ได้ <b>74</b> ทันที! ✨"
+            ]
+          },
+          {
+            prob: "45 × 45 = ?",
+            steps: [
+              "เห็นลงท้ายด้วย 5 ยกกำลังสอง ➔ ใช้สูตร (4×5)|25",
+              "4 × 5 = 20 ต่อท้าย 25",
+              "ได้ <b>2025</b> ทันที! ✨"
+            ]
+          }
+        ]
       }
+    };
+
+    // =========================================================================
+    // 2. QUESTION GENERATOR FOR ALL 12 STAGES
+    // =========================================================================
+    function generateSingleQuestion(stageNum) {
+      if (stageNum === 1) {
+        const a = Math.floor(Math.random() * 9) + 1;
+        const b = 10 - a;
+        if (Math.random() > 0.4) {
+          return { text: `${a} + <span class="text-indigo-500">?</span> = 10`, answer: b, hint: `มี ${a} ขาดอีก ${b} จะครบ 10 (${a} + ${b} = 10)`, tenFrame: { filled: a, missing: b } };
+        }
+        return { text: `${a} + ${b} = <span class="text-indigo-500">?</span>`, answer: 10, hint: `${a} กับ ${b} เป็นคู่สิบ รวมกันได้ 10 ทันที!`, tenFrame: { filled: a, missing: b } };
+      }
+      if (stageNum === 2) {
+        const a = [7, 8, 9][Math.floor(Math.random() * 3)];
+        const b = Math.floor(Math.random() * 6) + 4; // 4..9
+        const need = 10 - a;
+        const rem = b - need;
+        return { text: `${a} + ${b} = <span class="text-indigo-500">?</span>`, answer: a + b, hint: `${a} ขาด ${need} จะครบ 10 → แบ่ง ${b} เป็น (${need} + ${rem}) → ได้ 10 + ${rem} = ${a + b}`, tenFrame: { filled: a, missing: need, extra: rem } };
+      }
+      if (stageNum === 3) {
+        const d = Math.floor(Math.random() * 5) + 5; // 5..9
+        const offset = Math.random() > 0.35 ? 1 : 0;
+        const b = d + offset;
+        return { text: `${d} + ${b} = <span class="text-indigo-500">?</span>`, answer: d + b, hint: offset === 0 ? `คู่แฝด ${d} + ${d} = ${d * 2}` : `ใช้คู่แฝด ${d} + ${d} = ${d * 2} แล้วบวกเพิ่ม 1 = ${d + b}` };
+      }
+      if (stageNum === 4) {
+        const a = Math.floor(Math.random() * 8) + 11; // 11..18
+        const minB = Math.max(3, a - 9);
+        const b = Math.floor(Math.random() * (9 - minB + 1)) + minB; // crosses 10
+        const jump1 = 10 - b;
+        const jump2 = a - 10;
+        return { text: `${a} - ${b} = <span class="text-indigo-500">?</span>`, answer: a - b, hint: `กระโดดข้าม 10: จาก ${b} ไป 10 (+${jump1}) แล้วไป ${a} (+${jump2}) → ${jump1} + ${jump2} = ${a - b}` };
+      }
+      if (stageNum === 5) {
+        const t1 = (Math.floor(Math.random() * 5) + 2) * 10;
+        const o1 = Math.floor(Math.random() * 8) + 2;
+        const t2 = (Math.floor(Math.random() * 4) + 1) * 10;
+        const o2 = Math.floor(Math.random() * 8) + 2;
+        const a = t1 + o1, b = t2 + o2;
+        return { text: `${a} + ${b} = <span class="text-indigo-500">?</span>`, answer: a + b, hint: `บวกซ้ายไปขวา: (${t1}+${t2}=${t1 + t2}) + (${o1}+${o2}=${o1 + o2}) = ${a + b}` };
+      }
+      if (stageNum === 6) {
+        if (Math.random() > 0.4) {
+          const t = [20, 30, 40, 50, 60][Math.floor(Math.random() * 5)];
+          const diff = Math.random() > 0.4 ? 1 : 2;
+          const a = t - diff; // e.g. 49, 48
+          const b = Math.floor(Math.random() * 25) + 14;
+          return { text: `${a} + ${b} = <span class="text-indigo-500">?</span>`, answer: a + b, hint: `ปัด ${a} เป็น ${t} → ${t} + ${b} = ${t + b} แล้วลบคืน ${diff} = ${a + b}` };
+        } else {
+          const a = Math.floor(Math.random() * 40) + 45;
+          const t = [20, 30][Math.floor(Math.random() * 2)];
+          const b = t - 1; // 19 or 29
+          return { text: `${a} - ${b} = <span class="text-indigo-500">?</span>`, answer: a - b, hint: `ปัด ${b} เป็น ${t} → ${a} - ${t} = ${a - t} แล้วบวกคืน 1 = ${a - b}` };
+        }
+      }
+      if (stageNum === 7) {
+        const kind = Math.floor(Math.random() * 3);
+        if (kind === 0) {
+          const a = (Math.floor(Math.random() * 18) + 6) * 2; // even 12..46
+          return { text: `${a} × 5 = <span class="text-indigo-500">?</span>`, answer: a * 5, hint: `สูตร ×5: (${a} × 10) ÷ 2 = ${a * 10} ÷ 2 = ${a * 5}` };
+        } else if (kind === 1) {
+          const a = Math.floor(Math.random() * 25) + 11;
+          return { text: `${a} × 9 = <span class="text-indigo-500">?</span>`, answer: a * 9, hint: `สูตร ×9: (${a} × 10) - ${a} = ${a * 10} - ${a} = ${a * 9}` };
+        } else {
+          const d1 = Math.floor(Math.random() * 5) + 1; // 1..5
+          const d2 = Math.floor(Math.random() * (9 - d1)) + 1; // sum <= 9
+          const a = d1 * 10 + d2;
+          return { text: `${a} × 11 = <span class="text-indigo-500">?</span>`, answer: a * 11, hint: `สูตร ×11: แยก ${d1} _ ${d2} แล้วเอา (${d1}+${d2}=${d1 + d2}) ใส่ตรงกลาง = ${a * 11}` };
+        }
+      }
+      if (stageNum === 8) {
+        if (Math.random() > 0.5) {
+          const k = Math.floor(Math.random() * 8) + 2; // 2..9
+          const a = k * 4; // divisible by 4 -> 8..36
+          return { text: `${a} × 25 = <span class="text-indigo-500">?</span>`, answer: a * 25, hint: `ครึ่ง-สองเท่า 2 รอบ: ${a}×25 = ${a / 2}×50 = ${a / 4}×100 = ${a * 25}` };
+        } else {
+          const k = Math.floor(Math.random() * 9) + 3; // 3..11
+          const a = k * 2;
+          return { text: `${a} × 5 = <span class="text-indigo-500">?</span>`, answer: a * 5, hint: `ครึ่ง-สองเท่า: (${a} ÷ 2) × (5 × 2) = ${k} × 10 = ${a * 5}` };
+        }
+      }
+      if (stageNum === 9) {
+        const a = Math.floor(Math.random() * 25) + 12; // 12..36
+        const b = [12, 13, 14, 15][Math.floor(Math.random() * 4)];
+        const u = b - 10;
+        return { text: `${a} × ${b} = <span class="text-indigo-500">?</span>`, answer: a * b, hint: `แตก ${b} = 10+${u} → (${a}×10=${a * 10}) + (${a}×${u}=${a * u}) = ${a * b}` };
+      }
+      if (stageNum === 10) {
+        const tens = Math.floor(Math.random() * 9) + 1; // 1..9 -> 15..95
+        const a = tens * 10 + 5;
+        return { text: `${a}² = <span class="text-indigo-500">?</span>`, answer: a * a, hint: `ตัวหน้า ${tens} × ${tens + 1} = ${tens * (tens + 1)} แล้วต่อท้ายด้วย 25 → ${a * a}` };
+      }
+      if (stageNum === 11) {
+        const d1 = Math.floor(Math.random() * 8) + 1; // 1..8
+        const d2 = Math.floor(Math.random() * 8) + 1;
+        const a = 100 - d1, b = 100 - d2;
+        const front = a - d2;
+        const back = (d1 * d2).toString().padStart(2, '0');
+        return { text: `${a} × ${b} = <span class="text-indigo-500">?</span>`, answer: a * b, hint: `ขาด ${d1} กับ ${d2}: หน้า (${a}-${d2}=${front}) | หลัง (${d1}×${d2}=${back}) → ${a * b}` };
+      }
+      // Stage 12: Grandmaster Sprint (Mix from 2, 5, 6, 7, 10, 11)
+      const pool = [2, 5, 6, 7, 10, 11];
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      return generateSingleQuestion(pick);
     }
 
-    function resumeStage() {
-      const lastStage = parseInt(localStorage.getItem('kidobits_last_math_stage') || '1');
-      startStage(lastStage);
+    function generateStageQuestions(stageNum, count = 15) {
+      const list = [];
+      for (let i = 0; i < count; i++) {
+        list.push(generateSingleQuestion(stageNum));
+      }
+      return list;
     }
 
-    let currentSelectedStage = 1;
+    // =========================================================================
+    // 3. APP STATE & UI RENDERING
+    // =========================================================================
+    let currentTier = localStorage.getItem('kidobits_math_tier') || 'basic';
+    let currentSelectedStage = parseInt(localStorage.getItem('kidobits_last_math_stage') || '1');
+    let masteredStages = JSON.parse(localStorage.getItem('kidobits_math_mastered') || '[]');
+    let coins = 0;
+    let streak = 1;
+
+    function syncWalletDisplay() {
+      if (window.KidobitsWallet) {
+        const u = KidobitsWallet.getUser();
+        coins = Number(u.stars) || 0;
+        streak = Number(u.streak) || 1;
+      } else {
+        coins = parseInt(localStorage.getItem('kidobits_math_coins') || '0');
+        streak = parseInt(localStorage.getItem('kidobits_math_streak') || '1');
+      }
+      const cEl = document.getElementById('totalCoins');
+      const sEl = document.getElementById('streakCount');
+      if (cEl) cEl.textContent = coins.toLocaleString();
+      if (sEl) sEl.textContent = streak;
+    }
+    window.addEventListener('kidobits_wallet_updated', syncWalletDisplay);
+    syncWalletDisplay();
+
+    // Arena State
     let questions = [];
     let currentIndex = 0;
     let currentInput = "";
@@ -478,112 +871,398 @@
     let responseTimes = [];
     let timerInterval = null;
     let isShowingHint = false;
-    let coins = parseInt(localStorage.getItem('kidobits_math_coins') || '0');
-    let streak = parseInt(localStorage.getItem('kidobits_math_streak') || '1');
+
+    // Lesson State
+    let currentLessonStage = 1;
+    let currentDemoIdx = 0;
+    let currentDemoStep = 0;
+    let guidedQuestions = [];
+    let guidedIndex = 0;
 
     document.getElementById('totalCoins').textContent = coins;
     document.getElementById('streakCount').textContent = streak;
     updateResumeButton();
+    switchTier(currentTier);
 
-    // AUDIO PLAYBACK
+    function updateResumeButton() {
+      const last = parseInt(localStorage.getItem('kidobits_last_math_stage') || '1');
+      const st = STAGES[last] || STAGES[1];
+      const label = document.getElementById('heroResumeLabel');
+      if (label) label.textContent = `เล่นต่อ: Stage ${st.id}`;
+    }
+
+    function resumeStage() {
+      const last = parseInt(localStorage.getItem('kidobits_last_math_stage') || '1');
+      startStage(last);
+    }
+
+    function switchTier(tier) {
+      currentTier = tier;
+      localStorage.setItem('kidobits_math_tier', tier);
+
+      ['basic', 'intermediate', 'advance'].forEach(t => {
+        const btn = document.getElementById(`tierTab-${t}`);
+        if (t === tier) {
+          btn.className = "py-2.5 px-2 rounded-xl text-xs font-extrabold transition cursor-pointer bg-indigo-600 text-white shadow-sm";
+        } else {
+          btn.className = "py-2.5 px-2 rounded-xl text-xs font-extrabold transition cursor-pointer text-slate-600 hover:bg-slate-50";
+        }
+      });
+
+      const meta = TIER_META[tier];
+      const banner = document.getElementById('tierBanner');
+      banner.className = `px-4 py-3 rounded-2xl border text-xs flex items-center justify-between ${meta.bannerClass}`;
+      document.getElementById('tierBannerTitle').textContent = meta.title;
+      document.getElementById('tierBannerDesc').textContent = meta.desc;
+      document.getElementById('tierBannerDesc').className = meta.descClass;
+
+      const doneCount = meta.stages.filter(id => masteredStages.includes(id)).length;
+      document.getElementById('tierProgressPill').textContent = `${doneCount}/${meta.stages.length} ผ่าน`;
+
+      renderStageList(meta.stages);
+    }
+
+    function renderStageList(stageIds) {
+      const container = document.getElementById('stageListContainer');
+      container.innerHTML = stageIds.map(id => {
+        const s = STAGES[id];
+        const isMastered = masteredStages.includes(id);
+        const isSelected = currentSelectedStage === id;
+        return `
+          <div onclick="selectStage(${s.id})" id="stageCard-${s.id}"
+               class="p-4 rounded-2xl bg-white border-2 ${isSelected ? 'border-indigo-500 shadow-md' : 'border-slate-100 hover:border-indigo-200 shadow-sm'} transition space-y-3 cursor-pointer">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-${s.color}-100 text-${s.color}-700 flex items-center justify-center font-black text-xl shrink-0 shadow-inner">
+                  ${s.id === 12 ? '👑' : s.id}
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <h4 class="font-extrabold text-slate-800 text-sm">${s.name}</h4>
+                    ${isMastered ? '<span class="text-[10px] font-black bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">✓ ผ่านแล้ว</span>' : ''}
+                  </div>
+                  <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">${s.shortDesc}</p>
+                </div>
+              </div>
+              <div class="text-right shrink-0 hidden sm:block">
+                <span class="text-xs font-black text-indigo-600 block">&lt; ${s.targetSec} วินาที</span>
+                <span class="text-[10px] text-slate-400">เป้าหมาย/ข้อ</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button onclick="event.stopPropagation(); openLesson(${s.id});"
+                class="py-2 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-extrabold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
+                <span>🎓</span>
+                <span>เรียนเทคนิค</span>
+              </button>
+              <button onclick="event.stopPropagation(); startStage(${s.id});"
+                class="py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs shadow-sm transition flex items-center justify-center gap-1.5 cursor-pointer">
+                <span>⚡</span>
+                <span>ลุยสปีด</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectStage(stageNum) {
+      currentSelectedStage = stageNum;
+      localStorage.setItem('kidobits_last_math_stage', stageNum.toString());
+      updateResumeButton();
+      switchTier(STAGES[stageNum].tier);
+    }
+
+    // =========================================================================
+    // 3.5 VOICE COACH & UI SOUND EFFECTS ENGINE (Thai TTS + Web Audio)
+    // =========================================================================
+    let voiceEnabled = localStorage.getItem('kidobits_math_voice') !== 'off';
+    let uiAudioCtx = null;
+
+    function updateVoiceToggleUI() {
+      const icon = document.getElementById('voiceToggleIcon');
+      const label = document.getElementById('voiceToggleLabel');
+      const btn = document.getElementById('voiceToggleBtn');
+      if (!icon || !btn) return;
+      if (voiceEnabled) {
+        icon.textContent = '🔊';
+        if (label) label.textContent = 'เสียงเปิด';
+        btn.className = 'px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center gap-1 transition cursor-pointer';
+      } else {
+        icon.textContent = '🔇';
+        if (label) label.textContent = 'เสียงปิด';
+        btn.className = 'px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 text-xs font-bold flex items-center gap-1 transition cursor-pointer';
+      }
+    }
+
+    function toggleVoiceCoach() {
+      voiceEnabled = !voiceEnabled;
+      localStorage.setItem('kidobits_math_voice', voiceEnabled ? 'on' : 'off');
+      updateVoiceToggleUI();
+      if (!voiceEnabled && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      } else if (voiceEnabled) {
+        playTone(660, 0.08, 'sine');
+      }
+    }
+
+    function playTone(freq = 540, dur = 0.07, type = 'sine') {
+      if (!voiceEnabled) return;
+      try {
+        if (!uiAudioCtx) uiAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (uiAudioCtx.state === 'suspended') uiAudioCtx.resume();
+        const osc = uiAudioCtx.createOscillator();
+        const gain = uiAudioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, uiAudioCtx.currentTime);
+        gain.gain.setValueAtTime(0.08, uiAudioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, uiAudioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(uiAudioCtx.destination);
+        osc.start();
+        osc.stop(uiAudioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    function cleanSpeechText(rawHtml) {
+      const tmp = document.createElement('div');
+      tmp.innerHTML = rawHtml || '';
+      let txt = tmp.textContent || tmp.innerText || '';
+      return txt
+        .replace(/[🔑✨💡🎓⚡👑🌱🚀●•]/g, '')
+        .replace(/➔|→/g, ' จะได้ ')
+        .replace(/\|/g, ' ต่อด้วย ')
+        .replace(/\+/g, ' บวก ')
+        .replace(/×/g, ' คูณ ')
+        .replace(/÷/g, ' หาร ')
+        .replace(/=/g, ' เท่ากับ ')
+        .replace(/²/g, ' ยกกำลังสอง ')
+        .replace(/\s-\s/g, ' ลบ ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function speakThai(rawText) {
+      if (!voiceEnabled || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const spoken = cleanSpeechText(rawText);
+        if (!spoken) return;
+        const ut = new SpeechSynthesisUtterance(spoken);
+        ut.lang = 'th-TH';
+        ut.rate = 1.02;
+        ut.pitch = 1.08;
+        window.speechSynthesis.speak(ut);
+      } catch (e) {}
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    }
+
+    updateVoiceToggleUI();
+
+    // =========================================================================
+    // 4. INTERACTIVE LESSON & GUIDED PRACTICE
+    // =========================================================================
+    function openLesson(stageNum) {
+      currentLessonStage = stageNum;
+      currentSelectedStage = stageNum;
+      localStorage.setItem('kidobits_last_math_stage', stageNum.toString());
+
+      const s = STAGES[stageNum];
+      document.getElementById('viewSelector').classList.add('hidden');
+      document.getElementById('viewArena').classList.add('hidden');
+      document.getElementById('viewSummary').classList.add('hidden');
+      document.getElementById('viewLesson').classList.remove('hidden');
+      const bnav = document.getElementById('mathSpeedBottomNav');
+      if (bnav) bnav.classList.remove('hidden');
+
+      const tierLabels = { basic: 'Basic', intermediate: 'Intermediate', advance: 'Advance' };
+      document.getElementById('lessonTierBadge').textContent = `${tierLabels[s.tier]} • Stage ${s.id}`;
+      document.getElementById('lessonTitle').textContent = s.name;
+      document.getElementById('lessonCoreRule').textContent = s.coreRule;
+
+      currentDemoIdx = 0;
+      currentDemoStep = 1;
+      renderLessonDemo();
+
+      // Setup 3 Guided Practice questions
+      guidedQuestions = generateStageQuestions(stageNum, 3);
+      guidedIndex = 0;
+      loadGuidedQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      speakThai(s.coreRule);
+    }
+
+    function speakCurrentRule() {
+      const s = STAGES[currentLessonStage];
+      if (s) speakThai(s.coreRule);
+    }
+
+    function renderTenFrameHtml(tf) {
+      let cells = '';
+      for (let i = 0; i < 10; i++) {
+        if (i < tf.filled) {
+          cells += `<div class="w-7 h-7 rounded-lg bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shadow-sm">●</div>`;
+        } else if (i < tf.filled + tf.missing) {
+          cells += `<div class="w-7 h-7 rounded-lg bg-amber-100 border-2 border-dashed border-amber-400 text-amber-700 text-xs font-black flex items-center justify-center">+</div>`;
+        } else {
+          cells += `<div class="w-7 h-7 rounded-lg bg-slate-100 border border-slate-200"></div>`;
+        }
+      }
+      let html = `<div class="inline-block p-2.5 bg-white rounded-xl border border-indigo-200"><div class="ten-frame-grid">${cells}</div></div>`;
+      if (tf.extra) {
+        let extraDots = '';
+        for (let j = 0; j < tf.extra; j++) {
+          extraDots += `<div class="w-7 h-7 rounded-lg bg-emerald-500 text-white text-xs font-bold flex items-center justify-center shadow-sm">+</div>`;
+        }
+        html = `<div class="flex flex-wrap items-center justify-center gap-3">${html}<div class="p-2 bg-emerald-50 rounded-xl border border-emerald-200 flex gap-1.5">${extraDots}</div></div>`;
+      }
+      return `<div class="flex justify-center my-2">${html}</div>`;
+    }
+
+    function renderLessonDemo() {
+      const s = STAGES[currentLessonStage];
+      const demo = s.demos[currentDemoIdx % s.demos.length];
+      document.getElementById('lessonDemoProblem').textContent = demo.prob;
+
+      const box = document.getElementById('lessonVisualBox');
+      let html = '';
+      if (demo.tenFrame && currentDemoStep >= 1) {
+        html += renderTenFrameHtml(demo.tenFrame);
+      }
+
+      html += demo.steps.slice(0, currentDemoStep).map((st, idx) => `
+        <div class="p-3 rounded-xl bg-white border ${idx === currentDemoStep - 1 ? 'border-indigo-400 shadow-sm' : 'border-slate-200 opacity-85'} text-xs text-slate-700 flex items-start gap-2.5 animate-pop">
+          <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-[10px] font-black flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+          <span class="leading-relaxed">${st}</span>
+        </div>
+      `).join('');
+
+      box.innerHTML = html;
+
+      // Step dots
+      const dots = document.getElementById('lessonStepDots');
+      dots.innerHTML = demo.steps.map((_, i) =>
+        `<span class="h-2 rounded-full transition-all ${i < currentDemoStep ? 'w-5 bg-indigo-600' : 'w-2 bg-slate-300'}"></span>`
+      ).join('');
+
+      const btn = document.getElementById('lessonNextStepBtn');
+      if (currentDemoStep >= demo.steps.length) {
+        btn.textContent = "ดูอีกรอบ ↻";
+      } else {
+        btn.textContent = `ขั้นที่ ${currentDemoStep + 1} / ${demo.steps.length} ›`;
+      }
+    }
+
+    function advanceLessonStep() {
+      playTone(620, 0.06, 'sine');
+      const s = STAGES[currentLessonStage];
+      const demo = s.demos[currentDemoIdx % s.demos.length];
+      if (currentDemoStep >= demo.steps.length) {
+        currentDemoStep = 1;
+      } else {
+        currentDemoStep++;
+      }
+      renderLessonDemo();
+      const stepText = demo.steps[currentDemoStep - 1];
+      if (stepText) speakThai(`ขั้นที่ ${currentDemoStep} ${stepText}`);
+    }
+
+    function nextDemoExample() {
+      playTone(580, 0.06, 'sine');
+      currentDemoIdx++;
+      currentDemoStep = 1;
+      renderLessonDemo();
+      const s = STAGES[currentLessonStage];
+      const demo = s.demos[currentDemoIdx % s.demos.length];
+      if (demo && demo.steps[0]) speakThai(`ตัวอย่างใหม่ ${demo.prob} ขั้นที่ 1 ${demo.steps[0]}`);
+    }
+
+    function loadGuidedQuestion() {
+      const q = guidedQuestions[guidedIndex];
+      document.getElementById('guidedProgressText').textContent = `ข้อ ${guidedIndex + 1} / ${guidedQuestions.length}`;
+      document.getElementById('guidedQuestionText').innerHTML = q.text;
+      document.getElementById('guidedHintBox').textContent = "💡 " + q.hint;
+      document.getElementById('guidedHintBox').classList.add('hidden');
+      document.getElementById('guidedInput').value = '';
+      document.getElementById('guidedFeedback').textContent = '';
+    }
+
+    function toggleGuidedHint() {
+      const box = document.getElementById('guidedHintBox');
+      box.classList.toggle('hidden');
+      if (!box.classList.contains('hidden')) {
+        const q = guidedQuestions[guidedIndex];
+        if (q && q.hint) speakThai(q.hint);
+      }
+    }
+
+    function checkGuidedAnswer() {
+      const val = parseInt(document.getElementById('guidedInput').value);
+      const q = guidedQuestions[guidedIndex];
+      const fb = document.getElementById('guidedFeedback');
+      if (val === q.answer) {
+        playGreatJob();
+        fb.textContent = "✅ ถูกต้อง! เก่งมาก";
+        fb.className = "text-xs font-extrabold text-emerald-600";
+        setTimeout(() => {
+          if (guidedIndex + 1 < guidedQuestions.length) {
+            guidedIndex++;
+            loadGuidedQuestion();
+          } else {
+            fb.textContent = "🎉 ครบ 3 ข้อแล้ว! พร้อมลุย Speed Arena แล้ว";
+            confetti({ particleCount: 40, spread: 60, origin: { y: 0.7 } });
+          }
+        }, 700);
+      } else {
+        fb.textContent = "❌ ลองกดดูวิธีคิดแล้วคิดใหม่อีกทีนะ";
+        fb.className = "text-xs font-extrabold text-rose-600";
+        document.getElementById('guidedHintBox').classList.remove('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 5. SPEED ARENA (TIMED GAMEPLAY)
+    // =========================================================================
     function playGreatJob() {
       const a = document.getElementById('audioGreatJob');
       if (a) {
         a.currentTime = 0;
-        a.play().catch(e => console.log('Audio error:', e));
+        a.play().catch(() => {});
       }
     }
 
-    // SELECT STAGE
-    function selectStage(stageNum) {
-      currentSelectedStage = stageNum;
-      for (let i = 1; i <= 6; i++) {
-        const el = document.getElementById(`stageCard-${i}`);
-        if (el) {
-          if (i === stageNum) {
-            el.className = "p-4 rounded-2xl bg-white border-2 border-indigo-500 shadow-md cursor-pointer transition flex items-center justify-between";
-          } else {
-            el.className = "p-4 rounded-2xl bg-white border-2 border-transparent hover:border-slate-200 shadow-sm cursor-pointer transition flex items-center justify-between";
-          }
-        }
-      }
-    }
-
-    // GENERATE PROBLEMS
-    function generateStageQuestions(stageNum) {
-      const list = [];
-      const total = 15;
-
-      for (let i = 0; i < total; i++) {
-        if (stageNum === 1) {
-          // Friends of 10: a + b = 10
-          const a = Math.floor(Math.random() * 9) + 1; // 1-9
-          const b = 10 - a;
-          const format = Math.random() > 0.5 ? 'missing_b' : 'sum';
-          if (format === 'missing_b') {
-            list.push({ text: `${a} + <span class="text-indigo-500 font-bold">?</span> = 10`, answer: b, a: a, b: b, strategy: 'make10' });
-          } else {
-            list.push({ text: `${a} + ${b} = <span class="text-indigo-500 font-bold">?</span>`, answer: 10, a: a, b: b, strategy: 'make10' });
-          }
-        } else if (stageNum === 2) {
-          // Make 10: 8+5, 9+6, 7+5 (cross 10)
-          const base = [7, 8, 9][Math.floor(Math.random() * 3)];
-          const add = Math.floor(Math.random() * 6) + 4; // 4 to 9
-          list.push({ text: `${base} + ${add} = <span class="text-indigo-500 font-bold">?</span>`, answer: base + add, a: base, b: add, strategy: 'make10_cross' });
-        } else if (stageNum === 3) {
-          // Doubles & Near-Doubles: 6+6, 7+8, 8+9
-          const d = Math.floor(Math.random() * 5) + 5; // 5-9
-          const offset = Math.random() > 0.5 ? 0 : 1;
-          const b = d + offset;
-          list.push({ text: `${d} + ${b} = <span class="text-indigo-500 font-bold">?</span>`, answer: d + b, a: d, b: b, strategy: 'doubles' });
-        } else if (stageNum === 4) {
-          // Bridging Tens: 38 + 5, 47 + 6
-          const tens = [20, 30, 40, 50, 60][Math.floor(Math.random() * 5)];
-          const ones = [7, 8, 9][Math.floor(Math.random() * 3)];
-          const a = tens + ones;
-          const b = Math.floor(Math.random() * 5) + 4; // 4-8
-          list.push({ text: `${a} + ${b} = <span class="text-indigo-500 font-bold">?</span>`, answer: a + b, a: a, b: b, strategy: 'bridge' });
-        } else if (stageNum === 5) {
-          // Round & Adjust: 49 + 25, 38 + 27
-          const tens = [30, 40, 50][Math.floor(Math.random() * 3)];
-          const a = tens + (Math.random() > 0.5 ? 9 : 8); // e.g. 49 or 48
-          const b = Math.floor(Math.random() * 20) + 15; // 15-35
-          list.push({ text: `${a} + ${b} = <span class="text-indigo-500 font-bold">?</span>`, answer: a + b, a: a, b: b, strategy: 'round' });
-        } else {
-          // Sprint (Mix)
-          const a = Math.floor(Math.random() * 40) + 10;
-          const b = Math.floor(Math.random() * 10) + 5;
-          list.push({ text: `${a} + ${b} = <span class="text-indigo-500 font-bold">?</span>`, answer: a + b, a: a, b: b, strategy: 'sprint' });
-        }
-      }
-      return list;
-    }
-
-    // START STAGE
     function startStage(stageNum) {
       currentSelectedStage = stageNum;
-      questions = generateStageQuestions(stageNum);
+      localStorage.setItem('kidobits_last_math_stage', stageNum.toString());
+      updateResumeButton();
+
+      const count = stageNum === 12 ? 20 : 15;
+      questions = generateStageQuestions(stageNum, count);
       currentIndex = 0;
       currentInput = "";
       responseTimes = [];
+      isShowingHint = false;
 
       document.getElementById('viewSelector').classList.add('hidden');
+      document.getElementById('viewLesson').classList.add('hidden');
       document.getElementById('viewSummary').classList.add('hidden');
       document.getElementById('viewArena').classList.remove('hidden');
-      const bnav = document.getElementById('mathSpeedBottomNav'); if(bnav) bnav.classList.add('hidden');
+      const bnav = document.getElementById('mathSpeedBottomNav');
+      if (bnav) bnav.classList.add('hidden');
 
-      const stageLabels = [
-        "",
-        "Stage 1: Friends of 10 (คู่ 10 มหัศจรรย์)",
-        "Stage 2: Make 10 (บวกข้ามสิบ)",
-        "Stage 3: Doubles & Near-Doubles",
-        "Stage 4: Bridging Tens (ข้ามหลักสิบ)",
-        "Stage 5: Round & Adjust",
-        "Stage 6: Mental Sprint"
-      ];
-      document.getElementById('arenaStageLabel').textContent = stageLabels[stageNum] || "Math Speed";
+      const s = STAGES[stageNum];
+      document.getElementById('arenaStageLabel').textContent = `Stage ${s.id}: ${s.name}`;
       document.getElementById('totalQuestionsNum').textContent = questions.length;
+      document.getElementById('arenaHintBox').classList.add('hidden');
+      document.getElementById('hintToggleText').textContent = 'เปิดวิธีคิดช่วยจำ';
 
+      window.scrollTo({ top: 0, behavior: 'instant' });
       loadQuestion(0);
     }
 
@@ -596,9 +1275,32 @@
       const q = questions[idx];
       document.getElementById('problemText').innerHTML = q.text;
 
-      // Reset timer bar
+      // Prepare hint box content
+      const hintBox = document.getElementById('arenaHintBox');
+      let hintHtml = `<div class="font-bold">💡 วิธีคิดเร็ว: ${q.hint}</div>`;
+      if (q.tenFrame) {
+        hintHtml += renderTenFrameHtml(q.tenFrame);
+      }
+      hintBox.innerHTML = hintHtml;
+
       resetTimerBar();
       questionStartTime = Date.now();
+    }
+
+    function toggleVisualHint() {
+      isShowingHint = !isShowingHint;
+      const box = document.getElementById('arenaHintBox');
+      const txt = document.getElementById('hintToggleText');
+      if (isShowingHint) {
+        box.classList.remove('hidden');
+        txt.textContent = 'ซ่อนวิธีคิด';
+        const q = questions[currentIndex];
+        if (q && q.hint) speakThai(q.hint);
+      } else {
+        box.classList.add('hidden');
+        txt.textContent = 'เปิดวิธีคิดช่วยจำ';
+        stopSpeech();
+      }
     }
 
     function resetTimerBar() {
@@ -607,7 +1309,8 @@
       bar.style.width = '100%';
       bar.className = 'bg-emerald-500 h-full w-full transition-all duration-75';
 
-      const totalTime = 4000; // 4 seconds max threshold
+      const s = STAGES[currentSelectedStage];
+      const totalTime = s ? s.timeLimitMs : 5000;
       const start = Date.now();
 
       timerInterval = setInterval(() => {
@@ -615,26 +1318,18 @@
         const remain = Math.max(0, 1 - (elapsed / totalTime));
         bar.style.width = (remain * 100) + '%';
 
-        if (remain < 0.4) {
-          bar.className = 'bg-amber-500 h-full w-full transition-all duration-75';
-        }
-        if (remain < 0.2) {
-          bar.className = 'bg-rose-500 h-full w-full transition-all duration-75';
-        }
-
-        if (remain <= 0) {
-          clearInterval(timerInterval);
-        }
+        if (remain < 0.4) bar.className = 'bg-amber-500 h-full w-full transition-all duration-75';
+        if (remain < 0.2) bar.className = 'bg-rose-500 h-full w-full transition-all duration-75';
+        if (remain <= 0) clearInterval(timerInterval);
       }, 50);
     }
 
-    // NUMPAD CONTROLS
     function pressNum(n) {
-      if (currentInput.length >= 4) return;
+      if (currentInput.length >= 5) return;
+      playTone(540 + n * 25, 0.04, 'sine');
       currentInput += n.toString();
       document.getElementById('inputDisplay').textContent = currentInput;
 
-      // Auto submit if length matches expected answer
       const q = questions[currentIndex];
       if (currentInput.length >= q.answer.toString().length) {
         submitAnswer();
@@ -646,19 +1341,16 @@
       document.getElementById('inputDisplay').textContent = "";
     }
 
-    // KEYBOARD LISTENER
     window.addEventListener('keydown', (e) => {
-      if (document.getElementById('viewArena').classList.contains('hidden')) return;
-      if (e.key >= '0' && e.key <= '9') {
-        pressNum(parseInt(e.key));
-      } else if (e.key === 'Backspace') {
-        clearInput();
-      } else if (e.key === 'Enter') {
-        submitAnswer();
+      if (!document.getElementById('viewArena').classList.contains('hidden')) {
+        if (e.key >= '0' && e.key <= '9') pressNum(parseInt(e.key));
+        else if (e.key === 'Backspace') clearInput();
+        else if (e.key === 'Enter') submitAnswer();
+      } else if (!document.getElementById('viewLesson').classList.contains('hidden')) {
+        if (e.key === 'Enter') checkGuidedAnswer();
       }
     });
 
-    // SUBMIT ANSWER
     function submitAnswer() {
       if (!currentInput) return;
       const num = parseInt(currentInput);
@@ -669,33 +1361,31 @@
         clearInterval(timerInterval);
         responseTimes.push(elapsedSec);
 
-        // Feedback based on speed
+        const targetSec = STAGES[currentSelectedStage]?.targetSec || 2.0;
         const fb = document.getElementById('speedFeedback');
-        if (elapsedSec < 1.8) {
+        if (elapsedSec <= targetSec) {
           fb.innerHTML = `⚡ ${elapsedSec.toFixed(1)}s Lightning Fast!`;
-          fb.className = "absolute top-2.5 left-1/2 -translate-x-1/2 text-xs font-extrabold px-3 py-0.5 rounded-full bg-emerald-100 text-emerald-700 opacity-100 transition";
-        } else if (elapsedSec < 3.0) {
+          fb.className = "absolute top-2.5 left-1/2 -translate-x-1/2 text-xs font-extrabold px-3 py-0.5 rounded-full bg-emerald-100 text-emerald-700 opacity-100 transition whitespace-nowrap";
+        } else if (elapsedSec <= targetSec + 1.5) {
           fb.innerHTML = `👍 ${elapsedSec.toFixed(1)}s Good Speed!`;
-          fb.className = "absolute top-2.5 left-1/2 -translate-x-1/2 text-xs font-extrabold px-3 py-0.5 rounded-full bg-blue-100 text-blue-700 opacity-100 transition";
+          fb.className = "absolute top-2.5 left-1/2 -translate-x-1/2 text-xs font-extrabold px-3 py-0.5 rounded-full bg-blue-100 text-blue-700 opacity-100 transition whitespace-nowrap";
         } else {
-          fb.innerHTML = `🐢 ${elapsedSec.toFixed(1)}s แอบนับนิ้วหรือเปล่า?`;
-          fb.className = "absolute top-2.5 left-1/2 -translate-x-1/2 text-xs font-extrabold px-3 py-0.5 rounded-full bg-amber-100 text-amber-700 opacity-100 transition";
+          fb.innerHTML = `💡 ${elapsedSec.toFixed(1)}s ลองใช้เทคนิคที่เรียนมา!`;
+          fb.className = "absolute top-2.5 left-1/2 -translate-x-1/2 text-xs font-extrabold px-3 py-0.5 rounded-full bg-amber-100 text-amber-700 opacity-100 transition whitespace-nowrap";
         }
 
-        // Tiny celebration
         playGreatJob();
 
         setTimeout(() => {
-          fb.className = "absolute top-2.5 left-1/2 -translate-x-1/2 text-xs font-extrabold px-3 py-0.5 rounded-full bg-slate-100 text-slate-400 opacity-0 transition";
+          fb.className = "absolute top-2.5 left-1/2 -translate-x-1/2 text-xs font-extrabold px-3 py-0.5 rounded-full bg-slate-100 text-slate-400 opacity-0 transition whitespace-nowrap";
           if (currentIndex + 1 < questions.length) {
             loadQuestion(currentIndex + 1);
           } else {
             finishArena();
           }
         }, 500);
-
       } else {
-        // Wrong answer shake
+        playTone(220, 0.12, 'triangle');
         const box = document.getElementById('inputDisplay');
         box.classList.add('bg-rose-100', 'border-rose-400', 'text-rose-600');
         setTimeout(() => {
@@ -705,101 +1395,90 @@
       }
     }
 
-    // FINISH ARENA
     function finishArena() {
       clearInterval(timerInterval);
       document.getElementById('viewArena').classList.add('hidden');
       document.getElementById('viewSummary').classList.remove('hidden');
-      const bnav = document.getElementById('mathSpeedBottomNav'); if(bnav) bnav.classList.remove('hidden');
+      const bnav = document.getElementById('mathSpeedBottomNav');
+      if (bnav) bnav.classList.remove('hidden');
 
-      confetti({ particleCount: 60, spread: 70, origin: { y: 0.6 } });
+      confetti({ particleCount: 65, spread: 75, origin: { y: 0.6 } });
 
       const sum = responseTimes.reduce((a, b) => a + b, 0);
-      const avg = (sum / responseTimes.length).toFixed(1);
+      const avg = (sum / Math.max(1, responseTimes.length)).toFixed(1);
       document.getElementById('statAvgTime').textContent = avg + 's';
+      document.getElementById('summarySubtext').textContent = `ทำภารกิจ ${STAGES[currentSelectedStage].name} ครบ ${questions.length} ข้อแล้ว!`;
 
+      const targetSec = STAGES[currentSelectedStage]?.targetSec || 2.0;
       const rankEl = document.getElementById('statSpeedRank');
-      if (avg < 2.0) {
-        rankEl.textContent = '⚡ Lightning Master (หยุดนับนิ้วสำเร็จ!)';
+      if (parseFloat(avg) <= targetSec) {
+        rankEl.textContent = '⚡ Lightning Master (คิดไวระดับเทพ!)';
         rankEl.className = 'text-[10px] font-extrabold text-emerald-600 block mt-0.5';
-      } else if (avg < 3.0) {
+      } else if (parseFloat(avg) <= targetSec + 1.5) {
         rankEl.textContent = '🌟 Quick Thinker (เริ่มคิดเป็นภาพแล้ว)';
         rankEl.className = 'text-[10px] font-extrabold text-blue-600 block mt-0.5';
       } else {
-        rankEl.textContent = '💪 กำลังปรับสมอง (ทำซ้ำพรุ่งนี้อีกนิด!)';
+        rankEl.textContent = '💪 กำลังพัฒนา (ลองทบทวนเทคนิคแล้วลุยใหม่!)';
         rankEl.className = 'text-[10px] font-extrabold text-amber-600 block mt-0.5';
       }
 
-      coins += 150;
-      localStorage.setItem('kidobits_math_coins', coins.toString());
-      document.getElementById('totalCoins').textContent = coins;
+      if (!masteredStages.includes(currentSelectedStage)) {
+        masteredStages.push(currentSelectedStage);
+        localStorage.setItem('kidobits_math_mastered', JSON.stringify(masteredStages));
+      }
+
+      if (window.KidobitsWallet) {
+        KidobitsWallet.addReward(150, 50, {
+          subject: 'Speed Math',
+          subjectIcon: '⚡',
+          lessonId: `MATH_SPEED_${currentSelectedStage}`,
+          title: `Speed Math: ${STAGES[currentSelectedStage]?.name || 'Stage ' + currentSelectedStage}`,
+          url: 'theme_mathSpeed.html',
+          stars: 3,
+          step: 1,
+          totalSteps: 1
+        });
+        syncWalletDisplay();
+      } else {
+        coins += 150;
+        localStorage.setItem('kidobits_math_coins', coins.toString());
+        document.getElementById('totalCoins').textContent = coins.toLocaleString();
+      }
+
+      const nextBtn = document.getElementById('summaryNextStageBtn');
+      if (currentSelectedStage < 12) {
+        nextBtn.classList.remove('hidden');
+        nextBtn.textContent = `เรียน Stage ${currentSelectedStage + 1} ต่อ ›`;
+      } else {
+        nextBtn.classList.add('hidden');
+      }
+    }
+
+    function goNextStage() {
+      if (currentSelectedStage < 12) {
+        openLesson(currentSelectedStage + 1);
+      } else {
+        backToSelector();
+      }
     }
 
     function exitArena() {
       clearInterval(timerInterval);
+      stopSpeech();
       backToSelector();
     }
 
     function backToSelector() {
+      clearInterval(timerInterval);
+      stopSpeech();
       document.getElementById('viewArena').classList.add('hidden');
+      document.getElementById('viewLesson').classList.add('hidden');
       document.getElementById('viewSummary').classList.add('hidden');
       document.getElementById('viewSelector').classList.remove('hidden');
-      const bnav = document.getElementById('mathSpeedBottomNav'); if(bnav) bnav.classList.remove('hidden');
-    }
-
-    // STRATEGY MODAL
-    function openStrategyModal(stageNum) {
-      const modal = document.getElementById('strategyModal');
-      const title = document.getElementById('modalTitle');
-      const content = document.getElementById('modalContent');
-
-      if (stageNum === 1) {
-        title.textContent = "กลยุทธ์ 1: คู่ 10 มหัศจรรย์ (Friends of 10)";
-        content.innerHTML = `
-          <p><b>🔑 หัวใจสำคัญ:</b> ตัวเลขมีคู่ที่รวมกันได้ 10 เสมอ จำคู่ให้ขึ้นใจ ตาเห็นปุ๊บ สมองตอบปั๊บ!</p>
-          <div class="grid grid-cols-2 gap-2 text-center font-bold">
-            <div class="p-2 bg-white rounded-xl border border-indigo-200">1 + 9 = 10</div>
-            <div class="p-2 bg-white rounded-xl border border-indigo-200">2 + 8 = 10</div>
-            <div class="p-2 bg-white rounded-xl border border-indigo-200">3 + 7 = 10</div>
-            <div class="p-2 bg-white rounded-xl border border-indigo-200">4 + 6 = 10</div>
-            <div class="col-span-2 p-2 bg-amber-50 rounded-xl border border-amber-200 text-amber-800">5 + 5 = 10 (คู่แฝด)</div>
-          </div>
-          <p class="text-[11px] text-slate-500">💡 <b>ห้ามนับนิ้ว:</b> เมื่อเห็น 7 ขาดอีก 3 จะเต็ม 10 ทันที!</p>
-        `;
-      } else if (stageNum === 2) {
-        title.textContent = "กลยุทธ์ 2: Make 10 (แยกเลขมาเติมสิบ)";
-        content.innerHTML = `
-          <p><b>🔑 หัวใจสำคัญ:</b> เมื่อบวกเลขเกิน 10 ให้เอาเลขตัวหลังมาแบ่งเพื่อเติมตัวหน้าให้เต็ม 10 ก่อน</p>
-          <div class="p-3 bg-white rounded-xl border border-indigo-200 space-y-1.5">
-            <div>ตัวอย่าง: <b>8 + 5</b></div>
-            <div class="text-indigo-600 font-bold">• 8 ขาด 2 จะเต็ม 10</div>
-            <div class="text-indigo-600 font-bold">• เอา 5 มาแบ่งเป็น (2 + 3)</div>
-            <div class="text-emerald-600 font-black text-sm">• รวมเป็น 10 + 3 = 13 ✨</div>
-          </div>
-          <p class="text-[11px] text-slate-500">💡 สมองจะเห็นภาพ 10 ทันที ไม่ต้องไล่นับ 9, 10, 11, 12, 13</p>
-        `;
-      } else {
-        title.textContent = "กลยุทธ์ 3: Doubles & Near-Doubles (คู่แฝด)";
-        content.innerHTML = `
-          <p><b>🔑 หัวใจสำคัญ:</b> จำเลขเบิ้ลคู่แฝด แล้วปรับ +1 หรือ -1</p>
-          <div class="p-3 bg-white rounded-xl border border-indigo-200 space-y-1.5">
-            <div>ตัวอย่าง: <b>7 + 8</b></div>
-            <div class="text-indigo-600 font-bold">• เรารู้ว่า 7 + 7 = 14</div>
-            <div class="text-indigo-600 font-bold">• 8 มากกว่า 7 อยู่ 1</div>
-            <div class="text-emerald-600 font-black text-sm">• ตอบ 14 + 1 = 15 ทันที!</div>
-          </div>
-        `;
-      }
-
-      modal.classList.remove('hidden');
-    }
-
-    function closeStrategyModal() {
-      document.getElementById('strategyModal').classList.add('hidden');
-    }
-
-    function toggleVisualHint() {
-      // Toggle Ten-Frame visuals if needed
+      const bnav = document.getElementById('mathSpeedBottomNav');
+      if (bnav) bnav.classList.remove('hidden');
+      switchTier(STAGES[currentSelectedStage]?.tier || currentTier);
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
   </script>
 </body>

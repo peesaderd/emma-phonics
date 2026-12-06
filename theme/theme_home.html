@@ -1,9 +1,36 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
-  <title>Kidobits · Home Hub (V2 Concept)</title>
+  <!-- Open Graph / Facebook / LINE -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kidobits.m2igen.com/theme/theme_home.html">
+  <meta property="og:title" content="Kidobits · แพลตฟอร์มการเรียนรู้สนุก อัจฉริยะ สำหรับเด็ก">
+  <meta property="og:description" content="เรียนรู้ Phonics ภาษาอังกฤษ, Speed Math คิดเลขเร็ว, และกิจกรรมสะสมเหรียญแลกของรางวัลจริง">
+  <meta property="og:image" content="https://kidobits.m2igen.com/assets/og/og_kidobits_main.png">
+  <meta property="og:image:secure_url" content="https://kidobits.m2igen.com/assets/og/og_kidobits_main.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kidobits · แพลตฟอร์มการเรียนรู้สนุก อัจฉริยะ สำหรับเด็ก">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://kidobits.m2igen.com/theme/theme_home.html">
+  <meta name="twitter:title" content="Kidobits · แพลตฟอร์มการเรียนรู้สนุก อัจฉริยะ สำหรับเด็ก">
+  <meta name="twitter:description" content="เรียนรู้ Phonics ภาษาอังกฤษ, Speed Math คิดเลขเร็ว, และกิจกรรมสะสมเหรียญแลกของรางวัลจริง">
+  <meta name="twitter:image" content="https://kidobits.m2igen.com/assets/og/og_kidobits_main.png">
+
+  <!-- Open Graph / Facebook / LINE -->
+
+  <!-- Twitter Card -->
+
+  <!-- Open Graph / Facebook / LINE -->
+
+  <!-- Twitter Card -->
+
+  <title>Kidobits · Home Hub</title>
 
   <!-- PWA & Mobile Icons -->
   <link rel="manifest" href="/manifest.json">
@@ -11,11 +38,12 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
-  <!-- Tailwind CSS & Fonts -->
+  <!-- Tailwind CSS & Google Fonts -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=Prompt:wght@400;500;600;700;800;900&family=Noto+Sans+Thai:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=Space+Grotesk:wght@600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
 
   <style>
     * {
@@ -23,95 +51,56 @@
       user-select: none;
     }
     body {
-      font-family: 'Prompt', 'Noto Sans Thai', -apple-system, sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Prompt', -apple-system, sans-serif;
       background-color: #F8F9FD;
-      color: #2D2342;
+      color: #1E1B4B;
       overflow-x: hidden;
       margin: 0;
       padding: 0;
     }
-    .font-display {
-      font-family: 'Plus Jakarta Sans', 'Prompt', sans-serif;
+    .font-label {
+      font-family: 'Space Grotesk', sans-serif;
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .card-shadow {
-      box-shadow: 0 10px 30px rgba(60, 30, 90, 0.06);
+      box-shadow: 0 10px 28px rgba(30, 27, 75, 0.05);
     }
-    .hero-glow {
-      box-shadow: 0 12px 36px rgba(139, 124, 255, 0.22);
+    .hero-glow-phonics {
+      box-shadow: 0 12px 36px rgba(255, 122, 184, 0.28);
+    }
+    .hero-glow-math {
+      box-shadow: 0 12px 36px rgba(255, 153, 68, 0.28);
+    }
+    .hero-glow-chinese {
+      box-shadow: 0 12px 36px rgba(240, 83, 83, 0.28);
     }
     .btn-press:active {
       transform: scale(0.97);
     }
   </style>
 
+  <!-- Core System Scripts -->
   <script src="/theme/js/kidobits-resume.js"></script>
   <script src="/theme/js/kidobits_curriculum_lock.js"></script>
   <script src="/js/kidobits_wallet.js"></script>
   <script src="/js/kidobits_auth.js"></script>
-  <style id="pwa-safe-area-fix">
+  <script src="/theme/js/kidobits_student_ssot.js"></script>
+  <script src="/theme/js/kidobits-spa-feel.js"></script>
+
+  <!-- Responsive Landscape & Portrait Layout Optimization -->
+  <style>
     :root {
       --sat: env(safe-area-inset-top, 0px);
       --sab: env(safe-area-inset-bottom, 0px);
     }
-    html {
-      background-color: #FFFFFF !important;
+    /* Safe Top padding */
+    .pt-safe-top {
+      padding-top: max(20px, calc(12px + env(safe-area-inset-top, 0px))) !important;
     }
-    body {
-      background-color: #FFFFFF !important;
-    }
-    /* Safe Top for mobile frames and top sections */
-    .pt-7, [class*="pt-7"] {
-      padding-top: max(24px, calc(12px + env(safe-area-inset-top, 0px))) !important;
-    }
-    .pt-4, [class*="pt-4"] {
-      padding-top: max(16px, calc(10px + env(safe-area-inset-top, 0px))) !important;
-    }
-    /* Safe Bottom for floating navigation */
+    /* Safe Bottom floating navigation */
     nav.fixed[class*="bottom-"] {
       bottom: max(12px, calc(10px + env(safe-area-inset-bottom, 0px))) !important;
-    }
-    /* Safe Bottom padding for scrollable body/containers */
-    .pb-24, [class*="pb-24"] {
-      padding-bottom: max(96px, calc(88px + env(safe-area-inset-bottom, 0px))) !important;
-    }
-    .pb-28, [class*="pb-28"] {
-      padding-bottom: max(112px, calc(100px + env(safe-area-inset-bottom, 0px))) !important;
-    }
-  </style>
-
-  <!-- Kidobits Home Landscape Responsive CSS -->
-  <!-- Kidobits Home Landscape & Tablet Responsive CSS -->
-  <style id="kidobits-home-landscape">
-    @media (min-width: 640px), (orientation: landscape) and (min-width: 540px) {
-      body {
-        padding-bottom: max(96px, calc(80px + env(safe-area-inset-bottom, 0px))) !important;
-      }
-      .max-w-\[430px\] {
-        max-width: 860px !important;
-        padding-left: max(16px, calc(12px + env(safe-area-inset-left, 0px))) !important;
-        padding-right: max(16px, calc(12px + env(safe-area-inset-right, 0px))) !important;
-      }
-      #core-curriculum-cards {
-        display: grid !important;
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 14px !important;
-      }
-      #core-curriculum-cards > div {
-        margin: 0 !important;
-        height: 100% !important;
-      }
-      #core-curriculum-cards > div:nth-child(3) {
-        grid-column: span 2 / span 2 !important;
-      }
-      nav.fixed[class*="bottom-"] {
-        max-width: 500px !important;
-        left: 50% !important;
-        transform: translateX(-50%) !important;
-        right: auto !important;
-        width: calc(100% - 24px) !important;
-      }
     }
   </style>
 
@@ -127,50 +116,33 @@
       window.addEventListener('hashchange', checkProfileHash);
     })();
   </script>
-  <link rel="stylesheet" href="/theme/kidobits_fonts.css">
-  <script src="/theme/js/kidobits_student_ssot.js"></script>
+  <script src="/theme/js/kidobits_device_orientation.js"></script>
+  <script src="/theme/js/kidobits_dynamic_island.js"></script>
 </head>
 <body class="flex justify-center min-h-screen bg-slate-100">
 
-  <!-- Mobile Container (Max 430px) -->
-  <div class="w-full max-w-[430px] min-h-screen bg-white relative flex flex-col justify-between shadow-2xl pb-24">
+  <!-- Responsive Container: Supports both Mobile Portrait & Tablet/Desktop Landscape -->
+  <div class="w-full max-w-md md:max-w-3xl lg:max-w-5xl min-h-screen bg-white relative flex flex-col justify-between shadow-2xl pb-28 md:pb-24 border-x border-slate-100">
 
     <!-- Top Safe Area Spacing -->
-    <div class="px-5 pt-7">
+    <div class="px-4 sm:px-6 md:px-8 pt-safe-top">
 
-      <!-- ================= 1. HEADER ROW ================= -->
-      <header class="flex items-center justify-between gap-3 pt-2 pb-3">
-        <!-- Real Avatar Button -->
-        <button id="homeAvatarBtn" onclick="window.location.href='theme_profile.html'" class="w-13 h-13 rounded-full grid place-items-center relative shrink-0 transition-transform active:scale-95 cursor-pointer" aria-label="Profile Avatar" style="width: 50px; height: 50px;">
-          <div id="homeAvatarInner" class="w-full h-full rounded-full overflow-hidden border-2 border-[#FF7AB8] shadow-md grid place-items-center bg-[#FFF0F5]">
-            <span class="text-2xl">🦁</span>
-          </div>
-          <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-emerald-500 rounded-full border-2 border-white"></span>
-        </button>
-
-        <!-- Greeting & Info -->
-        <div class="flex-1 min-w-0">
+            <!-- ================= 1. SYSTEM APP HEADER ================= -->
+      <div class="flex items-center justify-between pt-1 pb-3 border-b border-slate-100">
+        <!-- Brand Logo & Name -->
+        <div class="flex items-center gap-2.5">
+          <img src="/icons/icon-192.png" alt="Kidobits Logo" class="w-8 h-8 rounded-xl shadow-sm object-cover">
           <div class="flex items-center gap-1.5">
-            <span class="text-[12px] font-bold text-[#9A8FA8]">🐼 Kidobits • My School</span>
-            <span class="text-[9px] font-black text-white px-2 py-0.5 rounded-full bg-[#8B7CFF]">VIP</span>
+            <span class="text-base font-black text-slate-900 tracking-tight font-label">Kidobits</span>
+            <span class="text-[9px] font-label font-black text-white px-2 py-0.5 rounded-full bg-indigo-600">VIP</span>
           </div>
-          <h2 id="homeGreetingName" class="text-[19px] font-extrabold text-[#2D2342] leading-tight truncate">
-            Hello, Putter 👋
-          </h2>
-          <p class="text-[11px] font-bold text-[#7B7488] flex items-center gap-1.5 mt-0.5">
-            <span>⭐ <b class="text-[#7C3AED]" id="homeStarsCounter">28</b> ดาว</span>
-            <span>•</span>
-            <span>🔥 <b class="text-[#EA580C]" id="homeStreakCounter">7</b> วันติด</span>
-            <span>•</span>
-            <span class="text-emerald-600 font-extrabold">ก้าวหน้า 90%</span>
-          </p>
         </div>
 
-        <!-- Action Icons (Settings & Notifications) -->
-        <div class="flex items-center gap-2 shrink-0">
+        <!-- Global Action Icons (Share, Settings, Notifications) -->
+        <div class="flex items-center gap-2">
           <!-- Share Button -->
-          <button id="homeShareBtn" onclick="openShareModal()" class="w-10 h-10 rounded-full bg-[#E0F2FE] hover:bg-[#BAE6FD] grid place-items-center text-[#0284C7] transition active:scale-95 cursor-pointer shadow-sm" aria-label="Share Kidobits" title="แชร์ Kidobits">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <button id="homeShareBtn" onclick="openShareModal()" class="w-9 h-9 rounded-full bg-sky-50 hover:bg-sky-100 grid place-items-center text-sky-600 transition active:scale-95 cursor-pointer shadow-xs border border-sky-100" aria-label="Share Kidobits" title="แชร์ Kidobits">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="18" cy="5" r="3"></circle>
               <circle cx="6" cy="12" r="3"></circle>
               <circle cx="18" cy="19" r="3"></circle>
@@ -178,298 +150,470 @@
               <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
             </svg>
           </button>
-          <button onclick="window.location.href='theme_settings.html'" class="w-10 h-10 rounded-full bg-[#F5F0FF] hover:bg-[#EDE5FA] grid place-items-center text-[#6C5CE7] transition active:scale-95 cursor-pointer shadow-sm" aria-label="Settings">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          
+          <!-- Settings Button (Direct to Settings in Profile) -->
+          <button onclick="window.location.href='theme_profile.html#settings'" class="w-9 h-9 rounded-full bg-purple-50 hover:bg-purple-100 grid place-items-center text-purple-600 transition active:scale-95 cursor-pointer shadow-xs border border-purple-100" aria-label="Settings" title="ตั้งค่าระบบ">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
               <circle cx="12" cy="12" r="3"></circle>
             </svg>
           </button>
-          <button onclick="window.location.href='theme_notifications.html'" class="relative w-10 h-10 rounded-full bg-[#FFF0F5] hover:bg-[#FFE3EE] grid place-items-center text-[#FF5B8A] transition active:scale-95 cursor-pointer shadow-sm" aria-label="Notifications">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+          <!-- Notification Bell -->
+          <button onclick="window.location.href='theme_notifications.html'" class="relative w-9 h-9 rounded-full bg-pink-50 hover:bg-pink-100 grid place-items-center text-pink-600 transition active:scale-95 cursor-pointer shadow-xs border border-pink-100" aria-label="Notifications" title="การแจ้งเตือน">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M10.268 21a2 2 0 0 0 3.464 0"></path>
               <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path>
             </svg>
-            <span class="absolute top-2 right-2 w-2 h-2 bg-[#FF5B8A] rounded-full border border-white"></span>
+            <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-pink-500 rounded-full border border-white"></span>
           </button>
         </div>
-      </header>
+      </div>
 
-      <!-- ================= 2. ZONE 1: 🎓 CORE SUBJECTS (3 เสาหลัก) ================= -->
-      <section class="mt-2">
-        <div class="flex items-center justify-between mb-2">
-          <h3 class="text-xs font-black text-[#7B7488] uppercase tracking-wider flex items-center gap-1.5">
-            <span>🎓</span> วิชาเรียนหลัก · Core Curriculum
-          </h3>
-          <span class="text-[11px] font-extrabold text-[#8B7CFF]">3 วิชา</span>
-        </div>
-        <div id="core-curriculum-cards" class="space-y-3 sm:space-y-0">
-
-        <!-- 1. PHONICS HERO CARD -->
-        <div onclick="window.location.href='theme_phonics_map.html'" class="w-full text-left rounded-[24px] p-4 text-white hero-glow relative overflow-hidden transition active:scale-[0.98] cursor-pointer" style="background: linear-gradient(135deg, #FF7AB8 0%, #8B7CFF 100%);">
-          <div class="flex items-start justify-between relative z-10">
-            <div class="flex gap-3 items-center">
-              <span class="text-3xl bg-white/20 backdrop-blur-sm rounded-2xl w-14 h-14 grid place-items-center shrink-0 border border-white/30">
-                🔤
-              </span>
-              <div>
-                <span class="inline-block bg-white/25 text-white text-[10px] font-black px-2 py-0.5 rounded-full mb-1">
-                  ENGLISH · โฟนิกส์
-                </span>
-                <h4 class="text-lg font-display font-black leading-tight">Kidobits Phonics</h4>
-                <p class="text-[11px] text-white/90 font-medium">6 ระดับ • 92 บทเรียน • สำเนียงสากล</p>
-              </div>
-            </div>
-            <span class="text-3xl">🐼</span>
+      <!-- ================= 2. KID WELCOME HERO ROW ================= -->
+      <div class="flex items-center gap-3.5 pt-3.5 pb-2">
+        <!-- Real Avatar Button -->
+        <button id="homeAvatarBtn" onclick="window.location.href='theme_profile.html'" class="w-13 h-13 rounded-full grid place-items-center relative shrink-0 transition-transform active:scale-95 cursor-pointer" aria-label="Profile Avatar" style="width: 50px; height: 50px;">
+          <div id="homeAvatarInner" class="w-full h-full rounded-full overflow-hidden border-2 border-indigo-200 shadow-sm grid place-items-center bg-[#FFF0F5]">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhEG2j9hdeUrJtYLo-kix7DxqQI9INMyrT7JyJfR7D4yvWIhNXVeGW1-hOv5tummbHP22TcqXtBnduHHQ_pLju-w0Xny5IcTcql5bFQgfUfMokGbq8kEIqd9UW8qpq9_frt0pbmHhdW_C_WyFXWP9VWKM1ym9fvKF3qPTNtBIJX8prfmwU3rVreVdRaUPTm6j9MWabpFycPJC41IfItaYVhw0wVMGheuBA5Ega-NNteXbEY1L5_Tdn5q9J_QiRe7SC6jpua5du0qdg" class="w-full h-full object-cover">
           </div>
+          <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-emerald-500 rounded-full border-2 border-white"></span>
+        </button>
 
-          <!-- Progress Bar inside Card -->
-          <div class="mt-3 pt-2 border-t border-white/20 flex items-center justify-between">
-            <div class="flex-1 mr-3">
-              <div class="flex justify-between text-[10px] font-extrabold mb-1">
-                <span>ความคืบหน้า</span>
-                <span>90%</span>
-              </div>
-              <div class="h-2 bg-black/20 rounded-full overflow-hidden">
-                <div class="h-full bg-white rounded-full" style="width: 90%;"></div>
-              </div>
-            </div>
-            <span class="bg-white text-[#8B7CFF] text-[11px] font-black px-3 py-1.5 rounded-xl shadow-sm inline-flex items-center gap-1 shrink-0">
-              เรียนต่อ ›
-            </span>
-          </div>
-        </div>
-
-        <!-- 2. SINGAPORE MATH HERO CARD -->
-        <div onclick="window.location.href='theme_math_map.html'" class="w-full text-left rounded-[24px] p-4 text-white card-shadow relative overflow-hidden transition active:scale-[0.98] cursor-pointer" style="background: linear-gradient(135deg, #FF9944 0%, #FF6633 100%);">
-          <div class="flex items-start justify-between">
-            <div class="flex gap-3 items-center">
-              <span class="text-3xl bg-white/20 backdrop-blur-sm rounded-2xl w-14 h-14 grid place-items-center shrink-0 border border-white/30">
-                🧮
-              </span>
-              <div>
-                <span class="inline-block bg-white/25 text-white text-[10px] font-black px-2 py-0.5 rounded-full mb-1">
-                  MATH · สิงคโปร์แมท
-                </span>
-                <h4 class="text-lg font-display font-black leading-tight">Singapore Math</h4>
-                <p class="text-[11px] text-white/90 font-medium">12 ยูนิตผจญภัย • ปูพื้นฐานการคิดเลขไว</p>
-              </div>
-            </div>
-            <span class="text-3xl">🦊</span>
-          </div>
-
-          <div class="mt-3 pt-2 border-t border-white/20 flex items-center justify-between">
-            <span class="text-[11px] font-bold text-white/90">เกมฝึกทักษะคณิตศาสตร์ 4 in 1</span>
-            <span class="bg-white text-[#FF6633] text-[11px] font-black px-3 py-1.5 rounded-xl shadow-sm inline-flex items-center gap-1 shrink-0">
-              เข้าสู่ห้องเรียน ›
-            </span>
-          </div>
-        </div>
-
-        <!-- 3. CHINESE 4-SKILLS HERO CARD -->
-        <div onclick="window.location.href='theme_chinese_lobby.html'" class="w-full text-left rounded-[24px] p-4 text-white card-shadow relative overflow-hidden transition active:scale-[0.98] cursor-pointer" style="background: linear-gradient(135deg, #F05353 0%, #D32F2F 100%);">
-          <div class="flex items-start justify-between">
-            <div class="flex gap-3 items-center">
-              <span class="text-3xl bg-white/20 backdrop-blur-sm rounded-2xl w-14 h-14 grid place-items-center shrink-0 border border-white/30">
-                🇨🇳
-              </span>
-              <div>
-                <span class="inline-block bg-white/25 text-white text-[10px] font-black px-2 py-0.5 rounded-full mb-1">
-                  MANDARIN · ภาษาจีน 4 ทักษะ
-                </span>
-                <h4 class="text-lg font-display font-black leading-tight">Chinese Arena</h4>
-                <p class="text-[11px] text-white/90 font-medium">ฟัง · พูด · อ่าน · เขียน (อ.1 - ป.6) มาตรฐาน YCT</p>
-              </div>
-            </div>
-            <span class="text-3xl">🐲</span>
-          </div>
-
-          <div class="mt-3 pt-2 border-t border-white/20 flex items-center justify-between">
-            <span class="text-[11px] font-bold text-white/90">ฝึกออกเสียงกับเจ้าของภาษา</span>
-            <span class="bg-white text-[#D32F2F] text-[11px] font-black px-3 py-1.5 rounded-xl shadow-sm inline-flex items-center gap-1 shrink-0">
-              เริ่มฝึกภาษาจีน ›
-            </span>
-          </div>
+        <!-- Greeting & Info -->
+        <div class="flex-1 min-w-0">
+          <h2 id="homeGreetingName" class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight truncate">
+            Hello, Putter 👋
+          </h2>
+          <p class="text-xs font-label font-bold text-slate-500 flex items-center gap-2 mt-0.5 flex-wrap">
+            <span>⭐ <b class="text-purple-600" id="homeStarsCounter">1240</b> Stars</span>
+            <span>•</span>
+            <span>🔥 <b class="text-orange-600" id="homeStreakCounter">7</b> Days Streak</span>
+            <span>•</span>
+            <span class="text-emerald-600 font-extrabold">90% Progress</span>
+          </p>
         </div>
       </div>
-    </section>
 
-      <!-- ================= 3. ZONE 2: 🎮 CREATIVE & PLAY ZONE ================= -->
-      <section class="mt-6">
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="text-xs font-black text-[#7B7488] uppercase tracking-wider flex items-center gap-1.5">
-            <span>🎮</span> โซนกิจกรรมเสริม · Play & Learn
+      <!-- ================= 1B. DAILY QUEST SPOTLIGHT ================= -->
+      <div onclick="window.location.href='theme_daily_quest.html'" class="mt-2 mb-1 rounded-2xl px-4 py-3 text-white flex items-center justify-between gap-3 shadow-md cursor-pointer active:scale-[0.99] transition" style="background: linear-gradient(135deg, #4F46E5 0%, #9333EA 100%);">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="w-10 h-10 rounded-xl bg-white/20 border border-white/30 grid place-items-center text-xl shrink-0">🎯</span>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-black bg-amber-300 text-slate-900 px-2 py-0.5 rounded-full">DAILY QUEST</span>
+              <span id="homeDailyQuestBadge" class="text-[11px] font-bold text-indigo-100 truncate">0/3 วันนี้ (+10 ⭐ Bonus)</span>
+            </div>
+            <p class="text-xs sm:text-sm font-extrabold leading-tight truncate mt-0.5">ภารกิจประจำวัน 3 ข้อข้ามวิชา</p>
+          </div>
+        </div>
+        <span class="bg-white text-indigo-700 text-xs font-black px-3 py-1.5 rounded-xl shrink-0 shadow-xs">ทำภารกิจ ›</span>
+      </div>
+
+      <!-- ================= 2. ZONE 1: 🎓 CORE SUBJECTS (Adaptive Landscape Grid) ================= -->
+      <section class="mt-3">
+        <div class="flex items-center justify-between mb-2.5">
+          <h3 class="text-xs font-label font-extrabold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
+            <span>🎓</span> Core Curriculum
           </h3>
-          <span class="text-[11px] font-extrabold text-[#9A8FA8]">เลื่อนดูได้ ➔</span>
+          <span class="text-xs font-label font-bold text-indigo-600">6 Learning Worlds</span>
+        </div>
+        
+        <div id="core-curriculum-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+
+          <!-- 1. PHONICS HERO CARD -->
+          <div onclick="window.location.href='theme_phonics_map.html'" class="w-full text-left rounded-3xl p-4 text-white hero-glow-phonics relative overflow-hidden transition active:scale-[0.98] cursor-pointer flex flex-col justify-between" style="background: linear-gradient(135deg, #FF7AB8 0%, #8B7CFF 100%);">
+            <div class="flex items-start justify-between relative z-10">
+              <div class="flex gap-3 items-center">
+                <span class="text-3xl bg-white/20 backdrop-blur-sm rounded-2xl w-13 h-13 grid place-items-center shrink-0 border border-white/30" style="width: 52px; height: 52px;">
+                  🔤
+                </span>
+                <div>
+                  <span class="inline-block bg-white/25 text-white text-[10px] font-label font-black px-2 py-0.5 rounded-full mb-1">
+                    ENGLISH · PHONICS
+                  </span>
+                  <h4 class="text-lg font-extrabold leading-tight">Kidobits Phonics</h4>
+                  <p class="text-xs text-white/90 font-medium">6 Levels • 92 Lessons • Native Speech AI</p>
+                </div>
+              </div>
+              <span class="text-3xl">🐼</span>
+            </div>
+
+            <!-- Progress Bar inside Card -->
+            <div class="mt-3.5 pt-2 border-t border-white/20 flex items-center justify-between">
+              <div class="flex-1 mr-3">
+                <div class="flex justify-between text-[10px] font-label font-extrabold mb-1">
+                  <span>Progress</span>
+                  <span>90%</span>
+                </div>
+                <div class="h-2 bg-black/20 rounded-full overflow-hidden">
+                  <div class="h-full bg-white rounded-full" style="width: 90%;"></div>
+                </div>
+              </div>
+              <span class="bg-white text-indigo-600 text-xs font-label font-black px-3 py-1.5 rounded-xl shadow-sm inline-flex items-center gap-1 shrink-0">
+                Continue ›
+              </span>
+            </div>
+          </div>
+
+          <!-- 2. SINGAPORE MATH HERO CARD -->
+          <div onclick="window.location.href='theme_math_map.html'" class="w-full text-left rounded-3xl p-4 text-white hero-glow-math relative overflow-hidden transition active:scale-[0.98] cursor-pointer flex flex-col justify-between" style="background: linear-gradient(135deg, #FF9944 0%, #FF6633 100%);">
+            <div class="flex items-start justify-between">
+              <div class="flex gap-3 items-center">
+                <span class="text-3xl bg-white/20 backdrop-blur-sm rounded-2xl w-13 h-13 grid place-items-center shrink-0 border border-white/30" style="width: 52px; height: 52px;">
+                  🧮
+                </span>
+                <div>
+                  <span class="inline-block bg-white/25 text-white text-[10px] font-label font-black px-2 py-0.5 rounded-full mb-1">
+                    MATH · SINGAPORE
+                  </span>
+                  <h4 class="text-lg font-extrabold leading-tight">Singapore Math</h4>
+                  <p class="text-xs text-white/90 font-medium">12 Adventure Zones • Visual Math Sprint</p>
+                </div>
+              </div>
+              <span class="text-3xl">🦊</span>
+            </div>
+
+            <div class="mt-3.5 pt-2 border-t border-white/20 flex items-center justify-between">
+              <span class="text-xs font-label font-bold text-white/90">4-in-1 Math Drills</span>
+              <span class="bg-white text-orange-600 text-xs font-label font-black px-3 py-1.5 rounded-xl shadow-sm inline-flex items-center gap-1 shrink-0">
+                Enter Zone ›
+              </span>
+            </div>
+          </div>
+
+          <!-- 3. CHINESE 4-SKILLS HERO CARD -->
+          <div onclick="window.location.href='theme_chinese_map.html'" class="w-full text-left rounded-3xl p-4 text-white hero-glow-chinese relative overflow-hidden transition active:scale-[0.98] cursor-pointer flex flex-col justify-between" style="background: linear-gradient(135deg, #F05353 0%, #D32F2F 100%);">
+            <div class="flex items-start justify-between">
+              <div class="flex gap-3 items-center">
+                <span class="text-3xl bg-white/20 backdrop-blur-sm rounded-2xl w-13 h-13 grid place-items-center shrink-0 border border-white/30" style="width: 52px; height: 52px;">
+                  🇨🇳
+                </span>
+                <div>
+                  <span class="inline-block bg-white/25 text-white text-[10px] font-label font-black px-2 py-0.5 rounded-full mb-1">
+                    MANDARIN · 4-SKILLS
+                  </span>
+                  <h4 class="text-lg font-extrabold leading-tight">Chinese Arena</h4>
+                  <p class="text-xs text-white/90 font-medium">Listen · Speak · Read · Write (YCT Standard)</p>
+                </div>
+              </div>
+              <span class="text-3xl">🐲</span>
+            </div>
+
+            <div class="mt-3.5 pt-2 border-t border-white/20 flex items-center justify-between">
+              <span class="text-xs font-label font-bold text-white/90">Pinyin Native Audio</span>
+              <span class="bg-white text-red-600 text-xs font-label font-black px-3 py-1.5 rounded-xl shadow-sm inline-flex items-center gap-1 shrink-0">
+                Start Learning ›
+              </span>
+            </div>
+          </div>
+
+          <!-- 4. BRAIN GYM HERO CARD -->
+          <div onclick="window.location.href='theme_brain_gym.html'" class="w-full text-left rounded-3xl p-4 text-white relative overflow-hidden transition active:scale-[0.98] cursor-pointer flex flex-col justify-between shadow-lg" style="background: linear-gradient(135deg, #7C3AED 0%, #EC4899 100%);">
+            <div class="flex items-start justify-between">
+              <div class="flex gap-3 items-center">
+                <span class="text-3xl bg-white/20 backdrop-blur-sm rounded-2xl w-13 h-13 grid place-items-center shrink-0 border border-white/30" style="width: 52px; height: 52px;">
+                  🧠
+                </span>
+                <div>
+                  <span class="inline-block bg-white/25 text-white text-[10px] font-label font-black px-2 py-0.5 rounded-full mb-1">
+                    BRAIN GYM · K1–P6
+                  </span>
+                  <h4 class="text-lg font-extrabold leading-tight">Brain Gym Arena</h4>
+                  <p class="text-xs text-white/90 font-medium">24 Missions • Focus, Memory &amp; Stroop</p>
+                </div>
+              </div>
+              <span class="text-3xl">⚡</span>
+            </div>
+
+            <div class="mt-3.5 pt-2 border-t border-white/20 flex items-center justify-between">
+              <span class="text-xs font-label font-bold text-white/90">อนุบาล – ป.6 Master</span>
+              <span class="bg-white text-violet-700 text-xs font-label font-black px-3 py-1.5 rounded-xl shadow-sm inline-flex items-center gap-1 shrink-0">
+                Train Brain ›
+              </span>
+            </div>
+          </div>
+
+          <!-- 5. CODING FOR KIDS HERO CARD -->
+          <div onclick="window.location.href='theme_coding_kids.html'" class="w-full text-left rounded-3xl p-4 text-white relative overflow-hidden transition active:scale-[0.98] cursor-pointer flex flex-col justify-between shadow-lg" style="background: linear-gradient(135deg, #2563EB 0%, #0891B2 100%);">
+            <div class="flex items-start justify-between">
+              <div class="flex gap-3 items-center">
+                <span class="text-3xl bg-white/20 backdrop-blur-sm rounded-2xl w-13 h-13 grid place-items-center shrink-0 border border-white/30" style="width: 52px; height: 52px;">
+                  🤖
+                </span>
+                <div>
+                  <span class="inline-block bg-white/25 text-white text-[10px] font-label font-black px-2 py-0.5 rounded-full mb-1">
+                    CODING · K1–P6
+                  </span>
+                  <h4 class="text-lg font-extrabold leading-tight">Coding for Kids</h4>
+                  <p class="text-xs text-white/90 font-medium">24 Robot Missions • Loop, If &amp; Function</p>
+                </div>
+              </div>
+              <span class="text-3xl">🚀</span>
+            </div>
+
+            <div class="mt-3.5 pt-2 border-t border-white/20 flex items-center justify-between">
+              <span class="text-xs font-label font-bold text-white/90">Computational Thinking</span>
+              <span class="bg-white text-blue-700 text-xs font-label font-black px-3 py-1.5 rounded-xl shadow-sm inline-flex items-center gap-1 shrink-0">
+                Code Bot ›
+              </span>
+            </div>
+          </div>
+
+          <!-- 6. SCIENCE & SPACE HERO CARD -->
+          <div onclick="window.location.href='theme_science_world.html'" class="w-full text-left rounded-3xl p-4 text-white relative overflow-hidden transition active:scale-[0.98] cursor-pointer flex flex-col justify-between shadow-lg" style="background: linear-gradient(135deg, #0284C7 0%, #4338CA 100%);">
+            <div class="flex items-start justify-between">
+              <div class="flex gap-3 items-center">
+                <span class="text-3xl bg-white/20 backdrop-blur-sm rounded-2xl w-13 h-13 grid place-items-center shrink-0 border border-white/30" style="width: 52px; height: 52px;">
+                  🔬
+                </span>
+                <div>
+                  <span class="inline-block bg-white/25 text-white text-[10px] font-label font-black px-2 py-0.5 rounded-full mb-1">
+                    SCIENCE &amp; SPACE · K1–P6
+                  </span>
+                  <h4 class="text-lg font-extrabold leading-tight">Science Discovery</h4>
+                  <p class="text-xs text-white/90 font-medium">24 Stories • AI Voice + Quiz Labs</p>
+                </div>
+              </div>
+              <span class="text-3xl">🪐</span>
+            </div>
+
+            <div class="mt-3.5 pt-2 border-t border-white/20 flex items-center justify-between">
+              <span class="text-xs font-label font-bold text-white/90">Physics, Bio &amp; Galaxy</span>
+              <span class="bg-white text-indigo-700 text-xs font-label font-black px-3 py-1.5 rounded-xl shadow-sm inline-flex items-center gap-1 shrink-0">
+                Explore ›
+              </span>
+            </div>
+          </div>
+
         </div>
 
-        <!-- Horizontal Scrollable Cards -->
-        <div class="flex gap-3 overflow-x-auto no-scrollbar pb-1 -mx-5 px-5">
-          <!-- Coloring -->
-          <div onclick="window.location.href='/drawing_studio.html'" class="w-[140px] shrink-0 bg-white border border-[#F1EAF7] rounded-2xl p-3.5 text-center card-shadow active:scale-95 transition cursor-pointer hover:border-pink-300">
-            <div class="w-12 h-12 mx-auto rounded-2xl bg-pink-50 text-pink-500 text-2xl grid place-items-center mb-2">
-              🎨
+        <!-- LIFE SKILLS, MONEY & EQ SPOTLIGHT BANNER -->
+        <div onclick="window.location.href='theme_life_skills.html'" class="mt-3.5 w-full rounded-3xl p-4 text-white relative overflow-hidden transition active:scale-[0.99] cursor-pointer flex items-center justify-between gap-2.5 shadow-lg" style="background: linear-gradient(135deg, #F59E0B 0%, #EA580C 55%, #E11D48 100%);">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white/20 border border-white/30 grid place-items-center text-2xl shrink-0">🛡️</span>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[10px] font-label font-black bg-white text-orange-700 px-2 py-0.5 rounded-full">NEW · K1–P6</span>
+                <span class="text-[10px] font-bold text-amber-100">Safety • Money • EQ</span>
+              </div>
+              <h4 class="text-sm sm:text-lg font-extrabold leading-tight mt-0.5">Life Skills &amp; Money EQ (24 ด่าน)</h4>
             </div>
-            <b class="block text-xs font-black text-slate-800">ระบายสี</b>
-            <span class="text-[10px] font-medium text-slate-400">Coloring Fun</span>
+          </div>
+          <span class="bg-white text-rose-600 text-[11px] sm:text-xs font-label font-black px-3 py-2 rounded-xl shadow-sm shrink-0">
+            เข้าเล่น ›
+          </span>
+        </div>
+      </section>
+
+      <!-- ================= 3. ZONE 2: 🎮 CREATIVE & PLAY ZONE ================= -->
+      <section class="mt-5">
+        <div class="flex items-center justify-between mb-2.5">
+          <h3 class="text-xs font-label font-extrabold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
+            <span>🎮</span> Play & Learn Activities
+          </h3>
+          <span class="text-xs font-label font-bold text-slate-400">All Modules</span>
+        </div>
+
+        <!-- Adaptive Grid for Landscape & Portrait -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <!-- Coloring -->
+          <div onclick="window.location.href='/drawing_studio.html'" class="bg-white border border-slate-200/80 rounded-3xl p-3.5 text-center card-shadow active:scale-95 transition cursor-pointer hover:border-pink-300 flex flex-col items-center group">
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-tr from-pink-500 to-rose-400 text-white grid place-items-center mb-2 shadow-md shadow-pink-500/25 group-hover:scale-105 transition">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
+                <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
+                <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
+                <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
+                <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
+              </svg>
+            </div>
+            <b class="block text-xs font-extrabold text-slate-800">Coloring Studio</b>
+            <span class="text-[10px] font-label font-bold text-pink-600 bg-pink-50 px-2 py-0.5 rounded-full mt-0.5">Art & Stickers</span>
           </div>
 
           <!-- Music -->
-          <div onclick="window.location.href='theme_music.html'" class="w-[140px] shrink-0 bg-white border border-[#F1EAF7] rounded-2xl p-3.5 text-center card-shadow active:scale-95 transition cursor-pointer hover:border-purple-300">
-            <div class="w-12 h-12 mx-auto rounded-2xl bg-purple-50 text-purple-600 text-2xl grid place-items-center mb-2">
-              🎵
+          <div onclick="window.location.href='theme_music.html'" class="bg-white border border-slate-200/80 rounded-3xl p-3.5 text-center card-shadow active:scale-95 transition cursor-pointer hover:border-purple-300 flex flex-col items-center group">
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-tr from-purple-600 to-violet-400 text-white grid place-items-center mb-2 shadow-md shadow-purple-500/25 group-hover:scale-105 transition">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18V5l12-2v13"></path>
+                <circle cx="6" cy="18" r="3"></circle>
+                <circle cx="18" cy="16" r="3"></circle>
+              </svg>
             </div>
-            <b class="block text-xs font-black text-slate-800">ดนตรี & เพลง</b>
-            <span class="text-[10px] font-medium text-slate-400">Kids Rhymes</span>
+            <b class="block text-xs font-extrabold text-slate-800">Music & Rhymes</b>
+            <span class="text-[10px] font-label font-bold text-purple-600 bg-purple-50 px-2 py-0.5 rounded-full mt-0.5">Kids Songs</span>
           </div>
 
           <!-- Stories -->
-          <div onclick="window.location.href='/story_player.html'" class="w-[140px] shrink-0 bg-white border border-[#F1EAF7] rounded-2xl p-3.5 text-center card-shadow active:scale-95 transition cursor-pointer hover:border-blue-300">
-            <div class="w-12 h-12 mx-auto rounded-2xl bg-blue-50 text-blue-500 text-2xl grid place-items-center mb-2">
-              📚
+          <div onclick="window.location.href='/story_player.html'" class="bg-white border border-slate-200/80 rounded-3xl p-3.5 text-center card-shadow active:scale-95 transition cursor-pointer hover:border-blue-300 flex flex-col items-center group">
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-tr from-sky-500 to-blue-600 text-white grid place-items-center mb-2 shadow-md shadow-blue-500/25 group-hover:scale-105 transition">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"></path>
+                <path d="M6 6h10"></path>
+                <path d="M6 10h10"></path>
+                <path d="M6 14h6"></path>
+              </svg>
             </div>
-            <b class="block text-xs font-black text-slate-800">นิทานเสียง</b>
-            <span class="text-[10px] font-medium text-slate-400">Story Time</span>
+            <b class="block text-xs font-extrabold text-slate-800">Audio Stories</b>
+            <span class="text-[10px] font-label font-bold text-sky-600 bg-sky-50 px-2 py-0.5 rounded-full mt-0.5">Story Time</span>
           </div>
 
           <!-- Space Exploration -->
-          <div onclick="window.location.href='/space_explorer.html'" class="w-[140px] shrink-0 bg-white border border-[#F1EAF7] rounded-2xl p-3.5 text-center card-shadow active:scale-95 transition cursor-pointer hover:border-indigo-300">
-            <div class="w-12 h-12 mx-auto rounded-2xl bg-indigo-50 text-indigo-500 text-2xl grid place-items-center mb-2">
-              🚀
+          <div onclick="window.location.href='/space_explorer.html'" class="bg-white border border-slate-200/80 rounded-3xl p-3.5 text-center card-shadow active:scale-95 transition cursor-pointer hover:border-indigo-300 flex flex-col items-center group">
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-tr from-indigo-600 to-slate-900 text-white grid place-items-center mb-2 shadow-md shadow-indigo-500/25 group-hover:scale-105 transition">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path>
+                <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path>
+                <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path>
+                <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path>
+              </svg>
             </div>
-            <b class="block text-xs font-black text-slate-800">ผจญภัยอวกาศ</b>
-            <span class="text-[10px] font-medium text-slate-400">Solar Space</span>
+            <b class="block text-xs font-extrabold text-slate-800">Space Explorer</b>
+            <span class="text-[10px] font-label font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full mt-0.5">Solar Galaxy</span>
           </div>
         </div>
       </section>
 
       <!-- ================= 4. ZONE 3: 🏆 REWARDS & ACHIEVEMENTS ================= -->
-      <section class="mt-6">
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="text-xs font-black text-[#7B7488] uppercase tracking-wider flex items-center gap-1.5">
-            <span>🏆</span> รางวัลและความภูมิใจ · Rewards
+      <section class="mt-5">
+        <div class="flex items-center justify-between mb-2.5">
+          <h3 class="text-xs font-label font-extrabold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
+            <span>🏆</span> Rewards & Honors
           </h3>
         </div>
 
         <div class="grid grid-cols-3 gap-2.5">
           <!-- Badges -->
-          <button onclick="window.location.href='theme_badges.html'" class="p-3 bg-white border border-[#F1EAF7] rounded-2xl text-center card-shadow active:scale-95 transition cursor-pointer flex flex-col items-center justify-center">
-            <span class="text-2xl mb-1">🏅</span>
-            <b class="text-xs font-black text-slate-800">เหรียญตรา</b>
-            <span class="text-[10px] text-amber-600 font-bold">12 เหรียญ</span>
+          <button onclick="window.location.href='theme_badges.html'" class="p-3 bg-white border border-slate-200/80 rounded-3xl text-center card-shadow active:scale-95 transition cursor-pointer flex flex-col items-center justify-center hover:border-amber-300 group">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-400 to-yellow-500 text-white grid place-items-center shadow-md shadow-amber-400/25 mb-1.5 group-hover:scale-105 transition">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="6"></circle>
+                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+              </svg>
+            </div>
+            <b class="text-xs font-extrabold text-slate-800">Badges</b>
+            <span class="text-[10px] font-label text-amber-700 bg-amber-50 font-bold px-2 py-0.5 rounded-full mt-0.5">12 Medals</span>
           </button>
 
           <!-- Leaderboard -->
-          <button onclick="window.location.href='theme_leaderboard.html'" class="p-3 bg-white border border-[#F1EAF7] rounded-2xl text-center card-shadow active:scale-95 transition cursor-pointer flex flex-col items-center justify-center">
-            <span class="text-2xl mb-1">🏆</span>
-            <b class="text-xs font-black text-slate-800">ตารางผู้นำ</b>
-            <span class="text-[10px] text-purple-600 font-bold">อันดับ 3</span>
+          <button onclick="window.location.href='theme_leaderboard.html'" class="p-3 bg-white border border-slate-200/80 rounded-3xl text-center card-shadow active:scale-95 transition cursor-pointer flex flex-col items-center justify-center hover:border-purple-300 group">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-purple-500 to-indigo-600 text-white grid place-items-center shadow-md shadow-purple-500/25 mb-1.5 group-hover:scale-105 transition">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                <path d="M4 22h16"></path>
+                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+              </svg>
+            </div>
+            <b class="text-xs font-extrabold text-slate-800">Leaderboard</b>
+            <span class="text-[10px] font-label text-purple-700 bg-purple-50 font-bold px-2 py-0.5 rounded-full mt-0.5">Rank #3</span>
           </button>
 
           <!-- Rewards Shop -->
-          <button onclick="window.location.href='theme_shop.html'" class="p-3 bg-white border border-[#F1EAF7] rounded-2xl text-center card-shadow active:scale-95 transition cursor-pointer flex flex-col items-center justify-center">
-            <span class="text-2xl mb-1">🛍️</span>
-            <b class="text-xs font-black text-slate-800">ร้านรางวัล</b>
-            <span class="text-[10px] text-emerald-600 font-bold">แลกของ</span>
+          <button onclick="window.location.href='theme_shop.html'" class="p-3 bg-white border border-slate-200/80 rounded-3xl text-center card-shadow active:scale-95 transition cursor-pointer flex flex-col items-center justify-center hover:border-emerald-300 group">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-500 text-white grid place-items-center shadow-md shadow-emerald-500/25 mb-1.5 group-hover:scale-105 transition">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                <path d="M3 6h18"></path>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
+            </div>
+            <b class="text-xs font-extrabold text-slate-800">Rewards Shop</b>
+            <span class="text-[10px] font-label text-emerald-700 bg-emerald-50 font-bold px-2 py-0.5 rounded-full mt-0.5">Redeem ⭐</span>
           </button>
         </div>
       </section>
 
       <!-- ================= 5. ZONE 4: 👨‍👩‍👧 PARENT ZONE BANNER ================= -->
-      <section class="mt-6 mb-4">
-        <div onclick="window.location.href='theme_parent.html'" class="bg-gradient-to-r from-slate-900 to-indigo-950 text-white rounded-2xl p-4 flex items-center justify-between shadow-lg cursor-pointer active:scale-[0.98] transition">
+      <section class="mt-5 mb-4">
+        <div onclick="window.location.href='theme_parent.html'" class="bg-gradient-to-r from-slate-900 to-indigo-950 text-white rounded-3xl p-4 flex items-center justify-between shadow-lg cursor-pointer active:scale-[0.98] transition">
           <div class="flex items-center gap-3">
-            <span class="text-3xl bg-white/10 w-11 h-11 rounded-xl grid place-items-center">👨‍👩‍👧</span>
+            <span class="text-3xl bg-white/10 w-12 h-12 rounded-2xl grid place-items-center">👨‍👩‍👧</span>
             <div>
-              <b class="block text-xs font-bold leading-tight">โซนสำหรับผู้ปกครอง (Parent Zone)</b>
-              <span class="text-[10px] text-slate-300">รายงานเวลาเรียน พัฒนาการ และการตั้งค่า PIN</span>
+              <b class="block text-sm font-extrabold leading-tight">Parent Portal & Screen Controls</b>
+              <span class="text-xs text-slate-300">Daily time limit, progress reports and PIN gate</span>
             </div>
           </div>
-          <span class="text-xs font-black bg-white/20 px-2.5 py-1 rounded-lg">เข้าดู ›</span>
+          <span class="text-xs font-label font-black bg-white/20 px-3 py-1.5 rounded-xl">Open ›</span>
         </div>
       </section>
 
     </div>
 
-    <!-- ================= 6. FLOATING BOTTOM NAV (6 TABS) ================= -->
-    <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-[406px] bg-white/95 backdrop-blur-md shadow-[0_10px_30px_rgba(60,30,90,.18)] rounded-full px-2 py-2 flex justify-between border border-[#F3EDF8] z-30" aria-label="Main navigation">
-      <!-- Home (Active) -->
-      <button onclick="window.location.href='theme_home.html'" class="flex flex-col items-center gap-0.5 min-w-[52px]">
-        <span class="w-10 h-10 grid place-items-center rounded-full bg-[#1A1A1A] text-white shadow-sm">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+    <!-- ================= 6. FLOATING BOTTOM NAV (RESPONSIVE 6 TABS) ================= -->
+    <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-md md:max-w-lg lg:max-w-xl bg-white/95 backdrop-blur-md shadow-[0_12px_32px_rgba(30,27,75,0.14)] rounded-full px-4 sm:px-5 py-2 flex items-center justify-between border border-slate-100 z-50 transition-all duration-200" aria-label="Main navigation">
+      
+      <!-- 1. Home (Active) -->
+      <button onclick="window.location.href='theme_home.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition" aria-label="Home">
+        <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-900 text-white shadow-sm">
+          <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
           </svg>
         </span>
-        <span class="text-[10px] font-black text-black">Home</span>
+        <span class="text-[10px] font-label font-black text-slate-900 truncate">Home</span>
       </button>
 
-      <!-- Phonics -->
-      <button onclick="window.location.href='theme_phonics_map.html'" class="flex flex-col items-center gap-0.5 min-w-[52px] text-[#9A8FA8] hover:text-[#8B7CFF] transition">
-        <span class="w-10 h-10 grid place-items-center rounded-full">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"></path>
-            <path d="M6 6h10"></path>
-            <path d="M6 10h10"></path>
+      <!-- 2. Phonics -->
+      <button onclick="window.location.href='theme_phonics_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition" aria-label="Phonics">
+        <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/>
+            <path d="M6 6h10"/>
+            <path d="M6 10h10"/>
           </svg>
         </span>
-        <span class="text-[10px] font-extrabold text-[#9A8FA8]">Phonics</span>
+        <span class="text-[10px] font-label font-bold text-slate-400 truncate">Phonics</span>
       </button>
 
-      <!-- Math -->
-      <button onclick="window.location.href='theme_math_map.html'" class="flex flex-col items-center gap-0.5 min-w-[52px] text-[#9A8FA8] hover:text-[#FF7A00] transition">
-        <span class="w-10 h-10 grid place-items-center rounded-full">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect width="16" height="20" x="4" y="2" rx="2"></rect>
-            <line x1="8" x2="16" y1="6" y2="6"></line>
-            <line x1="16" x2="16" y1="14" y2="18"></line>
-            <path d="M16 10h.01"></path>
-            <path d="M12 10h.01"></path>
-            <path d="M8 10h.01"></path>
-            <path d="M12 14h.01"></path>
-            <path d="M8 14h.01"></path>
-            <path d="M12 18h.01"></path>
-            <path d="M8 18h.01"></path>
+      <!-- 3. Math -->
+      <button onclick="window.location.href='theme_math_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition" aria-label="Math">
+        <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="18" height="18" x="3" y="3" rx="2"/>
+            <line x1="8" x2="16" y1="12" y2="12"/>
+            <line x1="12" x2="12" y1="8" y2="16"/>
           </svg>
         </span>
-        <span class="text-[10px] font-extrabold text-[#9A8FA8]">Math</span>
+        <span class="text-[10px] font-label font-bold text-slate-400 truncate">Math</span>
       </button>
 
-      <!-- Chinese -->
-      <button onclick="window.location.href='theme_chinese_lobby.html'" class="flex flex-col items-center gap-0.5 min-w-[52px] text-[#9A8FA8] hover:text-[#E53935] transition">
-        <span class="w-10 h-10 grid place-items-center rounded-full">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
-            <path d="M2 12h20"></path>
-          </svg>
+      <!-- 4. Chinese -->
+      <button onclick="window.location.href='theme_chinese_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition" aria-label="Chinese">
+        <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+          <span class="text-sm font-bold">中</span>
         </span>
-        <span class="text-[10px] font-extrabold text-[#9A8FA8]">Chinese</span>
+        <span class="text-[10px] font-label font-bold text-slate-400 truncate">Chinese</span>
       </button>
 
-      <!-- Games -->
-      <button onclick="window.location.href='theme_games.html'" class="flex flex-col items-center gap-0.5 min-w-[52px] text-[#9A8FA8] hover:text-black transition">
-        <span class="w-10 h-10 grid place-items-center rounded-full">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="6" x2="10" y1="11" y2="11"></line>
-            <line x1="8" x2="8" y1="9" y2="13"></line>
-            <line x1="15" x2="15.01" y1="12" y2="12"></line>
-            <line x1="18" x2="18.01" y1="10" y2="10"></line>
-            <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"></path>
+      <!-- 5. Games -->
+      <button onclick="window.location.href='theme_games.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition" aria-label="Games">
+        <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="6" x2="10" y1="12" y2="12"/>
+            <line x1="8" x2="8" y1="10" y2="14"/>
+            <line x1="15" x2="15.01" y1="13" y2="13"/>
+            <line x1="18" x2="18.01" y1="11" y2="11"/>
+            <rect width="20" height="12" x="2" y="6" rx="2"/>
           </svg>
         </span>
-        <span class="text-[10px] font-extrabold text-[#9A8FA8]">Games</span>
+        <span class="text-[10px] font-label font-bold text-slate-400 truncate">Games</span>
       </button>
 
-      <!-- Profile -->
-      <button onclick="window.location.href='theme_profile.html'" class="flex flex-col items-center gap-0.5 min-w-[52px] text-[#9A8FA8] hover:text-black transition">
-        <span class="w-10 h-10 grid place-items-center rounded-full">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-            <circle cx="12" cy="7" r="4"></circle>
+      <!-- 6. Profile -->
+      <button onclick="window.location.href='theme_profile.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition" aria-label="Profile">
+        <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
           </svg>
         </span>
-        <span class="text-[10px] font-extrabold text-[#9A8FA8]">Profile</span>
+        <span class="text-[10px] font-label font-bold text-slate-400 truncate">Profile</span>
       </button>
+
     </nav>
 
   </div>
@@ -482,13 +626,6 @@
         const nameEl = document.getElementById('homeGreetingName');
         const avatarBox = document.getElementById('homeAvatarInner');
 
-        // 1. Sync User / Student Display Name
-        let student = null;
-        try {
-          const rawS = localStorage.getItem('kidobits_student_profile');
-          if (rawS) student = JSON.parse(rawS);
-        } catch(e) {}
-
         // 1. Single Source of Truth (SSOT) Student Name
         let displayName = (window.KidobitsStudent && KidobitsStudent.getName) ? KidobitsStudent.getName() : 'Putter';
 
@@ -496,7 +633,7 @@
           nameEl.textContent = `Hello, ${displayName} 👋`;
         }
 
-        // 2. Sync Real LINE Avatar
+        // 2. Sync Real Avatar
         let avatarUrl = "https://sprofile.line-scdn.net/0h-f75F-i3ckkaTGHqoZMMNmoccSM5PStbNn47fHhJeXAldD0XMnhqKS4YKy4uemYdZSM7KicfeHwWXwUvBBqOfR18L3gmdDIXPyI9qg";
         
         try {
@@ -519,7 +656,7 @@
           avatarBox.innerHTML = `<img src="${avatarUrl}" alt="Avatar" class="w-full h-full object-cover">`;
         }
 
-        // 3. Sync Wallet Stars if available
+        // 3. Sync Wallet Stars & Daily Quest Badge
         if (window.KidobitsWallet) {
           const w = KidobitsWallet.getUser();
           const starsEl = document.getElementById('homeStarsCounter');
@@ -527,6 +664,15 @@
           if (starsEl && w.stars) starsEl.textContent = w.stars;
           if (streakEl && w.streak) streakEl.textContent = w.streak;
         }
+        try {
+          const d = new Date();
+          const dk = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+          const dq = JSON.parse(localStorage.getItem(`kidobits_daily_quest_${dk}`) || 'null');
+          const dqEl = document.getElementById('homeDailyQuestBadge');
+          if (dqEl && dq) {
+            dqEl.textContent = dq.completed ? '✅ ทำครบ 3/3 วันนี้แล้ว!' : `${dq.doneCount || 0}/3 วันนี้ (+10 ⭐ Bonus)`;
+          }
+        } catch(e) {}
       }
 
       document.addEventListener('DOMContentLoaded', () => {
@@ -538,12 +684,9 @@
     })();
   </script>
 
-  <script src="/theme/js/kidobits_real_sync.js"></script>
-  <script src="/theme/js/kidobits_dynamic_island.js"></script>
-
   <!-- Share Functionality & Toast -->
   <div id="homeToast" class="fixed bottom-24 left-1/2 -translate-x-1/2 bg-slate-900/95 text-white px-4 py-2.5 rounded-2xl text-xs font-bold shadow-2xl opacity-0 pointer-events-none transition-all duration-300 z-50">
-    คัดลอกลิงก์สำเร็จแล้ว! ส่งต่อให้เพื่อนได้เลย 📋✨
+    Link copied! Share it with friends 📋✨
   </div>
   <script>
     function showHomeToast(msg) {
@@ -558,17 +701,17 @@
     }
     function openShareModal() {
       const shareData = {
-        title: 'Kidobits • แพลตฟอร์มการเรียนรู้โฟนิกส์และคิดเลขเร็วสำหรับเด็ก',
-        text: 'ชวนมาฝึกโฟนิกส์และคิดเลขเร็วบน Kidobits กันเถอะ! สนุกและเก่งขึ้นไวมาก 🚀',
+        title: 'Kidobits · Phonics & Singapore Math Learning Platform',
+        text: 'Come practice Phonics and Singapore Math on Kidobits! 🚀',
         url: window.location.origin + '/theme/theme_home.html'
       };
       if (navigator.share) {
         navigator.share(shareData).catch(e => console.log('Share canceled:', e));
       } else {
         navigator.clipboard.writeText(shareData.url).then(() => {
-          showHomeToast('คัดลอกลิงก์สำเร็จแล้ว! ส่งต่อให้เพื่อนได้เลย 📋✨');
+          showHomeToast('Link copied! Share it with friends 📋✨');
         }).catch(() => {
-          prompt('คัดลอกลิงก์เพื่อแชร์:', shareData.url);
+          prompt('Copy link to share:', shareData.url);
         });
       }
     }

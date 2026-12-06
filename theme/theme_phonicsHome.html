@@ -13,22 +13,55 @@
 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Kidobits · phonicsHome</title>
+  <!-- Open Graph / Facebook / LINE -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kidobits.m2igen.com/theme/theme_phonicsHome.html">
+  <meta property="og:title" content="Kidobits · Phonics Curriculum Hub (หลักสูตรโฟนิกส์ 6 ระดับ)">
+  <meta property="og:description" content="ศูนย์รวมหลักสูตร Phonics 6 ระดับ คอร์สเรียนภาษาอังกฤษสำหรับเด็กยุคใหม่">
+  <meta property="og:image" content="https://kidobits.m2igen.com/assets/og/og_phonics.png">
+  <meta property="og:image:secure_url" content="https://kidobits.m2igen.com/assets/og/og_phonics.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kidobits · Phonics Curriculum Hub (หลักสูตรโฟนิกส์ 6 ระดับ)">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://kidobits.m2igen.com/theme/theme_phonicsHome.html">
+  <meta name="twitter:title" content="Kidobits · Phonics Curriculum Hub (หลักสูตรโฟนิกส์ 6 ระดับ)">
+  <meta name="twitter:description" content="ศูนย์รวมหลักสูตร Phonics 6 ระดับ คอร์สเรียนภาษาอังกฤษสำหรับเด็กยุคใหม่">
+  <meta name="twitter:image" content="https://kidobits.m2igen.com/assets/og/og_phonics.png">
+
+  <!-- Open Graph / Facebook / LINE -->
+
+  <!-- Twitter Card -->
+
+  <!-- Open Graph / Facebook / LINE -->
+
+  <!-- Twitter Card -->
+
+  <title>Kidobits · Phonics Curriculum Hub (Levels 1-6)</title>
 
   <!-- Tailwind CSS & Google Fonts -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
     body {
       font-family: 'Prompt', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
       -webkit-tap-highlight-color: transparent;
       user-select: none;
       margin: 0;
       padding: 0;
-      background: #FFFFFF;
+      background: #F8FAFC;
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -41,7 +74,10 @@
   <!-- Kidobits Core Engines -->
   <script src="/js/kidobits_wallet.js"></script>
   <script src="/js/kidobits_lock.js"></script>
-  <!-- Kidobits Phonics Home Universal Responsive Grid CSS -->
+  <script src="/theme/js/kidobits_device_orientation.js"></script>
+  <script src="/theme/js/kidobits_student_ssot.js"></script>
+
+  <!-- Responsive Universal Layout -->
   <style id="kidobits-phonics-home-responsive">
     @media (min-width: 640px), (orientation: landscape) and (min-width: 540px) {
       .phonics-home-container {
@@ -50,14 +86,14 @@
       .phonics-level-grid {
         display: grid !important;
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 14px !important;
+        gap: 16px !important;
       }
       .phonics-level-grid > * {
         margin: 0 !important;
         height: 100% !important;
       }
       nav.phonics-bottom-nav {
-        max-width: 500px !important;
+        max-width: 520px !important;
         left: 50% !important;
         transform: translateX(-50%) !important;
         right: auto !important;
@@ -67,237 +103,464 @@
 
     @media (min-width: 1024px) {
       .phonics-home-container {
-        max-width: 1080px !important;
+        max-width: 1040px !important;
       }
       .phonics-level-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-        gap: 16px !important;
+        gap: 18px !important;
       }
     }
   </style>
-  <script src="/theme/js/kidobits_device_orientation.js"></script>
-  <link rel="stylesheet" href="/theme/kidobits_fonts.css">
-  <script src="/theme/js/kidobits_student_ssot.js"></script>
+  <script src="/theme/js/kidobits_dynamic_island.js"></script>
+  <script src="/theme/js/kidobits_curriculum_lock.js"></script>
 </head>
-<body class="bg-white">
+<body class="bg-slate-50 text-slate-800">
 
-  <!-- Pure HTML5 Exact Original Design (Zero React) -->
+  <!-- Main Wrap -->
   <div class="min-h-[100dvh] w-full flex justify-center items-start sm:items-center px-0 sm:px-4 py-0 sm:py-5" 
-       style="background: linear-gradient(rgb(253, 240, 245) 0%, rgb(237, 231, 255) 52%, rgb(223, 245, 255) 100%); padding-top: var(--safe-area-inset-top);">
+       style="background: linear-gradient(180deg, #EEF2FF 0%, #FAF5FF 50%, #F8FAFC 100%); padding-top: var(--safe-area-inset-top);">
     
-    <div class="phonics-home-container w-full max-w-[430px] sm:rounded-[36px] rounded-none overflow-hidden shadow-[0_24px_70px_rgba(90,60,140,.28)] flex flex-col h-[100dvh] sm:h-[860px] sm:max-h-[92vh] relative" 
-         style="background: rgb(255, 255, 255); color: rgb(26, 26, 26); font-size: 16px;">
+    <div class="phonics-home-container w-full max-w-[440px] mx-auto sm:rounded-[36px] rounded-none overflow-hidden shadow-[0_24px_70px_rgba(90,60,140,.18)] flex flex-col h-[100dvh] sm:h-[880px] sm:max-h-[94vh] relative bg-white border border-slate-100">
       
-      <!-- Scrollable Content Area -->
-      <div class="flex-1 overflow-y-auto no-scrollbar pb-28">
-        <div class="px-5 pt-5">
-          
-          <!-- Top Bar -->
-          <div class="flex items-center gap-2 flex-wrap">
-            <button onclick="if(window.history.length > 1){ window.history.back(); } else { window.location.href='theme_phonics_map.html'; }" 
-                    class="bg-white border border-slate-200 px-3 py-2 rounded-full text-xs font-extrabold shadow-xs active:scale-95 transition cursor-pointer">
-              ← บทเรียน
-            </button>
-            <span class="bg-white border border-slate-200 rounded-full px-2.5 py-1.5 text-xs font-extrabold shadow-xs">
-              🔥 <span id="valStreak">7</span>
-            </span>
-            <span class="bg-white border border-slate-200 rounded-full px-2.5 py-1.5 text-xs font-extrabold shadow-xs">
-              💎 <span id="valDiamonds">1/26</span>
-            </span>
-            <span class="bg-white border border-slate-200 rounded-full px-2.5 py-1.5 text-xs font-extrabold shadow-xs">
-              🪙 <span id="valCoins">240</span>
-            </span>
-            <span class="bg-[#E8FFF0] border border-[#B8EED2] rounded-full px-2.5 py-1.5 text-xs font-extrabold flex items-center gap-1 shadow-xs text-emerald-800">
-              <span class="w-2 h-2 bg-[#1B9A62] rounded-full"></span>ครูเอ็มม่าสด
-            </span>
+      <!-- Top Sticky App Bar -->
+      <header class="px-4 sm:px-5 pt-3.5 pb-3 bg-white/95 backdrop-blur-md sticky top-0 z-30 border-b border-slate-100 flex items-center justify-between gap-2 shadow-sm">
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <button onclick="if(window.history.length > 1){ window.history.back(); } else { window.location.href='theme_phonics_map.html'; }" 
+                  class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1 active:scale-95 transition cursor-pointer"
+                  title="ย้อนกลับ">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span>กลับ</span>
+          </button>
+
+          <button onclick="window.location.href='theme_phonics_map.html'" 
+                  class="px-2.5 sm:px-3 py-1.5 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold flex items-center gap-1 active:scale-95 transition cursor-pointer"
+                  title="ดูแผนที่ 3 มิติ">
+            <span>🧭</span>
+            <span>แผนที่เกาะ</span>
+          </button>
+        </div>
+
+        <!-- Student Metrics SSOT (Streak, Stars, Teacher Status) -->
+        <div class="flex items-center gap-1.5">
+          <div class="flex items-center gap-1 bg-amber-50 border border-amber-200 px-2 sm:px-2.5 py-1 rounded-full text-xs font-bold text-amber-700 shadow-sm" title="เข้าเรียนต่อเนื่อง">
+            <span>🔥</span>
+            <span id="streakCount">7</span>
+            <span class="text-[10px] text-amber-600 font-semibold hidden sm:inline">วัน</span>
           </div>
 
-          <!-- Hero Brand Card -->
-          <div class="mt-3 bg-gradient-to-br from-[#8B7CFF] to-[#B69CFF] rounded-[24px] p-4 text-white flex gap-3 shadow-sm">
-            <span class="w-[58px] h-[58px] rounded-[18px] bg-white grid place-items-center text-3xl shrink-0 shadow-xs">
-              🔤
-            </span>
-            <div class="flex-1 min-w-0">
-              <h2 class="text-[22px] font-extrabold leading-tight">Kidobits Phonics</h2>
-              <p class="text-xs text-white/90 font-bold">6 ระดับ • 92 บทเรียน • ภาษาอังกฤษสำหรับเด็ก</p>
-              <div class="flex gap-1.5 mt-2 flex-wrap">
-                <span class="bg-white/25 px-2 py-1 rounded-full text-[11px] font-extrabold">🎯 92 บท</span>
-                <span class="bg-white/25 px-2 py-1 rounded-full text-[11px] font-extrabold">🎧 มีเสียง</span>
-                <span class="bg-white/25 px-2 py-1 rounded-full text-[11px] font-extrabold">⭐ ฟรี</span>
+          <div class="flex items-center gap-1 bg-amber-500/10 border border-amber-300 px-2.5 py-1 rounded-full text-xs font-bold text-amber-700 shadow-sm" title="ดาวสะสม Kidobits">
+            <span>⭐</span>
+            <span id="headerStars">1,240</span>
+          </div>
+
+          <div class="hidden sm:flex items-center gap-1 bg-emerald-50 border border-emerald-200 px-2 py-1 rounded-full text-[11px] font-semibold text-emerald-700 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>ครูเอ็มม่า AI</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Scrollable Content Area -->
+      <main class="flex-1 overflow-y-auto no-scrollbar px-4 sm:px-6 pt-3 pb-32 space-y-4">
+
+        <!-- Hero Brand Banner -->
+        <section class="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-indigo-600 via-indigo-700 to-purple-800 text-white p-4 sm:p-5 shadow-[0_12px_32px_rgba(79,70,229,0.25)]">
+          <!-- Decorative Glow circles -->
+          <div class="absolute -top-10 -right-10 w-40 h-40 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+          <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-purple-400/20 rounded-full blur-2xl pointer-events-none"></div>
+
+          <div class="relative z-10">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="inline-flex items-center gap-1.5 bg-white/20 backdrop-blur-md px-3 py-1 rounded-full text-[11px] font-bold tracking-wide uppercase text-indigo-100 border border-white/20">
+                <span>🔤</span> Kidobits Phonics System
+              </span>
+              <span class="text-[11px] bg-emerald-400/25 border border-emerald-300/40 text-emerald-200 px-2.5 py-0.5 rounded-full font-semibold">
+                Jolly Phonics 42 เสียง
+              </span>
+            </div>
+
+            <div class="mt-3 flex items-start gap-3">
+              <div class="flex-1 min-w-0">
+                <h1 class="text-xl sm:text-2xl font-bold tracking-tight leading-tight">
+                  หลักสูตรโฟนิกส์ 6 ระดับ
+                </h1>
+                <p class="text-xs sm:text-sm text-indigo-100/90 font-normal mt-1 leading-relaxed">
+                  ฝึกฟัง พูด สะกดคำภาษาอังกฤษ พร้อม AI ตรวจจับสำเนียงแบบแม่นยำทีละตัวอักษร 🎙️
+                </p>
+              </div>
+              <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-2xl sm:text-3xl shrink-0 shadow-inner">
+                🦊
               </div>
             </div>
-            <span class="w-12 h-12 rounded-full bg-white grid place-items-center text-3xl shrink-0 shadow-xs">
-              🐼
-            </span>
-          </div>
 
-          <!-- Warm-up Banner -->
-          <button onclick="window.location.href='/phonics.html'" 
-                  class="w-full mt-3 text-left bg-[#FFF8E0] border-2 border-dashed border-[#FF9A4D] rounded-[24px] p-4 flex items-center gap-3 active:scale-[0.98] transition cursor-pointer hover:bg-[#FFF2CC]">
-            <span class="text-3xl">🔤</span>
-            <span class="flex-1">
-              <b class="block text-slate-800">Warm-up • A-Z Letter Sounds</b>
-              <span class="block text-xs font-medium text-[#7B7488]">ทบทวนเสียงตัวอักษร A-Z ก่อนเริ่มระดับ 1</span>
-            </span>
-            <span class="font-extrabold text-amber-700">→</span>
+            <!-- Curriculum Stats Summary -->
+            <div class="mt-4 pt-3.5 border-t border-white/15 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <div class="flex -space-x-1.5">
+                  <span class="w-6 h-6 rounded-full bg-amber-400 text-slate-900 font-bold text-[10px] grid place-items-center border border-white">L1</span>
+                  <span class="w-6 h-6 rounded-full bg-emerald-400 text-slate-900 font-bold text-[10px] grid place-items-center border border-white">L2</span>
+                  <span class="w-6 h-6 rounded-full bg-sky-400 text-slate-900 font-bold text-[10px] grid place-items-center border border-white">L3</span>
+                </div>
+                <span class="text-xs font-medium text-white/90">ผ่านแล้ว 11/92 บทเรียน</span>
+              </div>
+              <span class="text-xs font-bold bg-white text-indigo-700 px-3 py-1 rounded-full shadow-sm">
+                12% สำเร็จ
+              </span>
+            </div>
+
+            <!-- Overall Progress Bar -->
+            <div class="w-full bg-black/20 h-2 rounded-full mt-2.5 overflow-hidden p-0.5">
+              <div class="bg-gradient-to-r from-amber-300 via-emerald-300 to-white h-full rounded-full transition-all duration-500" style="width: 12%;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Quick Warm-up / Exercise Banner -->
+        <section class="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 rounded-[24px] p-4 flex items-center justify-between gap-3 shadow-sm hover:shadow-md transition-all">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-12 h-12 rounded-2xl bg-white border border-amber-200 flex items-center justify-center text-2xl shrink-0 shadow-sm">
+              🔤
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="bg-amber-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">Warm-up</span>
+                <span class="text-[11px] font-semibold text-amber-800">26 ตัวอักษร</span>
+              </div>
+              <h3 class="font-bold text-slate-800 text-sm mt-0.5 leading-snug truncate">A-Z Letter Sounds Studio</h3>
+              <p class="text-xs text-slate-600 truncate">แบบฝึกหัดทบทวนเสียงตัวอักษร 26 ตัว A-Z</p>
+            </div>
+          </div>
+          <button onclick="playUiClick(); window.location.href='/phonics.html'" 
+                  class="bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white h-10 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm active:scale-95 transition cursor-pointer shrink-0 whitespace-nowrap">
+            <span>เริ่มทบทวน</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
           </button>
+        </section>
 
-          <!-- Levels Section Header -->
-          <h3 class="font-extrabold text-lg mt-4 text-[#2D2342]">เลือกระดับ • เล่นตามลำดับ</h3>
-
-          <!-- 6 Level Cards -->
-          <div class="phonics-level-grid space-y-3 sm:space-y-0 mt-2">
-
-            <!-- LEVEL 1 -->
-            <button onclick="window.location.href='theme_phonicsLevel.html?lv=1'" 
-                    class="w-full text-left rounded-[24px] p-4 text-white flex gap-3 items-center shadow-sm active:scale-[0.98] transition cursor-pointer hover:opacity-95" 
-                    style="background: rgb(139, 124, 255);">
-              <span class="w-14 h-14 rounded-full bg-white grid place-items-center text-3xl shrink-0 shadow-xs">
-                🐱
-              </span>
-              <span class="flex-1 min-w-0">
-                <span class="text-[11px] font-extrabold opacity-90 tracking-wider">LEVEL 1</span>
-                <b class="block leading-tight text-base font-black">Letter Sounds &amp; Early Blending</b>
-                <span class="block text-xs opacity-90 font-medium">เสียงตัวอักษร &amp; ผสมเสียงเบื้องต้น</span>
-                <span class="block text-xs font-bold mt-1">12 บทเรียน • 12/12 พร้อม • ✅ ผ่าน 6/12</span>
-                <span class="block h-2.5 bg-white/30 rounded-full mt-2 overflow-hidden">
-                  <span class="block h-full bg-white rounded-full" style="width: 50%;"></span>
-                </span>
-              </span>
-              <span class="font-black text-xl">→</span>
-            </button>
-
-            <!-- LEVEL 2 -->
-            <button onclick="window.location.href='theme_phonicsLevel.html?lv=2'" 
-                    class="w-full text-left rounded-[24px] p-4 text-white flex gap-3 items-center shadow-sm active:scale-[0.98] transition cursor-pointer hover:opacity-95" 
-                    style="background: rgb(126, 217, 168);">
-              <span class="w-14 h-14 rounded-full bg-white grid place-items-center text-3xl shrink-0 shadow-xs">
-                🐸
-              </span>
-              <span class="flex-1 min-w-0">
-                <span class="text-[11px] font-extrabold opacity-90 tracking-wider">LEVEL 2</span>
-                <b class="block leading-tight text-base font-black">Blending &amp; CVC</b>
-                <span class="block text-xs opacity-90 font-medium">ผสมเสียง &amp; คำ CVC</span>
-                <span class="block text-xs font-bold mt-1">16 บทเรียน • ✅ ผ่าน 3/16</span>
-                <span class="block h-2.5 bg-white/30 rounded-full mt-2 overflow-hidden">
-                  <span class="block h-full bg-white rounded-full" style="width: 19%;"></span>
-                </span>
-              </span>
-              <span class="font-black text-xl">→</span>
-            </button>
-
-            <!-- LEVEL 3 -->
-            <button onclick="window.location.href='theme_phonicsLevel.html?lv=3'" 
-                    class="w-full text-left rounded-[24px] p-4 text-white flex gap-3 items-center shadow-sm active:scale-[0.98] transition cursor-pointer hover:opacity-95" 
-                    style="background: rgb(255, 154, 77);">
-              <span class="w-14 h-14 rounded-full bg-white grid place-items-center text-3xl shrink-0 shadow-xs">
-                🦊
-              </span>
-              <span class="flex-1 min-w-0">
-                <span class="text-[11px] font-extrabold opacity-90 tracking-wider">LEVEL 3</span>
-                <b class="block leading-tight text-base font-black">Digraphs &amp; Consonant Blends</b>
-                <span class="block text-xs opacity-90 font-medium">เสียงควบ &amp; ตัวสะกดคู่</span>
-                <span class="block text-xs font-bold mt-1">16 บทเรียน • ✅ ผ่าน 2/16</span>
-                <span class="block h-2.5 bg-white/30 rounded-full mt-2 overflow-hidden">
-                  <span class="block h-full bg-white rounded-full" style="width: 13%;"></span>
-                </span>
-              </span>
-              <span class="font-black text-xl">→</span>
-            </button>
-
-            <!-- LEVEL 4 -->
-            <button onclick="window.location.href='theme_phonicsLevel.html?lv=4'" 
-                    class="w-full text-left rounded-[24px] p-4 text-white flex gap-3 items-center shadow-sm active:scale-[0.98] transition cursor-pointer hover:opacity-95" 
-                    style="background: rgb(255, 122, 184);">
-              <span class="w-14 h-14 rounded-full bg-white grid place-items-center text-3xl shrink-0 shadow-xs">
-                🐰
-              </span>
-              <span class="flex-1 min-w-0">
-                <span class="text-[11px] font-extrabold opacity-90 tracking-wider">LEVEL 4</span>
-                <b class="block leading-tight text-base font-black">Vowel Patterns</b>
-                <span class="block text-xs opacity-90 font-medium">รูปแบบสระ</span>
-                <span class="block text-xs font-bold mt-1">16 บทเรียน • ✅ ผ่าน 0/16</span>
-                <span class="block h-2.5 bg-white/30 rounded-full mt-2 overflow-hidden">
-                  <span class="block h-full bg-white rounded-full" style="width: 0%;"></span>
-                </span>
-              </span>
-              <span class="font-black text-xl">→</span>
-            </button>
-
-            <!-- LEVEL 5 -->
-            <button onclick="window.location.href='theme_phonicsLevel.html?lv=5'" 
-                    class="w-full text-left rounded-[24px] p-4 text-white flex gap-3 items-center shadow-sm active:scale-[0.98] transition cursor-pointer hover:opacity-95" 
-                    style="background: rgb(107, 184, 255);">
-              <span class="w-14 h-14 rounded-full bg-white grid place-items-center text-3xl shrink-0 shadow-xs">
-                🦋
-              </span>
-              <span class="flex-1 min-w-0">
-                <span class="text-[11px] font-extrabold opacity-90 tracking-wider">LEVEL 5</span>
-                <b class="block leading-tight text-base font-black">Long Vowels &amp; R-Controlled</b>
-                <span class="block text-xs opacity-90 font-medium">สระเสียงยาว &amp; R-Controlled</span>
-                <span class="block text-xs font-bold mt-1">16 บทเรียน • ✅ ผ่าน 0/16</span>
-                <span class="block h-2.5 bg-white/30 rounded-full mt-2 overflow-hidden">
-                  <span class="block h-full bg-white rounded-full" style="width: 0%;"></span>
-                </span>
-              </span>
-              <span class="font-black text-xl">→</span>
-            </button>
-
-            <!-- LEVEL 6 -->
-            <button onclick="window.location.href='theme_phonicsLevel.html?lv=6'" 
-                    class="w-full text-left rounded-[24px] p-4 text-white flex gap-3 items-center shadow-sm active:scale-[0.98] transition cursor-pointer hover:opacity-95" 
-                    style="background: rgb(46, 181, 165);">
-              <span class="w-14 h-14 rounded-full bg-white grid place-items-center text-3xl shrink-0 shadow-xs">
-                🦉
-              </span>
-              <span class="flex-1 min-w-0">
-                <span class="text-[11px] font-extrabold opacity-90 tracking-wider">LEVEL 6</span>
-                <b class="block leading-tight text-base font-black">Fluency &amp; Stories</b>
-                <span class="block text-xs opacity-90 font-medium">อ่านคล่อง &amp; นิทาน</span>
-                <span class="block text-xs font-bold mt-1">16 บทเรียน • ✅ ผ่าน 0/16</span>
-                <span class="block h-2.5 bg-white/30 rounded-full mt-2 overflow-hidden">
-                  <span class="block h-full bg-white rounded-full" style="width: 0%;"></span>
-                </span>
-              </span>
-              <span class="font-black text-xl">→</span>
-            </button>
-
+        <!-- Section Title -->
+        <div class="flex items-center justify-between pt-1">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight flex items-center gap-2">
+              <span>เลือกระดับแบบฝึกหัด</span>
+              <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-full">6 ระดับ</span>
+            </h2>
+            <p class="text-xs text-slate-600 mt-0.5">เรียนตามลำดับจากง่ายไปยากเพื่อผลลัพธ์ที่ดีที่สุด</p>
           </div>
-
-          <!-- Bottom Button -->
           <button onclick="window.location.href='theme_phonics_map.html'" 
-                  class="w-full mt-4 bg-[#FFF0F5] hover:bg-[#FFE3EE] text-[#E85A8A] border border-[#FFD6E8] py-3.5 rounded-full font-extrabold text-sm active:scale-[0.98] transition cursor-pointer">
-            ดูแผนที่เกาะ Phonics (Adventure Map) →
+                  class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-0.5 cursor-pointer">
+            <span>ดูแผนที่</span>
+            <span class="text-sm">›</span>
           </button>
+        </div>
+
+        <!-- 6 Phonics Level Cards Grid -->
+        <div class="phonics-level-grid space-y-4 sm:space-y-0">
+
+          <!-- LEVEL 1 CARD (IN PROGRESS - 50%) -->
+          <div class="bg-white rounded-[24px] sm:rounded-[26px] p-4 sm:p-5 border-2 border-indigo-200/90 shadow-[0_4px_20px_rgba(99,102,241,0.08)] hover:shadow-[0_10px_28px_rgba(99,102,241,0.14)] transition-all relative overflow-hidden group flex flex-col justify-between">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-indigo-500 to-purple-500"></div>
+
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-2xl sm:text-3xl shrink-0 shadow-sm group-hover:scale-105 transition-transform">
+                  🐱
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 tracking-wider">LEVEL 1</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                      กำลังเรียน
+                    </span>
+                  </div>
+                  <h3 class="font-bold text-slate-900 text-sm sm:text-base mt-1 leading-snug">Letter Sounds & Early Blending</h3>
+                  <p class="text-xs text-slate-600 font-normal mt-0.5">เสียงตัวอักษร 26 ตัว &amp; ผสมเสียงเบื้องต้น (s, a, t, p, i, n)</p>
+                </div>
+              </div>
+
+              <!-- Stats & Progress -->
+              <div class="mt-3.5 pt-3 border-t border-slate-100">
+                <div class="flex items-center justify-between text-xs mb-1.5">
+                  <span class="font-medium text-slate-600">ความคืบหน้า • 12 บทเรียน</span>
+                  <span class="font-bold text-indigo-600">ผ่าน 6/12 (50%)</span>
+                </div>
+                <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                  <div class="bg-gradient-to-r from-indigo-500 to-purple-500 h-full rounded-full transition-all duration-500" style="width: 50%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Button -->
+            <button onclick="playUiClick(); window.location.href='theme_phonicsLevel.html?lv=1'" 
+                    class="mt-4 w-full h-11 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-sm active:scale-98 transition cursor-pointer">
+              <span>เรียนต่อ บทที่ 7</span>
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- LEVEL 2 CARD (IN PROGRESS - 19%) -->
+          <div class="bg-white rounded-[24px] sm:rounded-[26px] p-4 sm:p-5 border border-slate-200 shadow-sm hover:shadow-md transition-all relative overflow-hidden group flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-2xl sm:text-3xl shrink-0 shadow-sm group-hover:scale-105 transition-transform">
+                  🐸
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 tracking-wider">LEVEL 2</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      ปลดล็อกแล้ว 🔓
+                    </span>
+                  </div>
+                  <h3 class="font-bold text-slate-900 text-sm sm:text-base mt-1 leading-snug">Blending &amp; CVC Words</h3>
+                  <p class="text-xs text-slate-600 font-normal mt-0.5">การผสมเสียง 3 ตัวอักษร (cat, pin, sun, bed)</p>
+                </div>
+              </div>
+
+              <!-- Stats & Progress -->
+              <div class="mt-3.5 pt-3 border-t border-slate-100">
+                <div class="flex items-center justify-between text-xs mb-1.5">
+                  <span class="font-medium text-slate-600">ความคืบหน้า • 16 บทเรียน</span>
+                  <span class="font-bold text-emerald-600">ผ่าน 3/16 (19%)</span>
+                </div>
+                <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                  <div class="bg-gradient-to-r from-emerald-500 to-teal-500 h-full rounded-full transition-all duration-500" style="width: 19%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Button -->
+            <button onclick="playUiClick(); window.location.href='theme_phonicsLevel.html?lv=2'" 
+                    class="mt-4 w-full h-11 bg-slate-900 hover:bg-slate-800 active:bg-black text-white rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-sm active:scale-98 transition cursor-pointer">
+              <span>เข้าสู่ Level 2</span>
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- LEVEL 3 CARD (IN PROGRESS - 13%) -->
+          <div class="bg-white rounded-[24px] sm:rounded-[26px] p-4 sm:p-5 border border-slate-200 shadow-sm hover:shadow-md transition-all relative overflow-hidden group flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-orange-50 border border-orange-100 flex items-center justify-center text-2xl sm:text-3xl shrink-0 shadow-sm group-hover:scale-105 transition-transform">
+                  🦊
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-orange-100 text-orange-800 tracking-wider">LEVEL 3</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
+                      ปลดล็อกแล้ว 🔓
+                    </span>
+                  </div>
+                  <h3 class="font-bold text-slate-900 text-sm sm:text-base mt-1 leading-snug">Digraphs &amp; Consonant Blends</h3>
+                  <p class="text-xs text-slate-600 font-normal mt-0.5">เสียงควบกล้ำ &amp; ตัวสะกดคู่ (sh, ch, th, bl, cl)</p>
+                </div>
+              </div>
+
+              <!-- Stats & Progress -->
+              <div class="mt-3.5 pt-3 border-t border-slate-100">
+                <div class="flex items-center justify-between text-xs mb-1.5">
+                  <span class="font-medium text-slate-600">ความคืบหน้า • 16 บทเรียน</span>
+                  <span class="font-bold text-orange-600">ผ่าน 2/16 (13%)</span>
+                </div>
+                <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                  <div class="bg-gradient-to-r from-amber-500 to-orange-500 h-full rounded-full transition-all duration-500" style="width: 13%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Button -->
+            <button onclick="playUiClick(); window.location.href='theme_phonicsLevel.html?lv=3'" 
+                    class="mt-4 w-full h-11 bg-slate-900 hover:bg-slate-800 active:bg-black text-white rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-sm active:scale-98 transition cursor-pointer">
+              <span>เข้าสู่ Level 3</span>
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- LEVEL 4 CARD (VOWEL PATTERNS) -->
+          <div class="bg-white rounded-[24px] sm:rounded-[26px] p-4 sm:p-5 border border-slate-200 shadow-sm hover:shadow-md transition-all relative overflow-hidden group flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-rose-50 border border-rose-100 flex items-center justify-center text-2xl sm:text-3xl shrink-0 shadow-sm group-hover:scale-105 transition-transform">
+                  🐰
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 tracking-wider">LEVEL 4</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                      พร้อมเรียน ✨
+                    </span>
+                  </div>
+                  <h3 class="font-bold text-slate-900 text-sm sm:text-base mt-1 leading-snug">Vowel Patterns &amp; Magic E</h3>
+                  <p class="text-xs text-slate-600 font-normal mt-0.5">รูปแบบสระเสียงผสม &amp; กฎ Magic E (ai, ee, oa, a_e)</p>
+                </div>
+              </div>
+
+              <!-- Stats & Progress -->
+              <div class="mt-3.5 pt-3 border-t border-slate-100">
+                <div class="flex items-center justify-between text-xs mb-1.5">
+                  <span class="font-medium text-slate-600">ความคืบหน้า • 16 บทเรียน</span>
+                  <span class="font-medium text-slate-500">0/16 (0%)</span>
+                </div>
+                <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                  <div class="bg-rose-400 h-full rounded-full transition-all duration-500" style="width: 0%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Button -->
+            <button onclick="playUiClick(); window.location.href='theme_phonicsLevel.html?lv=4'" 
+                    class="mt-4 w-full h-11 bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-800 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-sm active:scale-98 transition cursor-pointer">
+              <span>เริ่มเรียน Level 4</span>
+              <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- LEVEL 5 CARD (LONG VOWELS) -->
+          <div class="bg-white rounded-[24px] sm:rounded-[26px] p-4 sm:p-5 border border-slate-200 shadow-sm hover:shadow-md transition-all relative overflow-hidden group flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-sky-50 border border-sky-100 flex items-center justify-center text-2xl sm:text-3xl shrink-0 shadow-sm group-hover:scale-105 transition-transform">
+                  🦋
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 tracking-wider">LEVEL 5</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                      พร้อมเรียน ✨
+                    </span>
+                  </div>
+                  <h3 class="font-bold text-slate-900 text-sm sm:text-base mt-1 leading-snug">Long Vowels &amp; R-Controlled</h3>
+                  <p class="text-xs text-slate-600 font-normal mt-0.5">สระเสียงยาว &amp; สระควบคุมด้วยเสียง R (ar, er, ir, or, ur)</p>
+                </div>
+              </div>
+
+              <!-- Stats & Progress -->
+              <div class="mt-3.5 pt-3 border-t border-slate-100">
+                <div class="flex items-center justify-between text-xs mb-1.5">
+                  <span class="font-medium text-slate-600">ความคืบหน้า • 16 บทเรียน</span>
+                  <span class="font-medium text-slate-500">0/16 (0%)</span>
+                </div>
+                <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                  <div class="bg-sky-400 h-full rounded-full transition-all duration-500" style="width: 0%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Button -->
+            <button onclick="playUiClick(); window.location.href='theme_phonicsLevel.html?lv=5'" 
+                    class="mt-4 w-full h-11 bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-800 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-sm active:scale-98 transition cursor-pointer">
+              <span>เริ่มเรียน Level 5</span>
+              <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- LEVEL 6 CARD (FLUENCY & STORIES) -->
+          <div class="bg-white rounded-[24px] sm:rounded-[26px] p-4 sm:p-5 border border-slate-200 shadow-sm hover:shadow-md transition-all relative overflow-hidden group flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-teal-50 border border-teal-100 flex items-center justify-center text-2xl sm:text-3xl shrink-0 shadow-sm group-hover:scale-105 transition-transform">
+                  🦉
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 tracking-wider">LEVEL 6</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">
+                      ด่านสูงสุด 🏆
+                    </span>
+                  </div>
+                  <h3 class="font-bold text-slate-900 text-sm sm:text-base mt-1 leading-snug">Fluency &amp; Decodable Stories</h3>
+                  <p class="text-xs text-slate-600 font-normal mt-0.5">อ่านนิทานคล่องแคล่ว &amp; ประโยคบอกเล่าสมบูรณ์</p>
+                </div>
+              </div>
+
+              <!-- Stats & Progress -->
+              <div class="mt-3.5 pt-3 border-t border-slate-100">
+                <div class="flex items-center justify-between text-xs mb-1.5">
+                  <span class="font-medium text-slate-600">ความคืบหน้า • 16 บทเรียน</span>
+                  <span class="font-medium text-slate-500">0/16 (0%)</span>
+                </div>
+                <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                  <div class="bg-teal-400 h-full rounded-full transition-all duration-500" style="width: 0%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Button -->
+            <button onclick="playUiClick(); window.location.href='theme_phonicsLevel.html?lv=6'" 
+                    class="mt-4 w-full h-11 bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-800 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-sm active:scale-98 transition cursor-pointer">
+              <span>เริ่มเรียน Level 6</span>
+              <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
 
         </div>
-      </div>
 
-      <!-- Floating Capsule Bottom Navigation -->
-      <nav class="phonics-bottom-nav absolute bottom-3 left-3 right-3 bg-white shadow-[0_10px_30px_rgba(60,30,90,.18)] rounded-full px-2 py-2 flex justify-between border border-[#F3EDF8]" aria-label="Main navigation">
-        <button onclick="window.location.href='theme_home.html'" class="flex flex-col items-center gap-0.5 min-w-[52px] cursor-pointer">
-          <span class="w-10 h-10 grid place-items-center rounded-full transition text-[#9A8FA8] hover:text-[#8B7CFF]">
-            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Adventure Map Shortcut Card -->
+        <section class="mt-2 bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600 rounded-[24px] sm:rounded-[26px] p-4 sm:p-5 text-white shadow-md flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-2xl shrink-0 border border-white/25">
+              🧭
+            </span>
+            <div class="min-w-0">
+              <div class="text-[11px] font-bold text-purple-200 uppercase tracking-wider">โหมดผจญภัย 3 เกาะ</div>
+              <div class="font-bold text-sm text-white truncate">Phonics World Map</div>
+              <div class="text-[11px] text-white/80">เกาะอักษรเดี่ยว • เกาะคำศัพท์ • เกาะสระคู่</div>
+            </div>
+          </div>
+          <button onclick="playUiClick(); window.location.href='theme_phonics_map.html'" 
+                  class="bg-white hover:bg-purple-50 active:bg-purple-100 text-purple-800 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm shrink-0 shadow-sm active:scale-95 transition cursor-pointer flex items-center gap-1 whitespace-nowrap">
+            <span>เปิดแผนที่</span>
+            <span>›</span>
+          </button>
+        </section>
+
+      </main>
+
+      <!-- Standard Horizon 6-Tab Floating Bottom Navigation Bar -->
+      <nav class="phonics-bottom-nav absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-md shadow-[0_12px_36px_rgba(30,20,50,0.16)] rounded-full px-4 sm:px-5 py-2 flex justify-between border border-slate-100 z-40" aria-label="Main navigation">
+        
+        <!-- Tab 1: Home -->
+        <button onclick="playUiClick(); window.location.href='theme_home.html'" class="flex flex-col items-center gap-0.5 min-w-[50px] cursor-pointer group">
+          <span class="w-10 h-10 grid place-items-center rounded-full transition text-slate-400 group-hover:text-indigo-600 group-hover:bg-slate-50">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path>
               <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
             </svg>
           </span>
-          <span class="text-[10px] font-extrabold text-[#9A8FA8]">Home</span>
+          <span class="text-[10px] font-medium text-slate-400 group-hover:text-slate-600">Home</span>
         </button>
 
-        <button onclick="window.location.href='theme_phonics_map.html'" class="flex flex-col items-center gap-0.5 min-w-[52px] cursor-pointer">
-          <span class="w-10 h-10 grid place-items-center rounded-full transition bg-[#1A1A1A] text-white shadow">
-            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Tab 2: Phonics (ACTIVE) -->
+        <button onclick="playUiClick();" class="flex flex-col items-center gap-0.5 min-w-[50px] cursor-pointer">
+          <span class="w-10 h-10 grid place-items-center rounded-full transition bg-slate-900 text-white shadow-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 7v14"></path>
               <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path>
             </svg>
           </span>
-          <span class="text-[10px] font-extrabold text-black">Phonics</span>
+          <span class="text-[10px] font-bold text-slate-900">Phonics</span>
         </button>
 
-        <button onclick="window.location.href='theme_math_lobby.html'" class="flex flex-col items-center gap-0.5 min-w-[52px] cursor-pointer">
-          <span class="w-10 h-10 grid place-items-center rounded-full transition text-[#9A8FA8] hover:text-[#8B7CFF]">
-            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Tab 3: Math -->
+        <button onclick="playUiClick(); window.location.href='theme_math_lobby.html'" class="flex flex-col items-center gap-0.5 min-w-[50px] cursor-pointer group">
+          <span class="w-10 h-10 grid place-items-center rounded-full transition text-slate-400 group-hover:text-amber-500 group-hover:bg-slate-50">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect width="16" height="20" x="4" y="2" rx="2"></rect>
               <line x1="8" x2="16" y1="6" y2="6"></line>
               <line x1="16" x2="16" y1="14" y2="18"></line>
@@ -310,23 +573,25 @@
               <path d="M8 18h.01"></path>
             </svg>
           </span>
-          <span class="text-[10px] font-extrabold text-[#9A8FA8]">Math</span>
+          <span class="text-[10px] font-medium text-slate-400 group-hover:text-slate-600">Math</span>
         </button>
 
-        <button onclick="window.location.href='theme_chinese_lobby.html'" class="flex flex-col items-center gap-0.5 min-w-[52px] cursor-pointer">
-          <span class="w-10 h-10 grid place-items-center rounded-full transition text-[#9A8FA8] hover:text-[#8B7CFF]">
-            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Tab 4: Chinese -->
+        <button onclick="playUiClick(); window.location.href='theme_chinese_map.html'" class="flex flex-col items-center gap-0.5 min-w-[50px] cursor-pointer group">
+          <span class="w-10 h-10 grid place-items-center rounded-full transition text-slate-400 group-hover:text-rose-500 group-hover:bg-slate-50">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"></circle>
               <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
               <path d="M2 12h20"></path>
             </svg>
           </span>
-          <span class="text-[10px] font-extrabold text-[#9A8FA8]">Chinese</span>
+          <span class="text-[10px] font-medium text-slate-400 group-hover:text-slate-600">Chinese</span>
         </button>
 
-        <button onclick="window.location.href='theme_games.html'" class="flex flex-col items-center gap-0.5 min-w-[52px] cursor-pointer">
-          <span class="w-10 h-10 grid place-items-center rounded-full transition text-[#9A8FA8] hover:text-[#8B7CFF]">
-            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Tab 5: Games -->
+        <button onclick="playUiClick(); window.location.href='theme_games.html'" class="flex flex-col items-center gap-0.5 min-w-[50px] cursor-pointer group">
+          <span class="w-10 h-10 grid place-items-center rounded-full transition text-slate-400 group-hover:text-emerald-500 group-hover:bg-slate-50">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="6" x2="10" y1="11" y2="11"></line>
               <line x1="8" x2="8" y1="9" y2="13"></line>
               <line x1="15" x2="15.01" y1="12" y2="12"></line>
@@ -334,34 +599,75 @@
               <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"></path>
             </svg>
           </span>
-          <span class="text-[10px] font-extrabold text-[#9A8FA8]">Games</span>
+          <span class="text-[10px] font-medium text-slate-400 group-hover:text-slate-600">Games</span>
         </button>
 
-        <button onclick="window.location.href='theme_profile.html'" class="flex flex-col items-center gap-0.5 min-w-[52px] cursor-pointer">
-          <span class="w-10 h-10 grid place-items-center rounded-full transition text-[#9A8FA8] hover:text-[#8B7CFF]">
-            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Tab 6: Profile -->
+        <button onclick="playUiClick(); window.location.href='theme_profile.html'" class="flex flex-col items-center gap-0.5 min-w-[50px] cursor-pointer group">
+          <span class="w-10 h-10 grid place-items-center rounded-full transition text-slate-400 group-hover:text-purple-600 group-hover:bg-slate-50">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
               <circle cx="12" cy="7" r="4"></circle>
             </svg>
           </span>
-          <span class="text-[10px] font-extrabold text-[#9A8FA8]">Profile</span>
+          <span class="text-[10px] font-medium text-slate-400 group-hover:text-slate-600">Profile</span>
         </button>
+
       </nav>
 
     </div>
   </div>
 
+  <!-- Audio Feedback & SSOT Wallet Initializer -->
   <script>
-    // Live wallet sync
+    let audioCtx = null;
+    function playUiClick() {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(540, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.08);
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.08);
+      } catch (e) {}
+    }
+
+    // SSOT Wallet sync
     document.addEventListener('DOMContentLoaded', function() {
       try {
-        if (window.KidobitsWallet) {
+        if (window.KidobitsStudentSSOT) {
+          const profile = window.KidobitsStudentSSOT.getProfile();
+          if (profile && profile.stars) {
+            const starEl = document.getElementById('headerStars');
+            if (starEl) starEl.textContent = Number(profile.stars).toLocaleString();
+          }
+          if (profile && profile.streak) {
+            const streakEl = document.getElementById('streakCount');
+            if (streakEl) streakEl.textContent = profile.streak;
+          }
+        } else if (window.KidobitsWallet) {
           const w = KidobitsWallet.get();
-          if (w.streak) document.getElementById('valStreak').textContent = w.streak;
-          if (w.stars != null) document.getElementById('valDiamonds').textContent = w.stars + '/26';
-          if (w.coins != null) document.getElementById('valCoins').textContent = w.coins;
+          if (w.streak && document.getElementById('streakCount')) {
+            document.getElementById('streakCount').textContent = w.streak;
+          }
+          if (w.stars != null && document.getElementById('headerStars')) {
+            document.getElementById('headerStars').textContent = Number(w.stars).toLocaleString();
+          }
         }
-      } catch(e) {}
+      } catch (e) {
+        console.error('SSOT sync error:', e);
+      }
     });
   </script>
 </body>
