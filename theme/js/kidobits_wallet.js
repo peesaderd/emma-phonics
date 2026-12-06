@@ -6,6 +6,9 @@
 (function() {
   const STORAGE_KEY = 'kidobits_profile_v1';
   const API_BASE = '/kidobits/api';
+  let leaderboardCache = null;
+  let leaderboardLoading = false;
+  let leaderboardLoaded = false;
 
   const DEFAULT_USER = {
     userId: 'guest',
@@ -100,6 +103,51 @@
 
       this.saveUser(user);
       return user;
+    },
+
+    addStars(starsEarned = 1, lessonMeta = null) {
+      const s = Number(starsEarned) || 0;
+      return this.addReward(s, s * 2, lessonMeta);
+    },
+
+    addCoins(coinsEarned = 1, lessonMeta = null) {
+      const c = Number(coinsEarned) || 0;
+      return this.addReward(Math.max(1, Math.round(c / 2)), c, lessonMeta);
+    },
+
+    async syncCrossDeviceProgress() {
+      try {
+        const u = this.getUser();
+        const data = await this.getAllProgress(u.userId || 'guest');
+        if (!data || !Array.isArray(data.items)) return;
+        const coding = JSON.parse(localStorage.getItem('kidobits_coding_stars_v1') || '{}');
+        const science = JSON.parse(localStorage.getItem('kidobits_science_done_v1') || '{}');
+        const life = JSON.parse(localStorage.getItem('kidobits_life_done_v1') || '{}');
+        const brain = JSON.parse(localStorage.getItem('kidobits_braingym_done_v1') || '{}');
+        let changed = false;
+        data.items.forEach(it => {
+          const lid = String(it.lesson_id || '');
+          if (lid.startsWith('Coding_L')) {
+            const idx = parseInt(lid.slice(8), 10) - 1;
+            if (idx >= 0 && !coding[idx]) { coding[idx] = 3; changed = true; }
+          } else if (lid.startsWith('Science_L')) {
+            const idx = parseInt(lid.slice(9), 10) - 1;
+            if (idx >= 0 && !science[idx]) { science[idx] = true; changed = true; }
+          } else if (lid.startsWith('Life_L')) {
+            const idx = parseInt(lid.slice(6), 10) - 1;
+            if (idx >= 0 && !life[idx]) { life[idx] = true; changed = true; }
+          } else if (lid.startsWith('Brain_')) {
+            const bid = lid.slice(6);
+            if (bid && !brain[bid]) { brain[bid] = true; changed = true; }
+          }
+        });
+        if (changed) {
+          localStorage.setItem('kidobits_coding_stars_v1', JSON.stringify(coding));
+          localStorage.setItem('kidobits_science_done_v1', JSON.stringify(science));
+          localStorage.setItem('kidobits_life_done_v1', JSON.stringify(life));
+          localStorage.setItem('kidobits_braingym_done_v1', JSON.stringify(brain));
+        }
+      } catch(e) {}
     },
 
     setLastLesson(lessonMeta) {
@@ -220,39 +268,134 @@
       return { success: true, user };
     },
 
-    getLeaderboard() {
+    _leaderboardEmoji(name) {
+      const m = String(name || '').match(/\p{Extended_Pictographic}/u);
+      return m ? m[0] : '👧';
+    },
+
+    // Resolve the signed-in LINE/ERP identity, falling back to the local
+    // profile only when there is no authenticated session.
+    _leaderboardIdentity() {
+      let authUser = null;
+      try {
+        if (window.KidobitsAuth && window.KidobitsAuth.getProfile) {
+          authUser = window.KidobitsAuth.getProfile();
+        }
+      } catch (e) {}
+      if (!authUser) {
+        try {
+          const raw = localStorage.getItem('kidobits_auth_user');
+          if (raw) authUser = JSON.parse(raw);
+        } catch (e) {}
+      }
       const user = this.getUser();
-      const peers = [
-        { id: 'p1', name: 'Leo', avatar: '🦁', stars: 1280, isUser: false },
-        { id: 'p2', name: 'Emma', avatar: '🐱', stars: 1150, isUser: false },
-        { id: 'p3', name: 'Noah', avatar: '🐶', stars: 980, isUser: false },
-        { id: 'p4', name: 'Mia', avatar: '🐰', stars: 920, isUser: false },
-        { id: 'p5', name: 'Liam', avatar: '🦊', stars: 850, isUser: false },
-        { id: 'p6', name: 'Lucas', avatar: '🐼', stars: 740, isUser: false },
-        { id: 'p7', name: 'Sophia', avatar: '🦄', stars: 620, isUser: false },
-        { id: 'p8', name: 'Oliver', avatar: '🦊', stars: 550, isUser: false }
-      ];
+      const userId = (authUser && (authUser.user_id || authUser.line_user_id || authUser.id)) || user.userId || '';
+      const name = (authUser && (authUser.student_name || authUser.studentName || authUser.name)) || user.name || '';
+      const avatarUrl = (authUser && (authUser.student_avatar_url || authUser.avatar_url || authUser.social_avatar_url)) || user.avatarUrl || '';
+      return { userId, name, avatarUrl };
+    },
 
-      const currentHero = {
-        id: 'me',
+    _localLeaderboard() {
+      const user = this.getUser();
+      const me = {
+        id: user.userId || 'me',
         name: `${user.name} (คุณ)`,
-        avatar: user.avatar,
-        avatarHat: user.avatarHat,
-        stars: user.stars,
-        isUser: true
+        avatar: user.avatar || '👧',
+        avatarUrl: user.avatarUrl || '',
+        stars: Number(user.stars) || 0,
+        isUser: true,
+        rank: 1
       };
+      return {
+        ranking: [me],
+        userRank: 1,
+        userStars: me.stars,
+        userCoins: user.coins,
+        top3: [me],
+        live: false,
+        timeframe: 'local',
+        total: 1
+      };
+    },
 
-      const ranking = [...peers, currentHero].sort((a, b) => b.stars - a.stars);
-      const userIndex = ranking.findIndex(p => p.isUser);
-      const userRank = userIndex + 1;
+    _mapLeaderboard(data, me) {
+      const rows = Array.isArray(data && data.rankings) ? data.rankings : [];
+      const meId = String((me && (me.user_id || me.id)) || '');
+      const meRank = Number(me && me.rank) || 0;
+      const user = this.getUser();
+
+      const ranking = rows.map((r, idx) => {
+        const rank = Number(r.rank) || idx + 1;
+        const name = r.name || `ผู้เล่น ${rank}`;
+        const id = String(r.user_id || `rank-${rank}`);
+        return {
+          id,
+          name,
+          avatar: this._leaderboardEmoji(name),
+          avatarUrl: r.avatar_url || '',
+          school: r.school || '',
+          grade: r.grade || '',
+          stars: Number(r.stars) || 0,
+          streak: Number(r.streak_days) || 0,
+          badges: Number(r.badges_count) || 0,
+          // Match by real user id only. Name/rank matching falsely flags
+          // another student when two players share a name or rank.
+          isUser: !!meId && id === meId,
+          rank
+        };
+      });
+
+      const meRow = ranking.find(x => x.isUser);
+      const userRank = meRank || (meRow && meRow.rank) || 0;
+      const userStars = Number(me && me.stars) || (meRow && meRow.stars) || Number(user.stars) || 0;
 
       return {
         ranking,
         userRank,
-        userStars: user.stars,
-        userCoins: user.coins,
-        top3: ranking.slice(0, 3)
+        userStars,
+        userCoins: Number(user.coins) || 0,
+        top3: ranking.slice(0, 3),
+        live: true,
+        authed: !!meId,
+        timeframe: (data && data.timeframe) || 'weekly',
+        total: Number(data && data.total) || ranking.length
       };
+    },
+
+    async refreshLeaderboard() {
+      try {
+        const identity = this._leaderboardIdentity();
+        const lbRes = await fetch('/api/v1/leaderboard', { cache: 'no-store' });
+        if (!lbRes.ok) throw new Error('leaderboard http ' + lbRes.status);
+        const data = await lbRes.json();
+        let me = null;
+        // Only call /me with a concrete signed-in identity. The API no longer
+        // returns a fake "me" for anonymous visitors.
+        if (identity.userId && identity.userId !== 'guest') {
+          const meRes = await fetch(
+            '/api/v1/leaderboard/me?user_id=' + encodeURIComponent(identity.userId),
+            { cache: 'no-store' }
+          );
+          if (meRes.ok) me = await meRes.json();
+          else console.warn('KidobitsWallet: leaderboard /me unavailable', meRes.status);
+        }
+        leaderboardCache = this._mapLeaderboard(data, me);
+      } catch (e) {
+        console.warn('KidobitsWallet: leaderboard API unavailable, using local-only data', e);
+        leaderboardCache = this._localLeaderboard();
+      }
+      leaderboardLoaded = true;
+      window.dispatchEvent(new CustomEvent('kidobits_leaderboard_updated', { detail: leaderboardCache }));
+      return leaderboardCache;
+    },
+
+    getLeaderboard() {
+      if (leaderboardCache) return leaderboardCache;
+      if (!leaderboardLoading) {
+        leaderboardLoading = true;
+        this.refreshLeaderboard().finally(() => { leaderboardLoading = false; });
+      }
+      return this._localLeaderboard();
     }
   };
 
