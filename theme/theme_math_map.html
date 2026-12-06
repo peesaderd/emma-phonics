@@ -3,6 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <!-- Open Graph / Facebook / LINE -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kidobits.m2igen.com/theme/theme_math_map.html">
+  <meta property="og:title" content="Kidobits · Speed Math คิดเลขเร็ว ผจญภัยดินแดนตัวเลข">
+  <meta property="og:description" content="ฝึกคิดเลขเร็ว บวกลบคูณหาร ลุยด่านสะสมดาว และก้าวสู่แชมป์ Leaderboard ประจำสัปดาห์">
+  <meta property="og:image" content="https://kidobits.m2igen.com/assets/og/og_math.png">
+  <meta property="og:image:secure_url" content="https://kidobits.m2igen.com/assets/og/og_math.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kidobits · Speed Math คิดเลขเร็ว ผจญภัยดินแดนตัวเลข">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://kidobits.m2igen.com/theme/theme_math_map.html">
+  <meta name="twitter:title" content="Kidobits · Speed Math คิดเลขเร็ว ผจญภัยดินแดนตัวเลข">
+  <meta name="twitter:description" content="ฝึกคิดเลขเร็ว บวกลบคูณหาร ลุยด่านสะสมดาว และก้าวสู่แชมป์ Leaderboard ประจำสัปดาห์">
+  <meta name="twitter:image" content="https://kidobits.m2igen.com/assets/og/og_math.png">
+
+  <!-- Open Graph / Facebook / LINE -->
+
+  <!-- Twitter Card -->
+
+  <!-- Open Graph / Facebook / LINE -->
+
+  <!-- Twitter Card -->
+
   <title>Kidobits • Math World Map (แผนที่โลกคณิตศาสตร์)</title>
   
   <link rel="manifest" href="/manifest.json">
@@ -11,6 +38,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/kidobits_wallet.js"></script>
+  <script src="/js/kidobits_auth.js"></script>
+  <script src="/theme/js/kidobits_student_ssot.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700;800&family=Prompt:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -39,11 +69,14 @@
     }
   </style>
   <link rel="stylesheet" href="/theme/kidobits_fonts.css">
+  <script src="/theme/js/kidobits_device_orientation.js"></script>
+  <script src="/theme/js/kidobits_dynamic_island.js"></script>
+  <script src="/theme/js/kidobits_curriculum_lock.js"></script>
 </head>
 <body class="flex justify-center min-h-screen bg-slate-100 pb-20">
 
   <!-- Mobile Frame (Max 430px) -->
-  <div class="w-full max-w-[430px] min-h-screen bg-gradient-to-b from-sky-100 via-indigo-50/40 to-slate-100 relative flex flex-col px-4 pt-4 shadow-xl">
+  <div class="w-full max-w-5xl md:px-8 min-h-screen bg-gradient-to-b from-sky-100 via-indigo-50/40 to-slate-100 relative flex flex-col px-4 pt-4 shadow-xl">
 
     <!-- TOP BAR -->
     <header class="flex items-center justify-between gap-2 py-2 mb-3">
@@ -87,10 +120,43 @@
     </div>
 
     <!-- WORLD MAP PATH / ISLANDS -->
-    <div class="space-y-4 relative">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5 relative">
 
       <!-- PATH DECORATION LINE -->
       <div class="absolute left-8 top-10 bottom-10 w-1 bg-gradient-to-b from-indigo-300 via-amber-300 to-slate-200 rounded-full -z-0"></div>
+
+      <!-- WORLD 0: SPEED MATH INTERACTIVE LESSONS (TEACH + ANIMATION) -->
+      <div onclick="window.location.href='theme_math_lessons.html'" class="island-card relative z-10 w-full rounded-3xl p-5 text-white shadow-xl shadow-rose-500/20 cursor-pointer overflow-hidden" style="background: linear-gradient(135deg, #EC4899 0%, #F97316 100%);">
+        <div class="flex items-start justify-between">
+          <div class="flex items-center gap-3.5">
+            <div class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center text-3xl shadow-inner shrink-0 floating-island">
+              🚀
+            </div>
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2 py-0.5 rounded-full bg-amber-300 text-slate-900 text-[10px] font-black uppercase tracking-wider">
+                  ✨ NEW • มี ANIMATION
+                </span>
+                <span class="text-[10px] text-rose-100 font-bold">20 บทเรียน</span>
+              </div>
+              <h2 class="text-lg font-black leading-tight text-white">บทเรียนสอนคิดเลขเร็ว &amp; เลขลัด</h2>
+              <p class="text-xs text-rose-50 mt-1 leading-snug">สอนแยกหลักสิบ การยืมเลข &amp; สูตรลัดทีละขั้นก่อนลงสนาม</p>
+            </div>
+          </div>
+          <span class="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center text-white font-bold shrink-0 text-sm">
+            ›
+          </span>
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-white/20 flex items-center justify-between text-xs">
+          <div class="flex items-center gap-1.5 font-bold text-amber-200">
+            <span>🎬 Animation + ฝึก 5 ข้อ</span>
+          </div>
+          <a href="/Kidobits_Speed_Math_Lessons_K_to_P6.pdf" target="_blank" onclick="event.stopPropagation();" class="px-2.5 py-1 rounded-xl bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold flex items-center gap-1 transition">
+            📄 คู่มือ PDF
+          </a>
+        </div>
+      </div>
 
       <!-- WORLD 2 (HERO): SPEED MATH ARENA -->
       <div onclick="window.location.href='theme_mathSpeed.html'" class="island-card relative z-10 w-full rounded-3xl p-5 text-white shadow-xl shadow-indigo-500/20 cursor-pointer overflow-hidden" style="background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);">
@@ -156,24 +222,33 @@
         </div>
       </div>
 
-      <!-- WORLD 3: LOGIC & PUZZLE LAB (COMING SOON) -->
-      <div class="relative z-10 w-full rounded-3xl p-5 bg-white border border-slate-200 text-slate-400 shadow-sm overflow-hidden opacity-85">
+      <!-- WORLD 3: LOGIC & PUZZLE LAB (UNLOCKED) -->
+      <div onclick="window.location.href='theme_math_logic.html'" class="island-card relative z-10 w-full rounded-3xl p-5 text-white shadow-lg shadow-teal-500/20 cursor-pointer overflow-hidden" style="background: linear-gradient(135deg, #0D9488 0%, #059669 100%);">
         <div class="flex items-start justify-between">
           <div class="flex items-center gap-3.5">
-            <div class="w-14 h-14 rounded-2xl bg-slate-100 flex items-center justify-center text-3xl shrink-0 grayscale">
+            <div class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center text-3xl shadow-inner shrink-0">
               🧩
             </div>
             <div>
               <div class="flex items-center gap-2 mb-1">
-                <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 text-[10px] font-black uppercase tracking-wider">
-                  🔒 เร็วๆ นี้
+                <span class="px-2 py-0.5 rounded-full bg-amber-300 text-slate-900 text-[10px] font-black uppercase tracking-wider">
+                  NEW • ปลดล็อกแล้ว
                 </span>
+                <span class="text-[11px] text-teal-100 font-bold">Basic - Advance</span>
               </div>
-              <h2 class="text-lg font-bold leading-tight text-slate-600">Logic & Math Puzzles</h2>
-              <p class="text-xs text-slate-400 mt-1 leading-snug">เกมเชาวน์ปัญญา ตารางตัวเลขมหัศจรรย์ และปริศนาฝึกคิด</p>
+              <h2 class="text-lg font-extrabold leading-tight">Logic & Math Puzzles</h2>
+              <p class="text-xs text-teal-100 mt-1 leading-snug">สมการภาพ ซูโดกุ 4×4 จัตุรัสกล ตราชั่ง & โค้ดเส้นทาง</p>
             </div>
           </div>
-          <span class="text-lg text-slate-300 font-bold">🔒</span>
+          <div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-white font-bold shrink-0">
+            ›
+          </div>
+        </div>
+        <div class="mt-4 pt-3 border-t border-white/20 flex items-center justify-between text-xs">
+          <span class="text-teal-100 font-bold">🧠 12 โมดูล + หลักสูตร PDF</span>
+          <span class="px-3 py-1 rounded-xl bg-white text-teal-700 font-black text-xs shadow-sm">
+            เข้าเล่น ›
+          </span>
         </div>
       </div>
 
@@ -197,75 +272,75 @@
 
   
     <!-- ================= FLOATING BOTTOM NAV (MATH ACTIVE) ================= -->
-    <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-[406px] bg-white/95 backdrop-blur-md shadow-[0_10px_30px_rgba(60,30,90,.18)] rounded-full px-2 py-2 flex justify-between border border-[#F3EDF8] z-40" aria-label="Main navigation">
-      <!-- Home -->
-      <button onclick="window.location.href='theme_home.html'" class="flex flex-col items-center gap-0.5 min-w-[52px] text-[#9A8FA8] hover:text-black transition">
-        <span class="w-10 h-10 grid place-items-center rounded-full">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-            <polyline points="9 22 9 12 15 12 15 22"></polyline>
-          </svg>
-        </span>
-        <span class="text-[10px] font-extrabold text-[#9A8FA8]">Home</span>
-      </button>
+    <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-md md:max-w-lg lg:max-w-xl bg-white/95 backdrop-blur-md shadow-[0_12px_32px_rgba(30,27,75,0.14)] rounded-full px-4 sm:px-5 py-2 flex items-center justify-between border border-slate-100 z-50 transition-all duration-200" aria-label="Main navigation">
+    <!-- 1. Home -->
+    <button onclick="window.location.href='theme_home.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition" aria-label="Home">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Home</span>
+    </button>
 
-      <!-- Phonics -->
-      <button onclick="window.location.href='theme_phonics_map.html'" class="flex flex-col items-center gap-0.5 min-w-[52px] text-[#9A8FA8] hover:text-[#8B7CFF] transition">
-        <span class="w-10 h-10 grid place-items-center rounded-full">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"></path>
-            <path d="M6 6h10"></path>
-            <path d="M6 10h10"></path>
-          </svg>
-        </span>
-        <span class="text-[10px] font-extrabold text-[#9A8FA8]">Phonics</span>
-      </button>
+    <!-- 2. Phonics -->
+    <button onclick="window.location.href='theme_phonics_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition" aria-label="Phonics">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/>
+          <path d="M6 6h10"/>
+          <path d="M6 10h10"/>
+        </svg>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Phonics</span>
+    </button>
 
-      <!-- Math (Active) -->
-      <button onclick="window.location.href='theme_math_map.html'" class="flex flex-col items-center gap-0.5 min-w-[52px]">
-        <span class="w-10 h-10 grid place-items-center rounded-full bg-[#FF6633] text-white shadow-sm">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect width="16" height="20" x="4" y="2" rx="2"></rect>
-            <line x1="8" x2="16" y1="6" y2="6"></line>
-            <line x1="16" x2="16" y1="14" y2="18"></line>
-            <path d="M16 10h.01"></path>
-            <path d="M12 10h.01"></path>
-            <path d="M8 10h.01"></path>
-            <path d="M12 14h.01"></path>
-            <path d="M8 14h.01"></path>
-            <path d="M12 18h.01"></path>
-            <path d="M8 18h.01"></path>
-          </svg>
-        </span>
-        <span class="text-[10px] font-black text-[#FF6633]">Math</span>
-      </button>
+    <!-- 3. Math (ACTIVE) -->
+    <button onclick="window.location.href='theme_math_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition" aria-label="Math">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-900 text-white shadow-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="18" height="18" x="3" y="3" rx="2"/>
+          <line x1="8" x2="16" y1="12" y2="12"/>
+          <line x1="12" x2="12" y1="8" y2="16"/>
+        </svg>
+      </span>
+      <span class="text-[10px] font-label font-black text-slate-900 truncate">Math</span>
+    </button>
 
-      <!-- Chinese -->
-      <button onclick="window.location.href='theme_chinese_lobby.html'" class="flex flex-col items-center gap-0.5 min-w-[52px] text-[#9A8FA8] hover:text-[#E53935] transition">
-        <span class="w-10 h-10 grid place-items-center rounded-full">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
-            <path d="M2 12h20"></path>
-          </svg>
-        </span>
-        <span class="text-[10px] font-extrabold text-[#9A8FA8]">Chinese</span>
-      </button>
+    <!-- 4. Chinese -->
+    <button onclick="window.location.href='theme_chinese_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition" aria-label="Chinese">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <span class="text-sm font-bold">中</span>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Chinese</span>
+    </button>
 
-      <!-- Games -->
-      <button onclick="window.location.href='theme_games.html'" class="flex flex-col items-center gap-0.5 min-w-[52px] text-[#9A8FA8] hover:text-black transition">
-        <span class="w-10 h-10 grid place-items-center rounded-full">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="6" x2="10" y1="12" y2="12"></line>
-            <line x1="8" x2="8" y1="10" y2="14"></line>
-            <line x1="15" x2="15.01" y1="13" y2="13"></line>
-            <line x1="18" x2="18.01" y1="11" y2="11"></line>
-            <rect width="20" height="12" x="2" y="6" rx="2"></rect>
-          </svg>
-        </span>
-        <span class="text-[10px] font-extrabold text-[#9A8FA8]">Games</span>
-      </button>
-    </nav>
+    <!-- 5. Games -->
+    <button onclick="window.location.href='theme_games.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition" aria-label="Games">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="6" x2="10" y1="12" y2="12"/>
+          <line x1="8" x2="8" y1="10" y2="14"/>
+          <line x1="15" x2="15.01" y1="13" y2="13"/>
+          <line x1="18" x2="18.01" y1="11" y2="11"/>
+          <rect width="20" height="12" x="2" y="6" rx="2"/>
+        </svg>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Games</span>
+    </button>
+
+    <!-- 6. Profile -->
+    <button onclick="window.location.href='theme_profile.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition" aria-label="Profile">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Profile</span>
+    </button>
+  </nav>
 
     <!-- TOAST NOTIFICATION -->
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900/90 text-white px-4 py-2 rounded-2xl text-xs font-bold shadow-2xl opacity-0 pointer-events-none transition-all duration-300 z-50">
@@ -273,6 +348,19 @@
   </div>
 
   <script>
+    function syncMathMapWallet() {
+      if (window.KidobitsWallet) {
+        const u = KidobitsWallet.getUser();
+        const stEl = document.getElementById('streakChip');
+        const srEl = document.getElementById('starsChip');
+        if (stEl) stEl.textContent = (Number(u.streak) || 1) + ' วัน';
+        if (srEl) srEl.textContent = (Number(u.stars) || 0).toLocaleString();
+      }
+    }
+    window.addEventListener('kidobits_wallet_updated', syncMathMapWallet);
+    document.addEventListener('DOMContentLoaded', syncMathMapWallet);
+    syncMathMapWallet();
+
     function showToast(msg) {
       const t = document.getElementById('toast');
       if (t) {

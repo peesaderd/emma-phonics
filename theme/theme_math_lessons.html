@@ -1,0 +1,1962 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Kidobits · บทเรียนสอนคิดเลขเร็ว &amp; เลขลัด 🚀</title>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#FFFFFF">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="/js/kidobits_wallet.js"></script>
+  <script src="/js/kidobits_auth.js"></script>
+  <script src="/theme/js/kidobits_student_ssot.js"></script>
+  <script src="/theme/js/kidobits_curriculum_lock.js"></script>
+  <script src="/theme/js/kidobits_dynamic_island.js"></script>
+  <script src="/theme/js/kidobits_device_orientation.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@600;700&family=Prompt:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { -webkit-tap-highlight-color: transparent; user-select: none; box-sizing: border-box; }
+    body {
+      font-family: 'Prompt', 'Plus Jakarta Sans', -apple-system, sans-serif;
+      background: #FFF7ED;
+      color: #1E1B4B;
+      touch-action: manipulation;
+      overflow-x: hidden;
+    }
+    .font-label { font-family: 'Space Grotesk', sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    nav.fixed[class*="bottom-"] {
+      bottom: max(12px, calc(10px + env(safe-area-inset-bottom, 0px))) !important;
+    }
+
+    /* Animation Tokens & Math Grid Board */
+    .math-board-bg {
+      background-color: #0f172a;
+      background-image: radial-gradient(rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+    .anim-chip {
+      transition: all 0.55s cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+    @keyframes popBounce {
+      0% { transform: scale(0.5); opacity: 0; }
+      70% { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .anim-pop { animation: popBounce 0.42s ease forwards; }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.55); }
+      50% { box-shadow: 0 0 0 10px rgba(251, 191, 36, 0); }
+    }
+    .anim-glow { animation: pulseGlow 1.35s infinite; }
+  </style>
+
+  <!-- Open Graph / Social Share Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kidobits.m2igen.com/theme/theme_math_lessons.html">
+  <meta property="og:title" content="Kidobits · บทเรียนสอนคิดเลขเร็ว &amp; เลขลัด 🚀">
+  <meta property="og:description" content="บทเรียนสอนคิดเลขเร็ว &amp; เลขลัด 12 บท พร้อมแอนิเมชันและเสียงพากย์ไทย">
+  <meta property="og:image" content="https://kidobits.m2igen.com/assets/og/og_math.png">
+  <meta property="og:image:secure_url" content="https://kidobits.m2igen.com/assets/og/og_math.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kidobits · บทเรียนสอนคิดเลขเร็ว &amp; เลขลัด 🚀">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://kidobits.m2igen.com/theme/theme_math_lessons.html">
+  <meta name="twitter:title" content="Kidobits · บทเรียนสอนคิดเลขเร็ว &amp; เลขลัด 🚀">
+  <meta name="twitter:description" content="บทเรียนสอนคิดเลขเร็ว &amp; เลขลัด 12 บท พร้อมแอนิเมชันและเสียงพากย์ไทย">
+  <meta name="twitter:image" content="https://kidobits.m2igen.com/assets/og/og_math.png">
+</head>
+<body class="min-h-screen bg-gradient-to-b from-orange-50 via-white to-amber-50/40 text-slate-800 pb-28">
+
+  <!-- TOP HEADER (Dynamic Island clearance) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-orange-100 shadow-sm px-4 sm:px-6 pt-9 sm:pt-3 pb-3">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="/theme/theme_math_map.html" class="w-9 h-9 rounded-2xl bg-orange-50 hover:bg-orange-100 border border-orange-200/70 flex items-center justify-center text-orange-700 transition shadow-xs shrink-0" aria-label="Back to Math Map">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </a>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-orange-700 bg-orange-100 px-2 py-0.5 rounded-full">SPEED MATH LAB</span>
+            <span class="text-[10px] font-bold text-indigo-600 hidden sm:inline">K3 – ป.6</span>
+          </div>
+          <h1 class="text-sm sm:text-lg font-extrabold text-slate-900 truncate">บทเรียนสอนคิดเลขเร็ว &amp; เลขลัด</h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="autoFlowBtn" onclick="toggleAutoFlow()" class="text-[10px] font-extrabold px-2.5 py-1.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200 cursor-pointer whitespace-nowrap">⚡ Auto</button>
+        <div class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-xs font-extrabold flex items-center gap-1 whitespace-nowrap">
+          <span>⭐</span><span id="headerStars">1,240</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-3.5 pb-6 space-y-3.5">
+
+    <!-- TOP BAR: LESSON PICKER + PDF + SEGMENTED STEP TABS -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+      <div class="md:col-span-6 flex items-center gap-2">
+        <button onclick="openLessonModal()" class="flex-1 bg-white hover:bg-orange-50/70 border border-orange-200/90 rounded-2xl px-3 py-2.5 shadow-sm flex items-center justify-between gap-2.5 transition active:scale-[0.99] cursor-pointer text-left min-w-0">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-rose-500 text-white font-black text-base grid place-items-center shadow-md shadow-orange-500/20 shrink-0" id="btnLessonEmoji">01</span>
+            <div class="min-w-0">
+              <div class="text-[10px] font-extrabold text-orange-600 uppercase tracking-wide" id="btnLessonBadge">บทที่ 1/12 · พื้นฐานไว</div>
+              <div class="text-xs sm:text-sm font-black text-slate-900 truncate" id="btnLessonTitle">จับคู่ 10 &amp; แตกหลักสิบ</div>
+            </div>
+          </div>
+          <span class="w-7 h-7 rounded-xl bg-slate-100 text-slate-600 grid place-items-center shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </span>
+        </button>
+
+        <a href="/Kidobits_Speed_Math_Lessons_K_to_P6.pdf" target="_blank" class="bg-white border border-indigo-200 text-indigo-700 text-xs font-extrabold px-3 py-3 rounded-2xl shadow-sm hover:bg-indigo-50 shrink-0 flex items-center gap-1.5">
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span>PDF</span>
+        </a>
+      </div>
+
+      <!-- 2-STEP SEGMENTED CONTROL (1. ดูวิธีคิด -> 2. ฝึกทำ 10 ข้อ) -->
+      <div class="md:col-span-6 bg-orange-100/75 p-1.5 rounded-2xl grid grid-cols-2 gap-1.5 border border-orange-200/70">
+        <button id="stepTab1" onclick="setStep(1)" class="py-2 px-2 rounded-xl font-extrabold text-xs sm:text-sm bg-white text-orange-700 shadow-sm cursor-pointer transition flex items-center justify-center gap-1.5">
+          <span class="w-5 h-5 rounded-full bg-orange-600 text-white text-[11px] grid place-items-center shrink-0">1</span>
+          <span class="truncate">ดูวิธีคิด</span>
+        </button>
+        <button id="stepTab2" onclick="setStep(2)" class="py-2 px-2 rounded-xl font-extrabold text-xs sm:text-sm text-slate-600 hover:text-slate-900 cursor-pointer transition flex items-center justify-center gap-1.5">
+          <span class="w-5 h-5 rounded-full bg-slate-300 text-slate-700 text-[11px] grid place-items-center shrink-0">2</span>
+          <span class="truncate">ฝึกทำ 10 ข้อ</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- MAIN STAGE CARD -->
+    <div class="bg-white rounded-3xl p-4 sm:p-6 border border-orange-100 shadow-md">
+
+      <!-- STEP 1: ANIMATED VISUAL TRICK -->
+      <div id="panelStep1" class="space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200" id="trickBadge">TRICK DEMO</span>
+            <h2 class="text-base sm:text-lg font-black text-slate-900 mt-1" id="trickSubtitle">ตัวอย่าง: 8 + 5 คิดยังไงให้ไว?</h2>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="btnTogglePause" onclick="toggleAnimPause()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs active:scale-95 transition cursor-pointer">
+              ⏸ พัก
+            </button>
+            <button onclick="hasUserInteracted=true; animPaused=false; updatePauseBtn(); playLessonAnimation()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-xs shadow-sm active:scale-95 transition cursor-pointer flex items-center gap-1.5">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+              <span>🔊 สอนใหม่ + เสียง</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SOUND UNLOCK BANNER (shown only if browser blocks initial autoplay) -->
+        <button id="soundUnlockHint" onclick="unlockAndReplayVoice()" class="hidden w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-white font-black text-xs sm:text-sm shadow-md animate-pulse cursor-pointer flex items-center justify-center gap-2">
+          <span>🔊 แตะตรงนี้เพื่อเปิดเสียงครูสอนคิดเลขเร็ว (Auto-Play)</span>
+        </button>
+
+        <!-- ANIMATION CANVAS BOX (One-Line Teacher Whiteboard) -->
+        <div id="animStage" class="bg-white rounded-3xl text-slate-900 p-4 sm:p-6 min-h-[200px] sm:min-h-[220px] flex flex-col items-center justify-center gap-3 relative overflow-hidden shadow-inner border-2 border-slate-200">
+          <!-- Rendered dynamically by JS -->
+        </div>
+
+        <div id="animCaption" class="min-h-[48px] px-3.5 py-2.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs sm:text-sm font-bold text-amber-900 flex items-center justify-center text-center leading-relaxed">
+          💡 ดูวิธีคิดบนกระดานทีละจังหวะได้เลย
+        </div>
+
+        <!-- ALTERNATIVE TRICK (1+1 STRATEGY) -->
+        <div class="rounded-2xl border border-indigo-200 bg-indigo-50/70 overflow-hidden">
+          <button type="button" onclick="toggleAltTrick()" class="w-full px-3.5 py-2.5 flex items-center justify-between text-xs sm:text-sm font-extrabold text-indigo-800 hover:bg-indigo-100/70 transition cursor-pointer">
+            <span>🔀 ดูวิธีคิดอีกแบบ (ฝึกสมองพลิกแพลง)</span>
+            <span id="altTrickChevron" class="text-[11px] px-2 py-0.5 rounded-full bg-white text-indigo-700 border border-indigo-200">เปิดดู</span>
+          </button>
+          <div id="altTrickBody" class="hidden px-3.5 pb-3 pt-1 text-xs sm:text-sm text-indigo-950 font-bold border-t border-indigo-100 bg-white/80 leading-relaxed"></div>
+        </div>
+
+        <button onclick="setStep(2)" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-orange-500 to-rose-500 hover:from-orange-600 hover:to-rose-600 text-white font-black text-sm sm:text-base shadow-md active:scale-95 transition cursor-pointer flex items-center justify-center gap-2">
+          <span>เริ่มฝึกทำเลย (10 ข้อ)</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+
+      <!-- STEP 2: 10-QUESTION PRACTICE WITH AUTO-HINT ON FIRST 3 -->
+      <div id="panelStep2" class="hidden space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700" id="drillBadge">ฝึกทำข้อ 1/10</span>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button id="btnDrillHint" onclick="showDrillHint()" class="px-2.5 py-1 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-300 text-[11px] font-black transition active:scale-95 cursor-pointer flex items-center gap-1">
+              <span>💡</span><span>Hint</span>
+            </button>
+            <button id="btnNewRandomSet" onclick="shuffleNewDrillSet()" class="px-2.5 py-1 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-black transition active:scale-95 cursor-pointer flex items-center gap-1" title="สุ่มโจทย์ชุดใหม่ 10 ข้อ">
+              <span>🔄</span><span>สุ่มโจทย์ใหม่</span>
+            </button>
+            <div class="flex flex-wrap gap-1" id="drillDots"></div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-white border-2 border-slate-200 p-5 text-center shadow-inner">
+          <div class="text-[11px] font-bold text-orange-700 mb-3" id="drillTip">ใช้ทริคที่เพิ่งเรียนได้เลย!</div>
+          <div class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight min-h-[60px] flex items-end justify-center" id="drillQuestion">8 + 6 = ?</div>
+          <div id="drillHintNote" class="hidden mt-3 text-xs font-extrabold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-1.5 inline-block anim-pop"></div>
+        </div>
+
+        <div id="drillOptions" class="grid grid-cols-2 gap-2.5"></div>
+
+        <div id="drillFeedback" class="min-h-[42px] px-3 py-2 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-bold text-slate-600 flex items-center justify-center text-center">
+          ⚡ 3 ข้อแรกมี Hint สีแดงนำทางให้ · ทำครบ 10 ข้อรับ +5 ⭐!
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- LESSON PICKER MODAL (12 บทเรียน - 2-Column Responsive Grid) -->
+  <div id="lessonModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeLessonModal()">
+    <div class="bg-white rounded-3xl p-4 sm:p-5 max-w-2xl w-full max-h-[84vh] flex flex-col shadow-2xl border border-orange-100">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div>
+          <h3 class="text-base sm:text-lg font-black text-slate-900">เลือกบทเรียนคิดเลขเร็ว (20 บท)</h3>
+          <p class="text-xs text-slate-500 font-semibold" id="modalProgText">ผ่านแล้ว 0/12 บท</p>
+        </div>
+        <button onclick="closeLessonModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-black grid place-items-center cursor-pointer">✕</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 overflow-y-auto pr-1 py-3" id="lessonTabs"></div>
+    </div>
+  </div>
+
+  <!-- STANDARD BOTTOM NAV (Verbatim from theme_home.html, Math Active) -->
+  <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-md md:max-w-lg lg:max-w-xl bg-white/95 backdrop-blur-md shadow-[0_12px_32px_rgba(30,27,75,0.14)] rounded-full px-4 sm:px-5 py-2 flex items-center justify-between border border-slate-100 z-50" aria-label="Main navigation">
+    <button onclick="window.location.href='theme_home.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Home">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Home</span>
+    </button>
+    <button onclick="window.location.href='theme_phonics_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Phonics">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Phonics</span>
+    </button>
+    <button onclick="window.location.href='theme_math_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Math">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-900 text-white shadow-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><line x1="8" x2="16" y1="12" y2="12"/><line x1="12" x2="12" y1="8" y2="16"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-black text-slate-900 truncate">Math</span>
+    </button>
+    <button onclick="window.location.href='theme_chinese_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Chinese">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <span class="text-sm font-bold">中</span>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Chinese</span>
+    </button>
+    <button onclick="window.location.href='theme_games.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Games">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="2"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Games</span>
+    </button>
+    <button onclick="window.location.href='theme_profile.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Profile">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Profile</span>
+    </button>
+  </nav>
+
+<script>
+// ════════════════════════════════════════════════════════
+//  12 INTERACTIVE SPEED MATH LESSONS (ANIMATION + GUIDED + 5-DRILL)
+// ════════════════════════════════════════════════════════
+const MATH_LESSONS = [
+  {
+    id: 1, tier: "Tier 1 · พื้นฐานไว", emoji: "🔟",
+    title: "จับคู่ 10 & แตกหลักสิบ", subtitle: "ตัวอย่าง: 8 + 5 คิดในใจยังไงให้ไว?",
+    frames: [
+      { top: "โจทย์: 8 + 5 = ?", chips: ["8", "+", "5"], hl: [0,2], cap: "อยากให้ 8 กลายเป็น 10 ต้องขอมาอีก 2!", voice: "มาดูโจทย์ 8 บวก 5 กันครับ หลักการคิดเลขเร็วคือ เราจะไม่นับนิ้วทีละนิ้ว แต่จะปั้นเลขตัวหน้าให้ครบ 10 ก่อนครับ เลข 8 ขาดอีกแค่ 2 ก็จะครบ 10 แล้ว" },
+      { top: "แตกเลข 5 ออกเป็น 2 + 3", chips: ["8", "+", "2", "+", "3"], hl: [2], cap: "แบ่ง 5 ออกเป็น 2 กับ 3", voice: "เพราะฉะนั้น ให้เราแบ่งเลข 5 ตัวหลัง ออกเป็น 2 ก้อนครับ คือแบ่งเป็น 2 กับ 3 เพื่อจะได้เอาเลข 2 ไปเติมให้เลข 8" },
+      { top: "จับคู่ 8 + 2 = 10!", chips: ["10", "+", "3"], hl: [0], cap: "8 กับ 2 รวมกันได้ 10 พอดี!", voice: "ทีนี้จับคู่ 8 บวก 2 ก็จะได้ 10 พอดีเลยครับ ส่วนที่เหลืออยู่ข้างหลังก็คือเลข 3 ที่ยังไม่ได้บวก" },
+      { top: "คำตอบคือ 13 ✨", chips: ["10 + 3", "=", "13"], hl: [2], cap: "10 + 3 = 13 ไม่ต้องนับนิ้วเลย!", voice: "ขั้นตอนสุดท้าย เอา 10 มารวมกับ 3 ที่เหลือ ก็จะได้คำตอบ 13 ทันที ง่ายและไวกว่าการนับนิ้วเยอะเลยครับ" }
+    ],
+    guided: {
+      prob: "7 + 6 = ?",
+      steps: [
+        { p: "7 ขาดอีกเท่าไรจะครบ 10?", opts: ["2", "3", "4"], ans: 1, tag: "7 + 3 = 10" },
+        { p: "แตก 6 ออกเป็น 3 กับอะไร?", opts: ["2", "3", "4"], ans: 1, tag: "6 = 3 + 3" },
+        { p: "10 + 3 เท่ากับเท่าไร?", opts: ["12", "13", "14"], ans: 1, tag: "= 13 🎉" }
+      ]
+    },
+    drillTip: "แตกตัวหลังไปเติมตัวหน้าให้ครบสิบก่อน (3 ข้อแรกมี Hint สีแดงให้ดู!)",
+    drills: [
+      { q: "7 + 6 = ?", opts: ["12", "13", "14", "15"], ans: 1 },
+      { q: "8 + 6 = ?", opts: ["13", "14", "15", "16"], ans: 1 },
+      { q: "9 + 7 = ?", opts: ["15", "16", "17", "18"], ans: 1 },
+      { q: "18 + 7 = ?", opts: ["24", "25", "26", "27"], ans: 1 },
+      { q: "29 + 6 = ?", opts: ["34", "35", "36", "37"], ans: 1 },
+      { q: "37 + 8 = ?", opts: ["43", "44", "45", "46"], ans: 2 },
+      { q: "48 + 15 = ?", opts: ["61", "62", "63", "64"], ans: 2 },
+      { q: "69 + 24 = ?", opts: ["91", "92", "93", "94"], ans: 2 },
+      { q: "128 + 16 = ?", opts: ["142", "144", "146", "154"], ans: 1 },
+      { q: "247 + 36 = ?", opts: ["281", "283", "285", "293"], ans: 1 }
+    ]
+  },
+  {
+    id: 2, tier: "Tier 1 · พื้นฐานไว", emoji: "🧱",
+    title: "ยืมเลขแบบเห็นภาพ (Regrouping)", subtitle: "ตัวอย่าง: 32 − 7 ยืม 1 สิบยังไง?",
+    frames: [
+      { top: "โจทย์: 32 − 7 = ?", chips: ["30 + 2", "−", "7"], hl: [0], cap: "หลักหน่วย 2 ลบ 7 ไม่พอ ต้องแตก 1 สิบ!", voice: "มาดูวิธีคิดการยืมเลขแบบเห็นภาพครับ โจทย์คือ 32 ลบ 7 สังเกตที่หลักหน่วย เลข 2 มีค่าน้อยกว่า 7 จึงลบตรงๆ ไม่พอครับ" },
+      { top: "ยืม 1 สิบจาก 30 ➔ เหลือ 20 + 10", chips: ["20", "+", "10", "+", "2", "− 7"], hl: [2], cap: "แตก 10 ออกมาจาก 30 เพื่อให้ลบ 7 ได้", voice: "ให้เรามอง 32 เป็น 30 กับ 2 แล้วขอยืม 1 สิบออกมาจาก 30 ครับ ดังนั้น 30 จะลดลงเหลือ 20 และเราจะได้ก้อน 10 ออกมาไว้ใช้ลบ 7" },
+      { top: "เอา 10 − 7 = 3 แล้วรวมกับ 2", chips: ["20", "+", "3 + 2"], hl: [2], cap: "10 ลบ 7 เหลือ 3 รวมกับ 2 เป็น 5", voice: "ทีนี้เอาก้อน 10 ที่ยืมมา ลบ 7 ก่อน จะเหลือ 3 ครับ แล้วเอา 3 ไปรวมกับหลักหน่วยเดิมคือ 2 ก็จะได้เป็น 5" },
+      { top: "คำตอบคือ 25 ✨", chips: ["20 + 5", "=", "25"], hl: [2], cap: "20 + 5 = 25 เข้าใจหลักการยืมเลขชัดเป๊ะ!", voice: "สุดท้ายเอา 20 ที่รออยู่ มารวมกับ 5 ก็จะได้คำตอบคือ 25 พอดี เห็นภาพชัดและไม่สับสนเรื่องการยืมเลยครับ" }
+    ],
+    guided: {
+      prob: "43 − 8 = ?",
+      steps: [
+        { p: "ยืม 10 ออกจาก 40 จะเหลือหลักสิบเท่าไร?", opts: ["20", "30", "40"], ans: 1, tag: "40 ➔ 30 + 10" },
+        { p: "เอา 10 ที่ยืมมา ลบ 8 เหลือเท่าไร?", opts: ["2", "3", "4"], ans: 0, tag: "10 − 8 = 2" },
+        { p: "รวม 30 + 2 + 3 ได้เท่าไร?", opts: ["34", "35", "36"], ans: 1, tag: "= 35 🎉" }
+      ]
+    },
+    drillTip: "แตก 10 ออกมาลบก่อน แล้วบวกคืนกับหลักหน่วยเดิม",
+    drills: [
+      { q: "31 − 6 = ?", opts: ["24", "25", "26", "27"], ans: 1 },
+      { q: "44 − 9 = ?", opts: ["34", "35", "36", "37"], ans: 1 },
+      { q: "52 − 7 = ?", opts: ["43", "44", "45", "46"], ans: 2 },
+      { q: "63 − 8 = ?", opts: ["54", "55", "56", "57"], ans: 1 },
+      { q: "71 − 5 = ?", opts: ["64", "65", "66", "67"], ans: 2 },
+      { q: "82 − 6 = ?", opts: ["74", "75", "76", "77"], ans: 2 },
+      { q: "94 − 7 = ?", opts: ["85", "86", "87", "88"], ans: 2 },
+      { q: "123 − 8 = ?", opts: ["113", "114", "115", "116"], ans: 2 },
+      { q: "152 − 9 = ?", opts: ["141", "142", "143", "144"], ans: 2 },
+      { q: "231 − 7 = ?", opts: ["222", "223", "224", "225"], ans: 2 }
+    ]
+  },
+  {
+    id: 3, tier: "Tier 1 · พื้นฐานไว", emoji: "➡️",
+    title: "บวกหลักสิบซ้ายไปขวา", subtitle: "ตัวอย่าง: 37 + 45 บวกในใจซ้ายไปขวา",
+    frames: [
+      { top: "โจทย์: 37 + 45 = ?", chips: ["37", "+", "45"], hl: [0,2], cap: "ในใจให้บวกหลักสิบก่อน ไม่ต้องตั้งทด!", voice: "เวลาบวกเลขสองหลักในใจ เช่น 37 บวก 45 ถ้าเราคิดจากขวาไปซ้ายแบบตั้งกระดาษจะจำตัวยาก ให้เปลี่ยนมาบวกจากซ้ายไปขวาแทนครับ" },
+      { top: "บวกหลักสิบก่อน: 30 + 40 = 70", chips: ["30 + 40", "=", "70"], hl: [2], cap: "จำเลข 70 ไว้ในหัว", voice: "ขั้นแรก จับหลักสิบบวกกันก่อนครับ 30 บวก 40 ได้ 70 จำเลข 70 นี้ไว้ในใจก่อนนะครับ" },
+      { top: "บวกหลักหน่วย: 7 + 5 = 12", chips: ["7 + 5", "=", "12"], hl: [2], cap: "หลักหน่วยรวมได้ 12", voice: "ขั้นต่อมา ค่อยบวกหลักหน่วยครับ 7 บวก 5 ได้เท่ากับ 12" },
+      { top: "รวมกัน: 70 + 12 = 82 ✨", chips: ["70 + 12", "=", "82"], hl: [2], cap: "70 + 12 = 82 เร็วกว่าตั้งบวกเยอะเลย!", voice: "สุดท้ายเอาหลักสิบ 70 มารวมกับ 12 ก็จะได้คำตอบ 82 ทันที โดยไม่ต้องเขียนทดเลยครับ" }
+    ],
+    guided: {
+      prob: "46 + 38 = ?",
+      steps: [
+        { p: "บวกหลักสิบก่อน: 40 + 30 ได้เท่าไร?", opts: ["60", "70", "80"], ans: 1, tag: "40+30 = 70" },
+        { p: "บวกหลักหน่วย: 6 + 8 ได้เท่าไร?", opts: ["12", "14", "16"], ans: 1, tag: "6+8 = 14" },
+        { p: "รวม 70 + 14 เท่ากับเท่าไร?", opts: ["82", "84", "86"], ans: 1, tag: "= 84 🎉" }
+      ]
+    },
+    drillTip: "บวกหลักสิบก่อน แล้วค่อยรวมกับหลักหน่วย",
+    drills: [
+      { q: "25 + 37 = ?", opts: ["52", "62", "64", "72"], ans: 1 },
+      { q: "48 + 26 = ?", opts: ["64", "72", "74", "76"], ans: 2 },
+      { q: "54 + 38 = ?", opts: ["82", "90", "92", "94"], ans: 2 },
+      { q: "67 + 25 = ?", opts: ["82", "90", "92", "94"], ans: 2 },
+      { q: "39 + 44 = ?", opts: ["73", "81", "83", "85"], ans: 2 },
+      { q: "47 + 36 = ?", opts: ["73", "81", "83", "85"], ans: 2 },
+      { q: "58 + 27 = ?", opts: ["75", "83", "85", "87"], ans: 2 },
+      { q: "64 + 58 = ?", opts: ["112", "120", "122", "124"], ans: 2 },
+      { q: "125 + 47 = ?", opts: ["162", "170", "172", "174"], ans: 2 },
+      { q: "236 + 148 = ?", opts: ["374", "382", "384", "394"], ans: 2 }
+    ]
+  },
+  {
+    id: 4, tier: "Tier 1 · พื้นฐานไว", emoji: "🎯",
+    title: "บวกแบบปัดกลมแล้วทอน", subtitle: "ตัวอย่าง: 48 + 29 ปัดเป็น +30 แล้วลบ 1",
+    frames: [
+      { top: "โจทย์: 48 + 29 = ?", chips: ["48", "+", "29"], hl: [2], cap: "29 เกือบถึง 30 แล้ว! ปัดขึ้นเป็น 30 เลย", voice: "มาดูเทคนิคปัดกลมแล้วทอนครับ โจทย์คือ 48 บวก 29 สังเกตเลข 29 มันเกือบจะถึง 30 แล้ว ขาดอีกแค่ 1 เท่านั้น" },
+      { top: "แปลง 29 เป็น (30 − 1)", chips: ["48", "+", "30", "− 1"], hl: [2], cap: "บวก 30 ง่ายกว่าบวก 29 มาก", voice: "ดังนั้น แทนที่เราจะบวก 29 ให้ยาก ให้เราปัดขึ้นเป็นบวก 30 แทนครับ แต่เพราะเราบวกเกินมา 1 เดี๋ยวเราต้องลบคืนออก 1 ด้วย" },
+      { top: "คิด 48 + 30 = 78", chips: ["78", "−", "1"], hl: [0], cap: "ได้ 78 แล้วอย่าลืมทอนคืน 1!", voice: "คิด 48 บวก 30 ก่อน จะได้ 78 อย่างรวดเร็ว จากนั้นอย่าลืมทอนคืน 1 ที่เราบวกเกินไปเมื่อสักครู่นะครับ" },
+      { top: "คำตอบคือ 77 ✨", chips: ["78 − 1", "=", "77"], hl: [2], cap: "78 − 1 = 77 เป๊ะเลย!", voice: "เอา 78 ลบ 1 ก็จะได้คำตอบ 77 พอดีเป๊ะ เทคนิคนี้ใช้ได้กับเลขที่ลงท้ายด้วย 8 หรือ 9 ทุกตัวเลยครับ" }
+    ],
+    guided: {
+      prob: "56 + 19 = ?",
+      steps: [
+        { p: "ปัด 19 เป็น 20 แล้วบวก: 56 + 20 = ?", opts: ["66", "76", "86"], ans: 1, tag: "56+20 = 76" },
+        { p: "เมื่อกี้เราบวกเกินไปกี่หน่วย?", opts: ["1", "2", "3"], ans: 0, tag: "เกินไป 1" },
+        { p: "เอา 76 ทอนออก 1 เหลือเท่าไร?", opts: ["74", "75", "77"], ans: 1, tag: "= 75 🎉" }
+      ]
+    },
+    drillTip: "เลขลงท้าย 8 หรือ 9 ให้ปัดขึ้นหลักสิบ แล้วลบคืน 2 หรือ 1",
+    drills: [
+      { q: "35 + 19 = ?", opts: ["53", "54", "55", "56"], ans: 1 },
+      { q: "64 + 29 = ?", opts: ["92", "93", "94", "95"], ans: 1 },
+      { q: "47 + 28 = ?", opts: ["73", "74", "75", "76"], ans: 2 },
+      { q: "53 + 39 = ?", opts: ["91", "92", "93", "94"], ans: 1 },
+      { q: "26 + 48 = ?", opts: ["72", "74", "75", "76"], ans: 1 },
+      { q: "75 + 19 = ?", opts: ["93", "94", "95", "96"], ans: 1 },
+      { q: "86 + 28 = ?", opts: ["112", "114", "115", "116"], ans: 1 },
+      { q: "135 + 29 = ?", opts: ["162", "163", "164", "165"], ans: 2 },
+      { q: "147 + 99 = ?", opts: ["245", "246", "247", "248"], ans: 1 },
+      { q: "264 + 98 = ?", opts: ["360", "362", "364", "366"], ans: 1 }
+    ]
+  },
+  {
+    id: 5, tier: "Tier 2 · ลบไวไม่ต้องยืม", emoji: "⚖️",
+    title: "ลบแบบเติมเท่ากัน (ไม่ต้องยืม!)", subtitle: "ตัวอย่าง: 53 − 19 ขยับ +1 ทั้งสองฝั่ง",
+    frames: [
+      { top: "โจทย์: 53 − 19 = ?", chips: ["53", "−", "19"], hl: [2], cap: "ไม่อยากยืมเลขใช่ไหม? ขยับทั้งคู่ +1 พร้อมกัน!", voice: "นี่คือสูตรลับการลบโดยไม่ต้องยืมครับ โจทย์ 53 ลบ 19 ถ้าตั้งลบปกติจะต้องขอยืมให้วุ่นวาย เพราะ 3 น้อยกว่า 9" },
+      { top: "เติม +1 ทั้ง 53 และ 19", chips: ["53 (+1)", "−", "19 (+1)"], hl: [0,2], cap: "ระยะห่างเท่าเดิมเป๊ะ!", voice: "เคล็ดลับคือ ถ้าเราบวกเพิ่มเท่ากันทั้งตัวหน้าและตัวหลัง ระยะห่างหรือผลต่างจะเท่าเดิมเสมอครับ เราจึงเติมบวก 1 ทั้ง 53 และ 19" },
+      { top: "กลายเป็น 54 − 20!", chips: ["54", "−", "20"], hl: [0,2], cap: "54 ลบ 20 คิดในใจง่ายสุดๆ", voice: "โจทย์ใหม่ของเราจะกลายเป็น 54 ลบ 20 ทันที เพราะตัวลบลงท้ายด้วย 0 แล้ว จึงคิดในใจได้ง่ายสุดๆ" },
+      { top: "คำตอบคือ 34 ✨", chips: ["54 − 20", "=", "34"], hl: [2], cap: "34 โดยไม่ต้องยืมเลขแม้แต่ตัวเดียว!", voice: "54 ลบ 20 เหลือ 34 ครับ เห็นไหมครับว่าได้คำตอบเท่ากันเป๊ะ โดยไม่ต้องยืมเลขแม้แต่ตัวเดียว" }
+    ],
+    guided: {
+      prob: "64 − 29 = ?",
+      steps: [
+        { p: "ขยับ 29 เป็น 30 ต้องบวก +1 ทั้งสองฝั่ง · 64 + 1 = ?", opts: ["63", "65", "66"], ans: 1, tag: "64 ➔ 65" },
+        { p: "29 + 1 กลายเป็นเท่าไร?", opts: ["28", "30", "31"], ans: 1, tag: "29 ➔ 30" },
+        { p: "65 − 30 เหลือเท่าไร?", opts: ["34", "35", "36"], ans: 1, tag: "= 35 🎉" }
+      ]
+    },
+    drillTip: "บวกเพิ่มเท่ากันทั้งตัวตั้งและตัวลบให้ตัวลบลงท้าย 0",
+    drills: [
+      { q: "72 − 19 = ?", opts: ["52", "53", "54", "55"], ans: 1 },
+      { q: "85 − 29 = ?", opts: ["54", "55", "56", "57"], ans: 2 },
+      { q: "61 − 38 = ?", opts: ["21", "22", "23", "24"], ans: 2 },
+      { q: "94 − 49 = ?", opts: ["44", "45", "46", "47"], ans: 1 },
+      { q: "52 − 28 = ?", opts: ["22", "24", "25", "26"], ans: 1 },
+      { q: "83 − 39 = ?", opts: ["42", "43", "44", "45"], ans: 2 },
+      { q: "76 − 48 = ?", opts: ["26", "27", "28", "29"], ans: 2 },
+      { q: "142 − 29 = ?", opts: ["111", "112", "113", "114"], ans: 2 },
+      { q: "178 − 97 = ?", opts: ["79", "80", "81", "82"], ans: 2 },
+      { q: "245 − 98 = ?", opts: ["145", "146", "147", "148"], ans: 2 }
+    ]
+  },
+  {
+    id: 6, tier: "Tier 2 · ลบไวไม่ต้องยืม", emoji: "💯",
+    title: "ลบข้ามร้อย: คู่ 9 คู่ 10", subtitle: "ตัวอย่าง: 100 − 37 ไม่ต้องยืมเลย!",
+    frames: [
+      { top: "โจทย์: 100 − 37 = ?", chips: ["100", "−", "3", "7"], hl: [2,3], cap: "สูตรเวทคณิต: หลักสิบคู่ 9, หลักหน่วยคู่ 10!", voice: "เวลาเจอโจทย์ 100 ลบเลขสองหลัก เช่น 100 ลบ 37 ไม่ต้องยืมข้ามหลักศูนย์ให้เสียเวลาครับ ใช้สูตรเวทคณิต คู่ 9 คู่ 10 ได้เลย" },
+      { top: "หลักสิบ: 9 − 3 = 6", chips: ["9 − 3", "=", "6"], hl: [2], cap: "3 คู่กับ 6 ได้ 9", voice: "วิธีคิดคือ ตัวหน้าหรือหลักสิบ ให้เอาไปลบออกจาก 9 ครับ 9 ลบ 3 เหลือ 6 เก็บเลข 6 ไว้เป็นหลักสิบของคำตอบ" },
+      { top: "หลักหน่วย: 10 − 7 = 3", chips: ["10 − 7", "=", "3"], hl: [2], cap: "7 คู่กับ 3 ได้ 10", voice: "ส่วนตัวสุดท้ายหรือหลักหน่วย ให้เอาไปลบออกจาก 10 ครับ 10 ลบ 7 เหลือ 3 เก็บเลข 3 ไว้เป็นหลักหน่วย" },
+      { top: "ประกอบร่าง: 63 ✨", chips: ["6", "3", "=", "63"], hl: [3], cap: "100 − 37 = 63 ตอบได้ใน 1 วินาที!", voice: "นำเลข 6 กับ 3 มาวางต่อกัน ก็จะได้คำตอบ 63 ทันที จำง่ายๆ ว่า ตัวหน้าคู่ 9 ตัวท้ายคู่ 10 ครับ" }
+    ],
+    guided: {
+      prob: "100 − 42 = ?",
+      steps: [
+        { p: "หลักสิบใช้คู่ 9: 9 − 4 ได้เท่าไร?", opts: ["4", "5", "6"], ans: 1, tag: "9−4 = 5" },
+        { p: "หลักหน่วยใช้คู่ 10: 10 − 2 ได้เท่าไร?", opts: ["6", "7", "8"], ans: 2, tag: "10−2 = 8" },
+        { p: "รวมเป็นเลขอะไร?", opts: ["58", "68", "48"], ans: 0, tag: "= 58 🎉" }
+      ]
+    },
+    drillTip: "หลักหน้าลบจาก 9, หลักสุดท้ายลบจาก 10",
+    drills: [
+      { q: "100 − 26 = ?", opts: ["74", "76", "84", "64"], ans: 0 },
+      { q: "100 − 63 = ?", opts: ["36", "37", "47", "27"], ans: 1 },
+      { q: "100 − 18 = ?", opts: ["72", "82", "88", "92"], ans: 1 },
+      { q: "100 − 54 = ?", opts: ["44", "46", "56", "36"], ans: 1 },
+      { q: "100 − 79 = ?", opts: ["21", "29", "31", "11"], ans: 0 },
+      { q: "100 − 42 = ?", opts: ["56", "58", "62", "68"], ans: 1 },
+      { q: "100 − 85 = ?", opts: ["15", "25", "16", "24"], ans: 0 },
+      { q: "200 − 37 = ?", opts: ["163", "167", "173", "153"], ans: 0 },
+      { q: "300 − 64 = ?", opts: ["234", "236", "246", "264"], ans: 1 },
+      { q: "1000 − 347 = ?", opts: ["653", "663", "753", "643"], ans: 0 }
+    ]
+  },
+  {
+    id: 7, tier: "Tier 2 · ลบไวไม่ต้องยืม", emoji: "🐸",
+    title: "ลบแบบนับกระโดด (Shopkeeper)", subtitle: "ตัวอย่าง: 72 − 48 กระโดดจาก 48 ไป 72",
+    frames: [
+      { top: "โจทย์: 72 − 48 = ?", chips: ["48", "➔", "72"], hl: [0,2], cap: "ไม่ต้องถอยหลัง! ลองกระโดดไปข้างหน้าแทน", voice: "มาดูวิธีคิดแบบแม่ค้าทอนเงินกันครับ โจทย์คือ 72 ลบ 48 แทนที่เราจะนับถอยหลัง ให้เราลองกระโดดเดินหน้าจากเลขตัวน้อยคือ 48 ไปหา 72 แทนครับ" },
+      { top: "ก้าวที่ 1: 48 (+2) ➔ 50", chips: ["48", "+2", "50"], hl: [1], cap: "กระโดด +2 ไปหยุดที่เลขกลม 50", voice: "ก้าวที่ 1 จาก 48 กระโดดไปหยุดที่เลขกลมที่ใกล้ที่สุดคือ 50 ต้องบวกเพิ่มอีก 2 จำเลข 2 นี้ไว้ก่อนนะครับ" },
+      { top: "ก้าวที่ 2: 50 (+22) ➔ 72", chips: ["50", "+22", "72"], hl: [1], cap: "จาก 50 ไป 72 ต้องกระโดดอีก +22", voice: "ก้าวที่ 2 จาก 50 กระโดดต่อไปให้ถึง 72 ก็ต้องบวกเพิ่มอีก 22 ครับ" },
+      { top: "รวมระยะกระโดด: 2 + 22 = 24 ✨", chips: ["2 + 22", "=", "24"], hl: [2], cap: "วิธีทอนเงินของแม่ค้า เร็วและแม่นสุดๆ!", voice: "สุดท้าย เอาระยะที่เรากระโดดทั้งสองครั้งมารวมกัน คือ 2 บวก 22 ได้คำตอบเท่ากับ 24 วิธีนี้คิดไวและแทบไม่ผิดพลาดเลยครับ" }
+    ],
+    guided: {
+      prob: "63 − 37 = ?",
+      steps: [
+        { p: "จาก 37 กระโดดไปเลขกลม 40 ต้องบวกเท่าไร?", opts: ["2", "3", "4"], ans: 1, tag: "37 (+3)➔ 40" },
+        { p: "จาก 40 กระโดดไป 63 ต้องบวกอีกเท่าไร?", opts: ["23", "24", "33"], ans: 0, tag: "40 (+23)➔ 63" },
+        { p: "รวมระยะกระโดด 3 + 23 ได้เท่าไร?", opts: ["25", "26", "27"], ans: 1, tag: "= 26 🎉" }
+      ]
+    },
+    drillTip: "กระโดดจากตัวลบไปเลขสิบที่ใกล้ที่สุด แล้วบวกต่อไปหาตัวตั้ง",
+    drills: [
+      { q: "51 − 28 = ?", opts: ["21", "22", "23", "24"], ans: 2 },
+      { q: "84 − 59 = ?", opts: ["23", "25", "27", "35"], ans: 1 },
+      { q: "75 − 46 = ?", opts: ["27", "29", "31", "39"], ans: 1 },
+      { q: "92 − 67 = ?", opts: ["23", "25", "27", "35"], ans: 1 },
+      { q: "64 − 38 = ?", opts: ["24", "26", "28", "36"], ans: 1 },
+      { q: "73 − 49 = ?", opts: ["22", "23", "24", "25"], ans: 2 },
+      { q: "91 − 58 = ?", opts: ["31", "32", "33", "34"], ans: 2 },
+      { q: "112 − 78 = ?", opts: ["32", "34", "36", "44"], ans: 1 },
+      { q: "145 − 89 = ?", opts: ["54", "55", "56", "57"], ans: 2 },
+      { q: "204 − 167 = ?", opts: ["35", "36", "37", "38"], ans: 2 }
+    ]
+  },
+  {
+    id: 8, tier: "Tier 2 · ลบไวไม่ต้องยืม", emoji: "✂️",
+    title: "ลบหลักสิบทีละหลัก", subtitle: "ตัวอย่าง: 84 − 36 ลบ 30 ก่อน แล้วลบ 6",
+    frames: [
+      { top: "โจทย์: 84 − 36 = ?", chips: ["84", "−", "36"], hl: [2], cap: "แตกตัวลบ 36 ออกเป็น 30 กับ 6", voice: "อีกหนึ่งเทคนิคการลบในใจที่ง่ายมากคือ ลบทีละหลักจากซ้ายไปขวาครับ โจทย์ 84 ลบ 36 ให้เราแยกตัวลบ 36 ออกเป็น 30 กับ 6 ก่อน" },
+      { top: "ลบหลักสิบก่อน: 84 − 30 = 54", chips: ["84 − 30", "=", "54"], hl: [2], cap: "84 ลบ 30 เหลือ 54 ง่ายมาก!", voice: "ขั้นแรก เอา 84 ลบหลักสิบคือ 30 ออกไปก่อน 80 ลบ 30 เหลือ 50 ดังนั้น 84 ลบ 30 จึงเหลือ 54 ครับ" },
+      { top: "ค่อยลบหลักหน่วย: 54 − 6", chips: ["54", "−", "6"], hl: [2], cap: "ถอยจาก 54 ไป 4 ➔ 50 แล้วถอยอีก 2 ➔ 48", voice: "ขั้นต่อไป เอา 54 ที่เหลือ มาลบหลักหน่วยอีก 6 ครับ คิดง่ายๆ คือ ถอย 4 ให้ถึง 50 ก่อน แล้วถอยต่ออีก 2 ก็จะลงมาที่ 48" },
+      { top: "คำตอบคือ 48 ✨", chips: ["54 − 6", "=", "48"], hl: [2], cap: "84 − 36 = 48 ไม่ต้องตั้งแถว!", voice: "คำตอบคือ 48 พอดีครับ การหั่นตัวลบออกเป็นหลักสิบกับหลักหน่วย จะช่วยให้เราคิดในใจได้คล่องขึ้นมาก" }
+    ],
+    guided: {
+      prob: "73 − 25 = ?",
+      steps: [
+        { p: "ลบหลักสิบก่อน: 73 − 20 ได้เท่าไร?", opts: ["43", "53", "63"], ans: 1, tag: "73−20 = 53" },
+        { p: "ต่อไปเอา 53 ลบอีก 5 เหลือเท่าไร?", opts: ["47", "48", "49"], ans: 1, tag: "53−5 = 48" },
+        { p: "สรุป 73 − 25 = ?", opts: ["46", "48", "52"], ans: 1, tag: "= 48 🎉" }
+      ]
+    },
+    drillTip: "ลบหลักสิบก่อน แล้วค่อยลบหลักหน่วยทีหลัง",
+    drills: [
+      { q: "62 − 24 = ?", opts: ["36", "38", "42", "48"], ans: 1 },
+      { q: "85 − 37 = ?", opts: ["46", "48", "52", "58"], ans: 1 },
+      { q: "91 − 43 = ?", opts: ["46", "48", "52", "58"], ans: 1 },
+      { q: "74 − 26 = ?", opts: ["46", "48", "52", "58"], ans: 1 },
+      { q: "53 − 15 = ?", opts: ["36", "38", "42", "48"], ans: 1 },
+      { q: "73 − 25 = ?", opts: ["46", "48", "50", "52"], ans: 1 },
+      { q: "86 − 49 = ?", opts: ["35", "37", "39", "47"], ans: 1 },
+      { q: "145 − 32 = ?", opts: ["111", "113", "115", "123"], ans: 1 },
+      { q: "264 − 53 = ?", opts: ["201", "211", "221", "231"], ans: 1 },
+      { q: "372 − 48 = ?", opts: ["322", "324", "326", "334"], ans: 1 }
+    ]
+  },
+  {
+    id: 9, tier: "Tier 3 · สูตรลัดคูณ-หาร", emoji: "⚡",
+    title: "สูตรลัดคูณ ×4, ×5, ×9", subtitle: "ตัวอย่าง: 24 × 5 = (24 × 10) ÷ 2",
+    frames: [
+      { top: "โจทย์: 24 × 5 = ?", chips: ["24", "×", "5"], hl: [2], cap: "คูณ 5 ให้เปลี่ยนเป็น คูณ 10 แล้วหารครึ่ง!", voice: "มาดูสูตรลัดการคูณด้วย 5 ครับ เช่น 24 คูณ 5 จำไว้เลยว่า 5 ก็คือครึ่งหนึ่งของ 10 เพราะฉะนั้นเราจะเปลี่ยนจากคูณ 5 เป็นคูณ 10 แล้วหารครึ่งแทน" },
+      { top: "คูณ 10 ก่อน: 24 × 10 = 240", chips: ["24 × 10", "=", "240"], hl: [2], cap: "เติม 0 ต่อท้ายกลายเป็น 240", voice: "ขั้นแรก เอา 24 คูณ 10 ซึ่งง่ายมาก แค่เติมศูนย์ต่อท้าย 1 ตัว ก็จะได้ 240 ครับ" },
+      { top: "หารครึ่ง (÷ 2): 240 ÷ 2", chips: ["240", "÷", "2"], hl: [0], cap: "ครึ่งหนึ่งของ 240 คือ 120!", voice: "ขั้นที่สอง จับ 240 มาหารครึ่ง ครึ่งหนึ่งของ 24 คือ 12 ดังนั้นครึ่งหนึ่งของ 240 ก็คือ 120 ครับ" },
+      { top: "คำตอบคือ 120 ✨", chips: ["24 × 5", "=", "120"], hl: [2], cap: "ส่วน ×9 ก็ง่าย: ×10 แล้วลบตัวตั้ง 1 ครั้ง!", voice: "ตอบ 120 ทันทีครับ และแถมทริคคูณ 9 ให้นิดหนึ่ง ถ้าเจอคูณ 9 ให้เอาคูณ 10 แล้วลบด้วยตัวตั้ง 1 ครั้ง เช่น 14 คูณ 9 ก็คิด 140 ลบ 14 ได้ 126 ครับ" }
+    ],
+    guided: {
+      prob: "18 × 5 = ?",
+      steps: [
+        { p: "เอา 18 × 10 ได้เท่าไร?", opts: ["90", "180", "280"], ans: 1, tag: "18×10 = 180" },
+        { p: "หารครึ่งของ 180 ได้เท่าไร?", opts: ["80", "90", "95"], ans: 1, tag: "180÷2 = 90" },
+        { p: "แล้วถ้า 14 × 9 = (14×10) − 14 ได้เท่าไร?", opts: ["116", "126", "136"], ans: 1, tag: "= 126 🎉" }
+      ]
+    },
+    drillTip: "×5 = ×10 หาร 2 · ×4 = เบิ้ล 2 รอบ · ×9 = ×10 ลบตัวตั้ง",
+    drills: [
+      { q: "16 × 5 = ?", opts: ["70", "80", "90", "100"], ans: 1 },
+      { q: "32 × 5 = ?", opts: ["150", "160", "170", "180"], ans: 1 },
+      { q: "13 × 4 = ?", opts: ["48", "52", "54", "56"], ans: 1 },
+      { q: "15 × 9 = ?", opts: ["125", "135", "145", "155"], ans: 1 },
+      { q: "44 × 5 = ?", opts: ["210", "220", "230", "240"], ans: 1 },
+      { q: "18 × 5 = ?", opts: ["80", "90", "100", "110"], ans: 1 },
+      { q: "24 × 4 = ?", opts: ["88", "92", "96", "104"], ans: 2 },
+      { q: "22 × 9 = ?", opts: ["188", "198", "208", "218"], ans: 1 },
+      { q: "120 × 5 = ?", opts: ["500", "600", "650", "700"], ans: 1 },
+      { q: "210 × 4 = ?", opts: ["820", "840", "860", "880"], ans: 1 }
+    ]
+  },
+  {
+    id: 10, tier: "Tier 3 · สูตรลัดคูณ-หาร", emoji: "✨",
+    title: "สูตรลัด ×11 & ครึ่ง-สองเท่า", subtitle: "ตัวอย่าง: 34 × 11 แทรกผลบวกตรงกลาง!",
+    frames: [
+      { top: "โจทย์: 34 × 11 = ?", chips: ["34", "×", "11"], hl: [0], cap: "ทริค ×11: จับเลข 3 กับ 4 แยกออกจากกัน!", voice: "มาดูมายากลการคูณด้วย 11 ครับ เช่น 34 คูณ 11 วิธีคิดคือง่ายจนน่าทึ่ง ให้เราจับเลข 3 กับ 4 แยกออกจากกัน เว้นช่องว่างไว้ตรงกลาง" },
+      { top: "แยก 3 _ 4 แล้วบวกกัน (3+4)", chips: ["3", "[ 3+4 ]", "4"], hl: [1], cap: "เอา 3 + 4 = 7", voice: "ขั้นที่สอง เอาเลขทั้งสองตัวมาบวกกันครับ 3 บวก 4 ได้เท่ากับ 7" },
+      { top: "แทรกเลข 7 ลงตรงกลาง!", chips: ["3", "7", "4"], hl: [1], cap: "เสียบ 7 เข้าไประหว่าง 3 กับ 4", voice: "ขั้นที่สาม นำเลข 7 ที่บวกได้ ไปเสียบแทรกลงในช่องว่างตรงกลางระหว่างเลข 3 กับ 4 เลยครับ" },
+      { top: "คำตอบคือ 374 ✨", chips: ["34 × 11", "=", "374"], hl: [2], cap: "ถ้าบวกเกิน 10 ให้ทด 1 ไปหลักหน้า!", voice: "ก็จะได้คำตอบ 374 ทันทีครับ ข้อควรจำคือ ถ้าผลบวกตรงกลางได้ตั้งแต่ 10 ขึ้นไป ให้ใส่หลักหน่วยตรงกลาง แล้วทด 1 ไปบวกเพิ่มที่หลักหน้าครับ" }
+    ],
+    guided: {
+      prob: "45 × 11 = ?",
+      steps: [
+        { p: "แยก 4 กับ 5 แล้วบวกกัน: 4 + 5 = ?", opts: ["8", "9", "10"], ans: 1, tag: "4+5 = 9" },
+        { p: "แทรก 9 ลงตรงกลางระหว่าง 4 กับ 5 ได้อะไร?", opts: ["459", "495", "945"], ans: 1, tag: "495" },
+        { p: "ลองทริคครึ่ง-สองเท่า: 14 × 5 = 7 × ?", opts: ["5", "10", "20"], ans: 1, tag: "7×10 = 70 🎉" }
+      ]
+    },
+    drillTip: "คูณ 11 ให้แทรกผลบวกของสองหลักไว้ตรงกลาง",
+    drills: [
+      { q: "23 × 11 = ?", opts: ["243", "253", "263", "353"], ans: 1 },
+      { q: "52 × 11 = ?", opts: ["562", "572", "582", "527"], ans: 1 },
+      { q: "63 × 11 = ?", opts: ["683", "693", "639", "793"], ans: 1 },
+      { q: "18 × 5 = ?", opts: ["80", "90", "100", "110"], ans: 1 },
+      { q: "71 × 11 = ?", opts: ["771", "781", "791", "881"], ans: 1 },
+      { q: "34 × 11 = ?", opts: ["364", "374", "384", "473"], ans: 1 },
+      { q: "45 × 11 = ?", opts: ["485", "495", "595", "459"], ans: 1 },
+      { q: "81 × 11 = ?", opts: ["881", "891", "901", "981"], ans: 1 },
+      { q: "14 × 5 = ?", opts: ["60", "70", "75", "80"], ans: 1 },
+      { q: "24 × 5 = ?", opts: ["110", "120", "130", "140"], ans: 1 }
+    ]
+  },
+  {
+    id: 11, tier: "Tier 3 · สูตรลัดคูณ-หาร", emoji: "💎",
+    title: "สูตรลัด ×25 & หารด้วย 5", subtitle: "ตัวอย่าง: 32 × 25 และ 160 ÷ 5",
+    frames: [
+      { top: "โจทย์: 32 × 25 = ?", chips: ["32", "×", "25"], hl: [2], cap: "25 × 4 = 100! งั้นหาร 32 ด้วย 4 ก่อน", voice: "เวลาเจอเลขคูณ 25 เช่น 32 คูณ 25 ให้จำคู่หูของ 25 ไว้ครับ นั่นคือ 25 คูณ 4 ได้ 100 พอดี ดังนั้นให้เราเอาตัวตั้งคือ 32 ไปหารด้วย 4 ก่อน" },
+      { top: "32 ÷ 4 = 8", chips: ["32 ÷ 4", "=", "8"], hl: [2], cap: "แบ่ง 32 เป็น 8 กลุ่มของ 4", voice: "32 หารด้วย 4 ได้เท่ากับ 8 ครับ เพราะ 4 แปด 32 แสดงว่าเราจับกลุ่ม 100 ได้ทั้งหมด 8 กลุ่ม" },
+      { top: "เอา 8 × 100 = 800!", chips: ["8", "×", "100"], hl: [2], cap: "ส่วนหาร 5 ให้ทำกลับกัน: ÷10 แล้ว ×2!", voice: "เอา 8 ไปคูณ 100 ก็จะได้ 800 ทันทีครับ และถ้าเจอโจทย์หารด้วย 5 ให้คิดกลับกันคือ ตัดศูนย์ออก 1 ตัว แล้วคูณ 2 แทน" },
+      { top: "160 ÷ 5 = 16 × 2 = 32 ✨", chips: ["16 × 2", "=", "32"], hl: [2], cap: "คูณ 25 หรือ หาร 5 คิดได้ในพริบตา!", voice: "ตัวอย่างเช่น 160 หารด้วย 5 ให้ตัดศูนย์ของ 160 ออกเหลือ 16 แล้วเอา 16 คูณ 2 ก็จะได้คำตอบ 32 อย่างรวดเร็วครับ" }
+    ],
+    guided: {
+      prob: "24 × 25 = ?",
+      steps: [
+        { p: "เอา 24 หารด้วย 4 ได้เท่าไร?", opts: ["4", "6", "8"], ans: 1, tag: "24÷4 = 6" },
+        { p: "เอา 6 × 100 ได้เท่าไร?", opts: ["60", "600", "6000"], ans: 1, tag: "600" },
+        { p: "แล้ว 140 ÷ 5 = 14 × 2 ได้เท่าไร?", opts: ["24", "28", "32"], ans: 1, tag: "= 28 🎉" }
+      ]
+    },
+    drillTip: "×25 = หาร 4 แล้วเติม 00 · ÷5 = ตัด 0 ออกแล้วคูณ 2",
+    drills: [
+      { q: "16 × 25 = ?", opts: ["300", "400", "500", "600"], ans: 1 },
+      { q: "28 × 25 = ?", opts: ["600", "700", "800", "900"], ans: 1 },
+      { q: "120 ÷ 5 = ?", opts: ["22", "24", "26", "28"], ans: 1 },
+      { q: "230 ÷ 5 = ?", opts: ["42", "44", "46", "48"], ans: 2 },
+      { q: "40 × 25 = ?", opts: ["800", "900", "1,000", "1,200"], ans: 2 },
+      { q: "24 × 25 = ?", opts: ["500", "600", "700", "800"], ans: 1 },
+      { q: "36 × 25 = ?", opts: ["800", "900", "1,000", "1,100"], ans: 1 },
+      { q: "140 ÷ 5 = ?", opts: ["26", "28", "30", "32"], ans: 1 },
+      { q: "310 ÷ 5 = ?", opts: ["60", "62", "64", "66"], ans: 1 },
+      { q: "48 × 25 = ?", opts: ["1,000", "1,100", "1,200", "1,400"], ans: 2 }
+    ]
+  },
+  {
+    id: 12, tier: "Tier 3 · สูตรลัดคูณ-หาร", emoji: "👑",
+    title: "ยกกำลังสองลงท้าย 5 & แชมป์", subtitle: "ตัวอย่าง: 35 × 35 = (3×4) | 25",
+    frames: [
+      { top: "โจทย์: 35 × 35 = ?", chips: ["35", "×", "35"], hl: [0,2], cap: "เลขเหมือนกันลงท้าย 5 มีสูตรลับสุดเจ๋ง!", voice: "บทเรียนสุดท้ายเป็นสูตรระดับแชมป์ครับ คือการคูณเลขสองหลักที่เหมือนกันและลงท้ายด้วย 5 เช่น 35 คูณ 35" },
+      { top: "หลักหน้า (3) คูณตัวถัดไป (4)", chips: ["3 × 4", "=", "12"], hl: [2], cap: "3 × 4 = 12 เอาไว้ข้างหน้า", voice: "วิธีคิดขั้นแรก ให้ดูเลขตัวหน้าคือเลข 3 แล้วเอา 3 ไปคูณกับเลขที่นับถัดจากมัน 1 ตัว นั่นคือเลข 4 ครับ 3 คูณ 4 ได้ 12" },
+      { top: "ต่อท้ายด้วย 25 เสมอ!", chips: ["12", "|", "25"], hl: [2], cap: "5 × 5 = 25 แปะท้ายได้เลย", voice: "ขั้นที่สอง เพราะตัวท้ายเป็น 5 คูณ 5 ซึ่งได้ 25 เสมอ ให้เอาเลข 25 มาต่อท้าย 12 ได้เลยครับ" },
+      { top: "คำตอบคือ 1,225 🏆", chips: ["35²", "=", "1,225"], hl: [2], cap: "ยินดีด้วย! น้องเป็นปรมาจารย์คิดเลขเร็วแล้ว!", voice: "จึงได้คำตอบคือ 1,225 ทันที ยินดีด้วยครับ น้องเข้าใจสูตรลัดคิดเลขเร็วครบทั้ง 12 บทแล้ว ลองไปฝึกทำทีละขั้นต่อได้เลย" }
+    ],
+    guided: {
+      prob: "65 × 65 = ?",
+      steps: [
+        { p: "เอาหลักหน้า 6 คูณเลขถัดไป (7) ได้เท่าไร?", opts: ["36", "42", "49"], ans: 1, tag: "6×7 = 42" },
+        { p: "ลงท้ายต้องแปะเลขอะไรเสมอ?", opts: ["15", "25", "55"], ans: 1, tag: "ท้าย 25" },
+        { p: "รวมเป็นเลขอะไร?", opts: ["4,225", "4,525", "3,625"], ans: 0, tag: "= 4,225 🏆" }
+      ]
+    },
+    drillTip: "หลักหน้า × (หลักหน้า + 1) แล้วต่อท้ายด้วย 25",
+    drills: [
+      { q: "25 × 25 = ?", opts: ["525", "625", "725", "825"], ans: 1 },
+      { q: "45 × 45 = ?", opts: ["1,625", "2,025", "2,425", "2,525"], ans: 1 },
+      { q: "55 × 55 = ?", opts: ["2,525", "3,025", "3,525", "4,025"], ans: 1 },
+      { q: "75 × 75 = ?", opts: ["4,925", "5,625", "6,425", "7,225"], ans: 1 },
+      { q: "85 × 85 = ?", opts: ["6,425", "7,225", "8,125", "9,025"], ans: 1 },
+      { q: "15 × 15 = ?", opts: ["125", "225", "325", "425"], ans: 1 },
+      { q: "35 × 35 = ?", opts: ["925", "1,225", "1,525", "1,625"], ans: 1 },
+      { q: "65 × 65 = ?", opts: ["3,625", "4,225", "4,525", "4,925"], ans: 1 },
+      { q: "95 × 95 = ?", opts: ["8,125", "9,025", "9,525", "9,925"], ans: 1 },
+      { q: "105 × 105 = ?", opts: ["10,025", "11,025", "11,525", "12,025"], ans: 1 }
+    ]
+  },
+  {
+    id: 13, tier: "Tier 3 · สูตรลัดคูณ-หาร", emoji: "🖐️",
+    title: "คูณจำนวนใดๆ × 5 ใน 3 วินาที (คู่ & คี่)", subtitle: "ตัวอย่าง: 48 × 5 = 240 และ 63 × 5 = 315",
+    frames: [
+      { top: "โจทย์: 48 × 5 และ 63 × 5 = ?", chips: ["48 × 5 (คู่)", "|", "63 × 5 (คี่)"], hl: [0,2], cap: "คูณ 5 คิดได้ใน 3 วินาที แค่หารครึ่งตัวหน้า!", voice: "มาดูเทคนิคคูณจำนวนใดๆ ด้วย 5 ใน 3 วินาทีครับ ใช้ได้ทั้งเลขคู่และเลขคี่เลย หลักการง่ายนิดเดียวคือ ให้จับตัวตั้งมาหารครึ่งด้วย 2 ครับ" },
+      { top: "เลขคู่: 48 ÷ 2 = 24 แล้วเติม 0", chips: ["48 ÷ 2 = 24", "➔", "240"], hl: [2], cap: "เลขคู่หารลงตัว เติม 0 ต่อท้ายได้ 240!", voice: "กรณีเลขคู่ เช่น 48 คูณ 5 ให้เอา 48 หาร 2 ได้ 24 พอดี แล้วเติมเลข 0 ต่อท้าย กลายเป็น 240 ทันทีครับ" },
+      { top: "เลขคี่: 63 ÷ 2 = 31 เศษ 1", chips: ["63 ÷ 2", "=", "31 เศษ 1"], hl: [2], cap: "เลขคี่หาร 2 จะเหลือเศษ 1 เสมอ!", voice: "กรณีเลขคี่ เช่น 63 คูณ 5 ให้เอา 63 หาร 2 จะได้ 31 และเหลือเศษ 1 ครับ ไม่ต้องตกใจเรื่องเศษเลย" },
+      { top: "เศษ 1 ให้ต่อท้ายด้วย 5 ➔ 315 ✨", chips: ["31", "|", "5", "=", "315"], hl: [4], cap: "ลงตัวเติม 0 · เศษ 1 เติม 5 จำแค่นี้ตอบได้ทุกข้อ!", voice: "พอเหลือเศษ 1 ให้เราแปะเลข 5 ต่อท้าย 31 ได้เลยครับ จึงได้ 315 ทันที จำง่ายๆ ว่า หาร 2 ลงตัวเติม 0 ถ้าเหลือเศษ 1 เติม 5 ครับ" }
+    ],
+    guided: {
+      prob: "53 × 5 = ?",
+      steps: [
+        { p: "เอา 53 หารด้วย 2 ได้เท่าไร เหลือเศษไหม?", opts: ["26 ลงตัว", "26 เศษ 1", "27 เศษ 1"], ans: 1, tag: "53÷2 = 26 เศษ 1" },
+        { p: "เมื่อเหลือเศษ 1 ต้องต่อท้ายด้วยเลขอะไร?", opts: ["0", "5", "1"], ans: 1, tag: "ลงท้าย 5" },
+        { p: "รวมเป็นคำตอบเท่าไร?", opts: ["260", "265", "275"], ans: 1, tag: "= 265 🎉" }
+      ]
+    },
+    drillTip: "หารตัวตั้งด้วย 2 · ลงตัวเติม 0 · เหลือเศษ 1 เติม 5",
+    drills: [
+      { q: "48 × 5 = ?", opts: ["220", "240", "245", "260"], ans: 1 },
+      { q: "62 × 5 = ?", opts: ["300", "310", "315", "320"], ans: 1 },
+      { q: "53 × 5 = ?", opts: ["260", "265", "270", "275"], ans: 1 },
+      { q: "34 × 5 = ?", opts: ["160", "170", "175", "180"], ans: 1 },
+      { q: "59 × 5 = ?", opts: ["290", "295", "300", "305"], ans: 1 },
+      { q: "63 × 5 = ?", opts: ["310", "315", "320", "325"], ans: 1 },
+      { q: "88 × 5 = ?", opts: ["420", "430", "440", "450"], ans: 2 },
+      { q: "426 × 5 = ?", opts: ["2,120", "2,130", "2,135", "2,230"], ans: 1 },
+      { q: "892 × 5 = ?", opts: ["4,440", "4,450", "4,460", "4,480"], ans: 2 },
+      { q: "689 × 5 = ?", opts: ["3,440", "3,445", "3,450", "3,455"], ans: 1 }
+    ]
+  },
+  {
+    id: 14, tier: "Tier 4 · บวก-ลบหลายจำนวน & ขั้นสูง", emoji: "🔗",
+    title: "บวกหลายจำนวนจับคู่ลงตัว", subtitle: "ตัวอย่าง: 27 + 18 + 13 จับคู่ 10 ก่อน!",
+    frames: [
+      { top: "โจทย์: 27 + 18 + 13 = ?", chips: ["27", "+", "18", "+", "13"], hl: [0,4], cap: "อย่าเพิ่งบวกเรียง! มองหาคู่หลักหน่วยรวมได้ 10", voice: "เวลาเจอโจทย์บวกหลายตัว เช่น 27 บวก 18 บวก 13 อย่าเพิ่งรีบบวกเรียงจากซ้ายไปขวาครับ ให้มองหาคู่ที่หลักหน่วยบวกกันได้ 10 ก่อน" },
+      { top: "จับคู่ 27 + 13 = 40!", chips: ["27 + 13", "=", "40"], hl: [2], cap: "7 กับ 3 รวมได้ 10 ➔ 27 + 13 = 40 พอดี!", voice: "สังเกต 27 ลงท้าย 7 กับ 13 ลงท้าย 3 ครับ 7 บวก 3 ได้ 10 พอดี ดังนั้น 27 บวก 13 จึงเท่ากับ 40 อย่างรวดเร็ว" },
+      { top: "เหลือ + 18 ตามมา", chips: ["40", "+", "18"], hl: [2], cap: "เอา 40 มารวมกับ 18 ที่เหลือ", voice: "ทีนี้เอาเลขกลม 40 ที่ได้ มารวมกับ 18 ที่เหลืออยู่ตรงกลาง" },
+      { top: "คำตอบคือ 58 ✨", chips: ["40 + 18", "=", "58"], hl: [2], cap: "40 + 18 = 58 คิดในใจแป๊บเดียว!", voice: "40 บวก 18 ได้คำตอบ 58 ทันที ง่ายกว่าบวกเรียงเยอะเลยครับ" }
+    ],
+    drillTip: "มองหาคู่ที่หลักหน่วยรวมกันได้ 10 ก่อน แล้วค่อยบวกตัวที่เหลือ",
+    drills: [
+      { q: "17 + 15 + 13 = ?", opts: ["43", "45", "47", "55"], ans: 1 },
+      { q: "26 + 19 + 14 = ?", opts: ["57", "59", "61", "69"], ans: 1 },
+      { q: "38 + 25 + 12 = ?", opts: ["73", "75", "77", "85"], ans: 1 },
+      { q: "44 + 27 + 16 = ?", opts: ["85", "87", "89", "97"], ans: 1 },
+      { q: "35 + 28 + 15 = ?", opts: ["76", "78", "80", "88"], ans: 1 },
+      { q: "52 + 19 + 28 = ?", opts: ["97", "99", "101", "109"], ans: 1 },
+      { q: "63 + 24 + 17 = ?", opts: ["102", "104", "106", "114"], ans: 1 },
+      { q: "45 + 36 + 55 = ?", opts: ["134", "136", "138", "146"], ans: 1 },
+      { q: "128 + 35 + 12 = ?", opts: ["173", "175", "177", "185"], ans: 1 },
+      { q: "164 + 48 + 36 = ?", opts: ["246", "248", "250", "258"], ans: 1 }
+    ]
+  },
+  {
+    id: 15, tier: "Tier 4 · บวก-ลบหลายจำนวน & ขั้นสูง", emoji: "💯",
+    title: "บวกหลายจำนวนปัดเป็นร้อย", subtitle: "ตัวอย่าง: 77 + 99 + 98 ปัด +100 แล้วทอน",
+    frames: [
+      { top: "โจทย์: 77 + 99 + 98 = ?", chips: ["77", "+", "99", "+", "98"], hl: [2,4], cap: "99 กับ 98 เกือบถึง 100 แล้ว ปัดขึ้นเลย!", voice: "มาดูโจทย์ระดับเซียน 77 บวก 99 บวก 98 ครับ สังเกตเลข 99 และ 98 มันใกล้ 100 มาก" },
+      { top: "ปัด 99 ➔ 100 และ 98 ➔ 100", chips: ["77 + 200", "−", "1 − 2"], hl: [0], cap: "บวก 100 สองครั้ง = +200 (เกินไป 3)", voice: "ให้เราปัดทั้ง 99 และ 98 ขึ้นเป็น 100 เลยครับ กลายเป็น 77 บวก 200 ได้ 277 แต่จำไว้ว่าเราบวกเกินไป 1 กับ 2 รวมเป็นเกินไป 3" },
+      { top: "277 ลบคืน 3!", chips: ["277", "−", "3"], hl: [2], cap: "ทอนคืน 3 ที่เกินมา", voice: "จากนั้นเอา 277 มาลบคืนออก 3 ที่บวกเกินไปเมื่อสักครู่" },
+      { top: "คำตอบคือ 274 ✨", chips: ["277 − 3", "=", "274"], hl: [2], cap: "77 + 99 + 98 = 274 ใน 3 วินาที!", voice: "277 ลบ 3 เหลือ 274 ทันทีครับ วิธีนี้คิดเลข 3 ตัวได้ไวเหมือนเครื่องคิดเลขเลย" }
+    ],
+    drillTip: "ปัด 98, 99 เป็น 100 แล้วค่อยลบคืน 2 หรือ 1",
+    drills: [
+      { q: "45 + 99 = ?", opts: ["143", "144", "145", "146"], ans: 1 },
+      { q: "64 + 98 = ?", opts: ["160", "162", "164", "166"], ans: 1 },
+      { q: "35 + 99 + 99 = ?", opts: ["231", "233", "235", "237"], ans: 1 },
+      { q: "77 + 99 + 98 = ?", opts: ["272", "274", "276", "278"], ans: 1 },
+      { q: "56 + 98 + 99 = ?", opts: ["251", "253", "255", "257"], ans: 1 },
+      { q: "84 + 97 + 99 = ?", opts: ["278", "280", "282", "284"], ans: 1 },
+      { q: "125 + 99 + 98 = ?", opts: ["320", "322", "324", "326"], ans: 1 },
+      { q: "142 + 98 + 98 = ?", opts: ["336", "338", "340", "342"], ans: 1 },
+      { q: "215 + 99 + 97 = ?", opts: ["409", "411", "413", "415"], ans: 1 },
+      { q: "324 + 99 + 98 = ?", opts: ["519", "521", "523", "525"], ans: 1 }
+    ]
+  },
+  {
+    id: 16, tier: "Tier 4 · บวก-ลบหลายจำนวน & ขั้นสูง", emoji: "✂️",
+    title: "ลบหลายจำนวนต่อเนื่อง", subtitle: "ตัวอย่าง: 115 − 49 − 49 และ 120 − 26 − 34",
+    frames: [
+      { top: "โจทย์: 115 − 49 − 49 = ?", chips: ["115", "− 49", "− 49"], hl: [1,2], cap: "ลบ 49 สองครั้ง ปัดเป็นลบ 50 สองครั้ง (100)!", voice: "เมื่อเจอโจทย์ลบหลายจำนวน เช่น 115 ลบ 49 ลบ 49 ให้รวบตัวลบเข้าด้วยกันหรือปัดกลมครับ" },
+      { top: "ปัด 49 ➔ 50 ทั้งคู่ (= −100)", chips: ["115 − 100", "+", "2"], hl: [0], cap: "115 ลบ 100 เหลือ 15 (แต่ลบเกินไป 2)", voice: "ปัด 49 สองตัวเป็น 50 สองตัว ก็คือลบ 100 ครับ เอา 115 ลบ 100 เหลือ 15 ทันที แต่เพราะเราลบเกินไปตัวละ 1 รวมเป็น 2" },
+      { top: "บวกคืน +2 ให้ 15", chips: ["15", "+", "2"], hl: [2], cap: "15 บวกคืน 2 ที่ลบเกินไป", voice: "จึงต้องบวกคืนกลับมาอีก 2 ครับ เป็น 15 บวก 2" },
+      { top: "คำตอบคือ 17 ✨", chips: ["15 + 2", "=", "17"], hl: [2], cap: "115 − 49 − 49 = 17 ง่ายมาก!", voice: "ได้คำตอบ 17 พอดีเป๊ะ หรือถ้าเจอ 120 ลบ 26 ลบ 34 ก็รวบ 26 บวก 34 เป็น 60 ก่อน แล้ว 120 ลบ 60 เหลือ 60 ครับ" }
+    ],
+    drillTip: "รวบตัวลบเข้าด้วยกันก่อน หรือปัดตัวลบขึ้นแล้วบวกส่วนต่างคืน",
+    drills: [
+      { q: "100 − 24 − 26 = ?", opts: ["40", "50", "60", "70"], ans: 1 },
+      { q: "120 − 26 − 34 = ?", opts: ["50", "60", "70", "80"], ans: 1 },
+      { q: "115 − 49 − 49 = ?", opts: ["15", "17", "19", "21"], ans: 1 },
+      { q: "130 − 35 − 45 = ?", opts: ["40", "50", "60", "70"], ans: 1 },
+      { q: "145 − 48 − 48 = ?", opts: ["47", "49", "51", "53"], ans: 1 },
+      { q: "200 − 63 − 37 = ?", opts: ["90", "100", "110", "120"], ans: 1 },
+      { q: "164 − 29 − 29 = ?", opts: ["104", "106", "108", "110"], ans: 1 },
+      { q: "250 − 72 − 28 = ?", opts: ["140", "150", "160", "170"], ans: 1 },
+      { q: "325 − 99 − 99 = ?", opts: ["125", "127", "129", "131"], ans: 1 },
+      { q: "418 − 98 − 98 = ?", opts: ["220", "222", "224", "226"], ans: 1 }
+    ]
+  },
+  {
+    id: 17, tier: "Tier 4 · บวก-ลบหลายจำนวน & ขั้นสูง", emoji: "🔀",
+    title: "บวก-ลบสลับหลายจำนวน", subtitle: "ตัวอย่าง: 85 + 29 − 15 จัดคู่ลงตัวก่อน!",
+    frames: [
+      { top: "โจทย์: 85 + 29 − 15 = ?", chips: ["85", "+ 29", "− 15"], hl: [0,2], cap: "สลับเอา 85 มาลบ 15 ก่อน เลขจะสวยมาก!", voice: "เวลาเจอบวกกับลบสลับกัน เช่น 85 บวก 29 ลบ 15 เราสามารถย้ายตำแหน่งเลขพร้อมเครื่องหมายข้างหน้าไปคิดคู่ที่ง่ายก่อนได้ครับ" },
+      { top: "จัดกลุ่ม: (85 − 15) + 29", chips: ["85 − 15", "+", "29"], hl: [0], cap: "85 ลบ 15 เหลือ 70 ลงตัวเป๊ะ!", voice: "จับ 85 ลบ 15 ก่อน จะเหลือ 70 พอดีเลยครับ หลักหน่วย 5 หักล้างกันหมด" },
+      { top: "เอา 70 + 29", chips: ["70", "+", "29"], hl: [2], cap: "70 บวก 29 คิดในใจง่ายมาก", voice: "ทีนี้เหลือแค่ 70 บวก 29 เท่านั้นเอง" },
+      { top: "คำตอบคือ 99 ✨", chips: ["70 + 29", "=", "99"], hl: [2], cap: "85 + 29 − 15 = 99 สบายสุดๆ!", voice: "ได้คำตอบ 99 ทันทีครับ จำไว้ว่าเลขที่ลงท้ายเหมือนกันเอามาลบกันก่อนจะคิดง่ายมาก" }
+    ],
+    drillTip: "ย้ายคู่ที่ลงตัวหรือหลักหน่วยเหมือนกันมาบวก-ลบกันก่อน",
+    drills: [
+      { q: "45 + 18 − 15 = ?", opts: ["46", "48", "50", "52"], ans: 1 },
+      { q: "85 + 29 − 15 = ?", opts: ["97", "99", "101", "103"], ans: 1 },
+      { q: "64 − 19 + 36 = ?", opts: ["79", "81", "83", "85"], ans: 1 },
+      { q: "72 + 35 − 22 = ?", opts: ["83", "85", "87", "89"], ans: 1 },
+      { q: "53 − 27 + 47 = ?", opts: ["71", "73", "75", "77"], ans: 1 },
+      { q: "96 + 48 − 36 = ?", opts: ["106", "108", "110", "112"], ans: 1 },
+      { q: "125 + 47 − 25 = ?", opts: ["145", "147", "149", "151"], ans: 1 },
+      { q: "138 − 49 + 62 = ?", opts: ["149", "151", "153", "155"], ans: 1 },
+      { q: "240 + 67 − 40 = ?", opts: ["265", "267", "269", "271"], ans: 1 },
+      { q: "355 − 88 + 45 = ?", opts: ["310", "312", "314", "316"], ans: 1 }
+    ]
+  },
+  {
+    id: 18, tier: "Tier 4 · บวก-ลบหลายจำนวน & ขั้นสูง", emoji: "🚀",
+    title: "ลบเลข 3 หลักแบบไว", subtitle: "ตัวอย่าง: 178 − 97 ปัดเป็น −100 แล้ว +3",
+    frames: [
+      { top: "โจทย์: 178 − 97 = ?", chips: ["178", "−", "97"], hl: [2], cap: "97 ใกล้ 100 มาก! ลบ 100 แล้วบวกคืน 3", voice: "มาดูการลบเลข 3 หลักแบบไม่ต้องตั้งทด เช่น 178 ลบ 97 ครับ เลข 97 ขาดอีกแค่ 3 ก็จะเป็น 100" },
+      { top: "178 − 100 = 78", chips: ["178 − 100", "+", "3"], hl: [0], cap: "ลบ 100 ง่ายมาก แค่ตัดหลักร้อยออก!", voice: "ให้เราเอา 178 ลบ 100 ออกไปก่อน จะเหลือ 78 ทันที แต่เราลบเกินไป 3" },
+      { top: "บวกคืน +3 ให้ 78", chips: ["78", "+", "3"], hl: [2], cap: "78 + 3 = 81", voice: "ดังนั้นเอา 78 บวกคืนอีก 3 ครับ" },
+      { top: "คำตอบคือ 81 ✨", chips: ["78 + 3", "=", "81"], hl: [2], cap: "178 − 97 = 81 ตอบได้ใน 2 วินาที!", voice: "ได้คำตอบ 81 พอดีเป๊ะ ไม่ต้องขอยืมข้ามหลักเลยครับ" }
+    ],
+    drillTip: "ปัดตัวลบใกล้ร้อยเป็น 100 แล้วบวกส่วนต่างคืน",
+    drills: [
+      { q: "145 − 99 = ?", opts: ["44", "46", "48", "56"], ans: 1 },
+      { q: "163 − 98 = ?", opts: ["63", "65", "67", "75"], ans: 1 },
+      { q: "178 − 97 = ?", opts: ["79", "81", "83", "85"], ans: 1 },
+      { q: "234 − 99 = ?", opts: ["133", "135", "137", "145"], ans: 1 },
+      { q: "245 − 98 = ?", opts: ["145", "147", "149", "157"], ans: 1 },
+      { q: "352 − 96 = ?", opts: ["254", "256", "258", "266"], ans: 1 },
+      { q: "427 − 199 = ?", opts: ["226", "228", "230", "238"], ans: 1 },
+      { q: "536 − 198 = ?", opts: ["336", "338", "340", "348"], ans: 1 },
+      { q: "615 − 297 = ?", opts: ["316", "318", "320", "328"], ans: 1 },
+      { q: "842 − 399 = ?", opts: ["441", "443", "445", "453"], ans: 1 }
+    ]
+  },
+  {
+    id: 19, tier: "Tier 4 · บวก-ลบหลายจำนวน & ขั้นสูง", emoji: "📐",
+    title: "คูณเลข 2 หลักแยกพื้นที่", subtitle: "ตัวอย่าง: 23 × 14 = (23×10) + (23×4)",
+    frames: [
+      { top: "โจทย์: 23 × 14 = ?", chips: ["23", "×", "14"], hl: [2], cap: "แยก 14 ออกเป็น 10 + 4 แล้วคูณทีละก้อน!", voice: "เมื่อเจอเลขสองหลักคูณกัน เช่น 23 คูณ 14 ให้แยกตัวหลัง 14 ออกเป็นหลักสิบ 10 กับหลักหน่วย 4 ครับ" },
+      { top: "ก้อนแรก: 23 × 10 = 230", chips: ["23 × 10", "=", "230"], hl: [2], cap: "23 คูณ 10 ได้ 230 ง่ายมาก", voice: "ก้อนแรก 23 คูณ 10 ได้ 230 เก็บไว้ในใจก่อน" },
+      { top: "ก้อนสอง: 23 × 4 = 92", chips: ["23 × 4", "=", "92"], hl: [2], cap: "20×4=80, 3×4=12 รวมเป็น 92", voice: "ก้อนสอง 23 คูณ 4 คิดแยกเป็น 20 คูณ 4 ได้ 80 กับ 3 คูณ 4 ได้ 12 รวมเป็น 92 ครับ" },
+      { top: "รวมกัน: 230 + 92 = 322 ✨", chips: ["230 + 92", "=", "322"], hl: [2], cap: "23 × 14 = 322 ไม่ต้องตั้งคูณ!", voice: "สุดท้ายเอา 230 บวก 92 ได้คำตอบ 322 ทันทีครับ" }
+    ],
+    drillTip: "แยกตัวคูณเป็น (×10) + (×หลักหน่วย) แล้วนำมาบวกกัน",
+    drills: [
+      { q: "12 × 13 = ?", opts: ["146", "156", "166", "176"], ans: 1 },
+      { q: "15 × 12 = ?", opts: ["170", "180", "190", "200"], ans: 1 },
+      { q: "21 × 13 = ?", opts: ["263", "273", "283", "293"], ans: 1 },
+      { q: "23 × 14 = ?", opts: ["312", "322", "332", "342"], ans: 1 },
+      { q: "32 × 12 = ?", opts: ["374", "384", "394", "404"], ans: 1 },
+      { q: "24 × 15 = ?", opts: ["340", "360", "380", "400"], ans: 1 },
+      { q: "31 × 14 = ?", opts: ["424", "434", "444", "454"], ans: 1 },
+      { q: "42 × 12 = ?", opts: ["494", "504", "514", "524"], ans: 1 },
+      { q: "25 × 16 = ?", opts: ["380", "400", "420", "440"], ans: 1 },
+      { q: "35 × 12 = ?", opts: ["400", "420", "440", "460"], ans: 1 }
+    ]
+  },
+  {
+    id: 20, tier: "Tier 4 · บวก-ลบหลายจำนวน & ขั้นสูง", emoji: "🏷️",
+    title: "เปอร์เซ็นต์ไว & หารสั้นในใจ", subtitle: "ตัวอย่าง: 25% ของ 80 และ 10% ของ 350",
+    frames: [
+      { top: "โจทย์: 25% ของ 80 = ?", chips: ["25%", "ของ", "80"], hl: [0], cap: "จำสูตรลัดเปอร์เซ็นต์: 50%=÷2 · 25%=÷4 · 10%=÷10", voice: "บทสุดท้ายเป็นทริคเปอร์เซ็นต์ใช้ได้จริงเวลาซื้อของลดราคาครับ จำแค่ 3 ตัวนี้: 50% คือหาร 2, 25% คือหาร 4, และ 10% คือหาร 10 ครับ" },
+      { top: "25% ของ 80 = 80 ÷ 4", chips: ["80 ÷ 4", "=", "20"], hl: [2], cap: "ครึ่งของ 80 คือ 40, ครึ่งอีกทีคือ 20!", voice: "อย่าง 25% ของ 80 ก็คือเอา 80 หาร 4 หรือแบ่งครึ่ง 2 รอบครับ 80 เหลือ 40 เหลือ 20" },
+      { top: "แถม 10% ของ 350 = 35", chips: ["350 ÷ 10", "=", "35"], hl: [2], cap: "หา 10% แค่ตัดศูนย์ท้ายออก 1 ตัว!", voice: "ส่วนถ้าเจอ 10% ของ 350 ก็ง่ายสุดๆ แค่ตัดเลขศูนย์ข้างหลังออก 1 ตัว เหลือ 35 ทันที" },
+      { top: "ตอบ: 20 (และ 10% = 35) 🏆", chips: ["25% ของ 80", "=", "20"], hl: [2], cap: "จบครบ 20 บทแล้ว! น้องพร้อมลุยโหมดคิดเลขเร็วแล้ว!", voice: "ยินดีด้วยครับ น้องเรียนจบครบทั้ง 20 บทแล้ว ลองกดสุ่มโจทย์ชุดใหม่เพื่อฝึกให้คล่องได้เลยครับ" }
+    ],
+    drillTip: "10% = หาร 10 (ตัด 0) · 50% = หารครึ่ง (÷2) · 25% = หาร 4",
+    drills: [
+      { q: "10% ของ 70 = ?", opts: ["5", "7", "10", "14"], ans: 1 },
+      { q: "10% ของ 250 = ?", opts: ["20", "25", "30", "50"], ans: 1 },
+      { q: "50% ของ 64 = ?", opts: ["24", "32", "36", "42"], ans: 1 },
+      { q: "50% ของ 140 = ?", opts: ["60", "70", "80", "90"], ans: 1 },
+      { q: "25% ของ 40 = ?", opts: ["8", "10", "12", "20"], ans: 1 },
+      { q: "25% ของ 80 = ?", opts: ["15", "20", "25", "40"], ans: 1 },
+      { q: "25% ของ 120 = ?", opts: ["25", "30", "35", "40"], ans: 1 },
+      { q: "20% ของ 50 = ?", opts: ["5", "10", "15", "20"], ans: 1 },
+      { q: "20% ของ 150 = ?", opts: ["20", "30", "40", "50"], ans: 1 },
+      { q: "25% ของ 200 = ?", opts: ["40", "50", "60", "100"], ans: 1 }
+    ]
+  }
+];
+
+// ════════════════════════════════════════════════════════
+//  STATE
+// ════════════════════════════════════════════════════════
+let currentIdx = 0;
+let currentStep = 1; // 1=Anim, 2=Guided, 3=Drill
+let animRunId = 0;
+let guidedStepIdx = 0;
+let guidedLocked = false;
+let drillIdx = 0;
+let drillLocked = false;
+let autoFlowEnabled = true;
+
+let doneMap = {};
+try {
+  doneMap = JSON.parse(localStorage.getItem('kidobits_math_lessons_done_v1') || '{}');
+} catch(e) { doneMap = {}; }
+
+function syncStars() {
+  if (window.KidobitsWallet) {
+    const u = KidobitsWallet.getUser();
+    document.getElementById('headerStars').textContent = (u.stars || 0).toLocaleString();
+  }
+}
+
+function openLessonModal() { renderLessonTabs(); document.getElementById('lessonModal').classList.remove('hidden'); }
+function closeLessonModal() { document.getElementById('lessonModal').classList.add('hidden'); }
+
+function renderLessonTabs() {
+  const doneCount = Object.keys(doneMap).filter(k => doneMap[k]).length;
+  document.getElementById('modalProgText').textContent = `ผ่านแล้ว ${doneCount}/${MATH_LESSONS.length} บท`;
+  const el = document.getElementById('lessonTabs');
+  const tierColors = {
+    'Tier 1': 'from-orange-500 to-amber-500',
+    'Tier 2': 'from-rose-500 to-pink-600',
+    'Tier 3': 'from-indigo-600 to-violet-600',
+    'Tier 4': 'from-emerald-600 to-teal-600'
+  };
+  el.innerHTML = MATH_LESSONS.map((ls, idx) => {
+    const active = idx === currentIdx;
+    const done = !!doneMap[idx];
+    const unlocked = (window.KidobitsLock ? KidobitsLock.isUnlocked('mathLessons', idx + 1) : true) || idx === 0 || done || !!doneMap[idx - 1];
+    const grad = tierColors[ls.tier.split(' ')[0] + ' ' + ls.tier.split(' ')[1]] || 'from-orange-500 to-rose-500';
+    return `
+      <button onclick="trySelectLesson(${idx}, this)" class="w-full p-3 rounded-2xl border text-left flex items-center justify-between gap-2.5 transition cursor-pointer ${
+        active ? 'bg-gradient-to-r from-orange-500 to-rose-500 text-white border-orange-500 shadow-md'
+        : unlocked ? 'bg-white hover:bg-orange-50/70 text-slate-800 border-slate-200 shadow-xs'
+        : 'bg-slate-100/80 text-slate-400 border-slate-200 opacity-70'
+      }">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="w-10 h-10 rounded-xl ${active ? 'bg-white/25 text-white' : `bg-gradient-to-br ${grad} text-white`} font-black text-sm grid place-items-center shrink-0 shadow-xs">${String(ls.id).padStart(2, '0')}</span>
+          <div class="min-w-0">
+            <div class="text-[10px] font-bold ${active ? 'text-orange-100' : 'text-slate-400'}">${ls.tier}</div>
+            <div class="text-xs font-extrabold truncate">${ls.title}</div>
+          </div>
+        </div>
+        <span class="w-7 h-7 rounded-full grid place-items-center text-xs font-black shrink-0 ${!unlocked ? 'bg-slate-200/80 text-slate-500' : done ? 'bg-emerald-100 text-emerald-700' : active ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'}">
+          ${!unlocked ? '🔒' : (done ? '✓' : (active ? '▶' : '›'))}
+        </span>
+      </button>
+    `;
+  }).join('');
+}
+
+function trySelectLesson(idx, el) {
+  hasUserInteracted = true;
+  voiceBlockedOnLoad = false;
+  showSoundUnlockHint(false);
+  const unlocked = (window.KidobitsLock ? KidobitsLock.isUnlocked('mathLessons', idx + 1) : true) || idx === 0 || !!doneMap[idx] || !!doneMap[idx - 1];
+  if (!unlocked) {
+    if (window.KidobitsLock && KidobitsLock.shakeAndNotify) KidobitsLock.shakeAndNotify(el, MATH_LESSONS[idx].title, false);
+    return;
+  }
+  currentIdx = idx;
+  closeLessonModal();
+  loadLesson();
+}
+
+const RESUME_KEY = 'kidobits_math_lessons_resume_v1';
+
+function saveResumeState() {
+  try {
+    const ls = MATH_LESSONS[currentIdx];
+    localStorage.setItem(RESUME_KEY, JSON.stringify({
+      idx: currentIdx,
+      step: currentStep,
+      drillIdx: drillIdx,
+      drills: ls ? ls.drills : null
+    }));
+  } catch(e) {}
+}
+
+function loadLesson(targetStep, targetDrillIdx) {
+  syncStars();
+  const ls = MATH_LESSONS[currentIdx];
+  document.getElementById('btnLessonEmoji').textContent = String(ls.id).padStart(2, '0');
+  document.getElementById('btnLessonBadge').textContent = `บทที่ ${ls.id}/${MATH_LESSONS.length} · ${ls.tier}`;
+  document.getElementById('btnLessonTitle').textContent = ls.title;
+  document.getElementById('trickSubtitle').textContent = ls.subtitle;
+  altTrickOpen = false;
+  renderAltTrick();
+  drillIdx = typeof targetDrillIdx === 'number' ? targetDrillIdx : 0;
+  setStep(targetStep || 1, typeof targetDrillIdx === 'number');
+}
+
+function setStep(step, keepDrillIdx) {
+  currentStep = step;
+  animRunId++;
+  animPaused = false;
+  updatePauseBtn();
+  if (window.speechSynthesis) { try { speechSynthesis.cancel(); } catch(e) {} }
+  [1, 2].forEach(s => {
+    const tab = document.getElementById(`stepTab${s}`);
+    const pan = document.getElementById(`panelStep${s}`);
+    const num = tab.querySelector('span:first-child');
+    if (s === step) {
+      tab.className = "py-2 px-2 rounded-xl font-extrabold text-xs sm:text-sm bg-white text-orange-700 shadow-sm cursor-pointer transition flex items-center justify-center gap-1.5";
+      if (num) num.className = "w-5 h-5 rounded-full bg-orange-600 text-white text-[11px] grid place-items-center shrink-0";
+      pan.classList.remove('hidden');
+    } else {
+      tab.className = "py-2 px-2 rounded-xl font-extrabold text-xs sm:text-sm text-slate-600 hover:text-slate-900 cursor-pointer transition flex items-center justify-center gap-1.5";
+      if (num) num.className = "w-5 h-5 rounded-full bg-slate-300 text-slate-700 text-[11px] grid place-items-center shrink-0";
+      pan.classList.add('hidden');
+    }
+  });
+  saveResumeState();
+  if (step === 1) playLessonAnimation();
+  else initDrill(keepDrillIdx);
+}
+
+// ── STEP 1: ANIMATION & VOICE ENGINE ──
+let hasUserInteracted = false;
+let voiceBlockedOnLoad = false;
+let animPaused = false;
+let cachedThVoice = null;
+
+function loadThaiVoice() {
+  if (!window.speechSynthesis || !speechSynthesis.getVoices) return null;
+  const voices = speechSynthesis.getVoices() || [];
+  cachedThVoice =
+    voices.find(v => v.lang.startsWith('th') && (v.name.includes('Natural') || v.name.includes('Online'))) ||
+    voices.find(v => v.lang.startsWith('th')) ||
+    null;
+  return cachedThVoice;
+}
+if (window.speechSynthesis) {
+  loadThaiVoice();
+  if ('onvoiceschanged' in speechSynthesis) {
+    speechSynthesis.onvoiceschanged = loadThaiVoice;
+  }
+}
+
+function updatePauseBtn() {
+  const btn = document.getElementById('btnTogglePause');
+  if (!btn) return;
+  btn.textContent = animPaused ? '▶ เล่นต่อ' : '⏸ พัก';
+  btn.className = animPaused
+    ? 'px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xs active:scale-95 transition cursor-pointer'
+    : 'px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs active:scale-95 transition cursor-pointer';
+}
+
+function toggleAnimPause() {
+  hasUserInteracted = true;
+  animPaused = !animPaused;
+  updatePauseBtn();
+  if (animPaused && window.speechSynthesis) {
+    try { speechSynthesis.cancel(); } catch(e) {}
+  }
+}
+
+function showSoundUnlockHint(show) {
+  const el = document.getElementById('soundUnlockHint');
+  if (!el) return;
+  if (show) el.classList.remove('hidden');
+  else el.classList.add('hidden');
+}
+
+function unlockAndReplayVoice() {
+  hasUserInteracted = true;
+  voiceBlockedOnLoad = false;
+  animPaused = false;
+  updatePauseBtn();
+  showSoundUnlockHint(false);
+  playLessonAnimation();
+}
+
+document.addEventListener('pointerdown', () => {
+  const wasUninteracted = !hasUserInteracted;
+  hasUserInteracted = true;
+  if (wasUninteracted && voiceBlockedOnLoad && currentStep === 1) {
+    voiceBlockedOnLoad = false;
+    showSoundUnlockHint(false);
+    playLessonAnimation();
+  }
+}, { once: true });
+
+let _speakSession = 0;
+
+function splitThaiChunks(text, maxLen) {
+  const parts = String(text || '').split(/(?<=[.!?…]|\s{2,}|ครับ|ค่ะ|นะ)\s*/).filter(Boolean);
+  const chunks = [];
+  let buf = '';
+  for (const p of parts) {
+    if ((buf + ' ' + p).trim().length <= maxLen) {
+      buf = (buf + ' ' + p).trim();
+    } else {
+      if (buf) chunks.push(buf);
+      if (p.length <= maxLen) {
+        buf = p;
+      } else {
+        // Split long clause by spaces
+        const words = p.split(/\s+/);
+        let sub = '';
+        for (const w of words) {
+          if ((sub + ' ' + w).trim().length <= maxLen) sub = (sub + ' ' + w).trim();
+          else { if (sub) chunks.push(sub); sub = w; }
+        }
+        buf = sub;
+      }
+    }
+  }
+  if (buf) chunks.push(buf);
+  return chunks.length ? chunks : [text];
+}
+
+function speakTh(text, onDone, opts) {
+  const sid = ++_speakSession;
+  const cleanText = String(text || '')
+    .replace(/[✨🏆🎉💡🔊🚀⏸▶🎙️]/g, '')
+    .replace(/➔/g, ' เป็น ')
+    .replace(/−/g, ' ลบ ')
+    .replace(/×/g, ' คูณ ')
+    .replace(/÷/g, ' หาร ')
+    .replace(/=/g, ' เท่ากับ ')
+    .replace(/\+/g, ' บวก ')
+    .trim();
+  const minFallbackMs = (opts && opts.minFallbackMs) || Math.max(4200, cleanText.length * 65);
+  if (!window.speechSynthesis || !cleanText) {
+    if (onDone) setTimeout(onDone, minFallbackMs);
+    return;
+  }
+  try {
+    if (speechSynthesis.paused) speechSynthesis.resume();
+    if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
+
+    const chunks = splitThaiChunks(cleanText, 80);
+    const rate = (opts && opts.rate) || 0.88;
+    const thVoice = cachedThVoice || loadThaiVoice();
+    const startTs = Date.now();
+    let done = false;
+    let anyStarted = false;
+
+    const fin = (meta) => {
+      if (done) return;
+      done = true;
+      if (onDone) onDone(meta || { started: anyStarted });
+    };
+
+    const speakChunk = (idx) => {
+      if (done || sid !== _speakSession) return;
+      if (idx >= chunks.length) {
+        const elapsed = Date.now() - startTs;
+        if (!anyStarted || elapsed < 1200) {
+          setTimeout(() => fin({ started: anyStarted, blocked: !anyStarted && !hasUserInteracted }), Math.max(0, minFallbackMs - elapsed));
+        } else {
+          fin({ started: true, blocked: false });
+        }
+        return;
+      }
+
+      const u = new SpeechSynthesisUtterance(chunks[idx]);
+      window._activeUtterance = u; // Prevent Chrome GC from dropping onend mid-speech
+      u.lang = 'th-TH';
+      u.rate = rate;
+      if (thVoice) u.voice = thVoice;
+
+      let chunkDone = false;
+      let chunkStarted = false;
+      const nextChunk = (errEv) => {
+        if (chunkDone || done || sid !== _speakSession) return;
+        chunkDone = true;
+        if (errEv && !anyStarted && !hasUserInteracted) {
+          const errType = errEv.error || '';
+          if (errType === 'not-allowed' || errType === 'audio-busy') {
+            voiceBlockedOnLoad = true;
+            showSoundUnlockHint(true);
+            fin({ started: false, blocked: true });
+            return;
+          }
+        }
+        speakChunk(idx + 1);
+      };
+
+      u.onstart = () => {
+        chunkStarted = true;
+        anyStarted = true;
+        voiceBlockedOnLoad = false;
+        showSoundUnlockHint(false);
+      };
+      u.onend = () => nextChunk(null);
+      u.onerror = (ev) => nextChunk(ev);
+
+      setTimeout(() => {
+        if (done || sid !== _speakSession) return;
+        try {
+          if (speechSynthesis.paused) speechSynthesis.resume();
+          speechSynthesis.speak(u);
+        } catch(e) { nextChunk(null); }
+      }, idx === 0 ? 50 : 25);
+
+      // Per-chunk safety timeout (max ~8s per short chunk) so a stuck chunk never hangs the whole lesson
+      setTimeout(() => {
+        if (!chunkDone && !done && sid === _speakSession) {
+          if (idx === 0 && !anyStarted && !hasUserInteracted && !speechSynthesis.speaking && !speechSynthesis.pending) {
+            voiceBlockedOnLoad = true;
+            showSoundUnlockHint(true);
+            fin({ started: false, blocked: true });
+            return;
+          }
+          nextChunk(null);
+        }
+      }, Math.max(5500, chunks[idx].length * 160));
+    };
+
+    speakChunk(0);
+
+    // Detect autoplay block on first chunk after 2.2s
+    setTimeout(() => {
+      if (!anyStarted && !done && sid === _speakSession && !hasUserInteracted && !speechSynthesis.speaking && !speechSynthesis.pending) {
+        voiceBlockedOnLoad = true;
+        showSoundUnlockHint(true);
+        fin({ started: false, blocked: true });
+      }
+    }, 2200);
+
+    // Overall safety cap
+    setTimeout(() => fin({ started: anyStarted, blocked: false }), Math.max(11000, cleanText.length * 185));
+  } catch(e) {
+    if (onDone) setTimeout(() => onDone({ started: false, blocked: false }), minFallbackMs);
+  }
+}
+
+function speakThAsync(text, opts) {
+  return new Promise(resolve => speakTh(text, resolve, opts));
+}
+
+async function waitWhilePaused(runId) {
+  while (animPaused && runId === animRunId) {
+    await new Promise(r => setTimeout(r, 200));
+  }
+}
+
+// Single-line continuous whiteboard blueprints for all 13 lessons
+// Each step progressively writes/annotates onto the SAME horizontal equation!
+const brChip = (txt, color) => {
+  const cls = color === 'blue'
+    ? 'bg-blue-50 border-blue-300 text-blue-700'
+    : 'bg-rose-50 border-rose-300 text-rose-700';
+  const lineCls = color === 'blue' ? 'border-blue-400' : 'border-rose-400';
+  return `<span class="mb-1 px-2 py-0.5 rounded-lg border ${cls} text-xs sm:text-sm font-black shadow-xs anim-pop">${txt}</span>
+          <span class="w-full h-1.5 border-t-2 border-x-2 ${lineCls} rounded-t-sm -mt-0.5 mb-0.5"></span>`;
+};
+
+const LESSON_SINGLE_LINE = {
+  1: {
+    lhs: (s) => s >= 1 ? `<span class="text-rose-600">8</span> + <span class="text-blue-600">5</span>` : '8 + 5',
+    pre: '', br: '<span class="text-rose-600">8 + 2</span>', post: '<span class="text-blue-600">+ 3</span>', top: '10', ans: '13'
+  },
+  2: { lhs: '32 − 7', pre: '20 +', br: '<span class="bg-amber-200 px-1.5 rounded-lg">12 − 7</span>', post: '', top: '5', ans: '25' },
+  3: {
+    custom: (stepIdx) => {
+      const lhsHtml = stepIdx === 0
+        ? `<span>37 + 45</span>`
+        : stepIdx === 1
+        ? `<span><span class="text-rose-600">3</span>7 + <span class="text-rose-600">4</span>5</span>`
+        : `<span><span class="text-rose-600">3</span><span class="text-blue-600">7</span> + <span class="text-rose-600">4</span><span class="text-blue-600">5</span></span>`;
+
+      const tensPart = stepIdx >= 1 ? `
+        <span class="relative inline-flex flex-col items-center anim-pop">
+          ${brChip('70', 'red')}
+          <span class="px-2 py-0.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200">30 + 40</span>
+        </span>
+      ` : `<span class="text-slate-300 border-b-2 border-dashed border-slate-300 px-4">?</span>`;
+
+      const onesPart = stepIdx >= 2 ? `
+        <span class="text-slate-500 anim-pop">+</span>
+        <span class="relative inline-flex flex-col items-center anim-pop">
+          ${brChip('12', 'blue')}
+          <span class="px-2 py-0.5 rounded-xl bg-blue-50 text-blue-700 border border-blue-200">7 + 5</span>
+        </span>
+      ` : '';
+
+      const ansPart = stepIdx >= 3 ? `
+        <span class="text-slate-500 anim-pop">=</span>
+        <span class="px-3 py-1 rounded-xl bg-emerald-500 text-white shadow-md anim-pop">82</span>
+      ` : '';
+
+      return `${lhsHtml} <span class="text-slate-500">=</span> ${tensPart} ${onesPart} ${ansPart}`;
+    }
+  },
+  4: { lhs: '48 + 29', pre: '', br: '<span class="bg-amber-200 px-1.5 rounded-lg">48 + 30</span>', post: '− 1', top: '78', ans: '77' },
+  5: { lhs: '53 − 19', pre: '<span class="text-rose-600">54</span> −', br: '<span class="bg-amber-200 px-1.5 rounded-lg">20</span>', post: '', top: '+1 ทั้งคู่', ans: '34' },
+  6: {
+    custom: (stepIdx) => {
+      const lhsHtml = stepIdx === 0
+        ? `<span>100 − 37</span>`
+        : stepIdx === 1
+        ? `<span>100 − <span class="text-rose-600">3</span>7</span>`
+        : `<span>100 − <span class="text-rose-600">3</span><span class="text-blue-600">7</span></span>`;
+
+      const tensPart = stepIdx >= 1 ? `
+        <span class="relative inline-flex flex-col items-center anim-pop">
+          ${brChip('6', 'red')}
+          <span class="px-2 py-0.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200">9 − 3</span>
+        </span>
+      ` : `<span class="text-slate-300 border-b-2 border-dashed border-slate-300 px-4">?</span>`;
+
+      const onesPart = stepIdx >= 2 ? `
+        <span class="text-slate-400 anim-pop">|</span>
+        <span class="relative inline-flex flex-col items-center anim-pop">
+          ${brChip('3', 'blue')}
+          <span class="px-2 py-0.5 rounded-xl bg-blue-50 text-blue-700 border border-blue-200">10 − 7</span>
+        </span>
+      ` : '';
+
+      const ansPart = stepIdx >= 3 ? `
+        <span class="text-slate-500 anim-pop">=</span>
+        <span class="px-3 py-1 rounded-xl bg-emerald-500 text-white shadow-md anim-pop">63</span>
+      ` : '';
+
+      return `${lhsHtml} <span class="text-slate-500">=</span> ${tensPart} ${onesPart} ${ansPart}`;
+    }
+  },
+  7: { lhs: '72 − 48', pre: '48', br: '<span class="bg-amber-200 px-1.5 rounded-lg">+2</span> ➔ 50 <span class="text-blue-600">+22</span>', post: '➔ 72', top: '2 + 22', ans: '24' },
+  8: { lhs: '84 − 36', pre: '', br: '<span class="bg-amber-200 px-1.5 rounded-lg">84 − 30</span>', post: '− 6', top: '54', ans: '48' },
+  9: { lhs: '24 × 5', pre: '', br: '<span class="bg-amber-200 px-1.5 rounded-lg">24 × 10</span>', post: '÷ 2', top: '240', ans: '120' },
+  10: { lhs: '34 × 11', pre: '<span class="text-rose-600">3</span>', br: '<span class="bg-amber-200 px-1.5 rounded-lg">[3+4]</span>', post: '<span class="text-blue-600">4</span>', top: '7', ans: '374' },
+  11: { lhs: '32 × 25', pre: '', br: '<span class="bg-amber-200 px-1.5 rounded-lg">32 ÷ 4</span>', post: '× 100', top: '8', ans: '800' },
+  12: { lhs: '35 × 35', pre: '', br: '<span class="bg-amber-200 px-1.5 rounded-lg">3 × 4</span>', post: '| <span class="text-blue-600">25</span>', top: '12', ans: '1,225' },
+  13: { lhs: '63 × 5', pre: '', br: '<span class="bg-amber-200 px-1.5 rounded-lg">63 ÷ 2</span>', post: '➔ 31 เศษ 1', top: 'ลงท้าย 5', ans: '315' },
+  14: {
+    lhs: (s) => s >= 1 ? `<span class="text-rose-600">27</span> + <span class="text-blue-600">18</span> + <span class="text-rose-600">13</span>` : '27 + 18 + 13',
+    pre: '', br: '<span class="text-rose-600">27 + 13</span>', post: '<span class="text-blue-600">+ 18</span>', top: '40', ans: '58'
+  },
+  15: {
+    lhs: (s) => s >= 1 ? `77 + <span class="text-rose-600">99 + 98</span>` : '77 + 99 + 98',
+    pre: '77 +', br: '<span class="text-rose-600">100 + 100</span>', post: '<span class="text-blue-600">− 3</span>', top: '200', ans: '274'
+  },
+  16: {
+    lhs: (s) => s >= 1 ? `115 − <span class="text-rose-600">49 − 49</span>` : '115 − 49 − 49',
+    pre: '115 −', br: '<span class="text-rose-600">50 + 50</span>', post: '<span class="text-blue-600">+ 2</span>', top: '100', ans: '17'
+  },
+  17: {
+    lhs: (s) => s >= 1 ? `<span class="text-rose-600">85</span> + <span class="text-blue-600">29</span> <span class="text-rose-600">− 15</span>` : '85 + 29 − 15',
+    pre: '', br: '<span class="text-rose-600">85 − 15</span>', post: '<span class="text-blue-600">+ 29</span>', top: '70', ans: '99'
+  },
+  18: {
+    lhs: (s) => s >= 1 ? `178 − <span class="text-rose-600">97</span>` : '178 − 97',
+    pre: '', br: '<span class="text-rose-600">178 − 100</span>', post: '<span class="text-blue-600">+ 3</span>', top: '78', ans: '81'
+  },
+  19: {
+    custom: (stepIdx) => {
+      const lhsHtml = stepIdx === 0
+        ? `<span>23 × 14</span>`
+        : stepIdx === 1
+        ? `<span>23 × <span class="text-rose-600">1</span>4</span>`
+        : `<span>23 × <span class="text-rose-600">1</span><span class="text-blue-600">4</span></span>`;
+      const p1 = stepIdx >= 1 ? `<span class="relative inline-flex flex-col items-center anim-pop">${brChip('230', 'red')}<span class="px-2 py-0.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200">23 × 10</span></span>` : `<span class="text-slate-300 border-b-2 border-dashed border-slate-300 px-4">?</span>`;
+      const p2 = stepIdx >= 2 ? `<span class="text-slate-500 anim-pop">+</span><span class="relative inline-flex flex-col items-center anim-pop">${brChip('92', 'blue')}<span class="px-2 py-0.5 rounded-xl bg-blue-50 text-blue-700 border border-blue-200">23 × 4</span></span>` : '';
+      const p3 = stepIdx >= 3 ? `<span class="text-slate-500 anim-pop">=</span><span class="px-3 py-1 rounded-xl bg-emerald-500 text-white shadow-md anim-pop">322</span>` : '';
+      return `${lhsHtml} <span class="text-slate-500">=</span> ${p1} ${p2} ${p3}`;
+    }
+  },
+  20: {
+    lhs: '25% ของ 80', pre: '', br: '<span class="bg-amber-200 px-1.5 rounded-lg">80 ÷ 4</span>', post: '(ครึ่ง 2 รอบ)', top: '40 ➔ 20', ans: '20'
+  }
+};
+
+const ALT_TRICKS = {
+  1: 'ปัด 8 ขึ้นเป็น 10 (8+2) แล้วลบคืน 2 จาก 5: <span class="text-rose-600">10 + 5 − 2 = 13</span>',
+  2: 'ใช้วิธีนับกระโดดจาก 7 ไปหา 32: <span class="text-rose-600">7 (+3)➔ 10 (+22)➔ 32</span> = <b>25</b>',
+  3: 'คงตัวหน้าไว้แล้วบวกทีละหลัก: <span class="text-rose-600">37 + 40 = 77</span> แล้ว <span class="text-blue-600">77 + 5 = 82</span>',
+  4: 'ปัดตัวหน้าแทน: <span class="text-rose-600">50 + 29 = 79</span> แล้วทอนคืน 2 = <b>77</b>',
+  5: 'นับกระโดดจาก 19 ไป 53: <span class="text-rose-600">19 (+1)➔ 20 (+33)➔ 53</span> = <b>34</b>',
+  6: 'หัก 1 จาก 100 เป็น 99−37 = 62 (ไม่ต้องยืมเลย!) แล้วค่อยบวกคืน 1 = <b>63</b>',
+  7: 'เติม +2 ทั้งสองฝั่งให้ตัวลบลงท้าย 0: <span class="text-rose-600">74 − 50 = 24</span>',
+  8: 'ปัดตัวลบเป็น 40: <span class="text-rose-600">84 − 40 = 44</span> แล้วบวกคืน 4 = <b>48</b>',
+  9: 'ใช้ทริคครึ่ง-สองเท่า: แบ่งครึ่ง 24 เป็น 12, เบิ้ล 5 เป็น 10 → <span class="text-rose-600">12 × 10 = 120</span>',
+  10: 'คูณ 10 แล้วบวกตัวตั้ง: <span class="text-rose-600">34 × 10 = 340</span> แล้ว <span class="text-blue-600">+ 34 = 374</span>',
+  11: 'ทริคครึ่ง-สองเท่า 2 รอบ: 32×25 → <span class="text-rose-600">16×50 → 8×100 = 800</span>',
+  12: 'สูตรคูณเลขคู่ใกล้เคียง: <span class="text-rose-600">30 × 40 = 1,200</span> แล้วบวก 5×5 (25) = <b>1,225</b>',
+  13: 'แยกเลขคี่ 63 = 62 + 1 → <span class="text-rose-600">(62×5) + (1×5) = 310 + 5 = 315</span>',
+  14: 'บวกจากซ้ายไปขวาทีละตัว: <span class="text-rose-600">27 + 18 = 45</span> แล้ว <span class="text-blue-600">45 + 13 = 58</span>',
+  15: 'แบ่ง 3 จาก 77 ให้ 99 (+1) และ 98 (+2) → <span class="text-rose-600">74 + 100 + 100 = 274</span>',
+  16: 'ลบทีละตัวแบบปัดกลม: <span class="text-rose-600">115 − 50 + 1 = 66</span> → <span class="text-blue-600">66 − 50 + 1 = 17</span>',
+  17: 'ปัด 29 เป็น 30: <span class="text-rose-600">85 + 30 − 15 = 100</span> แล้วลบคืน 1 = <b>99</b>',
+  18: 'เติม +3 ทั้งคู่ให้ตัวลบเป็น 100 พอดี: <span class="text-rose-600">181 − 100 = 81</span>',
+  19: 'แยกตัวหน้า 20 + 3 แทน: <span class="text-rose-600">20 × 14 = 280</span> + <span class="text-blue-600">3 × 14 = 42</span> = <b>322</b>',
+  20: 'คิดจาก 10% ของ 80 (= 8) → <span class="text-rose-600">20% = 16</span> + <span class="text-blue-600">5% = 4</span> รวม <b>20</b>'
+};
+
+let altTrickOpen = false;
+function renderAltTrick() {
+  const ls = MATH_LESSONS[currentIdx];
+  const body = document.getElementById('altTrickBody');
+  const chev = document.getElementById('altTrickChevron');
+  if (!body) return;
+  body.innerHTML = ALT_TRICKS[ls.id] || '';
+  body.classList.toggle('hidden', !altTrickOpen);
+  if (chev) chev.textContent = altTrickOpen ? 'ซ่อน' : 'เปิดดู';
+}
+function toggleAltTrick() {
+  altTrickOpen = !altTrickOpen;
+  renderAltTrick();
+}
+
+async function playLessonAnimation() {
+  const runId = ++animRunId;
+  const ls = MATH_LESSONS[currentIdx];
+  const stage = document.getElementById('animStage');
+  const cap = document.getElementById('animCaption');
+  const bp = LESSON_SINGLE_LINE[ls.id] || { lhs: ls.frames[0].top, pre: '', br: '', post: '', top: '', ans: '' };
+
+  const renderSingleLineBoard = (stepIdx) => {
+    let eqHtml = '';
+    if (bp.custom) {
+      eqHtml = bp.custom(stepIdx);
+    } else {
+      const showSplit = stepIdx >= 1;
+      const showBracket = stepIdx >= 2;
+      const showAns = stepIdx >= 3;
+      const lhsTxt = typeof bp.lhs === 'function' ? bp.lhs(stepIdx) : bp.lhs;
+      eqHtml = `
+        <span class="px-2 py-1 rounded-xl ${stepIdx === 0 ? 'bg-amber-200 ring-2 ring-amber-400 anim-pop' : 'text-slate-900'}">${lhsTxt}</span>
+        <span class="text-slate-500">=</span>
+
+        ${showSplit ? `
+          <span class="inline-flex flex-wrap items-end justify-center gap-1.5 px-1.5 py-0.5 rounded-xl ${stepIdx === 1 ? 'bg-amber-100 ring-2 ring-amber-300' : ''} anim-pop">
+            ${bp.pre ? `<span>${bp.pre}</span>` : ''}
+            <span class="relative inline-flex flex-col items-center">
+              ${showBracket ? brChip(bp.top, 'red') : ''}
+              <span>${bp.br}</span>
+            </span>
+            ${bp.post ? `<span>${bp.post}</span>` : ''}
+          </span>
+        ` : `<span class="text-slate-300 border-b-2 border-dashed border-slate-300 px-4">?</span>`}
+
+        ${showAns ? `
+          <span class="text-slate-500 anim-pop">=</span>
+          <span class="px-3 py-1 rounded-xl bg-emerald-500 text-white shadow-md anim-pop">${bp.ans}</span>
+        ` : ''}
+      `;
+    }
+
+    stage.innerHTML = `
+      <div class="w-full flex items-center justify-between text-[11px] font-bold text-slate-400 mb-1">
+        <span>กระดานสอน (ภาพเดียวต่อเนื่อง)</span>
+        <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-black">ขั้น ${stepIdx + 1} / ${ls.frames.length}</span>
+      </div>
+
+      <div class="w-full py-3 px-2 rounded-2xl bg-slate-50/80 border border-slate-200/80 flex flex-wrap items-end justify-center gap-x-2 gap-y-3 text-xl sm:text-3xl font-black text-slate-900 leading-tight">
+        ${eqHtml}
+      </div>
+
+      <div class="text-xs sm:text-sm font-bold text-slate-600 text-center">
+        ${ls.frames[stepIdx].top}
+      </div>
+    `;
+  };
+
+  for (let i = 0; i < ls.frames.length; i++) {
+    await waitWhilePaused(runId);
+    if (runId !== animRunId) return;
+    const f = ls.frames[i];
+    renderSingleLineBoard(i);
+    cap.textContent = `🎙️ ${f.cap}`;
+    const voiceText = (i === 0 ? `บทที่ ${ls.id} เรื่อง${ls.title}ครับ... ` : '') + (f.voice || f.cap);
+    const res = await speakThAsync(voiceText, { rate: 0.88, minFallbackMs: Math.max(4500, voiceText.length * 60) });
+    if (runId !== animRunId) return;
+    if (res && res.blocked && !hasUserInteracted) {
+      cap.textContent = `🔊 แตะปุ่มด้านบนหรือแตะหน้าจอเพื่อฟังครูสอนเสียงภาษาไทยก่อนครับ`;
+      return;
+    }
+    await waitWhilePaused(runId);
+    if (runId !== animRunId) return;
+    await new Promise(r => setTimeout(r, 1100));
+  }
+}
+
+// ── STEP 2: 10-QUESTION DRILL WITH AUTO-HINT ON FIRST 3 ──
+let drillHintShown = false;
+
+function buildDrillHintData(lessonId, qStr) {
+  const chip = (txt) => `<span class="px-2 py-0.5 mb-1 rounded-lg bg-rose-50 text-rose-600 border border-rose-300 text-xs sm:text-sm font-black shadow-xs whitespace-nowrap anim-pop">${txt}</span>`;
+  const col = (topTxt, mainTxt) => `<span class="inline-flex flex-col items-center leading-none">${chip(topTxt)}<span>${mainTxt}</span></span>`;
+  const wrap = (inner) => `<span class="inline-flex items-end justify-center gap-2 sm:gap-2.5 flex-wrap">${inner}</span>`;
+
+  // Percentage questions (Lesson 20)
+  const pm = qStr.match(/^(\d+)%\s+ของ\s+(\d+)/);
+  if (pm) {
+    const pct = parseInt(pm[1], 10), val = parseInt(pm[2], 10);
+    const rule = pct === 10 ? '÷ 10' : pct === 50 ? '÷ 2' : pct === 25 ? '÷ 4' : `(${val}÷10)×${pct / 10}`;
+    return {
+      html: wrap(`${col(rule, `${pct}%`)}<span>ของ</span><span>${val}</span><span>= ?</span>`),
+      note: pct === 10 ? `ตัด 0 ท้ายของ ${val} ออก` : pct === 50 ? `หารครึ่งของ ${val}` : pct === 25 ? `หาร ${val} ด้วย 4 (แบ่งครึ่ง 2 รอบ)` : `หา 10% ก่อน (${val / 10}) แล้วคูณ ${pct / 10}`
+    };
+  }
+
+  // 3-number chain questions (Lessons 14, 15, 16, 17)
+  const m3 = qStr.match(/^(\d+)\s*([+\-−])\s*(\d+)\s*([+\-−])\s*(\d+)/);
+  if (m3) {
+    const a = parseInt(m3[1], 10), op1 = m3[2], b = parseInt(m3[3], 10), op2 = m3[4], c = parseInt(m3[5], 10);
+    if (lessonId === 14) {
+      return {
+        html: wrap(`${col('จับคู่ลงตัว', a)}<span>+</span><span>${b}</span><span>+</span>${col(`+ ${a} = ${a + c}`, c)}<span>= ?</span>`),
+        note: `จับคู่ ${a} + ${c} = ${a + c} ก่อน แล้วค่อยบวก ${b}`
+      };
+    }
+    if (lessonId === 15) {
+      const rb = Math.ceil(b / 100) * 100, rc = Math.ceil(c / 100) * 100;
+      const diff = (rb - b) + (rc - c);
+      return {
+        html: wrap(`<span>${a}</span><span>+</span>${col(`${rb}−${rb - b}`, b)}<span>+</span>${col(`${rc}−${rc - c}`, c)}<span>= ?</span>`),
+        note: `คิด ${a} + ${rb + rc} = ${a + rb + rc} แล้วทอนคืน ${diff}`
+      };
+    }
+    if (lessonId === 16) {
+      if ((b % 10) + (c % 10) === 10) {
+        return {
+          html: wrap(`<span>${a}</span><span>−</span>${col(`รวม = ${b + c}`, `${b} − ${c}`)}<span>= ?</span>`),
+          note: `รวบตัวลบ ${b} + ${c} = ${b + c} แล้วเอา ${a} − ${b + c}`
+        };
+      }
+      const rb = Math.ceil(b / 10) * 10, rc = Math.ceil(c / 10) * 10;
+      const diff = (rb - b) + (rc - c);
+      return {
+        html: wrap(`<span>${a}</span><span>−</span>${col(`${rb} (−${rb - b})`, b)}<span>−</span>${col(`${rc} (−${rc - c})`, c)}<span>= ?</span>`),
+        note: `ลบ ${rb + rc} เหลือ ${a - (rb + rc)} แล้วบวกคืน ${diff}`
+      };
+    }
+    if (lessonId === 17) {
+      return {
+        html: wrap(`${col('คิดคู่แรก/ท้าย', a)}<span>${op1}</span><span>${b}</span><span>${op2}</span>${col(`คู่กับ ${a}`, c)}<span>= ?</span>`),
+        note: `จัดกลุ่ม ${a} ${op2} ${c} ก่อน แล้วค่อย ${op1} ${b}`
+      };
+    }
+  }
+
+  const m = qStr.match(/^(\d+)\s*([+\-−×÷])\s*(\d+)/);
+  if (!m) return { html: qStr, note: '' };
+  const a = parseInt(m[1], 10);
+  const op = m[2];
+  const b = parseInt(m[3], 10);
+
+  if (lessonId === 1) {
+    const need = 10 - (a % 10);
+    const rem = b - need;
+    const nextTen = a + need;
+    return {
+      html: wrap(`<span>${a}</span><span>+</span>${col(`${need} + ${rem}`, b)}<span>= ?</span>`),
+      note: `จับคู่ ${a} + ${need} = ${nextTen} แล้วบวกอีก ${rem}`
+    };
+  }
+  if (lessonId === 2) {
+    const tens = Math.floor(a / 10) * 10 - 10;
+    const ones = a % 10;
+    return {
+      html: wrap(`${col(`${tens} + 10 + ${ones}`, a)}<span>−</span><span>${b}</span><span>= ?</span>`),
+      note: `เอา 10 − ${b} = ${10 - b} แล้วบวกกับ ${tens} + ${ones}`
+    };
+  }
+  if (lessonId === 3) {
+    const tA = Math.floor(a / 10) * 10, oA = a % 10;
+    const tB = Math.floor(b / 10) * 10, oB = b % 10;
+    return {
+      html: wrap(`${col(`${tA}+${oA}`, a)}<span>+</span>${col(`${tB}+${oB}`, b)}<span>= ?</span>`),
+      note: `บวกหลักหน้า (${tA}+${tB}=${tA + tB}) แล้วบวกหลักหน่วย (${oA}+${oB}=${oA + oB})`
+    };
+  }
+  if (lessonId === 4) {
+    const roundB = Math.ceil(b / 10) * 10;
+    const diff = roundB - b;
+    return {
+      html: wrap(`<span>${a}</span><span>+</span>${col(`${roundB} − ${diff}`, b)}<span>= ?</span>`),
+      note: `คิด ${a} + ${roundB} = ${a + roundB} แล้วทอนคืน ${diff}`
+    };
+  }
+  if (lessonId === 5) {
+    const roundB = Math.ceil(b / 10) * 10;
+    const delta = roundB - b;
+    return {
+      html: wrap(`${col(`+${delta} ➔ ${a + delta}`, a)}<span>−</span>${col(`+${delta} ➔ ${roundB}`, b)}<span>= ?</span>`),
+      note: `ขยับ +${delta} ทั้งคู่ กลายเป็น ${a + delta} − ${roundB}`
+    };
+  }
+  if (lessonId === 6) {
+    if (a >= 1000) {
+      const h = Math.floor(b / 100), t = Math.floor((b % 100) / 10), o = b % 10;
+      return {
+        html: wrap(`<span>${a}</span><span>−</span>${col(`9−${h} | 9−${t} | 10−${o}`, b)}<span>= ?</span>`),
+        note: `หลักร้อยคู่ 9 · หลักสิบคู่ 9 · หลักหน่วยคู่ 10`
+      };
+    }
+    const d1 = Math.floor(b / 10), d2 = b % 10;
+    const prefix = a > 100 ? `${Math.floor(a / 100) - 1} | ` : '';
+    return {
+      html: wrap(`<span>${a}</span><span>−</span>${col(`${prefix}9−${d1} | 10−${d2}`, b)}<span>= ?</span>`),
+      note: `หลักสิบคู่ 9 (9−${d1}) · หลักหน่วยคู่ 10 (10−${d2})`
+    };
+  }
+  if (lessonId === 7) {
+    const roundB = Math.ceil(b / 10) * 10;
+    const step1 = roundB - b;
+    const step2 = a - roundB;
+    return {
+      html: wrap(`<span>${a}</span><span>−</span>${col(`+${step1}➔${roundB}, +${step2}➔${a}`, b)}<span>= ?</span>`),
+      note: `กระโดดจาก ${b} (+${step1}) ➔ ${roundB} (+${step2}) ➔ ${a}`
+    };
+  }
+  if (lessonId === 8) {
+    const tB = Math.floor(b / 10) * 10, oB = b % 10;
+    return {
+      html: wrap(`<span>${a}</span><span>−</span>${col(`−${tB} −${oB}`, b)}<span>= ?</span>`),
+      note: `ลบหลักสิบก่อน (${a} − ${tB} = ${a - tB}) แล้วค่อยลบ ${oB}`
+    };
+  }
+  if (lessonId === 9) {
+    const hintTop = b === 5 ? '×10 ÷ 2' : b === 4 ? '×2 ×2' : `×10 − ${a}`;
+    const noteTxt = b === 5 ? `${a} × 10 = ${a * 10} แล้วหารครึ่ง` : b === 4 ? `เบิ้ล ${a} สองรอบ (${a * 2} × 2)` : `${a} × 10 = ${a * 10} แล้วลบ ${a}`;
+    return {
+      html: wrap(`<span>${a}</span><span>×</span>${col(hintTop, b)}<span>= ?</span>`),
+      note: noteTxt
+    };
+  }
+  if (lessonId === 10) {
+    if (b === 11) {
+      const d1 = Math.floor(a / 10), d2 = a % 10;
+      return {
+        html: wrap(`${col(`${d1} [${d1}+${d2}] ${d2}`, a)}<span>×</span><span>11</span><span>= ?</span>`),
+        note: `แยก ${d1} กับ ${d2} แล้วแทรก ${d1 + d2} ไว้ตรงกลาง`
+      };
+    }
+    return {
+      html: wrap(`${col(`÷2 = ${a / 2}`, a)}<span>×</span>${col(`×2 = ${b * 2}`, b)}<span>= ?</span>`),
+      note: `ทริคครึ่ง-สองเท่า: ${a / 2} × ${b * 2}`
+    };
+  }
+  if (lessonId === 11) {
+    if (op === '×') {
+      return {
+        html: wrap(`${col(`÷4 = ${a / 4}`, a)}<span>×</span>${col('×100', b)}<span>= ?</span>`),
+        note: `เอา ${a} ÷ 4 = ${a / 4} แล้วเติม 00 ต่อท้าย`
+      };
+    }
+    return {
+      html: wrap(`${col(`÷10 = ${a / 10}`, a)}<span>÷</span>${col('×2', b)}<span>= ?</span>`),
+      note: `ตัด 0 ของ ${a} ออกเหลือ ${a / 10} แล้วคูณ 2`
+    };
+  }
+  if (lessonId === 12) {
+    const front = Math.floor(a / 10);
+    return {
+      html: wrap(`${col(`${front}×${front + 1} | 25`, `${a} × ${b}`)}<span>= ?</span>`),
+      note: `เอา ${front} × ${front + 1} = ${front * (front + 1)} แล้วแปะ 25 ท้าย`
+    };
+  }
+  if (lessonId === 13) {
+    const half = Math.floor(a / 2);
+    const isOdd = a % 2 === 1;
+    return {
+      html: wrap(`${col(isOdd ? `÷2 = ${half} เศษ 1` : `÷2 = ${half}`, a)}<span>×</span>${col(isOdd ? 'เติม 5' : 'เติม 0', b)}<span>= ?</span>`),
+      note: isOdd ? `${a} ÷ 2 = ${half} เศษ 1 → ต่อท้ายด้วย 5` : `${a} ÷ 2 = ${half} ลงตัว → ต่อท้ายด้วย 0`
+    };
+  }
+  if (lessonId === 15) {
+    const rb = Math.ceil(b / 100) * 100, diff = rb - b;
+    return {
+      html: wrap(`<span>${a}</span><span>+</span>${col(`${rb} − ${diff}`, b)}<span>= ?</span>`),
+      note: `คิด ${a} + ${rb} = ${a + rb} แล้วทอนคืน ${diff}`
+    };
+  }
+  if (lessonId === 18) {
+    const rb = Math.ceil(b / 100) * 100, diff = rb - b;
+    return {
+      html: wrap(`<span>${a}</span><span>−</span>${col(`${rb} (−${diff})`, b)}<span>= ?</span>`),
+      note: `คิด ${a} − ${rb} = ${a - rb} แล้วบวกคืน ${diff}`
+    };
+  }
+  if (lessonId === 19) {
+    const tB = Math.floor(b / 10) * 10, oB = b % 10;
+    return {
+      html: wrap(`<span>${a}</span><span>×</span>${col(`${tB} + ${oB}`, b)}<span>= ?</span>`),
+      note: `แยกเป็น (${a}×${tB}=${a * tB}) + (${a}×${oB}=${a * oB})`
+    };
+  }
+  return { html: qStr, note: '' };
+}
+
+// ── PROCEDURAL RANDOM QUESTION GENERATOR (ALL 20 LESSONS) ──
+function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+function shuffledPositions(len) {
+  const base = [];
+  for (let i = 0; i < len; i++) base.push(i % 4);
+  for (let i = base.length - 1; i > 0; i--) {
+    const j = randInt(0, i);
+    [base[i], base[j]] = [base[j], base[i]];
+  }
+  return base;
+}
+function makeOpts(ans, step = 1, targetPos = null) {
+  const pos = targetPos !== null ? targetPos : randInt(0, 3);
+  const s = Math.max(1, step);
+  const maxBelow = Math.min(pos, Math.floor((ans - 1) / s));
+  const below = maxBelow;
+  const above = 3 - below;
+  const arr = [];
+  for (let k = below; k >= 1; k--) arr.push(ans - k * s);
+  arr.push(ans);
+  for (let k = 1; k <= above; k++) arr.push(ans + k * s);
+  return { opts: arr.map(v => v.toLocaleString()), ans: arr.indexOf(ans) };
+}
+
+function rebalanceAllLessonDrills() {
+  MATH_LESSONS.forEach(ls => {
+    const posArr = shuffledPositions(ls.drills.length);
+    ls.drills.forEach((d, i) => {
+      const nums = d.opts.map(v => parseInt(String(v).replace(/,/g, ''), 10));
+      const correctVal = nums[d.ans];
+      if (!Number.isFinite(correctVal)) return;
+      const diffs = [];
+      for (let k = 1; k < nums.length; k++) {
+        const df = Math.abs(nums[k] - nums[k - 1]);
+        if (df > 0) diffs.push(df);
+      }
+      const step = diffs.length ? Math.min(...diffs) : 1;
+      const balanced = makeOpts(correctVal, step, posArr[i]);
+      d.opts = balanced.opts;
+      d.ans = balanced.ans;
+    });
+  });
+}
+rebalanceAllLessonDrills();
+
+function generateRandomDrills(lessonId) {
+  const list = [];
+  const usedQ = new Set();
+  const posArr = shuffledPositions(10);
+  let guard = 0;
+  while (list.length < 10 && guard < 120) {
+    guard++;
+    const i = list.length;
+    let q = '', ans = 0, step = 1;
+    if (lessonId === 1) {
+      const base = i < 3 ? 0 : i < 7 ? randInt(1, 7) * 10 : randInt(10, 29) * 10;
+      const a = base + randInt(6, 9);
+      const b = (10 - (a % 10)) + randInt(2, 7);
+      q = `${a} + ${b} = ?`; ans = a + b;
+    } else if (lessonId === 2) {
+      const tens = i < 6 ? randInt(2, 9) * 10 : randInt(11, 29) * 10;
+      const o = randInt(1, 4);
+      const a = tens + o;
+      const b = randInt(o + 2, 9);
+      q = `${a} − ${b} = ?`; ans = a - b;
+    } else if (lessonId === 3) {
+      const a = (i < 7 ? randInt(2, 7) : randInt(11, 25)) * 10 + randInt(4, 9);
+      const b = (i < 7 ? randInt(1, 6) : randInt(11, 19)) * 10 + randInt(4, 9);
+      q = `${a} + ${b} = ?`; ans = a + b;
+    } else if (lessonId === 4) {
+      const a = i < 7 ? randInt(22, 87) : randInt(112, 275);
+      const b = (i < 8 ? randInt(1, 5) : 9) * 10 + randInt(8, 9);
+      q = `${a} + ${b} = ?`; ans = a + b;
+    } else if (lessonId === 5) {
+      const b = (i < 8 ? randInt(1, 5) : 9) * 10 + randInt(7, 9);
+      const a = b + randInt(15, 95);
+      q = `${a} − ${b} = ?`; ans = a - b;
+    } else if (lessonId === 6) {
+      const top = i < 7 ? 100 : i < 9 ? randInt(2, 5) * 100 : 1000;
+      const b = top === 1000 ? randInt(123, 876) : randInt(12, 88);
+      q = `${top} − ${b} = ?`; ans = top - b;
+    } else if (lessonId === 7) {
+      const b = randInt(2, 8) * 10 + randInt(6, 9);
+      const a = b + randInt(14, 58);
+      q = `${a} − ${b} = ?`; ans = a - b;
+    } else if (lessonId === 8) {
+      const a = (i < 7 ? randInt(5, 9) : randInt(12, 36)) * 10 + randInt(1, 5);
+      const b = randInt(1, 4) * 10 + randInt(6, 9);
+      q = `${a} − ${b} = ?`; ans = a - b;
+    } else if (lessonId === 9) {
+      const m = [5, 4, 9][i % 3];
+      const a = m === 5 ? randInt(6, 45) * 2 : randInt(11, 35);
+      q = `${a} × ${m} = ?`; ans = a * m; step = m === 5 ? 10 : 4;
+    } else if (lessonId === 10) {
+      const d1 = randInt(1, 8), d2 = randInt(1, 9 - d1);
+      const a = d1 * 10 + d2;
+      q = `${a} × 11 = ?`; ans = a * 11; step = 10;
+    } else if (lessonId === 11) {
+      if (i % 3 === 2) {
+        const a = randInt(11, 49) * 10;
+        q = `${a} ÷ 5 = ?`; ans = a / 5; step = 2;
+      } else {
+        const a = randInt(3, 18) * 4;
+        q = `${a} × 25 = ?`; ans = a * 25; step = 100;
+      }
+    } else if (lessonId === 12) {
+      const f = randInt(1, 11);
+      const a = f * 10 + 5;
+      q = `${a} × ${a} = ?`; ans = a * a; step = 100;
+    } else if (lessonId === 13) {
+      const a = i < 7 ? randInt(14, 97) : randInt(112, 898);
+      q = `${a} × 5 = ?`; ans = a * 5; step = 5;
+    } else if (lessonId === 14) {
+      const o = randInt(1, 9);
+      const a = randInt(1, 9) * 10 + o;
+      const c = randInt(1, 6) * 10 + (10 - o);
+      const b = randInt(12, 48);
+      q = `${a} + ${b} + ${c} = ?`; ans = a + b + c; step = 2;
+    } else if (lessonId === 15) {
+      const a = randInt(25, 290);
+      const b = 100 - randInt(1, 3);
+      const c = 100 - randInt(1, 3);
+      q = `${a} + ${b} + ${c} = ?`; ans = a + b + c; step = 2;
+    } else if (lessonId === 16) {
+      const b = randInt(2, 5) * 10 - randInt(1, 2);
+      const a = b * 2 + randInt(12, 95);
+      q = `${a} − ${b} − ${b} = ?`; ans = a - b - b; step = 2;
+    } else if (lessonId === 17) {
+      const o = randInt(1, 9);
+      const a = randInt(4, 19) * 10 + o;
+      const c = randInt(1, 3) * 10 + o;
+      const b = randInt(14, 59);
+      q = `${a} + ${b} − ${c} = ?`; ans = a + b - c; step = 2;
+    } else if (lessonId === 18) {
+      const k = randInt(1, 4);
+      const b = k * 100 - randInt(1, 4);
+      const a = b + randInt(18, 95);
+      q = `${a} − ${b} = ?`; ans = a - b; step = 2;
+    } else if (lessonId === 19) {
+      const a = randInt(12, 45), b = randInt(11, 19);
+      q = `${a} × ${b} = ?`; ans = a * b; step = 10;
+    } else {
+      const pct = [10, 50, 25, 20][i % 4];
+      const base = pct === 25 ? randInt(4, 30) * 4 : pct === 50 ? randInt(12, 90) * 2 : randInt(3, 45) * 10;
+      q = `${pct}% ของ ${base} = ?`; ans = (base * pct) / 100; step = 5;
+    }
+    if (!usedQ.has(q)) {
+      usedQ.add(q);
+      const o = makeOpts(ans, step, posArr[list.length]);
+      list.push({ q, opts: o.opts, ans: o.ans });
+    }
+  }
+  return list;
+}
+
+function shuffleNewDrillSet() {
+  hasUserInteracted = true;
+  const ls = MATH_LESSONS[currentIdx];
+  ls.drills = generateRandomDrills(ls.id);
+  drillIdx = 0;
+  renderDrill();
+  const fb = document.getElementById('drillFeedback');
+  if (fb) fb.textContent = "🔄 สุ่มโจทย์ชุดใหม่ 10 ข้อแล้ว! ลุยเลย (3 ข้อแรกมี Hint สีแดงนำทาง)";
+}
+
+function applyDrillHintState(show) {
+  const ls = MATH_LESSONS[currentIdx];
+  const d = ls.drills[drillIdx];
+  const qEl = document.getElementById('drillQuestion');
+  const noteEl = document.getElementById('drillHintNote');
+  const btn = document.getElementById('btnDrillHint');
+  drillHintShown = show;
+  if (show) {
+    const h = buildDrillHintData(ls.id, d.q);
+    qEl.innerHTML = h.html;
+    if (h.note) {
+      noteEl.textContent = `💡 ${h.note}`;
+      noteEl.classList.remove('hidden');
+    }
+    if (btn) btn.className = "px-2.5 py-1 rounded-full bg-rose-500 text-white border border-rose-600 text-[11px] font-black transition active:scale-95 cursor-pointer flex items-center gap-1 shadow-xs";
+  } else {
+    qEl.textContent = d.q;
+    if (noteEl) noteEl.classList.add('hidden');
+    if (btn) btn.className = "px-2.5 py-1 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-300 text-[11px] font-black transition active:scale-95 cursor-pointer flex items-center gap-1";
+  }
+}
+
+function showDrillHint() {
+  hasUserInteracted = true;
+  applyDrillHintState(!drillHintShown);
+  if (drillHintShown) {
+    const noteEl = document.getElementById('drillHintNote');
+    if (noteEl && noteEl.textContent) speakTh(noteEl.textContent, null, { rate: 0.9, minFallbackMs: 1200 });
+  }
+}
+
+function initDrill(keepIdx) {
+  const ls = MATH_LESSONS[currentIdx];
+  if (!keepIdx) {
+    drillIdx = 0;
+    ls.drills = generateRandomDrills(ls.id);
+  }
+  if (drillIdx >= ls.drills.length) drillIdx = 0;
+  renderDrill();
+}
+
+function renderDrill() {
+  drillLocked = false;
+  const ls = MATH_LESSONS[currentIdx];
+  const d = ls.drills[drillIdx];
+  saveResumeState();
+  document.getElementById('drillBadge').textContent = `ฝึกทำข้อ ${drillIdx + 1}/${ls.drills.length}`;
+  document.getElementById('drillTip').textContent = `💡 ${ls.drillTip}`;
+
+  // Auto-show red Hint on the first 3 questions so kids learn the visual pattern naturally
+  applyDrillHintState(drillIdx < 3);
+
+  document.getElementById('drillDots').innerHTML = ls.drills.map((_, i) => `
+    <span class="w-2.5 h-2.5 rounded-full ${i < drillIdx ? 'bg-emerald-500' : i === drillIdx ? 'bg-orange-500 ring-2 ring-orange-200' : 'bg-slate-200'}"></span>
+  `).join('');
+
+  document.getElementById('drillOptions').innerHTML = d.opts.map((o, idx) => `
+    <button onclick="answerDrill(${idx}, this)" class="py-3.5 px-3 rounded-2xl bg-slate-50 hover:bg-orange-50 border-2 border-slate-200 hover:border-orange-300 font-black text-lg sm:text-xl text-slate-900 transition active:scale-95 cursor-pointer">${o}</button>
+  `).join('');
+
+  const fb = document.getElementById('drillFeedback');
+  fb.className = "min-h-[42px] px-3 py-2 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-bold text-slate-600 flex items-center justify-center text-center";
+  fb.textContent = drillIdx < 3
+    ? "👀 ดู Hint สีแดงด้านบนแล้วลองคิดตามได้เลย (ข้อ 4 เป็นต้นไปลองคิดเองนะ!)"
+    : "⚡ ลองคิดในใจเองเลย! (กดปุ่ม 💡 Hint ได้ถ้าติด)";
+
+  if (hasUserInteracted) {
+    const qVoice = `ข้อที่ ${drillIdx + 1}... ${d.q.replace(/=\s*\?/, 'เท่ากับเท่าไร').replace(/\?/g, 'เท่าไร')}`;
+    const noteEl = document.getElementById('drillHintNote');
+    const hintVoice = (drillIdx < 3 && noteEl && noteEl.textContent) ? `... ${noteEl.textContent}` : '';
+    speakTh(qVoice + hintVoice, null, { rate: 0.9, minFallbackMs: 1200 });
+  }
+}
+
+function answerDrill(idx, btn) {
+  if (drillLocked) return;
+  hasUserInteracted = true;
+  const ls = MATH_LESSONS[currentIdx];
+  const d = ls.drills[drillIdx];
+  const fb = document.getElementById('drillFeedback');
+  if (idx === d.ans) {
+    drillLocked = true;
+    btn.className = "py-3.5 px-3 rounded-2xl bg-emerald-100 border-2 border-emerald-500 font-black text-lg sm:text-xl text-emerald-900";
+    fb.className = "min-h-[42px] px-3 py-2 rounded-2xl bg-emerald-50 border border-emerald-300 text-xs sm:text-sm font-black text-emerald-800 flex items-center justify-center text-center";
+    fb.textContent = "🎉 เร็วและแม่นมาก!";
+    if (typeof confetti === 'function') confetti({ particleCount: 35, spread: 60, origin: { y: 0.75 } });
+
+    setTimeout(() => {
+      if (drillIdx < ls.drills.length - 1) {
+        drillIdx++;
+        renderDrill();
+      } else {
+        const isNew = !doneMap[currentIdx];
+        doneMap[currentIdx] = true;
+        try { localStorage.setItem('kidobits_math_lessons_done_v1', JSON.stringify(doneMap)); } catch(e) {}
+        if (window.KidobitsLock && KidobitsLock.markCompleted) {
+          try { KidobitsLock.markCompleted('mathLessons', 'ML' + (currentIdx + 1), currentIdx + 2); } catch(e) {}
+        }
+        if (isNew && window.KidobitsWallet && typeof KidobitsWallet.addReward === 'function') {
+          KidobitsWallet.addReward(5, 10, {
+            subject: 'MathLessons',
+            subjectIcon: '🚀',
+            lessonId: 'ML' + (currentIdx + 1),
+            title: ls.title,
+            url: 'theme_math_lessons.html'
+          });
+        }
+        syncStars();
+        fb.textContent = "🏆 จบบทนี้ครบ 10 ข้อแล้ว (+5 ⭐)! กำลังพาไปบทต่อไป...";
+        speakTh("ยอดเยี่ยม จบบทเรียนนี้แล้ว", () => {
+          if (autoFlowEnabled && currentIdx < MATH_LESSONS.length - 1) {
+            setTimeout(() => { currentIdx++; loadLesson(1, 0); }, 700);
+          }
+        });
+      }
+    }, 450);
+  } else {
+    btn.className = "py-3.5 px-3 rounded-2xl bg-rose-100 border-2 border-rose-400 font-bold text-lg sm:text-xl text-rose-700 opacity-75";
+    fb.className = "min-h-[42px] px-3 py-2 rounded-2xl bg-amber-50 border border-amber-200 text-xs sm:text-sm font-bold text-amber-800 flex items-center justify-center text-center";
+    fb.textContent = "❌ ยังไม่ใช่ครับ ลองใช้สูตรลัดดูอีกทีนะ";
+    speakTh("ลองคิดใหม่อีกนิดนะครับ", null, { rate: 0.92, minFallbackMs: 900 });
+  }
+}
+
+function toggleAutoFlow() {
+  autoFlowEnabled = !autoFlowEnabled;
+  const btn = document.getElementById('autoFlowBtn');
+  btn.textContent = autoFlowEnabled ? '⚡ Auto' : '⏸ Manual';
+  btn.className = autoFlowEnabled
+    ? 'text-[10px] font-extrabold px-2.5 py-1.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200 cursor-pointer'
+    : 'text-[10px] font-extrabold px-2.5 py-1.5 rounded-full bg-slate-100 text-slate-500 border border-slate-200 cursor-pointer';
+}
+
+function bootMathLessons() {
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(RESUME_KEY) || 'null'); } catch(e) {}
+  if (saved && typeof saved.idx === 'number' && saved.idx >= 0 && saved.idx < MATH_LESSONS.length) {
+    currentIdx = saved.idx;
+    const step = saved.step === 2 ? 2 : 1;
+    if (step === 2 && Array.isArray(saved.drills) && saved.drills.length) {
+      MATH_LESSONS[currentIdx].drills = saved.drills;
+    }
+    const dIdx = typeof saved.drillIdx === 'number' ? saved.drillIdx : 0;
+    loadLesson(step, step === 2 ? dIdx : undefined);
+    return;
+  }
+  const firstUnfinished = MATH_LESSONS.findIndex((_, i) => !doneMap[i]);
+  currentIdx = firstUnfinished >= 0 ? firstUnfinished : 0;
+  loadLesson(1);
+}
+
+window.addEventListener('DOMContentLoaded', bootMathLessons);
+</script>
+</body>
+</html>
