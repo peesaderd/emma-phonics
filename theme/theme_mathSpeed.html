@@ -114,8 +114,8 @@
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-bold mb-2">
             🎓 เรียนเทคนิค ➔ ฝึกมีไกด์ ➔ ลุยสปีด!
           </div>
-          <h2 class="text-xl font-extrabold leading-snug">โรงเรียนฝึกคิดเลขเร็ว 3 ระดับ</h2>
-          <p class="text-xs text-indigo-100 mt-1">ปูพื้นฐานเลิกนับนิ้ว สู่เทคนิคคูณไวระดับแข่งขัน (12 บทเรียน)</p>
+          <h2 class="text-xl font-extrabold leading-snug">โรงเรียนฝึกคิดเลขเร็ว 4 ระดับ</h2>
+          <p class="text-xs text-indigo-100 mt-1">ปูพื้นฐานเลิกนับนิ้ว สู่เทคนิคคูณไวและหลายจำนวน (20 ด่านจับเวลา)</p>
           <div class="mt-4 flex flex-wrap items-center gap-2">
             <button id="heroResumeBtn" onclick="resumeStage()" class="px-4 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold text-xs sm:text-sm shadow-md active:scale-95 transition flex items-center gap-2 cursor-pointer">
               <span>▶️</span>
@@ -131,16 +131,19 @@
         </div>
       </div>
 
-      <!-- 3-TIER FILTER TABS -->
-      <div class="bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm grid grid-cols-3 gap-1.5">
+      <!-- 4-TIER FILTER TABS -->
+      <div class="bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm grid grid-cols-2 sm:grid-cols-4 gap-1.5">
         <button onclick="switchTier('basic')" id="tierTab-basic" class="py-2.5 px-2 rounded-xl text-xs font-extrabold transition cursor-pointer bg-indigo-600 text-white shadow-sm">
-          🌱 Basic (ป.1-3)
+          🌱 Basic (1–4)
         </button>
         <button onclick="switchTier('intermediate')" id="tierTab-intermediate" class="py-2.5 px-2 rounded-xl text-xs font-extrabold transition cursor-pointer text-slate-600 hover:bg-slate-50">
-          🚀 กลาง (ป.3-5)
+          🚀 กลาง (5–8)
         </button>
         <button onclick="switchTier('advance')" id="tierTab-advance" class="py-2.5 px-2 rounded-xl text-xs font-extrabold transition cursor-pointer text-slate-600 hover:bg-slate-50">
-          👑 Advance (เทพ)
+          👑 Advance (9–12)
+        </button>
+        <button onclick="switchTier('master')" id="tierTab-master" class="py-2.5 px-2 rounded-xl text-xs font-extrabold transition cursor-pointer text-slate-600 hover:bg-slate-50">
+          🏆 Master (13–20)
         </button>
       </div>
 
@@ -425,6 +428,13 @@
         bannerClass: "bg-amber-50 border-amber-200 text-amber-900",
         descClass: "text-amber-700",
         stages: [9, 10, 11, 12]
+      },
+      master: {
+        title: "🏆 ระดับ Master (ด่าน 13–20): บวก-ลบหลายจำนวน & เปอร์เซ็นต์ไว",
+        desc: "คูณ ×5 คู่-คี่ใน 3 วิ, บวก-ลบหลายจำนวนต่อเนื่อง, เลข 3 หลัก และเปอร์เซ็นต์ไว",
+        bannerClass: "bg-emerald-50 border-emerald-200 text-emerald-900",
+        descClass: "text-emerald-700",
+        stages: [13, 14, 15, 16, 17, 18, 19, 20]
       }
     };
 
@@ -720,6 +730,62 @@
             ]
           }
         ]
+      },
+      13: {
+        id: 13, tier: 'master', color: 'emerald', targetSec: 2.5, timeLimitMs: 6500,
+        name: "คูณ ×5 ใน 3 วิ (คู่ & คี่)",
+        shortDesc: "หาร 2 ลงตัวเติม 0 · เหลือเศษ 1 เติม 5",
+        coreRule: "🔑 จับตัวตั้งหาร 2: ถ้าลงตัวให้เติม 0 ต่อท้าย (48×5=240) ถ้าเหลือเศษ 1 ให้เติม 5 ต่อท้าย (63×5=315)",
+        demos: [{ prob: "63 × 5 = ?", steps: ["63 ÷ 2 = 31 เศษ 1", "เหลือเศษ 1 ให้เติม 5 ต่อท้าย", "ได้ <b>315</b> ทันที! ✨"] }]
+      },
+      14: {
+        id: 14, tier: 'master', color: 'teal', targetSec: 2.8, timeLimitMs: 7000,
+        name: "บวกหลายจำนวนจับคู่ลงตัว",
+        shortDesc: "จับคู่หลักหน่วยรวมได้ 10 ก่อน (27+18+13)",
+        coreRule: "🔑 อย่าเพิ่งบวกเรียงซ้ายไปขวา! จับคู่หลักหน่วยรวมได้ 10 ก่อนแล้วค่อยบวกตัวกลาง",
+        demos: [{ prob: "27 + 18 + 13 = ?", steps: ["จับคู่ 27 + 13 = 40", "เอา 40 + 18", "ได้ <b>58</b> ทันที! ✨"] }]
+      },
+      15: {
+        id: 15, tier: 'master', color: 'sky', targetSec: 2.8, timeLimitMs: 7000,
+        name: "บวกหลายจำนวนปัดเป็นร้อย",
+        shortDesc: "ปัด 99, 98 เป็น 100 แล้วทอนคืน (77+99+98)",
+        coreRule: "🔑 ปัดเลขใกล้ 100 ขึ้นเป็น 100 แล้วค่อยลบส่วนต่างคืนตอนท้าย",
+        demos: [{ prob: "77 + 99 + 98 = ?", steps: ["77 + 100 + 100 = 277", "ลบคืน 1 + 2 = 3", "ได้ <b>274</b> ทันที! ✨"] }]
+      },
+      16: {
+        id: 16, tier: 'master', color: 'indigo', targetSec: 2.8, timeLimitMs: 7000,
+        name: "ลบหลายจำนวนต่อเนื่อง",
+        shortDesc: "รวบตัวลบเข้าด้วยกันหรือปัดกลม (115−49−49)",
+        coreRule: "🔑 รวบตัวลบเข้าด้วยกันก่อน หรือปัด 49 เป็น 50 สองครั้ง (−100) แล้วบวกคืน +2",
+        demos: [{ prob: "115 − 49 − 49 = ?", steps: ["115 − 100 = 15", "บวกคืน 2 ที่ลบเกิน", "ได้ <b>17</b> ทันที! ✨"] }]
+      },
+      17: {
+        id: 17, tier: 'master', color: 'violet', targetSec: 2.8, timeLimitMs: 7000,
+        name: "บวก-ลบสลับหลายจำนวน",
+        shortDesc: "ย้ายคู่ที่ลงตัวมาคิดก่อน (85+29−15)",
+        coreRule: "🔑 ย้ายตัวเลขพร้อมเครื่องหมายหน้าตัวนั้นมาจับคู่คิดง่ายๆ ก่อนได้เสมอ",
+        demos: [{ prob: "85 + 29 − 15 = ?", steps: ["คิด (85 − 15) = 70 ก่อน", "เอา 70 + 29", "ได้ <b>99</b> ทันที! ✨"] }]
+      },
+      18: {
+        id: 18, tier: 'master', color: 'rose', targetSec: 2.5, timeLimitMs: 6500,
+        name: "ลบเลข 3 หลักแบบไว",
+        shortDesc: "ปัดตัวลบใกล้ร้อยเป็น 100 แล้วบวกคืน (178−97)",
+        coreRule: "🔑 เอาตัวตั้งลบ 100 (หรือ 200) แล้วบวกคืนส่วนต่างของตัวลบ",
+        demos: [{ prob: "178 − 97 = ?", steps: ["178 − 100 = 78", "บวกคืน 3", "ได้ <b>81</b> ทันที! ✨"] }]
+      },
+      19: {
+        id: 19, tier: 'master', color: 'amber', targetSec: 3.0, timeLimitMs: 7500,
+        name: "คูณเลข 2 หลักแยกพื้นที่",
+        shortDesc: "แยกตัวคูณเป็น (×10) + (×หลักหน่วย)",
+        coreRule: "🔑 แยกตัวคูณหลักสิบกับหลักหน่วย เช่น 23 × 14 = (23×10) + (23×4)",
+        demos: [{ prob: "23 × 14 = ?", steps: ["23×10 = 230 และ 23×4 = 92", "230 + 92", "ได้ <b>322</b> ทันที! ✨"] }]
+      },
+      20: {
+        id: 20, tier: 'master', color: 'emerald', targetSec: 2.5, timeLimitMs: 6500,
+        name: "เปอร์เซ็นต์ไวในใจ",
+        shortDesc: "10% = ÷10 · 50% = ÷2 · 25% = ÷4",
+        coreRule: "🔑 จำ 3 สูตร: 10% ตัดศูนย์ท้าย, 50% หารครึ่ง, 25% หารครึ่ง 2 รอบ (÷4)",
+        demos: [{ prob: "25% ของ 80 = ?", steps: ["80 ÷ 4 (ครึ่งของ 80 = 40)", "ครึ่งของ 40 = 20", "ได้ <b>20</b> ทันที! ✨"] }]
       }
     };
 
@@ -823,10 +889,56 @@
         const back = (d1 * d2).toString().padStart(2, '0');
         return { text: `${a} × ${b} = <span class="text-indigo-500">?</span>`, answer: a * b, hint: `ขาด ${d1} กับ ${d2}: หน้า (${a}-${d2}=${front}) | หลัง (${d1}×${d2}=${back}) → ${a * b}` };
       }
-      // Stage 12: Grandmaster Sprint (Mix from 2, 5, 6, 7, 10, 11)
-      const pool = [2, 5, 6, 7, 10, 11];
-      const pick = pool[Math.floor(Math.random() * pool.length)];
-      return generateSingleQuestion(pick);
+      if (stageNum === 12) {
+        const pool = [2, 5, 6, 7, 10, 11];
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        return generateSingleQuestion(pick);
+      }
+      if (stageNum === 13) {
+        const a = Math.floor(Math.random() * 85) + 14;
+        return { text: `${a} × 5 = <span class="text-indigo-500">?</span>`, answer: a * 5, hint: a % 2 === 0 ? `${a} ÷ 2 = ${a / 2} ลงตัว เติม 0 → ${a * 5}` : `${a} ÷ 2 = ${Math.floor(a / 2)} เศษ 1 เติม 5 → ${a * 5}` };
+      }
+      if (stageNum === 14) {
+        const o = Math.floor(Math.random() * 9) + 1;
+        const a = (Math.floor(Math.random() * 6) + 1) * 10 + o;
+        const c = (Math.floor(Math.random() * 4) + 1) * 10 + (10 - o);
+        const b = Math.floor(Math.random() * 35) + 12;
+        return { text: `${a} + ${b} + ${c} = <span class="text-indigo-500">?</span>`, answer: a + b + c, hint: `จับคู่ ${a} + ${c} = ${a + c} ก่อน แล้วบวก ${b} = ${a + b + c}` };
+      }
+      if (stageNum === 15) {
+        const a = Math.floor(Math.random() * 95) + 25;
+        const b = 100 - (Math.floor(Math.random() * 3) + 1);
+        const c = 100 - (Math.floor(Math.random() * 3) + 1);
+        return { text: `${a} + ${b} + ${c} = <span class="text-indigo-500">?</span>`, answer: a + b + c, hint: `${a} + 200 = ${a + 200} แล้วทอนคืน ${(100 - b) + (100 - c)} = ${a + b + c}` };
+      }
+      if (stageNum === 16) {
+        const b = (Math.floor(Math.random() * 4) + 2) * 10 - (Math.floor(Math.random() * 2) + 1);
+        const a = b * 2 + Math.floor(Math.random() * 60) + 14;
+        return { text: `${a} − ${b} − ${b} = <span class="text-indigo-500">?</span>`, answer: a - b - b, hint: `ปัดลบ ${Math.ceil(b / 10) * 20} แล้วบวกคืน ${(Math.ceil(b / 10) * 10 - b) * 2} = ${a - b - b}` };
+      }
+      if (stageNum === 17) {
+        const o = Math.floor(Math.random() * 9) + 1;
+        const a = (Math.floor(Math.random() * 9) + 4) * 10 + o;
+        const c = (Math.floor(Math.random() * 3) + 1) * 10 + o;
+        const b = Math.floor(Math.random() * 40) + 14;
+        return { text: `${a} + ${b} − ${c} = <span class="text-indigo-500">?</span>`, answer: a + b - c, hint: `คิด (${a} − ${c} = ${a - c}) ก่อน แล้วบวก ${b} = ${a + b - c}` };
+      }
+      if (stageNum === 18) {
+        const k = Math.floor(Math.random() * 3) + 1;
+        const b = k * 100 - (Math.floor(Math.random() * 4) + 1);
+        const a = b + Math.floor(Math.random() * 75) + 18;
+        return { text: `${a} − ${b} = <span class="text-indigo-500">?</span>`, answer: a - b, hint: `${a} − ${k * 100} = ${a - k * 100} แล้วบวกคืน ${k * 100 - b} = ${a - b}` };
+      }
+      if (stageNum === 19) {
+        const a = Math.floor(Math.random() * 28) + 12;
+        const b = Math.floor(Math.random() * 8) + 11;
+        return { text: `${a} × ${b} = <span class="text-indigo-500">?</span>`, answer: a * b, hint: `(${a}×10=${a * 10}) + (${a}×${b - 10}=${a * (b - 10)}) = ${a * b}` };
+      }
+      // Stage 20: Fast %
+      const pct = [10, 50, 25, 20][Math.floor(Math.random() * 4)];
+      const base = pct === 25 ? (Math.floor(Math.random() * 20) + 4) * 4 : (Math.floor(Math.random() * 30) + 4) * 10;
+      const ans20 = (base * pct) / 100;
+      return { text: `${pct}% ของ ${base} = <span class="text-indigo-500">?</span>`, answer: ans20, hint: pct === 10 ? `${base} ÷ 10 = ${ans20}` : pct === 50 ? `${base} ÷ 2 = ${ans20}` : pct === 25 ? `${base} ÷ 4 = ${ans20}` : `10% คือ ${base / 10} × 2 = ${ans20}` };
     }
 
     function generateStageQuestions(stageNum, count = 15) {

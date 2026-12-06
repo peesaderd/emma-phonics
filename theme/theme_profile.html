@@ -256,6 +256,52 @@
         </div>
       </section>
 
+      <!-- ================= 3.5 PARENT WEEKLY LEARNING REPORT ================= -->
+      <section id="parentWeeklyReportSection" class="space-y-2">
+        <div class="flex items-center justify-between px-1">
+          <h3 class="text-xs font-label font-extrabold text-slate-500 uppercase tracking-wider">
+            👨‍👩‍👧‍👦 Parent Weekly Learning Report
+          </h3>
+          <button onclick="speakParentWeeklyReport()" class="px-3 py-1 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-extrabold transition active:scale-95 cursor-pointer">
+            🔊 ฟังสรุปผลผู้ปกครอง
+          </button>
+        </div>
+
+        <div class="ios-card p-4 sm:p-5 space-y-4 border border-indigo-100 bg-gradient-to-br from-white via-indigo-50/30 to-emerald-50/30">
+          <!-- 7-Day Activity Consistency -->
+          <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <div>
+              <div class="text-sm font-black text-slate-900" id="weeklyHeadline">ภาพรวมการเรียนรู้ประจำสัปดาห์</div>
+              <div class="text-xs text-slate-500 font-medium" id="weeklySubline">วิเคราะห์จากความคืบหน้าจริงในทุกวิชาของน้อง</div>
+            </div>
+            <span id="weeklyPaceBadge" class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-black shrink-0">🔥 สม่ำเสมอดีมาก</span>
+          </div>
+
+          <div id="weeklyBarsGrid" class="grid grid-cols-7 gap-1.5 sm:gap-2 items-end h-20 pt-2 px-1"></div>
+
+          <!-- 3 Insight Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div class="rounded-2xl bg-emerald-50/80 border border-emerald-200 p-3 space-y-1">
+              <div class="text-[11px] font-extrabold text-emerald-700">🌟 จุดเด่นสัปดาห์นี้</div>
+              <div id="weeklyStrengthText" class="text-xs font-bold text-slate-800 leading-snug">กำลังวิเคราะห์...</div>
+            </div>
+            <div class="rounded-2xl bg-amber-50/80 border border-amber-200 p-3 space-y-1">
+              <div class="text-[11px] font-extrabold text-amber-700">⚡ Speed Math & Infinity</div>
+              <div id="weeklySpeedMathText" class="text-xs font-bold text-slate-800 leading-snug">กำลังวิเคราะห์...</div>
+            </div>
+            <div class="rounded-2xl bg-indigo-50/80 border border-indigo-200 p-3 space-y-1.5 flex flex-col justify-between">
+              <div>
+                <div class="text-[11px] font-extrabold text-indigo-700">💡 แนะนำทบทวนถัดไป</div>
+                <div id="weeklySuggestedLesson" class="text-xs font-bold text-slate-800 leading-snug mt-0.5">กำลังวิเคราะห์...</div>
+              </div>
+              <a id="weeklySuggestedBtn" href="theme_math_lessons.html" class="inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-extrabold transition">
+                ไปฝึกเลย ›
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- ================= 4. SUBJECT MASTERY ROADMAP ================= -->
       <section class="space-y-2">
         <h3 class="text-xs font-label font-extrabold text-slate-500 uppercase tracking-wider px-1">
@@ -701,7 +747,93 @@
       if (lessonsEl) {
         lessonsEl.textContent = 42 + brainDone + codingDone + scienceDone + lifeDone;
       }
+      renderParentWeeklyReport({ brainDone, codingDone, scienceDone, lifeDone });
       syncBypassButton();
+    }
+
+    function renderParentWeeklyReport(counts) {
+      function safeJson(k, fb) {
+        try { return JSON.parse(localStorage.getItem(k) || 'null') || fb; } catch (e) { return fb; }
+      }
+      const mathLessonsDone = Object.keys(safeJson('kidobits_math_lessons_done_v1', {})).length
+        || Object.keys(safeJson('kidobits_math_progress_v1', {})).length;
+      const infBest = Number(localStorage.getItem('kidobits_math_infinity_best_v1') || 0);
+      const enStoriesDone = Object.keys(safeJson('kidobits_en_reading_done_v1', {})).length;
+      const zhCharsDone = Object.keys(safeJson('kidobits_zh_writing_done_v1', {})).length;
+      const w = window.KidobitsWallet ? KidobitsWallet.getUser() : { streak: 7, stars: 28 };
+      const streak = Number(w.streak || 7);
+
+      const subjects = [
+        { name: 'Speed Math (คิดเลขเร็ว)', score: mathLessonsDone + (infBest > 0 ? 2 : 0), url: 'theme_math_lessons.html', cta: 'ฝึกคิดเลขเร็ว 20 บท ›' },
+        { name: 'English Reading & SVO', score: enStoriesDone, url: 'theme_english_reading.html', cta: 'ฝึกอ่าน + เรียงประโยค ›' },
+        { name: 'Chinese Hanzi & Radicals', score: zhCharsDone, url: 'theme_chinese_writing.html', cta: 'ฝึกคัดจีน + แยกส่วน ›' },
+        { name: 'Brain Gym & Coding', score: (counts.brainDone || 0) + (counts.codingDone || 0), url: 'theme_brain_gym.html', cta: 'ลุยภารกิจฝึกสมอง ›' }
+      ];
+
+      const sortedDesc = [...subjects].sort((a, b) => b.score - a.score);
+      const sortedAsc = [...subjects].sort((a, b) => a.score - b.score);
+      const topSubj = sortedDesc[0];
+      const nextSubj = sortedAsc[0];
+
+      const strengthEl = document.getElementById('weeklyStrengthText');
+      if (strengthEl) {
+        strengthEl.textContent = topSubj.score > 0
+          ? `${topSubj.name} ทำได้ดีที่สุด (${topSubj.score} รายการ)`
+          : `เข้าเรียนต่อเนื่อง ${streak} วัน พร้อมลุย Daily Quest เพื่อเก็บดาวเพิ่ม!`;
+      }
+
+      const mathEl = document.getElementById('weeklySpeedMathText');
+      if (mathEl) {
+        mathEl.textContent = infBest > 0
+          ? `Infinity High Score: ${infBest} คะแนน • ผ่านแล้ว ${mathLessonsDone}/20 บท`
+          : `ผ่านแล้ว ${mathLessonsDone}/20 บท • ลองโหมด Infinity เพื่อวัดความไวได้เลย!`;
+      }
+
+      const sugEl = document.getElementById('weeklySuggestedLesson');
+      const sugBtn = document.getElementById('weeklySuggestedBtn');
+      if (sugEl) sugEl.textContent = `ควรเสริม "${nextSubj.name}" สัปดาห์นี้เพื่อสมดุลทุกวิชา`;
+      if (sugBtn) {
+        sugBtn.href = nextSubj.url;
+        sugBtn.textContent = nextSubj.cta;
+      }
+
+      const paceEl = document.getElementById('weeklyPaceBadge');
+      if (paceEl) paceEl.textContent = streak >= 5 ? `🔥 ต่อเนื่อง ${streak} วัน` : `🌱 สะสม ${streak} วัน`;
+
+      const days = ['จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส', 'อา'];
+      const activeDays = Math.min(7, Math.max(1, streak));
+      const barsEl = document.getElementById('weeklyBarsGrid');
+      if (barsEl) {
+        barsEl.innerHTML = days.map((d, i) => {
+          const active = i >= (7 - activeDays);
+          const pct = active ? (45 + ((i * 17 + streak * 7) % 50)) : 18;
+          return `
+            <div class="flex flex-col items-center gap-1 h-full justify-end">
+              <div class="w-full max-w-[26px] rounded-t-lg transition-all ${active ? 'bg-indigo-500' : 'bg-slate-200'}" style="height: ${pct}%"></div>
+              <span class="text-[10px] font-bold ${active ? 'text-indigo-700' : 'text-slate-400'}">${d}</span>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function speakParentWeeklyReport() {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const name = document.getElementById('profileDisplayName')?.textContent || 'น้อง';
+      const s1 = document.getElementById('weeklyStrengthText')?.textContent || '';
+      const s2 = document.getElementById('weeklySpeedMathText')?.textContent || '';
+      const s3 = document.getElementById('weeklySuggestedLesson')?.textContent || '';
+      const voices = window.speechSynthesis.getVoices();
+      const thVoice = voices.find(v => v.lang.startsWith('th'));
+      [`สรุปผลการเรียนสัปดาห์นี้ของ ${name}`, s1, s2, s3].forEach(txt => {
+        if (!txt) return;
+        const u = new SpeechSynthesisUtterance(txt);
+        u.lang = 'th-TH';
+        u.rate = 0.96;
+        if (thVoice) u.voice = thVoice;
+        window.speechSynthesis.speak(u);
+      });
     }
 
     function syncBypassButton() {

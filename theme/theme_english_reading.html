@@ -74,7 +74,20 @@
   </header>
 
   <main class="max-w-6xl mx-auto px-4 sm:px-6 md:px-8 pt-4 pb-8">
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+    <!-- TOP MODE-SWITCHER TAB (PRESERVES READING LAB + ADDS ONE-LINE SVO BUILDER) -->
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 bg-white/90 p-2 rounded-2xl border border-emerald-100 shadow-sm">
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="modeBtnReading" onclick="switchEnglishMode('reading')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-600 text-white shadow-sm transition cursor-pointer flex items-center gap-1.5">
+          <span>📖</span> อ่านเรื่องจับใจความ
+        </button>
+        <button id="modeBtnBuilder" onclick="switchEnglishMode('builder')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-600 hover:bg-emerald-50 transition cursor-pointer flex items-center gap-1.5">
+          <span>🧩</span> กระดานเรียงประโยค (One-Line SVO)
+        </button>
+      </div>
+      <span class="text-[11px] font-bold text-slate-500 px-2 hidden sm:inline">💡 <span class="text-rose-600 font-extrabold">Subject</span> + <span class="text-blue-600 font-extrabold">Verb</span> + <span class="text-emerald-600 font-extrabold">Object</span></span>
+    </div>
+
+    <div id="readingModeGrid" class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
 
       <!-- MOBILE COMPACT STORY PICKER BAR -->
       <div class="md:hidden flex items-center justify-between gap-2 bg-white rounded-2xl p-2.5 border border-emerald-200 shadow-sm">
@@ -168,6 +181,96 @@
       </div>
 
     </div>
+
+    <!-- ENGLISH SENTENCE BUILDER: ONE-LINE SVO VISUAL BOARD -->
+    <section id="builderModePanel" class="hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- LEFT GUIDE CARD -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="bg-gradient-to-br from-indigo-600 via-blue-600 to-emerald-600 rounded-3xl p-5 text-white shadow-lg">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-2">
+              <span>🧩</span> One-Line SVO Grammar
+            </div>
+            <h2 class="text-lg sm:text-xl font-black">โครงสร้างประโยค 3 สีในบรรทัดเดียว</h2>
+            <p class="text-xs text-blue-100 mt-1">จำง่ายด้วยสี: ใครทำ (แดง) + ทำอะไร (น้ำเงิน) + กับอะไร (เขียว)</p>
+            <div class="mt-4 space-y-2 text-xs font-bold">
+              <div class="flex items-center gap-2 bg-white/15 rounded-xl px-3 py-2">
+                <span class="w-3 h-3 rounded-full bg-rose-400 shrink-0"></span>
+                <span>Subject (ประธาน): ใคร / ตัวอะไร</span>
+              </div>
+              <div class="flex items-center gap-2 bg-white/15 rounded-xl px-3 py-2">
+                <span class="w-3 h-3 rounded-full bg-sky-300 shrink-0"></span>
+                <span>Verb (กริยา): การกระทำ (เช่น eat, likes)</span>
+              </div>
+              <div class="flex items-center gap-2 bg-white/15 rounded-xl px-3 py-2">
+                <span class="w-3 h-3 rounded-full bg-emerald-300 shrink-0"></span>
+                <span>Object (กรรม): สิ่งที่ถูกกระทำ / สถานที่</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-4 border border-slate-200 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-slate-600">สถิติเรียงประโยค</span>
+              <span id="svoScoreBadge" class="text-xs font-black text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">สำเร็จ 0 ข้อ</span>
+            </div>
+            <button onclick="toggleSvoAutoFlow()" id="svoAutoFlowBtn" class="w-full py-2.5 px-3 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200 font-extrabold text-xs cursor-pointer transition">
+              🔄 Auto-Flow: เปิดอยู่ (ฟังเสียง + ไปข้อถัดไปอัตโนมัติ)
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT ONE-LINE WHITEBOARD + TAP-TO-BUILD -->
+        <div class="lg:col-span-8 bg-white rounded-3xl p-5 sm:p-6 md:p-8 border border-emerald-100 shadow-md space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-wide text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full border border-indigo-200">ONE-LINE WHITEBOARD</span>
+              <h3 class="text-lg sm:text-xl font-black text-slate-800 mt-1" id="svoThaiPrompt">ฉันกินแอปเปิลหนึ่งลูก</h3>
+              <p class="text-xs font-bold text-slate-500 mt-0.5" id="svoThaiRead">🗣️ คำอ่าน: ไอ อีท แอน แอป-เพิล</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="speakSvoExplanation()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs sm:text-sm flex items-center gap-1.5 shadow-sm transition active:scale-95 cursor-pointer">
+                <span>🔊</span> ฟังคำอธิบายไทย+อังกฤษ
+              </button>
+              <button onclick="loadRandomSvo(true)" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 transition active:scale-95 cursor-pointer">
+                <span>🔄</span> สุ่มโจทย์ใหม่
+              </button>
+            </div>
+          </div>
+
+          <!-- CONTINUOUS ONE-LINE COLOR-CODED FORMULA BOARD -->
+          <div class="bg-slate-900 rounded-3xl p-4 sm:p-6 text-white shadow-inner space-y-3">
+            <div class="flex items-center justify-between text-[11px] font-bold text-slate-400">
+              <span>📋 กระดานสูตรประโยคบรรทัดเดียว (One-Line SVO)</span>
+              <span id="svoPatternTag" class="text-amber-300">S + V + O</span>
+            </div>
+            <div id="svoOneLineBoard" class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 py-2 text-lg sm:text-2xl md:text-3xl font-black reading-font">
+              <!-- Filled dynamically -->
+            </div>
+            <p id="svoGrammarTip" class="text-xs text-slate-300 text-center leading-relaxed"></p>
+          </div>
+
+          <!-- INTERACTIVE TAP-TO-BUILD SLOTS -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs sm:text-sm font-extrabold text-slate-700">🎯 ฝึกเรียงคำให้ตรงช่องสี (แตะคำด้านล่างเพื่อวาง):</span>
+              <div class="flex items-center gap-2">
+                <button onclick="showSvoHint()" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-extrabold cursor-pointer">💡 Hint</button>
+                <button onclick="resetSvoSlots()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold cursor-pointer">🧹 ล้างช่อง</button>
+              </div>
+            </div>
+            <div id="svoSlots" class="grid grid-cols-3 gap-2 sm:gap-3"></div>
+          </div>
+
+          <!-- WORD BANK TILES -->
+          <div id="svoWordBank" class="flex flex-wrap items-center justify-center gap-2.5 pt-2"></div>
+
+          <div id="svoFeedback" class="min-h-[44px] p-3 rounded-2xl bg-slate-50 border border-slate-200 text-center text-xs sm:text-sm font-bold text-slate-600 flex items-center justify-center">
+            👆 แตะคำศัพท์ด้านบนเพื่อเรียงเป็นประโยค Subject (แดง) + Verb (น้ำเงิน) + Object (เขียว)
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- STANDARD BOTTOM NAV (FROM theme_home.html WITH PHONICS ACTIVE) -->
@@ -912,7 +1015,223 @@
       renderStoryTabs();
       loadStory();
       updateOverallProgress();
+      loadRandomSvo(false);
     });
+
+    // =========================================================
+    // ENGLISH SENTENCE BUILDER (ONE-LINE SVO BOARD)
+    // =========================================================
+    const SVO_SENTENCES = [
+      { s: "I", v: "eat", o: "an apple", th: "ฉันกินแอปเปิลหนึ่งลูก", read: "ไอ อีท แอน แอป-เพิล", tip: "I ใช้กริยา eat รูปปกติ ไม่ต้องเติม s และ apple ขึ้นต้นด้วยสระ a จึงใช้ an" },
+      { s: "She", v: "likes", o: "red cats", th: "เธอชอบแมวสีแดง", read: "ชี ไลค์ส เรด แคทส์", tip: "ประธานคนเดียว (She) กริยา like ต้องเติม s เป็น likes" },
+      { s: "He", v: "drinks", o: "fresh milk", th: "เขาดื่มนมสด", read: "ฮี ดริงค์ส เฟรช มิลค์", tip: "ประธาน He เป็นเอกพจน์ กริยา drink จึงเติม s เป็น drinks" },
+      { s: "We", v: "play", o: "a fun game", th: "พวกเราเล่นเกมแสนสนุก", read: "วี เพลย์ อะ ฟัน เกม", tip: "We แปลว่าพวกเรา (หลายคน) ใช้กริยา play ไม่ต้องเติม s" },
+      { s: "They", v: "read", o: "story books", th: "พวกเขาอ่านหนังสือนิทาน", read: "เดย์ รี้ด สตอ-รี่ บุ๊คส์", tip: "They แปลว่าพวกเขา ใช้กริยา read รูปปกติ" },
+      { s: "You", v: "have", o: "a blue bike", th: "คุณมีจักรยานสีฟ้า", read: "ยู แฮฟ อะ บลู ไบค์", tip: "You ใช้คู่กับ have เสมอ" },
+      { s: "Milo", v: "chases", o: "a small ball", th: "ไมโลไล่จับลูกบอลเล็กๆ", read: "ไมโล เชส-เซส อะ สมอลล์ บอล", tip: "Milo เป็นชื่อสัตว์ตัวเดียว กริยา chase เติม s เป็น chases" },
+      { s: "Tom", v: "wears", o: "a yellow hat", th: "ทอมสวมหมวกสีเหลือง", read: "ทอม แวร์ส อะ เยล-โล่ แฮท", tip: "Tom เป็นประธานคนเดียว กริยา wear จึงเติม s เป็น wears" },
+      { s: "Mia", v: "draws", o: "a green tree", th: "มีอาวาดต้นไม้สีเขียว", read: "มีอา ดรอว์ส อะ กรีน ทรี", tip: "Mia เป็นคนเดียว กริยา draw เติม s เป็น draws" },
+      { s: "The dog", v: "loves", o: "sunny days", th: "สุนัขชอบวันแดดจ้า", read: "เดอะ ด็อก เลิฟส์ ซัน-นี่ เดย์ส", tip: "The dog ตัวเดียว กริยา love เติม s เป็น loves" },
+      { s: "I", v: "see", o: "two birds", th: "ฉันเห็นนกสองตัว", read: "ไอ ซี ทู เบิร์ดส", tip: "I ใช้ see รูปปกติ และนก 2 ตัวเติม s เป็น birds" },
+      { s: "We", v: "wash", o: "our hands", th: "พวกเราล้างมือของเรา", read: "วี วอช เอา-เออร์ แฮนด์ส", tip: "We ใช้ wash รูปปกติ และมือสองข้างใช้ hands" }
+    ];
+
+    let currentSvo = SVO_SENTENCES[0];
+    let svoPlaced = [null, null, null]; // [S, V, O]
+    let svoTiles = [];
+    let svoSolvedCount = 0;
+    let svoAutoFlow = true;
+    let svoSolvedCurrent = false;
+
+    function switchEnglishMode(mode) {
+      const readingGrid = document.getElementById('readingModeGrid');
+      const builderPanel = document.getElementById('builderModePanel');
+      const btnR = document.getElementById('modeBtnReading');
+      const btnB = document.getElementById('modeBtnBuilder');
+      if (mode === 'builder') {
+        stopQuizMic();
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        readingGrid.classList.add('hidden');
+        builderPanel.classList.remove('hidden');
+        btnB.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-indigo-600 text-white shadow-sm transition cursor-pointer flex items-center gap-1.5";
+        btnR.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-600 hover:bg-emerald-50 transition cursor-pointer flex items-center gap-1.5";
+        loadRandomSvo(hasUserInteracted && svoAutoFlow);
+      } else {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        builderPanel.classList.add('hidden');
+        readingGrid.classList.remove('hidden');
+        btnR.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-600 text-white shadow-sm transition cursor-pointer flex items-center gap-1.5";
+        btnB.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-600 hover:bg-emerald-50 transition cursor-pointer flex items-center gap-1.5";
+      }
+    }
+
+    function toggleSvoAutoFlow() {
+      svoAutoFlow = !svoAutoFlow;
+      const btn = document.getElementById('svoAutoFlowBtn');
+      if (btn) {
+        btn.textContent = svoAutoFlow
+          ? "🔄 Auto-Flow: เปิดอยู่ (ฟังเสียง + ไปข้อถัดไปอัตโนมัติ)"
+          : "⏸️ Auto-Flow: หยุดชั่วคราว (กดสุ่มโจทย์เอง)";
+        btn.className = svoAutoFlow
+          ? "w-full py-2.5 px-3 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200 font-extrabold text-xs cursor-pointer transition"
+          : "w-full py-2.5 px-3 rounded-xl bg-slate-100 text-slate-600 border border-slate-200 font-extrabold text-xs cursor-pointer transition";
+      }
+    }
+
+    function loadRandomSvo(autoSpeak = false) {
+      let nextIdx = Math.floor(Math.random() * SVO_SENTENCES.length);
+      if (SVO_SENTENCES.length > 1 && SVO_SENTENCES[nextIdx].th === currentSvo.th) {
+        nextIdx = (nextIdx + 1) % SVO_SENTENCES.length;
+      }
+      currentSvo = SVO_SENTENCES[nextIdx];
+      svoPlaced = [null, null, null];
+      svoSolvedCurrent = false;
+      svoTiles = [
+        { id: 's', role: 'Subject', text: currentSvo.s },
+        { id: 'v', role: 'Verb', text: currentSvo.v },
+        { id: 'o', role: 'Object', text: currentSvo.o }
+      ].sort(() => Math.random() - 0.5);
+
+      document.getElementById('svoThaiPrompt').textContent = currentSvo.th;
+      document.getElementById('svoThaiRead').textContent = `🗣️ คำอ่าน: ${currentSvo.read}`;
+      document.getElementById('svoGrammarTip').textContent = `💡 ${currentSvo.tip}`;
+      renderSvoBoard();
+      renderSvoSlotsAndBank();
+
+      const fb = document.getElementById('svoFeedback');
+      fb.className = "min-h-[44px] p-3 rounded-2xl bg-slate-50 border border-slate-200 text-center text-xs sm:text-sm font-bold text-slate-600 flex items-center justify-center";
+      fb.textContent = "👆 แตะคำศัพท์ด้านบนเพื่อเรียงเป็นประโยค Subject (แดง) + Verb (น้ำเงิน) + Object (เขียว)";
+
+      if (autoSpeak && svoAutoFlow) {
+        setTimeout(() => speakSvoExplanation(), 220);
+      }
+    }
+
+    function renderSvoBoard() {
+      const board = document.getElementById('svoOneLineBoard');
+      board.innerHTML = `
+        <span class="px-3 py-1 rounded-xl bg-rose-500/20 border border-rose-400/50 text-rose-300">${currentSvo.s}</span>
+        <span class="text-slate-500 text-base">+</span>
+        <span class="px-3 py-1 rounded-xl bg-sky-500/20 border border-sky-400/50 text-sky-300">${currentSvo.v}</span>
+        <span class="text-slate-500 text-base">+</span>
+        <span class="px-3 py-1 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-300">${currentSvo.o}</span>
+      `;
+    }
+
+    function renderSvoSlotsAndBank() {
+      const slotMeta = [
+        { label: '1. Subject (ประธาน)', color: 'border-rose-300 bg-rose-50/70 text-rose-700' },
+        { label: '2. Verb (กริยา)', color: 'border-blue-300 bg-blue-50/70 text-blue-700' },
+        { label: '3. Object (กรรม)', color: 'border-emerald-300 bg-emerald-50/70 text-emerald-700' }
+      ];
+      document.getElementById('svoSlots').innerHTML = slotMeta.map((m, idx) => {
+        const val = svoPlaced[idx];
+        return `
+          <button onclick="removeSvoSlot(${idx})" class="p-3 rounded-2xl border-2 border-dashed ${m.color} min-h-[72px] flex flex-col items-center justify-center gap-1 transition cursor-pointer">
+            <span class="text-[10px] font-extrabold uppercase tracking-wide opacity-80">${m.label}</span>
+            <span class="text-sm sm:text-lg font-black reading-font">${val ? val.text : '___'}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('svoWordBank').innerHTML = svoTiles.map((t, idx) => {
+        const used = svoPlaced.some(p => p && p.id === t.id);
+        return `
+          <button onclick="pickSvoTile(${idx})" ${used ? 'disabled' : ''} class="px-4 py-2.5 rounded-2xl font-black text-sm sm:text-base reading-font border-2 transition ${used ? 'bg-slate-100 border-slate-200 text-slate-400 opacity-50 cursor-not-allowed' : 'bg-white border-indigo-200 hover:border-indigo-500 text-slate-800 shadow-sm active:scale-95 cursor-pointer'}">
+            ${t.text}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function pickSvoTile(tileIdx) {
+      hasUserInteracted = true;
+      if (svoSolvedCurrent) return;
+      const tile = svoTiles[tileIdx];
+      const emptyIdx = svoPlaced.findIndex(x => x === null);
+      if (emptyIdx === -1) return;
+      svoPlaced[emptyIdx] = tile;
+      renderSvoSlotsAndBank();
+      if (svoPlaced.every(x => x !== null)) {
+        checkSvoAnswer();
+      }
+    }
+
+    function removeSvoSlot(slotIdx) {
+      if (svoSolvedCurrent || !svoPlaced[slotIdx]) return;
+      svoPlaced[slotIdx] = null;
+      renderSvoSlotsAndBank();
+    }
+
+    function resetSvoSlots() {
+      if (svoSolvedCurrent) return;
+      svoPlaced = [null, null, null];
+      renderSvoSlotsAndBank();
+    }
+
+    function showSvoHint() {
+      const nextIdx = svoPlaced.findIndex(x => x === null);
+      if (nextIdx === -1) return;
+      const expected = [currentSvo.s, currentSvo.v, currentSvo.o][nextIdx];
+      const names = ['Subject (สีแดง)', 'Verb (สีน้ำเงิน)', 'Object (สีเขียว)'];
+      const fb = document.getElementById('svoFeedback');
+      fb.className = "min-h-[44px] p-3 rounded-2xl bg-amber-50 border border-amber-200 text-center text-xs sm:text-sm font-bold text-amber-800 flex items-center justify-center";
+      fb.textContent = `💡 คำใบ้ช่อง ${names[nextIdx]}: คือคำว่า "${expected}"`;
+    }
+
+    function checkSvoAnswer() {
+      const ok = svoPlaced[0].text === currentSvo.s && svoPlaced[1].text === currentSvo.v && svoPlaced[2].text === currentSvo.o;
+      const fb = document.getElementById('svoFeedback');
+      if (ok) {
+        svoSolvedCurrent = true;
+        svoSolvedCount++;
+        const badge = document.getElementById('svoScoreBadge');
+        if (badge) badge.textContent = `สำเร็จ ${svoSolvedCount} ข้อ`;
+        if (window.KidobitsWallet && typeof window.KidobitsWallet.addCoins === 'function') {
+          window.KidobitsWallet.addCoins(1, 'svo_sentence_builder');
+        }
+        fb.className = "min-h-[44px] p-3 rounded-2xl bg-emerald-50 border border-emerald-300 text-center text-xs sm:text-sm font-black text-emerald-800 flex items-center justify-center";
+        fb.textContent = `🎉 ถูกต้อง! "${currentSvo.s} ${currentSvo.v} ${currentSvo.o}." (+1 ⭐)`;
+        if (typeof confetti === 'function') confetti({ particleCount: 35, spread: 60, origin: { y: 0.8 } });
+        speakEn(`${currentSvo.s} ${currentSvo.v} ${currentSvo.o}`, () => {
+          if (svoAutoFlow) {
+            setTimeout(() => loadRandomSvo(true), 1200);
+          }
+        });
+      } else {
+        fb.className = "min-h-[44px] p-3 rounded-2xl bg-rose-50 border border-rose-200 text-center text-xs sm:text-sm font-bold text-rose-700 flex items-center justify-center";
+        fb.textContent = "❌ ลำดับยังไม่ตรงครับ ลองแตะช่องเพื่อเอาออกแล้วเรียงใหม่นะ (Subject ➔ Verb ➔ Object)";
+      }
+    }
+
+    function speakSvoExplanation() {
+      hasUserInteracted = true;
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const voices = window.speechSynthesis.getVoices();
+      const thVoice = voices.find(x => x.lang.startsWith('th'));
+      const enVoice = voices.find(x => /natural|google.*us|en-us/i.test(x.name + x.lang)) || voices.find(x => x.lang.startsWith('en'));
+
+      const chunks = [
+        `ประโยคนี้แปลว่า ${currentSvo.th}`,
+        `ประธานสีแดงคือ ${currentSvo.s}`,
+        `กริยาสีน้ำเงินคือ ${currentSvo.v}`,
+        `กรรมสีเขียวคือ ${currentSvo.o}`
+      ];
+      chunks.forEach(txt => {
+        const u = new SpeechSynthesisUtterance(txt);
+        u.lang = 'th-TH';
+        u.rate = 0.98;
+        if (thVoice) u.voice = thVoice;
+        window.speechSynthesis.speak(u);
+      });
+
+      const uEn = new SpeechSynthesisUtterance(`${currentSvo.s} ${currentSvo.v} ${currentSvo.o}`);
+      uEn.lang = 'en-US';
+      uEn.rate = 0.88;
+      if (enVoice) uEn.voice = enVoice;
+      window.speechSynthesis.speak(uEn);
+    }
   </script>
 </body>
 </html>

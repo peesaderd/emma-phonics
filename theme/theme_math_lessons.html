@@ -54,6 +54,40 @@
       50% { box-shadow: 0 0 0 10px rgba(251, 191, 36, 0); }
     }
     .anim-glow { animation: pulseGlow 1.35s infinite; }
+
+    /* Byte the Robot & 9:16 CPA Stage Animations */
+    @keyframes byteFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes byteJump {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      40% { transform: translateY(-10px) scale(1.05); }
+      70% { transform: translateY(-3px) scale(0.98); }
+    }
+    @keyframes byteBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.1); }
+    }
+    @keyframes byteTalk {
+      0%, 100% { transform: scaleY(0.45); }
+      50% { transform: scaleY(1.15); }
+    }
+    @keyframes blockFlyIn {
+      0% { transform: translate(38px, 44px) scale(0.75); opacity: 0.25; }
+      60% { transform: translate(-4px, -6px) scale(1.12); opacity: 1; }
+      100% { transform: translate(0, 0) scale(1); opacity: 1; }
+    }
+    @keyframes barExpand {
+      0% { transform: scaleX(0.2); opacity: 0; }
+      100% { transform: scaleX(1); opacity: 1; }
+    }
+    .byte-float { animation: byteFloat 2.6s ease-in-out infinite; }
+    .byte-jump { animation: byteJump 0.9s ease-in-out infinite; }
+    .byte-eye { transform-box: fill-box; transform-origin: center; animation: byteBlink 3.6s infinite; }
+    .byte-mouth-talk { transform-box: fill-box; transform-origin: center; animation: byteTalk 0.28s ease-in-out infinite; }
+    .cpa-fly-in { animation: blockFlyIn 0.75s cubic-bezier(0.34, 1.4, 0.64, 1) forwards; }
+    .cpa-bar-grow { transform-origin: left center; animation: barExpand 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
   </style>
 
   <!-- Open Graph / Social Share Meta -->
@@ -1397,6 +1431,150 @@ async function playLessonAnimation() {
           <span class="px-3 py-1 rounded-xl bg-emerald-500 text-white shadow-md anim-pop">${bp.ans}</span>
         ` : ''}
       `;
+    }
+
+    if (ls.id === 1) {
+      const bubbleTexts = [
+        '8 ขาดอีก 2 จะครบ 10!',
+        'แบ่ง 5 เป็น 2 กับ 3 นะ!',
+        'ย้าย 2 มาเติม... ครบ 10 แล้ว!',
+        '10 + 3 = 13 เก่งมาก! 🎉'
+      ];
+      const byteSvg = `
+        <svg viewBox="0 0 110 110" class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 ${stepIdx === 3 ? 'byte-jump' : 'byte-float'}" aria-label="Byte the Robot">
+          <line x1="55" y1="8" x2="55" y2="22" stroke="#6366f1" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="55" cy="7" r="5" fill="${stepIdx === 2 || stepIdx === 3 ? '#f59e0b' : '#38bdf8'}"/>
+          <rect x="24" y="22" width="62" height="44" rx="14" fill="#4f46e5" stroke="#312e81" stroke-width="3"/>
+          <rect x="31" y="29" width="48" height="28" rx="9" fill="#0f172a"/>
+          <ellipse cx="43" cy="40" rx="4.5" ry="5.5" fill="#38bdf8" class="byte-eye"/>
+          <ellipse cx="67" cy="40" rx="4.5" ry="5.5" fill="#38bdf8" class="byte-eye"/>
+          <rect x="46" y="49" width="18" height="4.5" rx="2.2" fill="#34d399" class="byte-mouth-talk"/>
+          <rect x="30" y="69" width="50" height="30" rx="10" fill="#6366f1" stroke="#312e81" stroke-width="3"/>
+          <circle cx="55" cy="84" r="7" fill="#fbbf24"/>
+          <path d="${stepIdx === 3 ? 'M24 74 Q10 58 18 46' : 'M24 76 Q12 84 18 92'}" fill="none" stroke="#4f46e5" stroke-width="6" stroke-linecap="round"/>
+          <path d="${stepIdx === 1 || stepIdx === 2 ? 'M86 76 Q99 66 96 54' : 'M86 76 Q98 84 92 92'}" fill="none" stroke="#4f46e5" stroke-width="6" stroke-linecap="round"/>
+        </svg>`;
+
+      const tenFrameHtml = Array.from({ length: 10 }, (_, idx) => {
+        if (idx < 8) {
+          return `<div class="h-8 sm:h-9 rounded-lg bg-gradient-to-br from-orange-400 to-amber-500 border-2 border-orange-600 shadow-sm flex items-center justify-center text-white text-xs font-black">${idx + 1}</div>`;
+        }
+        if (stepIdx >= 2) {
+          return `<div class="h-8 sm:h-9 rounded-lg bg-gradient-to-br from-sky-400 to-blue-500 border-2 border-blue-600 shadow-md flex items-center justify-center text-white text-xs font-black cpa-fly-in">+${idx - 7}</div>`;
+        }
+        return `<div class="h-8 sm:h-9 rounded-lg border-2 border-dashed border-amber-400 bg-amber-50/70 flex items-center justify-center text-amber-500 text-xs font-black anim-glow">?</div>`;
+      }).join('');
+
+      let cpaVisualHtml = '';
+      if (stepIdx === 0) {
+        cpaVisualHtml = `
+          <div class="w-full space-y-2.5 anim-pop">
+            <div class="p-2.5 rounded-2xl bg-amber-50/90 border-2 border-amber-200">
+              <div class="flex items-center justify-between text-[11px] font-black text-amber-800 mb-1.5">
+                <span>🟧 กล่องสิบ (Ten-Frame): มี 8</span>
+                <span class="px-2 py-0.5 rounded-full bg-white text-rose-600 border border-rose-200">ว่างอีก 2 ช่อง</span>
+              </div>
+              <div class="grid grid-cols-5 gap-1.5">${tenFrameHtml}</div>
+            </div>
+            <div class="p-2.5 rounded-2xl bg-sky-50/90 border-2 border-sky-200 flex items-center justify-between gap-2">
+              <span class="text-[11px] font-black text-sky-800">🟦 ตัวบวก: 5</span>
+              <div class="flex items-center gap-1.5">
+                ${Array.from({ length: 5 }, () => `<div class="w-6 h-6 rounded-md bg-gradient-to-br from-sky-400 to-blue-500 border border-blue-600 shadow-xs"></div>`).join('')}
+              </div>
+            </div>
+          </div>`;
+      } else if (stepIdx === 1) {
+        cpaVisualHtml = `
+          <div class="w-full space-y-2.5 anim-pop">
+            <div class="p-2.5 rounded-2xl bg-amber-50/90 border-2 border-amber-200">
+              <div class="text-[11px] font-black text-amber-800 mb-1.5">🟧 กล่องสิบ: รออีก 2 ก้อน</div>
+              <div class="grid grid-cols-5 gap-1.5">${tenFrameHtml}</div>
+            </div>
+            <div class="p-2.5 rounded-2xl bg-sky-50/90 border-2 border-sky-200">
+              <div class="text-[11px] font-black text-sky-900 text-center mb-1.5">✂️ แตก 5 ออกเป็น <b>2</b> + <b>3</b> (Number Bond)</div>
+              <div class="flex items-center justify-center gap-4">
+                <div class="px-2.5 py-1.5 rounded-xl bg-white border-2 border-blue-400 shadow-sm flex flex-col items-center gap-1 anim-glow">
+                  <div class="flex gap-1">
+                    <div class="w-6 h-6 rounded-md bg-sky-500 border border-blue-700"></div>
+                    <div class="w-6 h-6 rounded-md bg-sky-500 border border-blue-700"></div>
+                  </div>
+                  <span class="text-[11px] font-black text-blue-700">2 (ไปเติม 8)</span>
+                </div>
+                <span class="text-lg font-black text-slate-400">+</span>
+                <div class="px-2.5 py-1.5 rounded-xl bg-white border-2 border-sky-200 flex flex-col items-center gap-1">
+                  <div class="flex gap-1">
+                    <div class="w-6 h-6 rounded-md bg-sky-300 border border-sky-500"></div>
+                    <div class="w-6 h-6 rounded-md bg-sky-300 border border-sky-500"></div>
+                    <div class="w-6 h-6 rounded-md bg-sky-300 border border-sky-500"></div>
+                  </div>
+                  <span class="text-[11px] font-black text-sky-700">3 (เหลือไว้)</span>
+                </div>
+              </div>
+            </div>
+          </div>`;
+      } else if (stepIdx === 2) {
+        cpaVisualHtml = `
+          <div class="w-full space-y-2.5 anim-pop">
+            <div class="p-2.5 rounded-2xl bg-gradient-to-br from-amber-50 to-yellow-50 border-2 border-amber-400 shadow-sm">
+              <div class="flex items-center justify-between text-[11px] font-black text-amber-900 mb-1.5">
+                <span>✨ เต็ม 10 แล้ว! (8 + 2 = 10)</span>
+                <span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-900">10 เต็ม!</span>
+              </div>
+              <div class="grid grid-cols-5 gap-1.5">${tenFrameHtml}</div>
+            </div>
+            <div class="p-2.5 rounded-2xl bg-sky-50/90 border-2 border-sky-200 flex items-center justify-between">
+              <span class="text-[11px] font-black text-sky-800">🟦 ที่เหลืออีก 3 ก้อน</span>
+              <div class="flex gap-1.5">
+                <div class="w-6 h-6 rounded-md bg-sky-300 border border-sky-500"></div>
+                <div class="w-6 h-6 rounded-md bg-sky-300 border border-sky-500"></div>
+                <div class="w-6 h-6 rounded-md bg-sky-300 border border-sky-500"></div>
+              </div>
+            </div>
+          </div>`;
+      } else {
+        cpaVisualHtml = `
+          <div class="w-full space-y-2.5 anim-pop">
+            <div class="p-3 rounded-2xl bg-slate-50 border-2 border-emerald-300 space-y-2">
+              <div class="text-[11px] font-black text-emerald-800 text-center">📊 Singapore Bar Model</div>
+              <div class="flex items-center gap-1 w-full">
+                <div class="h-10 rounded-xl bg-gradient-to-r from-orange-400 to-amber-500 border-2 border-orange-600 text-white font-black text-sm flex items-center justify-center shadow-sm cpa-bar-grow" style="width: 76.9%">10</div>
+                <div class="h-10 rounded-xl bg-gradient-to-r from-sky-400 to-blue-500 border-2 border-blue-600 text-white font-black text-sm flex items-center justify-center shadow-sm cpa-bar-grow" style="width: 23.1%">3</div>
+              </div>
+              <div class="h-10 w-full rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 border-2 border-emerald-700 text-white font-black text-base flex items-center justify-center shadow-md cpa-bar-grow">
+                รวมทั้งหมด = 13 ✨
+              </div>
+            </div>
+          </div>`;
+      }
+
+      stage.innerHTML = `
+        <div class="w-full max-w-[360px] aspect-[9/16] mx-auto rounded-3xl bg-gradient-to-b from-indigo-50/80 via-white to-amber-50/70 border-2 border-indigo-100 p-3.5 sm:p-4 flex flex-col justify-between shadow-sm">
+          <div class="w-full flex items-center justify-between text-[10px] font-extrabold text-indigo-600">
+            <span class="px-2 py-0.5 rounded-full bg-indigo-100">🤖 Byte CPA · 9:16</span>
+            <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">ขั้น ${stepIdx + 1} / ${ls.frames.length}</span>
+          </div>
+
+          <div class="flex items-center gap-2.5 bg-white/90 rounded-2xl p-2 border border-indigo-100 shadow-xs">
+            ${byteSvg}
+            <div class="flex-1 bg-indigo-600 text-white rounded-2xl rounded-tl-sm px-3 py-2 text-xs font-extrabold leading-snug shadow-xs">
+              ${bubbleTexts[stepIdx]}
+            </div>
+          </div>
+
+          <div class="w-full py-2.5 px-2 rounded-2xl bg-white border border-slate-200 flex flex-wrap items-end justify-center gap-x-1.5 gap-y-2 text-lg sm:text-xl font-black text-slate-900 leading-tight shadow-xs">
+            ${eqHtml}
+          </div>
+
+          <div class="flex-1 flex items-center justify-center py-1">
+            ${cpaVisualHtml}
+          </div>
+
+          <div class="text-[11px] font-extrabold text-slate-500 text-center">
+            ${ls.frames[stepIdx].top}
+          </div>
+        </div>
+      `;
+      return;
     }
 
     stage.innerHTML = `
