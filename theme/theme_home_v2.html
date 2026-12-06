@@ -479,8 +479,12 @@
           nameEl.textContent = `Hello, ${displayName} 👋`;
         }
 
-        // 2. Sync Real LINE Avatar
-        let avatarUrl = "https://sprofile.line-scdn.net/0h-f75F-i3ckkaTGHqoZMMNmoccSM5PStbNn47fHhJeXAldD0XMnhqKS4YKy4uemYdZSM7KicfeHwWXwUvBBqOfR18L3gmdDIXPyI9qg";
+        // 2. Sync real avatar from the signed-in LINE/ERP profile.
+        let avatarUrl = '';
+        try {
+          const au = user || (window.KidobitsAuth && window.KidobitsAuth.getUser && window.KidobitsAuth.getUser()) || JSON.parse(localStorage.getItem('kidobits_auth_user') || 'null');
+          if (au) avatarUrl = au.social_avatar_url || (au.avatar_url && String(au.avatar_url).startsWith('http') ? au.avatar_url : '');
+        } catch (e) {}
         
         try {
           const conf = JSON.parse(localStorage.getItem('kidobits_avatar_config') || '{}');

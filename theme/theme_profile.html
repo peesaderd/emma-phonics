@@ -692,13 +692,27 @@
       }
       document.getElementById('profileDisplayName').textContent = displayName;
 
-      // 2. Sync Avatar
+      // 2. Sync Avatar — prefer the real photo from the signed-in LINE/ERP
+      // profile, then any user-chosen upload, then a cartoon fallback.
       let avatarUrl = '';
       const box = document.getElementById('profileAvatarBox');
+      let authUser = null;
+      try {
+        if (window.KidobitsAuth && window.KidobitsAuth.getUser) authUser = window.KidobitsAuth.getUser();
+      } catch (e) {}
+      if (!authUser) {
+        try { authUser = JSON.parse(localStorage.getItem('kidobits_auth_user') || 'null'); } catch (e) {}
+      }
+      try {
+        authUser = authUser || {};
+        if (authUser.social_avatar_url || (authUser.avatar_url && String(authUser.avatar_url).startsWith('http'))) {
+          avatarUrl = authUser.social_avatar_url || authUser.avatar_url;
+        }
+      } catch (e) {}
       try {
         const conf = JSON.parse(localStorage.getItem('kidobits_avatar_config') || '{}');
-        if (conf && conf.url) avatarUrl = conf.url;
-        else if (conf && conf.emoji && conf.mode === 'cartoon') {
+        if (!avatarUrl && conf && conf.url) avatarUrl = conf.url;
+        else if (!avatarUrl && conf && conf.emoji && conf.mode === 'cartoon') {
           avatarUrl = null;
           box.innerHTML = `<span class="text-4xl">${conf.emoji}</span>`;
         }

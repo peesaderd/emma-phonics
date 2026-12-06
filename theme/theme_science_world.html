@@ -702,7 +702,22 @@ function setLessonStep(step, autoSpeak = false) {
 // ════════════════════════════════════════════════════════
 //  SPEECH SYNTHESIS (th-TH Natural Voice) & AUTO-FLOW
 // ════════════════════════════════════════════════════════
-function speakTh(text, onDone) {
+function speakTh(text, onDone, audioUrl) {
+  // Prefer the real recorded pronunciation generated from the ERP lesson text.
+  // Browser speech synthesis remains the offline fallback.
+  if (audioUrl) {
+    try {
+      stopSpeech();
+      const a = new Audio(audioUrl);
+      let done = false;
+      const finish = () => { if (!done) { done = true; if (onDone) onDone(); } };
+      a.onended = finish;
+      a.onerror = () => speakTh(text, onDone, null);
+      a.play().catch(() => speakTh(text, onDone, null));
+      setTimeout(finish, 20000);
+      return;
+    } catch (e) {}
+  }
   if (!window.speechSynthesis) {
     if (onDone) setTimeout(onDone, 400);
     return;
@@ -740,9 +755,10 @@ function speakSingleSentence(idx, el) {
   lessonRunId++;
   document.querySelectorAll('.story-line').forEach(x => x.classList.remove('sentence-active'));
   if (el) el.classList.add('sentence-active');
-  speakTh(SCIENCE_LESSONS[currentLessonIdx].sentences[idx], () => {
+  const ls = SCIENCE_LESSONS[currentLessonIdx];
+  speakTh(ls.sentences[idx], () => {
     if (el) el.classList.remove('sentence-active');
-  });
+  }, (ls.audio || [])[idx]);
 }
 
 function readWholeLesson() {
@@ -768,7 +784,7 @@ function readWholeLesson() {
       if (runId !== lessonRunId) return;
       i++;
       nextLine();
-    });
+    }, (ls.audio || [])[i]);
   }
   nextLine();
 }

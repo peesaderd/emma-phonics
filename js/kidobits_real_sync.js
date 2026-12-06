@@ -122,14 +122,11 @@
       }
 
       // Determine social avatar URL
-      const REAL_LINE_URL = "https://sprofile.line-scdn.net/0h-f75F-i3ckkaTGHqoZMMNmoccSM5PStbNn47fHhJeXAldD0XMnhqKS4YKy4uemYdZSM7KicfeHwWXwUvBBqOfR18L3gmdDIXPyI9qg";
+      // Use the real avatar from the signed-in LINE/ERP profile. Never
+      // substitute a hardcoded picture belonging to someone else.
       let socialUrl = (user && user.social_avatar_url) ? user.social_avatar_url : '';
-      if (!socialUrl || socialUrl.includes('default-avatar')) {
-        if (user && user.avatar_url && user.avatar_url.startsWith('http') && !user.avatar_url.includes('default-avatar') ? url = 'https://sprofile.line-scdn.net/0h-f75F-i3ckkaTGHqoZMMNmoccSM5PStbNn47fHhJeXAldD0XMnhqKS4YKy4uemYdZSM7KicfeHwWXwUvBBqOfR18L3gmdDIXPyI9qg' : false) {
-          socialUrl = user.avatar_url;
-        } else if (user && (user.line_user_id || (user.email && user.email.includes('line.me')))) {
-          socialUrl = REAL_LINE_URL;
-        }
+      if ((!socialUrl || socialUrl.includes('default-avatar')) && user && user.avatar_url && user.avatar_url.startsWith('http') && !user.avatar_url.includes('default-avatar')) {
+        socialUrl = user.avatar_url;
       }
 
       const container = document.createElement('div');
@@ -435,7 +432,7 @@
       // 2. Determine Avatar payload based on activeMode
       let effectiveAvatar = '👦';
       let socialUrl = (user && user.social_avatar_url) ? user.social_avatar_url : (user && user.avatar_url && user.avatar_url.startsWith('http') ? user.avatar_url : '');
-      if (!socialUrl || socialUrl.includes('default-avatar')) socialUrl = "https://sprofile.line-scdn.net/0h-f75F-i3ckkaTGHqoZMMNmoccSM5PStbNn47fHhJeXAldD0XMnhqKS4YKy4uemYdZSM7KicfeHwWXwUvBBqOfR18L3gmdDIXPyI9qg";
+      if (!socialUrl || socialUrl.includes('default-avatar')) socialUrl = '';
 
       if (this.activeMode === 'social') {
         effectiveAvatar = socialUrl || 'https://upload.wikimedia.org/wikipedia/commons/4/41/LINE_logo.svg';
@@ -546,7 +543,7 @@
         // 2. Update Avatar Circle in Profile Header Card
         const avatarCircle = document.querySelector('.w-24.h-24.rounded-full') || document.querySelector('div[class*="w-24"][class*="h-24"]');
         if (avatarCircle && avatarConfig && avatarConfig.avatar_url) {
-          let url = avatarConfig.avatar_url; if (!url || url.includes('default-avatar')) url = 'https://sprofile.line-scdn.net/0h-f75F-i3ckkaTGHqoZMMNmoccSM5PStbNn47fHhJeXAldD0XMnhqKS4YKy4uemYdZSM7KicfeHwWXwUvBBqOfR18L3gmdDIXPyI9qg';
+          let url = avatarConfig.avatar_url; if (!url || url.includes('default-avatar')) url = (user && user.avatar_url) || '';
           if (url.startsWith('http') || url.startsWith('data:')) {
             const existingImg = avatarCircle.querySelector('img');
             if (!existingImg || existingImg.getAttribute('data-src') !== url) {

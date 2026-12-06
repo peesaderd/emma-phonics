@@ -880,6 +880,11 @@
               ],
               "ans": 1
             }
+          ],
+          "audio": [
+            "/audio/science/L25_s1.mp3",
+            "/audio/science/L25_s2.mp3",
+            "/audio/science/L25_s3.mp3"
           ]
         },
         {
@@ -915,6 +920,11 @@
               ],
               "ans": 0
             }
+          ],
+          "audio": [
+            "/audio/science/L26_s1.mp3",
+            "/audio/science/L26_s2.mp3",
+            "/audio/science/L26_s3.mp3"
           ]
         }
       ]
