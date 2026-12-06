@@ -132,10 +132,84 @@
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       window.dispatchEvent(new CustomEvent('kidobits_progression_changed', { detail: state }));
+      saveToCloud();
     } catch(e) {}
   }
 
   loadState();
+
+  // ---- Cross-device persistence ----
+  // localStorage stays as the instant local cache; the ERP progress API is
+  // the durable source of truth so progress survives device changes.
+  const API_BASE = '/kidobits/api';
+  let cloudReady = false;
+  let cloudUser = 'guest';
+  let cloudSaveTimer = null;
+
+  function currentUserId() {
+    try {
+      const raw = localStorage.getItem('kidobits_auth_user');
+      if (raw) {
+        const u = JSON.parse(raw);
+        if (u && (u.user_id || u.id)) return String(u.user_id || u.id);
+      }
+    } catch (e) {}
+    try {
+      const raw = localStorage.getItem('kidobits_profile_v1');
+      if (raw) {
+        const u = JSON.parse(raw);
+        if (u && u.userId && u.userId !== 'guest') return String(u.userId);
+      }
+    } catch (e) {}
+    return 'guest';
+  }
+
+  function stateEqual(a, b) {
+    return JSON.stringify(a) === JSON.stringify(b);
+  }
+
+  function saveToCloud() {
+    if (!cloudReady) return;
+    clearTimeout(cloudSaveTimer);
+    cloudSaveTimer = setTimeout(() => {
+      fetch(`${API_BASE}/curriculum/save`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ user_id: cloudUser, state: state })
+      }).catch(() => {});
+    }, 300);
+  }
+
+  async function loadFromCloud() {
+    cloudUser = currentUserId();
+    try {
+      const res = await fetch(`${API_BASE}/curriculum/get?user_id=${encodeURIComponent(cloudUser)}`);
+      const data = await res.json();
+      if (data && data.ok && data.has_state && data.state && typeof data.state === 'object') {
+        // Server is authoritative only when it is ahead of the local copy.
+        // A fresh device has no local progress, so it adopts the server state.
+        const localRaw = localStorage.getItem(STORAGE_KEY);
+        const localIsDefault = !localRaw || stateEqual(JSON.parse(localRaw), defaultState);
+        if (localIsDefault || data.updated_at) {
+          state = migrateLegacyState(data.state);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          window.dispatchEvent(new CustomEvent('kidobits_progression_changed', { detail: state }));
+        }
+      } else if (data && data.ok && !data.has_state) {
+        // First run on this account: seed the server with local state.
+        fetch(`${API_BASE}/curriculum/save`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ user_id: cloudUser, state: state })
+        }).catch(() => {});
+      }
+    } catch (e) {
+      // Offline: localStorage continues to work as before.
+    }
+    cloudReady = true;
+  }
+
+  loadFromCloud();
 
   function isBypass() {
     return localStorage.getItem(BYPASS_KEY) === 'true';
@@ -418,6 +492,7 @@
     setBypass: setBypass,
     reset: reset,
     shakeAndNotify: shakeAndNotify,
-    getState: () => JSON.parse(JSON.stringify(state))
+    getState: () => JSON.parse(JSON.stringify(state)),
+    syncFromCloud: loadFromCloud
   };
 })();

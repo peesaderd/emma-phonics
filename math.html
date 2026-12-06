@@ -2,8 +2,11 @@
 <html lang="en">
 <head>
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#FB8C2C">
 <meta charset="utf-8">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Kidobits Singapore Math · 12 Adventure Lessons (4 Games in 1)</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap" rel="stylesheet">
@@ -12,21 +15,23 @@
 <style>
 * {
   -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
   user-select: none;
   -webkit-user-select: none;
   box-sizing: border-box;
 }
 body {
-  font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
-  background-color: #0b0f19;
-  color: #ffffff;
+  font-family: 'Fredoka', 'Plus Jakarta Sans', -apple-system, 'SF Pro Text', sans-serif;
+  background-color: #FAF8F5;
+  background-image: radial-gradient(circle at 50% 0%, #FFF6E8 0%, #FAF8F5 55%);
+  color: #2C2623;
   min-height: 100vh;
   margin: 0;
   overflow-x: hidden;
   touch-action: manipulation;
 }
 
-.bg-world-safari { background: radial-gradient(circle at 50% 10%, #064e3b, #022c22 80%); }
+.bg-world-safari { background: radial-gradient(circle at 50% 10%, #FFF3DC, #FAF8F5 80%); }
 
 @keyframes padRumble {
   0% { transform: translate(0, 0); }
@@ -246,7 +251,7 @@ body {
   <style id="hideOldLobbyStyle">
     /* When entering directly into a lesson, cleanly hide the underlying old lobby and make the arena full screen */
     html.direct-lesson-mode body {
-      background-color: #F8F9FD !important;
+      background-color: #FAF8F5 !important;
       overflow: hidden !important;
     }
     html.direct-lesson-mode > body > header,
@@ -256,7 +261,7 @@ body {
     }
     html.direct-lesson-mode #lessonModal {
       display: flex !important;
-      background-color: #F8F9FD !important;
+      background-color: #FAF8F5 !important;
       backdrop-filter: none !important;
       padding: 0 !important;
       position: fixed !important;
@@ -273,7 +278,7 @@ body {
       width: 100% !important;
       padding-top: env(safe-area-inset-top, 10px) !important;
       padding-bottom: 120px !important;
-      background: #FFFFFF !important;
+      background: #FFFCF8 !important;
       overflow-y: auto !important;
       -webkit-overflow-scrolling: touch !important;
 /* 8. Ultra-compact optimization for mobile phones in landscape (height <= 480px) */
@@ -353,10 +358,11 @@ body {
       --sab: env(safe-area-inset-bottom, 0px);
     }
     html {
-      background-color: #FFFFFF !important;
+      background-color: #FAF8F5 !important;
     }
     body {
-      background-color: #FFFFFF !important;
+      background-color: #FAF8F5 !important;
+      background-image: radial-gradient(circle at 50% 0%, #FFF6E8 0%, #FAF8F5 55%) !important;
     }
     /* Safe Top for mobile frames and top sections */
     .pt-7, [class*="pt-7"] {
