@@ -483,14 +483,16 @@
     let currentFilter = 'all';
     let currentModalItemId = null;
 
-    // Get current balance safely from KidobitsWallet or default SSOT 1240
+    // Get current balance from KidobitsWallet (local cache or cloud-synced)
     function getStarsBalance() {
       if (window.KidobitsWallet) {
         const u = KidobitsWallet.getUser();
-        if (typeof u.stars === 'number') return u.stars;
-        if (typeof u.coins === 'number') return u.coins;
+        // walletUpdatedAt === 0 means the untouched demo default, not a real balance.
+        if (Number(u.walletUpdatedAt || 0) > 0 && typeof u.stars === 'number') return u.stars;
+        if (Number(u.walletUpdatedAt || 0) > 0 && typeof u.coins === 'number') return u.coins;
       }
-      return 1240;
+      // No fabricated balance: show 0 when there is no local/cloud wallet yet.
+      return 0;
     }
 
     function syncShopHeader() {
@@ -612,7 +614,7 @@
       // Execute Purchase in KidobitsWallet
       if (window.KidobitsWallet) {
         const u = KidobitsWallet.getUser();
-        u.stars = (u.stars || 1240) - item.price;
+        u.stars = (Number(u.stars) || 0) - item.price;
         if (typeof u.coins === 'number') u.coins = u.stars;
         if (!u.inventory) u.inventory = ['hat_starry'];
         if (!u.inventory.includes(item.id)) u.inventory.push(item.id);
@@ -689,6 +691,12 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+      renderShop();
+    });
+    // Cloud wallet sync can land after first paint — keep the header and grid
+    // in sync with the real balance instead of showing a stale/fake number.
+    window.addEventListener('kidobits_wallet_updated', () => {
+      syncShopHeader();
       renderShop();
     });
   </script>

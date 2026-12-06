@@ -573,8 +573,8 @@
           const w = window.KidobitsWallet.getUser();
           document.querySelectorAll('b').forEach(b => {
             const txt = b.innerText.trim();
-            if (txt === '120') b.innerText = (w.stars || 1240).toLocaleString();
-            if (txt === '7') b.innerText = String(w.streak || 7);
+            if (txt === '120') b.innerText = (w.stars || 0).toLocaleString();
+            if (txt === '7') b.innerText = String(w.streak || 0);
             if (txt === '1/4') {
               const count = (w.completedLessons || []).length || 1;
               b.innerText = `${count}/4`;

@@ -10,6 +10,99 @@
   let leaderboardLoading = false;
   let leaderboardLoaded = false;
 
+  // Cross-device wallet persistence. Server holds the authoritative copy;
+  // localStorage stays the local cache/fallback when the API is unavailable.
+  const _walletCloud = {
+    user: 'guest',
+    ready: false,
+    timer: null,
+    updatedAt: 0
+  };
+
+  function _walletIdentity() {
+    try {
+      if (window.KidobitsAuth && window.KidobitsAuth.getProfile) {
+        const a = window.KidobitsAuth.getProfile();
+        if (a && (a.user_id || a.line_user_id || a.id)) {
+          return String(a.user_id || a.line_user_id || a.id);
+        }
+      }
+    } catch (e) {}
+    try {
+      const raw = localStorage.getItem('kidobits_auth_user');
+      if (raw) {
+        const a = JSON.parse(raw);
+        if (a && (a.user_id || a.line_user_id || a.id)) {
+          return String(a.user_id || a.line_user_id || a.id);
+        }
+      }
+    } catch (e) {}
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const u = JSON.parse(raw);
+        if (u && u.userId && u.userId !== 'guest') return String(u.userId);
+      }
+    } catch (e) {}
+    return 'guest';
+  }
+
+  function _pushWalletToCloud(user) {
+    const uid = _walletIdentity();
+    const payload = {
+      user_id: uid,
+      state: {
+        stars: user.stars, coins: user.coins, streak: user.streak,
+        lastActiveDate: user.lastActiveDate,
+        completedLessons: user.completedLessons,
+        inventory: user.inventory, avatarHat: user.avatarHat,
+        unlockedBadges: user.unlockedBadges
+      },
+      updated_at: Date.now()
+    };
+    return fetch(`${API_BASE}/wallet/save`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(r => r.json()).then(d => {
+      if (d && typeof d.updated_at === 'number') _walletCloud.updatedAt = d.updated_at;
+      return d;
+    }).catch(e => { console.warn('KidobitsWallet: cloud save skipped', e.message); return null; });
+  }
+
+  async function _loadWalletFromCloud() {
+    const uid = _walletIdentity();
+    _walletCloud.user = uid;
+    try {
+      const res = await fetch(`${API_BASE}/wallet/get?user_id=${encodeURIComponent(uid)}`, { cache: 'no-store' });
+      const data = await res.json();
+      if (data && data.ok && data.has_state && data.state && typeof data.state === 'object') {
+        const local = KidobitsWallet.getUser();
+        const cloud = data.state;
+        const merged = Object.assign({}, local, cloud);
+        // Fresh local writes (before this page loaded) must not be lost.
+        const localTs = Number(local.walletUpdatedAt || 0);
+        const cloudTs = Number(data.updated_at || 0);
+        const winner = localTs > cloudTs ? local : merged;
+        // Keep local clock aligned with the server after adoption.
+        winner.walletUpdatedAt = (localTs > cloudTs ? localTs : cloudTs);
+        KidobitsWallet.saveUser(winner, { skipCloud: true, keepTimestamp: true });
+        _walletCloud.updatedAt = winner.walletUpdatedAt;
+        if (localTs > cloudTs || JSON.stringify(cloud) !== JSON.stringify(winner)) {
+          _pushWalletToCloud(winner);
+        }
+      } else if (data && data.ok && !data.has_state) {
+        // Never seed the server with the demo default (1240) — only a real
+        // local write is allowed to create cloud state.
+        const u = KidobitsWallet.getUser();
+        if (Number(u.walletUpdatedAt || 0) > 0) _pushWalletToCloud(u);
+      }
+    } catch (e) {
+      console.warn('KidobitsWallet: cloud load skipped (offline)', e.message);
+    }
+    _walletCloud.ready = true;
+  }
+
   const DEFAULT_USER = {
     userId: 'guest',
     name: 'น้องเอ็มม่า',
@@ -43,21 +136,41 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          return Object.assign({}, DEFAULT_USER, parsed);
+          const merged = Object.assign({}, DEFAULT_USER, parsed);
+          // Legacy local profiles have no timestamp: treat as real local data.
+          // A seeded default explicitly carries 0 and stays non-authoritative.
+          if (typeof parsed.walletUpdatedAt !== 'number') merged.walletUpdatedAt = Date.now();
+          return merged;
         }
       } catch (e) {
         console.warn('KidobitsWallet: Error reading localStorage', e);
       }
-      this.saveUser(DEFAULT_USER);
-      return Object.assign({}, DEFAULT_USER);
+      // Seeding the default profile is NOT a user write. Give it timestamp 0
+      // and never push it, otherwise a fresh device would clobber real cloud
+      // stars (1240 fake beating the actual balance).
+      const seed = Object.assign({}, DEFAULT_USER);
+      seed.walletUpdatedAt = 0;
+      this.saveUser(seed, { skipCloud: true, keepTimestamp: true });
+      return Object.assign({}, seed);
     },
 
-    saveUser(user) {
+    saveUser(user, opts) {
+      // Stamp every real write so a stale device can never clobber a newer
+      // balance. Seeding/adopting must preserve the authoritative timestamp.
+      if (!(opts && opts.keepTimestamp)) user.walletUpdatedAt = Date.now();
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
         window.dispatchEvent(new CustomEvent('kidobits_wallet_updated', { detail: user }));
       } catch (e) {
         console.error('KidobitsWallet: Error writing localStorage', e);
+      }
+      if (!(opts && opts.skipCloud)) {
+        clearTimeout(_walletCloud.timer);
+        _walletCloud.timer = setTimeout(() => {
+          if (_walletCloud.ready && _walletIdentity() === _walletCloud.user) {
+            _pushWalletToCloud(user);
+          }
+        }, 250);
       }
     },
 
@@ -400,4 +513,9 @@
   };
 
   window.KidobitsWallet = KidobitsWallet;
+  _loadWalletFromCloud();
+  window.addEventListener('kidobits_auth_updated', () => {
+    const uid = _walletIdentity();
+    if (uid !== _walletCloud.user) _loadWalletFromCloud();
+  });
 })();

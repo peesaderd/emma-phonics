@@ -438,7 +438,7 @@
     // -------------------------------------------------------------
     // Global Wallet Stars Sync
     // -------------------------------------------------------------
-    let currentStars = 1240;
+    let currentStars = (window.KidobitsWallet && Number(window.KidobitsWallet.getUser().walletUpdatedAt || 0) > 0) ? (window.KidobitsWallet.getUser().stars || 0) : 0;
     function syncStarsDisplay() {
       if (window.KidobitsWallet && KidobitsWallet.getUser) {
         const u = KidobitsWallet.getUser();
