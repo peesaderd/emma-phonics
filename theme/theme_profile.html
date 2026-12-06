@@ -953,6 +953,10 @@
     }
 
     document.addEventListener('DOMContentLoaded', syncDashboard);
+    // LINE login resolves asynchronously: re-render as soon as the real
+    // profile (including pictureUrl) arrives instead of showing a fallback.
+    window.addEventListener('kidobits_auth_updated', syncDashboard);
+    window.addEventListener('kidobits_auth_changed', syncDashboard);
   </script>
 
   <!-- Smooth scroll to #settings if requested -->

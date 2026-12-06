@@ -323,9 +323,10 @@
       this.renderRewardsCard();
 
       // Dispatch event
-      window.dispatchEvent(new CustomEvent('kidobits_auth_updated', {
-        detail: { isLoggedIn: loggedIn, user: u }
-      }));
+      const authDetail = { isLoggedIn: loggedIn, user: u };
+      window.dispatchEvent(new CustomEvent('kidobits_auth_updated', { detail: authDetail }));
+      // Legacy name: several theme pages listen for this after LINE login.
+      window.dispatchEvent(new CustomEvent('kidobits_auth_changed', { detail: authDetail }));
     },
 
     renderRewardsCard() {
