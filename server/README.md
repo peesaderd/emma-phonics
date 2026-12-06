@@ -13,5 +13,11 @@ The snapshot is committed so server-side changes (e.g. `/wallet/get`,
 `/wallet/save`, `/curriculum/get`, `/curriculum/save`) can be reviewed and
 rolled back with the frontend in the same git history.
 
-Data files (`data/progress.json`, `data/curriculum.json`, `data/wallet.json`)
-stay on the live host and are intentionally not tracked.
+`curriculum_content.json` is the versioned syllabus (lesson text, quiz questions)
+served at `/kidobits/api/curriculum/content`. Edit it here, copy it to
+`/home/openhands/emma-phonics/data/curriculum_content.json` on the live host,
+and restart emma-phonics. Pages (e.g. theme_science_world.html) fetch it live
+with an embedded copy only as an offline fallback.
+
+Runtime state files (`data/progress.json`, `data/curriculum.json`,
+`data/wallet.json`) stay on the live host and are intentionally not tracked.

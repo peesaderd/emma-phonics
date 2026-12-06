@@ -1223,6 +1223,33 @@ def handle_curriculum_save(payload):
     return 200, {"ok": True, "saved": True, "user_id": user_id}
 
 
+# ------------------------------------------------- curriculum content (single source of truth)
+# Subject lessons live in data/curriculum_content.json so the syllabus can grow
+# without rewriting the HTML pages. Pages fetch from here and fall back to the
+# embedded copy only when the API is unavailable.
+CURRICULUM_CONTENT_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "curriculum_content.json")
+
+
+def handle_curriculum_content(params):
+    try:
+        with open(CURRICULUM_CONTENT_FILE, "r", encoding="utf-8") as f:
+            data = json.load(f)
+    except Exception as e:
+        print(f"[api] Error loading curriculum content: {e}")
+        return 503, {"ok": False, "error": "content-unavailable"}
+    subject = str(params.get("subject") or "").strip().lower()
+    if subject:
+        entry = data.get("subjects", {}).get(subject)
+        if not entry:
+            return 404, {"ok": False, "error": "unknown-subject", "subject": subject}
+        return 200, {"ok": True, "version": data.get("version", 1),
+                     "updated_at": data.get("updated_at", ""),
+                     "subject": subject, "content": entry}
+    return 200, {"ok": True, "version": data.get("version", 1),
+                 "updated_at": data.get("updated_at", ""),
+                 "subjects": data.get("subjects", {})}
+
+
 # ------------------------------------------------- wallet / reward shop (cross-device)
 # Persists KidobitsWallet state server-side so stars and purchased inventory
 # survive device changes. localStorage remains the local cache/fallback.
@@ -1333,6 +1360,9 @@ class Handler(BaseHTTPRequestHandler):
             return
         if path == "/wallet/get":
             self._json(*handle_wallet_get(query))
+            return
+        if path == "/curriculum/content":
+            self._json(*handle_curriculum_content(query))
             return
         if path in ("/progress/get", "/progress", "/progress/all"):
             self._json(*handle_progress_get(query))

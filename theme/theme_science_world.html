@@ -128,7 +128,7 @@
 
         <div class="bg-white rounded-3xl p-3.5 border border-sky-100 shadow-sm space-y-2 max-h-[520px] overflow-y-auto no-scrollbar">
           <div class="flex items-center justify-between px-1">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">บทเรียนทั้งหมด (24 บท)</h3>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500" id="totalLessonLabel">บทเรียนทั้งหมด</h3>
             <span class="text-[10px] font-bold text-sky-600">48 คำถาม</span>
           </div>
           <div class="grid grid-cols-1 gap-1.5" id="lessonTabs"></div>
@@ -251,7 +251,7 @@
 // ════════════════════════════════════════════════════════
 //  24 PROGRESSIVE SCIENCE & SPACE LESSONS (K1 – ป.6)
 // ════════════════════════════════════════════════════════
-const SCIENCE_LESSONS = [
+let SCIENCE_LESSONS = [
   // Tier 1: K1-K2 (ร่างกาย & ธรรมชาติรอบตัว)
   {
     id: 1, level: "Tier 1 · K1", title: "ประสาทสัมผัสทั้ง 5", emoji: "👀",
@@ -961,7 +961,22 @@ function toggleAutoFlow() {
   }
 }
 
-window.addEventListener('DOMContentLoaded', () => {
+window.addEventListener('DOMContentLoaded', async () => {
+  // Lessons live in the ERP content store so the syllabus can grow without
+  // rewriting this page. The embedded array stays as an offline fallback.
+  try {
+    const res = await fetch('/kidobits/api/curriculum/content?subject=science', { cache: 'no-store' });
+    const data = await res.json();
+    if (data && data.ok && data.content && Array.isArray(data.content.lessons) && data.content.lessons.length) {
+      SCIENCE_LESSONS = data.content.lessons;
+      const tabs = document.getElementById('lessonTabs');
+      if (tabs) tabs.innerHTML = '';
+    }
+  } catch (e) {
+    console.warn('Science lessons: API unavailable, using embedded copy', e.message);
+  }
+  const label = document.getElementById('totalLessonLabel');
+  if (label) label.textContent = `บทเรียนทั้งหมด (${SCIENCE_LESSONS.length} บท)`;
   loadLesson();
 });
 </script>
