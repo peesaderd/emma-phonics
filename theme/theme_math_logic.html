@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <!-- Open Graph / Facebook / LINE -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kidobits.m2igen.com/theme/theme_math_logic.html">
+  <meta property="og:title" content="Kidobits · Logic & Math Puzzles Lab (คณิตศาสตร์เชิงตรรกะ Basic - Advance)">
+  <meta property="og:description" content="ฝึกเชาวน์ปัญญา ซูโดกุ 4x4 จัตุรัสกล พีชคณิตภาพ ตราชั่งสมดุล และวางแผนเส้นทางเชิงตรรกะ พร้อมหลักสูตร PDF">
+  <meta property="og:image" content="https://kidobits.m2igen.com/assets/og/og_math.png">
+  <meta property="og:image:secure_url" content="https://kidobits.m2igen.com/assets/og/og_math.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://kidobits.m2igen.com/assets/og/og_math.png">
+
+  <title>Kidobits • Logic & Math Puzzles Lab</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="/js/kidobits_wallet.js"></script>
+  <script src="/js/kidobits_auth.js"></script>
+  <script src="/theme/js/kidobits_student_ssot.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800;900&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #F8FAFC;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      -webkit-font-smoothing: antialiased;
+    }
+    .math-font { font-family: 'Fredoka', cursive; }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.94) translateY(6px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop { animation: popIn 0.25s ease-out forwards; }
+  </style>
+  <script src="/theme/js/kidobits_device_orientation.js"></script>
+  <script src="/theme/js/kidobits_dynamic_island.js"></script>
+  <script src="/theme/js/kidobits_curriculum_lock.js"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-teal-50/70 via-white to-slate-50 text-slate-800 pb-28">
+
+  <!-- TOP APP BAR -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-teal-100 shadow-sm px-4 py-3">
+    <div class="max-w-4xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/theme/theme_math_map.html" class="w-10 h-10 rounded-2xl bg-teal-50 hover:bg-teal-100 flex items-center justify-center text-teal-700 font-bold text-lg transition shadow-sm">
+          ‹
+        </a>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-teal-700 bg-teal-100 px-2 py-0.5 rounded-full">Logic Lab</span>
+            <span class="text-xs font-bold text-amber-500 flex items-center gap-0.5">🔥 <span id="streakCount">1</span> วัน</span>
+          </div>
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-800 tracking-tight leading-tight">Logic & Math Puzzles</h1>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="voiceToggleBtn" onclick="toggleVoiceCoach()" class="px-2.5 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-700 text-xs font-bold flex items-center gap-1 transition cursor-pointer">
+          <span id="voiceToggleIcon">🔊</span>
+          <span class="hidden sm:inline" id="voiceToggleLabel">เสียงเปิด</span>
+        </button>
+        <a href="/docs/kidobits_logic_math_curriculum.pdf" target="_blank" download="kidobits_logic_math_curriculum.pdf" class="px-2.5 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-xs font-bold flex items-center gap-1 transition">
+          📄 <span class="hidden sm:inline">หลักสูตร</span> PDF
+        </a>
+        <div class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 text-xs font-extrabold flex items-center gap-1 shadow-sm">
+          ⭐ <span id="totalCoins">0</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 pt-4">
+
+    <!-- ========================================== -->
+    <!-- VIEW 1: MODULE SELECTOR (3 TIERS)          -->
+    <!-- ========================================== -->
+    <section id="viewSelector" class="space-y-4">
+      <!-- HERO CARD -->
+      <div class="bg-gradient-to-br from-teal-600 via-emerald-600 to-cyan-700 rounded-3xl p-5 text-white shadow-lg relative overflow-hidden">
+        <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-white/10 blur-xl pointer-events-none"></div>
+        <div class="relative z-10">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-bold mb-2">
+            🧩 World 3 · คณิตศาสตร์เชิงตรรกะ & เชาวน์ปัญญา
+          </div>
+          <h2 class="text-xl font-extrabold leading-snug">ห้องทดลอง Logic & Math Puzzles</h2>
+          <p class="text-xs text-teal-100 mt-1">12 โมดูล × 5 ด่านพิเศษ (60 ปริศนาไม่ซ้ำ Pattern!): มีลูกเล่นใหม่ทุกด่าน + ด่านบอส 🏆</p>
+          <div class="mt-4 flex flex-wrap items-center gap-2">
+            <button onclick="openModule(1)" class="px-4 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold text-xs sm:text-sm shadow-md active:scale-95 transition flex items-center gap-2 cursor-pointer">
+              <span>🧩</span>
+              <span>เริ่มเล่นด่านแรกเลย</span>
+            </button>
+            <a href="/docs/kidobits_logic_math_curriculum.pdf" target="_blank" download="kidobits_logic_math_curriculum.pdf" class="px-3.5 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs backdrop-blur-sm transition flex items-center gap-1.5">
+              <span>⬇️</span>
+              <span>ดาวน์โหลดหลักสูตร PDF</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-TIER FILTER TABS (SHOW ALL BY DEFAULT) -->
+      <div class="bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm grid grid-cols-4 gap-1">
+        <button onclick="switchTier('all')" id="tierTab-all" class="py-2.5 px-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold transition cursor-pointer bg-teal-600 text-white shadow-sm">
+          📚 ทั้งหมด (12)
+        </button>
+        <button onclick="switchTier('basic')" id="tierTab-basic" class="py-2.5 px-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold transition cursor-pointer text-slate-600 hover:bg-slate-50">
+          🌱 Basic (4)
+        </button>
+        <button onclick="switchTier('intermediate')" id="tierTab-intermediate" class="py-2.5 px-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold transition cursor-pointer text-slate-600 hover:bg-slate-50">
+          🚀 กลาง (4)
+        </button>
+        <button onclick="switchTier('advance')" id="tierTab-advance" class="py-2.5 px-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold transition cursor-pointer text-slate-600 hover:bg-slate-50">
+          👑 Advance (4)
+        </button>
+      </div>
+
+      <!-- MODULE CARDS LIST -->
+      <div id="moduleListContainer" class="space-y-3"></div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 2: INTERACTIVE PUZZLE PLAYGROUND      -->
+    <!-- ========================================== -->
+    <section id="viewPuzzle" class="hidden space-y-4 animate-pop">
+      <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm flex items-center justify-between gap-2">
+        <button onclick="backToSelector()" class="text-xs font-bold text-slate-600 hover:text-slate-900 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
+          ‹ กลับหน้าหลัก
+        </button>
+        <div class="flex items-center gap-1.5">
+          <span id="puzzleLevelBadge" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">
+            ด่าน 1 / 5
+          </span>
+          <span id="puzzleBadge" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-teal-100 text-teal-800">
+            Module 1
+          </span>
+        </div>
+      </div>
+
+      <!-- STRATEGY / GUIDE CARD -->
+      <div class="bg-white rounded-3xl p-5 border border-teal-100 shadow-md space-y-4">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-teal-600">วิธีคิดเชิงตรรกะ (Logic Rule)</span>
+            <button onclick="speakCurrentStrategy()" class="text-xs font-bold text-teal-700 hover:text-teal-900 bg-teal-50 hover:bg-teal-100 px-3 py-1 rounded-full flex items-center gap-1 transition cursor-pointer">
+              <span>🔊</span>
+              <span>ฟังครูอธิบาย</span>
+            </button>
+          </div>
+          <h2 id="puzzleTitle" class="text-xl font-extrabold text-slate-800 mt-0.5">Picture Algebra</h2>
+          <p id="puzzleStrategy" class="text-xs sm:text-sm text-slate-600 mt-1.5 bg-teal-50/80 border border-teal-100 p-3 rounded-2xl leading-relaxed"></p>
+        </div>
+
+        <!-- 5-STAGE CAMPAIGN PILLS -->
+        <div id="campaignStageBar" class="grid grid-cols-5 gap-1.5"></div>
+
+        <!-- DYNAMIC PUZZLE BOARD -->
+        <div id="puzzleBoard" class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-4">
+          <!-- Rendered per module -->
+        </div>
+
+        <!-- HINT & FEEDBACK BAR -->
+        <div id="puzzleHintBox" class="hidden p-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-medium leading-relaxed"></div>
+
+        <div class="flex items-center justify-between pt-1">
+          <button onclick="togglePuzzleHint()" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 cursor-pointer flex items-center gap-1">
+            <span>💡</span>
+            <span>ขอดูคำใบ้</span>
+          </button>
+          <span id="puzzleFeedback" class="text-xs font-extrabold"></span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FLOATING BOTTOM NAV (MATH ACTIVE) -->
+  <nav id="mathLogicBottomNav" class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-md md:max-w-lg lg:max-w-xl bg-white/95 backdrop-blur-md shadow-[0_12px_32px_rgba(30,27,75,0.14)] rounded-full px-4 sm:px-5 py-2 flex items-center justify-between border border-slate-100 z-50 transition-all duration-200" aria-label="Main navigation">
+    <button onclick="window.location.href='theme_home.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition" aria-label="Home">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </span>
+      <span class="text-[10px] font-bold text-slate-400 truncate">Home</span>
+    </button>
+    <button onclick="window.location.href='theme_phonics_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition" aria-label="Phonics">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg>
+      </span>
+      <span class="text-[10px] font-bold text-slate-400 truncate">Phonics</span>
+    </button>
+    <button onclick="window.location.href='theme_math_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition" aria-label="Math">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-900 text-white shadow-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><line x1="8" x2="16" y1="12" y2="12"/><line x1="12" x2="12" y1="8" y2="16"/></svg>
+      </span>
+      <span class="text-[10px] font-black text-slate-900 truncate">Math</span>
+    </button>
+    <button onclick="window.location.href='theme_chinese_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition" aria-label="Chinese">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <span class="text-sm font-bold">中</span>
+      </span>
+      <span class="text-[10px] font-bold text-slate-400 truncate">Chinese</span>
+    </button>
+    <button onclick="window.location.href='theme_games.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition" aria-label="Games">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="2"/></svg>
+      </span>
+      <span class="text-[10px] font-bold text-slate-400 truncate">Games</span>
+    </button>
+    <button onclick="window.location.href='theme_profile.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition" aria-label="Profile">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </span>
+      <span class="text-[10px] font-bold text-slate-400 truncate">Profile</span>
+    </button>
+  </nav>
+
+  <audio id="audioGreatJob" src="/kidobits/audio/great_job.mp3" preload="auto"></audio>
+
+  <script>
+    // =========================================================================
+    // 1. STATE & VOICE ENGINE
+    // =========================================================================
+    let coins = 0;
+    let streak = 1;
+    let solvedModules = JSON.parse(localStorage.getItem('kidobits_logic_solved') || '[]');
+    let voiceEnabled = localStorage.getItem('kidobits_math_voice') !== 'off';
+    let currentTier = 'basic';
+    let currentModuleId = 1;
+    let currentHintText = '';
+    let uiAudioCtx = null;
+
+    function syncWalletDisplay() {
+      if (window.KidobitsWallet) {
+        const u = KidobitsWallet.getUser();
+        coins = Number(u.stars) || 0;
+        streak = Number(u.streak) || 1;
+      } else {
+        coins = parseInt(localStorage.getItem('kidobits_math_coins') || '0');
+        streak = parseInt(localStorage.getItem('kidobits_math_streak') || '1');
+      }
+      const cEl = document.getElementById('totalCoins');
+      const sEl = document.getElementById('streakCount');
+      if (cEl) cEl.textContent = coins.toLocaleString();
+      if (sEl) sEl.textContent = streak;
+    }
+    window.addEventListener('kidobits_wallet_updated', syncWalletDisplay);
+    syncWalletDisplay();
+
+    function updateVoiceToggleUI() {
+      const icon = document.getElementById('voiceToggleIcon');
+      const label = document.getElementById('voiceToggleLabel');
+      const btn = document.getElementById('voiceToggleBtn');
+      if (voiceEnabled) {
+        icon.textContent = '🔊';
+        if (label) label.textContent = 'เสียงเปิด';
+        btn.className = 'px-2.5 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-700 text-xs font-bold flex items-center gap-1 transition cursor-pointer';
+      } else {
+        icon.textContent = '🔇';
+        if (label) label.textContent = 'เสียงปิด';
+        btn.className = 'px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 text-xs font-bold flex items-center gap-1 transition cursor-pointer';
+      }
+    }
+
+    function toggleVoiceCoach() {
+      voiceEnabled = !voiceEnabled;
+      localStorage.setItem('kidobits_math_voice', voiceEnabled ? 'on' : 'off');
+      updateVoiceToggleUI();
+      if (!voiceEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+      else playTone(660, 0.08);
+    }
+
+    function playTone(freq = 540, dur = 0.07, type = 'sine') {
+      if (!voiceEnabled) return;
+      try {
+        if (!uiAudioCtx) uiAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (uiAudioCtx.state === 'suspended') uiAudioCtx.resume();
+        const osc = uiAudioCtx.createOscillator();
+        const gain = uiAudioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, uiAudioCtx.currentTime);
+        gain.gain.setValueAtTime(0.08, uiAudioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, uiAudioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(uiAudioCtx.destination);
+        osc.start();
+        osc.stop(uiAudioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    function playGreatJob() {
+      const a = document.getElementById('audioGreatJob');
+      if (a) { a.currentTime = 0; a.play().catch(() => {}); }
+    }
+
+    function speakThai(rawText) {
+      if (!voiceEnabled || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const clean = (rawText || '')
+          .replace(/[🔑💡🧩🔢⚖️🧭✨]/g, '')
+          .replace(/➔|→/g, ' จะได้ ')
+          .replace(/\+/g, ' บวก ')
+          .replace(/=/g, ' เท่ากับ ')
+          .replace(/\s+/g, ' ').trim();
+        if (!clean) return;
+        const ut = new SpeechSynthesisUtterance(clean);
+        ut.lang = 'th-TH';
+        ut.rate = 1.0;
+        ut.pitch = 1.06;
+        window.speechSynthesis.speak(ut);
+      } catch (e) {}
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+    }
+
+    updateVoiceToggleUI();
+
+    // =========================================================================
+    // 2. CURRICULUM MODULES (12 MODULES ACROSS 3 TIERS)
+    // =========================================================================
+    const MODULES = {
+      1: {
+        id: 1, tier: 'basic', icon: '🍎', color: 'emerald',
+        name: "Picture Algebra (สมการรูปภาพ)",
+        desc: "หาค่าของรูปภาพ 3 ชั้น ปูพื้นฐานพีชคณิต (สุ่มได้กว่า 2,000+ แบบ)",
+        strategy: "🔑 เริ่มแก้จากสมการที่มีรูปภาพ 'เหมือนกันทั้งหมด' ก่อน เพื่อหาค่าของรูปแรก จากนั้นนำไปแทนค่าในสมการถัดไป!"
+      },
+      2: {
+        id: 2, tier: 'basic', icon: '🔍', color: 'teal',
+        name: "Pattern Detective (นักสืบอนุกรม)",
+        desc: "สังเกตความสัมพันธ์ของตัวเลข 5 รูปแบบเพื่อทายตัวเลขถัดไป",
+        strategy: "🔑 ดูระยะห่างระหว่างตัวเลข 2 ตัวที่อยู่ติดกัน ว่าเพิ่มขึ้นหรือลดลงทีละเท่าไร (หรือคูณด้วยเลขอะไร) แล้วทำซ้ำรูปแบบเดิม!"
+      },
+      3: {
+        id: 3, tier: 'basic', icon: '🎯', color: 'cyan',
+        name: "Odd One Out (จับผิดตัวไม่เข้าพวก)",
+        desc: "วิเคราะห์คุณสมบัติตัวเลขเพื่อหาตัวที่แตกต่างจากกลุ่ม",
+        strategy: "🔑 สังเกตความเหมือนกันของเลขส่วนใหญ่ เช่น เป็นเลขคู่ทั้งหมด เป็นสูตรคูณแม่เดียวกัน หรือลงท้ายด้วยเลขเดียวกัน แล้วหาตัวที่ต่าง!"
+      },
+      4: {
+        id: 4, tier: 'basic', icon: '🔺', color: 'lime',
+        name: "Number Pyramid (พีระมิดผลบวก)",
+        desc: "เติมตัวเลขบนยอดและฐานพีระมิดให้บล็อกบนเท่ากับผลบวก 2 บล็อกล่าง",
+        strategy: "🔑 บล็อกด้านบนเกิดจาก 2 บล็อกที่อยู่ข้างใต้บวกกัน! ถ้าขาดบล็อกล่าง ให้นำบล็อกบนลบด้วยบล็อกล่างอีกฝั่ง"
+      },
+      5: {
+        id: 5, tier: 'intermediate', icon: '🔢', color: 'indigo',
+        name: "Mini Sudoku 4×4 (ซูโดกุจิ๋ว)",
+        desc: "เติมเลข 1–4 ไม่ให้ซ้ำในแถว คอลัมน์ และกล่อง 2×2",
+        strategy: "🔑 ใช้เทคนิค 'ตัดช้อยส์': มองหาแถว แนวตั้ง หรือกล่อง 2×2 ที่เหลือช่องว่างน้อยที่สุด (เหลือ 1 ช่อง) แล้วเติมตัวเลขที่ขาดหายไปก่อน!"
+      },
+      6: {
+        id: 6, tier: 'intermediate', icon: '✨', color: 'violet',
+        name: "Magic Square 3×3 (จัตุรัสกล)",
+        desc: "เติมเลขให้ผลรวมทุกแถว แนวตั้ง และแนวทแยงเท่ากัน",
+        strategy: "🔑 ทุกแถวและแนวตั้งต้องรวมกันได้เท่าเป้าหมาย! ให้หาแถวที่มีเลขอยู่แล้ว 2 ช่อง แล้วนำผลรวมเป้าหมายลบออกเพื่อหาช่องที่ 3"
+      },
+      7: {
+        id: 7, tier: 'intermediate', icon: '➕', color: 'blue',
+        name: "Equation Cross (สมการไขว้)",
+        desc: "เติมตัวเลขที่หายไปให้สมการทั้งแนวนอนและแนวตั้งเป็นจริงพร้อมกัน",
+        strategy: "🔑 แก้สมการแถวหรือหลักที่รู้ตัวเลขครบ 2 ตัวก่อน เพื่อปลดล็อกตัวเลขตรงกลาง แล้วค่อยแก้สมการที่เหลือ!"
+      },
+      8: {
+        id: 8, tier: 'intermediate', icon: '⭕', color: 'sky',
+        name: "Venn Logic (จัดกลุ่มแผนภาพเวนน์)",
+        desc: "คัดแยกตัวเลขตามเงื่อนไข 2 วงกลม (วงซ้าย, วงขวา, หรือซ้อนทับตรงกลาง)",
+        strategy: "🔑 เช็กทีละเงื่อนไข! ถ้าตัวเลขตรงกับ 'ทั้ง 2 เงื่อนไขพร้อมกัน' ต้องอยู่ตรงกลางที่วงกลมซ้อนทับกัน"
+      },
+      9: {
+        id: 9, tier: 'advance', icon: '⚖️', color: 'amber',
+        name: "Balance Scale Logic (ตราชั่งสมดุล)",
+        desc: "ถอดรหัสน้ำหนักบนตราชั่ง 2 ข้างแบบ 2 ตัวแปร",
+        strategy: "🔑 เมื่อตราชั่ง 2 ข้างสมดุลกัน แปลว่าน้ำหนักซ้าย = ขวา! ให้เริ่มจากตราชั่งที่รู้ค่าน้ำหนักข้างหนึ่ง แล้วแบ่งเท่าๆ กันเพื่อหาค่าของรูปภาพ"
+      },
+      10: {
+        id: 10, tier: 'advance', icon: '🧭', color: 'rose',
+        name: "Grid Path Algorithm (โค้ดเส้นทาง)",
+        desc: "วางแผนคำสั่งลูกศรพาน้องแมวหลบหินไปเก็บปลา",
+        strategy: "🔑 คิดล่วงหน้าทีละก้าวแบบโปรแกรมเมอร์! กดเรียงคำสั่งลูกศร (ขึ้น ลง ซ้าย ขวา) ให้หลบกำแพง 🧱 แล้วไปถึงปลา 🐟 จากนั้นกด 'รันคำสั่ง'!"
+      },
+      11: {
+        id: 11, tier: 'advance', icon: '🔐', color: 'orange',
+        name: "Secret Code (ถอดรหัสตัวเลขลับ)",
+        desc: "หาเลขโดด 0–9 ที่ซ่อนอยู่หลังสัญลักษณ์ในโจทย์บวกสองหลัก",
+        strategy: "🔑 เริ่มดูที่ 'หลักหน่วย' ก่อนเสมอ ว่าเลขอะไรบวกกันแล้วลงท้ายด้วยหลักหน่วยของคำตอบ จากนั้นเช็กหลักสิบว่ามีการทดหรือไม่!"
+      },
+      12: {
+        id: 12, tier: 'advance', icon: '🏆', color: 'purple',
+        name: "Ordering Logic (เรียงลำดับจากคำใบ้)",
+        desc: "อ่านคำใบ้เชิงตรรกะ 3 ข้อแล้วจัดเรียงลำดับจากมากไปน้อยให้ถูกต้อง",
+        strategy: "🔑 อ่านคำใบ้ทั้งหมดก่อนเพื่อหา 'ตัวที่มากที่สุด' หรือ 'น้อยที่สุด' ไปวางหัว/ท้าย จากนั้นค่อยเปรียบเทียบตัวที่เหลือตรงกลาง!"
+      }
+    };
+
+    currentTier = 'all';
+
+    function switchTier(tier) {
+      currentTier = tier;
+      ['all', 'basic', 'intermediate', 'advance'].forEach(t => {
+        const btn = document.getElementById(`tierTab-${t}`);
+        if (!btn) return;
+        btn.className = t === tier
+          ? "py-2.5 px-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold transition cursor-pointer bg-teal-600 text-white shadow-sm"
+          : "py-2.5 px-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold transition cursor-pointer text-slate-600 hover:bg-slate-50";
+      });
+      const list = Object.values(MODULES).filter(m => tier === 'all' || m.tier === tier);
+      const container = document.getElementById('moduleListContainer');
+      const tierTag = { basic: '🌱 Basic', intermediate: '🚀 กลาง', advance: '👑 Advance' };
+      container.innerHTML = list.map(m => {
+        const isDone = solvedModules.includes(m.id);
+        return `
+          <div onclick="openModule(${m.id})" class="p-4 rounded-2xl bg-white border-2 border-slate-100 hover:border-teal-400 shadow-sm hover:shadow-md transition cursor-pointer flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-${m.color}-100 text-2xl flex items-center justify-center shrink-0 shadow-inner">${m.icon}</div>
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <h4 class="font-extrabold text-slate-800 text-sm">${m.id}. ${m.name}</h4>
+                  <span class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">${tierTag[m.tier]}</span>
+                  <span class="text-[10px] font-black bg-teal-50 text-teal-700 px-2 py-0.5 rounded-full">🎯 5 ด่าน + Boss</span>
+                  ${isDone ? '<span class="text-[10px] font-black bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">✓ ผ่านแล้ว</span>' : ''}
+                </div>
+                <p class="text-xs text-slate-500 mt-0.5">${m.desc}</p>
+              </div>
+            </div>
+            <span class="px-3 py-1.5 rounded-xl bg-teal-600 text-white font-extrabold text-xs shrink-0 shadow-sm">เล่น ›</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    switchTier('all');
+
+    function backToSelector() {
+      stopSpeech();
+      document.getElementById('viewPuzzle').classList.add('hidden');
+      document.getElementById('viewSelector').classList.remove('hidden');
+      switchTier(currentTier);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    let currentLevelByMod = {};
+    for (let i = 1; i <= 12; i++) currentLevelByMod[i] = 1;
+
+    function openModule(id) {
+      currentModuleId = id;
+      const m = MODULES[id];
+      document.getElementById('viewSelector').classList.add('hidden');
+      document.getElementById('viewPuzzle').classList.remove('hidden');
+      document.getElementById('puzzleBadge').textContent = `Module ${m.id}/12`;
+      document.getElementById('puzzleLevelBadge').textContent = `ข้อที่ ${((currentLevelByMod[id] - 1) % 10) + 1} / 10 (ชุดที่ ${Math.ceil(currentLevelByMod[id] / 10)})`;
+      document.getElementById('puzzleTitle').textContent = `${m.icon} ${m.name}`;
+      document.getElementById('puzzleStrategy').textContent = m.strategy;
+      document.getElementById('puzzleHintBox').classList.add('hidden');
+      document.getElementById('puzzleFeedback').textContent = '';
+
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      speakThai(m.strategy);
+      renderModuleBoard(id);
+    }
+
+    function regeneratePuzzle() {
+      playTone(580, 0.05);
+      document.getElementById('puzzleHintBox').classList.add('hidden');
+      document.getElementById('puzzleFeedback').textContent = '';
+      renderModuleBoard(currentModuleId);
+    }
+
+    function speakCurrentStrategy() {
+      const m = MODULES[currentModuleId];
+      if (m) speakThai(m.strategy);
+    }
+
+    function togglePuzzleHint() {
+      const box = document.getElementById('puzzleHintBox');
+      box.textContent = "💡 " + currentHintText;
+      box.classList.toggle('hidden');
+      if (!box.classList.contains('hidden')) speakThai(currentHintText);
+    }
+
+    function markSolved(modId) {
+      playGreatJob();
+      confetti({ particleCount: 60, spread: 70, origin: { y: 0.65 } });
+      if (!solvedModules.includes(modId)) {
+        solvedModules.push(modId);
+        localStorage.setItem('kidobits_logic_solved', JSON.stringify(solvedModules));
+      }
+      currentLevelByMod[modId] = (currentLevelByMod[modId] || 1) + 1;
+      coins += 150;
+      localStorage.setItem('kidobits_math_coins', coins.toString());
+      document.getElementById('totalCoins').textContent = coins;
+      const fb = document.getElementById('puzzleFeedback');
+      fb.textContent = "🎉 ถูกต้อง! รับ +150 ⭐ กำลังเปิดข้อถัดไป...";
+      fb.className = "text-xs font-extrabold text-emerald-600";
+    }
+
+    // =========================================================================
+    // 3. CURATED 5-STAGE TWIST CAMPAIGNS (NO REPETITIVE LOOPS!)
+    // =========================================================================
+    let stageProgress = JSON.parse(localStorage.getItem('kidobits_logic_stages') || '{}'); // { modId: [1,2,...] }
+
+    function isStageCleared(modId, lvl) {
+      return (stageProgress[modId] || []).includes(lvl);
+    }
+
+    function renderCampaignBar(modId) {
+      const cur = currentLevelByMod[modId] || 1;
+      const bar = document.getElementById('campaignStageBar');
+      if (!bar) return;
+      bar.innerHTML = [1, 2, 3, 4, 5].map(l => {
+        const active = l === cur;
+        const cleared = isStageCleared(modId, l);
+        const label = l === 5 ? '👑 Boss' : `ด่าน ${l}`;
+        let cls = 'py-1.5 rounded-xl text-[11px] font-extrabold transition cursor-pointer border ';
+        if (active) cls += 'bg-teal-600 text-white border-teal-700 shadow-sm';
+        else if (cleared) cls += 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100';
+        else cls += 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100';
+        return `<button onclick="jumpToStage(${modId}, ${l})" class="${cls}">${cleared && !active ? '✓ ' : ''}${label}</button>`;
+      }).join('');
+    }
+
+    function jumpToStage(modId, lvl) {
+      playTone(560, 0.05);
+      currentLevelByMod[modId] = lvl;
+      document.getElementById('puzzleHintBox').classList.add('hidden');
+      document.getElementById('puzzleFeedback').textContent = '';
+      renderModuleBoard(modId);
+    }
+
+    function renderModuleBoard(id) {
+      let lvl = currentLevelByMod[id] || 1;
+      if (lvl > 5) lvl = 5;
+      currentLevelByMod[id] = lvl;
+
+      const lvlEl = document.getElementById('puzzleLevelBadge');
+      if (lvlEl) lvlEl.textContent = lvl === 5 ? '👑 Boss (ด่าน 5/5)' : `ด่าน ${lvl} / 5`;
+      renderCampaignBar(id);
+
+      if (id === 1) renderPictureAlgebra(lvl);
+      else if (id === 2) renderPatternDetective(lvl);
+      else if (id === 3) renderOddOneOut(lvl);
+      else if (id === 4) renderNumberPyramid(lvl);
+      else if (id === 5) renderSudoku(lvl);
+      else if (id === 6) renderMagicSquare(lvl);
+      else if (id === 7) renderEquationCross(lvl);
+      else if (id === 8) renderVennLogic(lvl);
+      else if (id === 9) renderBalanceScale(lvl);
+      else if (id === 10) renderGridPath(lvl);
+      else if (id === 11) renderSecretCode(lvl);
+      else if (id === 12) renderOrderingLogic(lvl);
+    }
+
+    function completeStage(modId, onNext) {
+      const lvl = currentLevelByMod[modId] || 1;
+      if (!stageProgress[modId]) stageProgress[modId] = [];
+      if (!stageProgress[modId].includes(lvl)) {
+        stageProgress[modId].push(lvl);
+        localStorage.setItem('kidobits_logic_stages', JSON.stringify(stageProgress));
+      }
+      playGreatJob();
+      confetti({ particleCount: lvl === 5 ? 90 : 55, spread: 75, origin: { y: 0.65 } });
+      if (stageProgress[modId].length >= 5 && !solvedModules.includes(modId)) {
+        solvedModules.push(modId);
+        localStorage.setItem('kidobits_logic_solved', JSON.stringify(solvedModules));
+      }
+      const reward = lvl === 5 ? 300 : 150;
+      const coinBonus = lvl === 5 ? 100 : 50;
+      if (window.KidobitsWallet) {
+        KidobitsWallet.addReward(reward, coinBonus, {
+          subject: 'Logic Math',
+          subjectIcon: '🧩',
+          lessonId: `LOGIC_${modId}_L${lvl}`,
+          title: `Logic: ${MODULES[modId]?.name || 'Module ' + modId} (ด่าน ${lvl})`,
+          url: 'theme_math_logic.html',
+          stars: 3,
+          step: lvl,
+          totalSteps: 5
+        });
+        syncWalletDisplay();
+      } else {
+        coins += reward;
+        localStorage.setItem('kidobits_math_coins', coins.toString());
+        document.getElementById('totalCoins').textContent = coins.toLocaleString();
+      }
+
+      const fb = document.getElementById('puzzleFeedback');
+      if (lvl < 5) {
+        fb.textContent = `🎉 ผ่านด่าน ${lvl}! รับ +${reward} ⭐ ไปด่าน ${lvl + 1} ต่อ...`;
+        fb.className = "text-xs font-extrabold text-emerald-600";
+        setTimeout(() => {
+          currentLevelByMod[modId] = lvl + 1;
+          document.getElementById('puzzleHintBox').classList.add('hidden');
+          fb.textContent = '';
+          onNext();
+        }, 1200);
+      } else {
+        fb.textContent = `🏆 พิชิตด่าน Boss สำเร็จครบ 5/5! รับ +${reward} ⭐`;
+        fb.className = "text-xs font-extrabold text-amber-600";
+        renderCampaignBar(modId);
+      }
+    }
+
+    function checkChoice(val, ans) {
+      playTone(600, 0.05);
+      const fb = document.getElementById('puzzleFeedback');
+      if (val === ans) {
+        completeStage(currentModuleId, () => renderModuleBoard(currentModuleId));
+      } else {
+        playTone(220, 0.12, 'triangle');
+        fb.textContent = "❌ ยังไม่ถูกนะ ลองดูคำใบ้ด้านล่าง!";
+        fb.className = "text-xs font-extrabold text-rose-600";
+      }
+    }
+
+    function renderChoiceBoard(subtitle, cardsHtml, askHtml, choices, ans, color = 'teal') {
+      document.getElementById('puzzleBoard').innerHTML = `
+        <div class="text-xs font-bold text-${color}-700 text-center">${subtitle}</div>
+        <div class="space-y-2 text-center">${cardsHtml}</div>
+        <div class="p-3 bg-${color}-600 text-white rounded-xl text-center text-xl sm:text-2xl font-black shadow-sm">${askHtml}</div>
+        <div class="grid grid-cols-4 gap-2 pt-1">
+          ${choices.map(c => `<button onclick="checkChoice(${c}, ${ans})" class="py-3 rounded-xl bg-white hover:bg-${color}-50 border-2 border-slate-200 hover:border-${color}-400 text-xl font-black text-slate-800 shadow-sm active:scale-95 transition cursor-pointer">${c}</button>`).join('')}
+        </div>`;
+    }
+
+    // --- MODULE 1: PICTURE ALGEBRA (5 DISTINCT TWIST LEVELS) ---
+    const M1_LEVELS = {
+      1: { sub: "ด่าน 1 · พื้นฐานบวก 3 ชั้น", eqs: ["🍎 + 🍎 = 10", "🍎 + 🍌 = 8", "🍌 + 🍇 = 9"], ask: "🍇 = ?", ans: 6, choices: [4,5,6,7], hint: "🍎=5 → 5+🍌=8 (🍌=3) → 3+🍇=9 (🍇=6)" },
+      2: { sub: "ด่าน 2 · หักมุมมี 'ลบและคูณ'!", eqs: ["🐶 + 🐶 = 14", "🐶 - 🐱 = 3", "🐱 × 🐭 = 20"], ask: "🐭 = ?", ans: 5, choices: [3,4,5,6], hint: "🐶=7 → 7-🐱=3 (🐱=4) → 4×🐭=20 (🐭=5)" },
+      3: { sub: "ด่าน 3 · สามตัวเหมือนกัน & มีลบ!", eqs: ["🚀 + 🚀 + 🚀 = 15", "🚀 + 🛸 = 12", "🛸 + 🛸 - 🪐 = 10"], ask: "🪐 = ?", ans: 4, choices: [2,3,4,5], hint: "🚀=5 → 5+🛸=12 (🛸=7) → 7+7-🪐=10 → 14-🪐=10 (🪐=4)" },
+      4: { sub: "ด่าน 4 · ถาม 'ผลรวม 2 ตัว' แทนตัวเดียว!", eqs: ["🍦 + 🍦 = 12", "🍦 + 🍩 = 15", "🍪 - 🍩 = 2"], ask: "🍦 + 🍪 = ?", ans: 17, choices: [15,16,17,18], hint: "🍦=6 → 6+🍩=15 (🍩=9) → 🍪-9=2 (🍪=11) → ถาม 🍦+🍪 = 6+11 = 17!" },
+      5: { sub: "👑 Boss ด่าน 5 · สมการไขว้ 3 คู่ (คิดรวม!)", eqs: ["💎 + 👑 = 11", "👑 + ⭐ = 13", "💎 + ⭐ = 10"], ask: "💎 + 👑 + ⭐ = ?", ans: 17, choices: [15,16,17,18], hint: "บวกทั้ง 3 แถวรวมกันจะได้ 2×(💎+👑+⭐) = 11+13+10 = 34 → หารครึ่งได้ 💎+👑+⭐ = 17!" }
+    };
+    function renderPictureAlgebra(lvl) {
+      const d = M1_LEVELS[lvl]; currentHintText = d.hint;
+      renderChoiceBoard(d.sub, d.eqs.map(e => `<div class="p-3 bg-white rounded-xl border border-slate-200 text-xl font-extrabold">${e}</div>`).join(''), d.ask, d.choices, d.ans, 'teal');
+    }
+
+    // --- MODULE 2: PATTERN DETECTIVE (5 DISTINCT CONCEPTS) ---
+    const M2_LEVELS = {
+      1: { sub: "ด่าน 1 · เพิ่มคงที่", seq: ["4","7","10","13","?"], ans: 16, choices: [15,16,17,18], hint: "บวกเพิ่มทีละ +3 (13 + 3 = 16)" },
+      2: { sub: "ด่าน 2 · คูณเท่าตัว", seq: ["3","6","12","24","?"], ans: 48, choices: [36,42,48,50], hint: "คูณ 2 ไปเรื่อยๆ (24 × 2 = 48)" },
+      3: { sub: "ด่าน 3 · ขั้นบันไดเพิ่ม (+1, +2, +3...)", seq: ["2","3","5","8","12","?"], ans: 17, choices: [15,16,17,18], hint: "ระยะห่างคือ +1, +2, +3, +4 → ต่อไปคือ +5 (12 + 5 = 17)" },
+      4: { sub: "ด่าน 4 · อนุกรมฟีโบนัชชี (สองตัวหน้าบวกกัน)", seq: ["1","1","2","3","5","8","?"], ans: 13, choices: [11,12,13,14], hint: "5 + 8 = 13! ตัวถัดไปเกิดจากสองตัวก่อนหน้าบวกกัน" },
+      5: { sub: "👑 Boss ด่าน 5 · เลขกำลังสอง (1², 2², 3²...)", seq: ["1","4","9","16","25","?"], ans: 36, choices: [30,32,35,36], hint: "1×1=1, 2×2=4, 3×3=9, 4×4=16, 5×5=25 → ต่อไปคือ 6×6 = 36!" }
+    };
+    function renderPatternDetective(lvl) {
+      const d = M2_LEVELS[lvl]; currentHintText = d.hint;
+      const boxes = `<div class="flex items-center justify-center gap-1.5 flex-wrap py-2">${d.seq.map(it => `<div class="w-11 h-13 sm:w-12 sm:h-14 py-2 rounded-2xl ${it==='?'?'bg-amber-100 border-2 border-dashed border-amber-500 text-amber-700':'bg-white border border-slate-200 text-slate-800'} flex items-center justify-center math-font text-xl font-bold">${it}</div>`).join('')}</div>`;
+      renderChoiceBoard(d.sub, boxes, "ตัวเลขที่หายไปคือ?", d.choices, d.ans, 'teal');
+    }
+
+    // --- MODULE 3: ODD ONE OUT (5 DISTINCT CRITERIA) ---
+    const M3_LEVELS = {
+      1: { sub: "ด่าน 1 · เลขคู่ vs เลขคี่", items: [4, 12, 9, 18], ans: 9, hint: "4, 12, 18 เป็นเลขคู่ มีแค่ 9 ที่เป็นเลขคี่!" },
+      2: { sub: "ด่าน 2 · แม่สูตรคูณ", items: [15, 25, 32, 40], ans: 32, hint: "15, 25, 40 หาร 5 ลงตัวทั้งหมด ยกเว้น 32!" },
+      3: { sub: "ด่าน 3 · จำนวนเฉพาะ vs แยกตัวประกอบ", items: [4, 9, 16, 15], ans: 15, hint: "4 (2×2), 9 (3×3), 16 (4×4) เป็นเลขกำลังสอง ยกเว้น 15!" },
+      4: { sub: "ด่าน 4 · ผลรวมเลขโดด", items: [23, 14, 41, 35], ans: 35, hint: "2+3=5, 1+4=5, 4+1=5 ทุกตัวบวกกันได้ 5 ยกเว้น 3+5=8!" },
+      5: { sub: "👑 Boss ด่าน 5 · สมบัติเฉพาะตัว", items: [11, 13, 17, 21], ans: 21, hint: "11, 13, 17 เป็นจำนวนเฉพาะ (หารอะไรไม่ลงตัว) ส่วน 21 = 3 × 7!" }
+    };
+    function renderOddOneOut(lvl) {
+      const d = M3_LEVELS[lvl]; currentHintText = d.hint;
+      document.getElementById('puzzleBoard').innerHTML = `
+        <p class="text-xs text-center font-bold text-cyan-800">${d.sub}</p>
+        <div class="grid grid-cols-2 gap-3 max-w-xs mx-auto py-2">
+          ${d.items.map(it => `<button onclick="checkChoice(${it}, ${d.ans})" class="py-5 rounded-2xl bg-white hover:bg-cyan-50 border-2 border-slate-200 hover:border-cyan-500 math-font text-3xl font-bold text-slate-800 shadow-sm active:scale-95 transition cursor-pointer">${it}</button>`).join('')}
+        </div>`;
+    }
+
+    // --- MODULE 4: NUMBER PYRAMID (5 PROGRESSIVE LEVELS) ---
+    const M4_LEVELS = {
+      1: { sub: "ด่าน 1 · หายอดบนสุด", rows: [['?'], [7, 9], [3, 4, 5]], ans: 16, choices: [14,15,16,18], hint: "7 + 9 = 16" },
+      2: { sub: "ด่าน 2 · หายอดเมื่อชั้นกลางซ่อน 1 ช่อง", rows: [['?'], [11, '?'], [5, 6, 8]], ans: 25, choices: [23,24,25,26], hint: "ช่องกลางขวาคือ 6+8=14 → ยอดบนคือ 11+14=25!" },
+      3: { sub: "ด่าน 3 · คิดย้อนกลับหา 'ฐานล่าง'", rows: [[20], [9, 11], [4, 5, '?']], ans: 6, choices: [5,6,7,8], hint: "5 + ? = 11 → ดังนั้น ? = 6!" },
+      4: { sub: "ด่าน 4 · คิดย้อนกลับหา 'แกนกลาง'", rows: [[30], [14, 16], [6, '?', 8]], ans: 8, choices: [6,7,8,9], hint: "6 + ? = 14 และ ? + 8 = 16 → ตรงกลางคือ 8!" },
+      5: { sub: "👑 Boss ด่าน 5 · พีระมิดปริศนาหาฐานซ้าย", rows: [[40], [18, 22], ['?', 10, 12]], ans: 8, choices: [6,7,8,9], hint: "10 + 12 = 22 (ขวา) → ฝั่งซ้าย ? + 10 = 18 → ดังนั้น ? = 8!" }
+    };
+    function renderNumberPyramid(lvl) {
+      const d = M4_LEVELS[lvl]; currentHintText = d.hint;
+      document.getElementById('puzzleBoard').innerHTML = `
+        <p class="text-xs text-center font-bold text-lime-800">${d.sub}</p>
+        <div class="flex flex-col items-center gap-2 py-2">
+          ${d.rows.map((r, ri) => `<div class="flex gap-2">${r.map(v => `<div class="w-14 h-12 rounded-xl ${v==='?'?'bg-amber-100 border-2 border-dashed border-amber-500 text-amber-700':(ri===2?'bg-lime-100 border border-lime-300 text-lime-900':'bg-white border border-slate-300 text-slate-800')} flex items-center justify-center math-font text-2xl font-bold">${v}</div>`).join('')}</div>`).join('')}
+        </div>
+        <div class="grid grid-cols-4 gap-2 pt-1">${d.choices.map(c => `<button onclick="checkChoice(${c}, ${d.ans})" class="py-3 rounded-xl bg-white hover:bg-lime-50 border-2 border-slate-200 hover:border-lime-500 text-xl font-black text-slate-800 shadow-sm active:scale-95 transition cursor-pointer">${c}</button>`).join('')}</div>`;
+    }
+
+    // --- MODULE 5: MINI SUDOKU 4x4 (5 HANDCRAFTED DIFFICULTY LEVELS) ---
+    const M5_LEVELS = {
+      1: { p: [[1,0,3,4],[3,4,0,2],[2,1,4,0],[0,3,2,1]], hint: "แถวบนขาด 2, แถวสองขาด 1, แถวสามขาด 3, แถวล่างขาด 4" },
+      2: { p: [[0,2,4,0],[4,3,0,2],[2,0,1,4],[0,4,2,3]], hint: "เริ่มจากแถว 2 ขาด 1, แถว 3 ขาด 3, แถว 4 ขาด 1" },
+      3: { p: [[0,3,0,1],[1,0,3,0],[0,1,0,4],[4,0,1,0]], hint: "กล่องบนซ้ายมี 1, 3 แล้ว เหลือ 2 กับ 4 — ดูแถวบนมี 1, 3 แล้วค่อยไล่ทีละช่อง!" },
+      4: { p: [[2,0,0,4],[0,4,2,0],[0,2,4,0],[4,0,0,2]], hint: "สังเกตแนวทแยงหลักเป็นเลข 2 กับ 4 สลับกัน! เริ่มเติมกล่องบนซ้ายก่อน" },
+      5: { p: [[0,0,4,0],[4,0,0,1],[1,0,0,2],[0,2,0,0]], hint: "👑 ด่านบอส: คอลัมน์ซ้ายมี 4 กับ 1 แล้ว เหลือ 2 กับ 3 (กล่องบนซ้ายขาด 2,3 แต่แถว 1 มี...) ค่อยๆ ตัดช้อยส์!" }
+    };
+    let sudokuPuzzle = [], sudokuGrid = [], selectedCell = null;
+    function renderSudoku(lvl) {
+      const d = M5_LEVELS[lvl]; currentHintText = d.hint;
+      sudokuPuzzle = d.p.map(r => r.slice());
+      sudokuGrid = d.p.map(r => r.slice());
+      selectedCell = null; drawSudokuBoard();
+    }
+    function drawSudokuBoard() {
+      let gridHtml = '<div class="grid grid-cols-4 gap-1 max-w-[260px] mx-auto bg-slate-800 p-1.5 rounded-2xl shadow-md">';
+      for (let r=0; r<4; r++) for (let c=0; c<4; c++) {
+        const isF = sudokuPuzzle[r][c] !== 0, v = sudokuGrid[r][c], isS = selectedCell && selectedCell[0]===r && selectedCell[1]===c;
+        gridHtml += `<button onclick="${isF?'':`selectSudokuCell(${r},${c})`}" class="h-14 rounded-xl flex items-center justify-center math-font text-2xl font-bold transition ${c===1?'mr-1':''} ${r===1?'mb-1':''} ${isF?'bg-slate-100 text-slate-800 cursor-default':(isS?'bg-indigo-100 border-2 border-indigo-600 text-indigo-700':'bg-white text-indigo-600 hover:bg-indigo-50 cursor-pointer')}">${v===0?'':v}</button>`;
+      }
+      gridHtml += '</div>';
+      document.getElementById('puzzleBoard').innerHTML = `
+        <p class="text-xs text-center font-bold text-slate-600">แตะช่องว่าง แล้วเลือกเลข 1–4 ด้านล่าง</p>${gridHtml}
+        <div class="grid grid-cols-4 gap-2 max-w-[260px] mx-auto pt-1">${[1,2,3,4].map(n => `<button onclick="fillSudoku(${n})" class="py-2.5 rounded-xl bg-white hover:bg-indigo-50 border-2 border-indigo-200 text-lg font-black text-indigo-700 shadow-xs active:scale-95 cursor-pointer">${n}</button>`).join('')}</div>
+        <button onclick="checkSudoku()" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-sm cursor-pointer">ตรวจตาราง Sudoku ✓</button>`;
+    }
+    function selectSudokuCell(r, c) { playTone(540, 0.04); selectedCell = [r, c]; drawSudokuBoard(); }
+    function fillSudoku(n) { if (!selectedCell) return; playTone(640, 0.05); sudokuGrid[selectedCell[0]][selectedCell[1]] = n; drawSudokuBoard(); }
+    function checkSudoku() {
+      const fb = document.getElementById('puzzleFeedback');
+      for (let i=0; i<4; i++) {
+        const rs = new Set(sudokuGrid[i]), cs = new Set([sudokuGrid[0][i], sudokuGrid[1][i], sudokuGrid[2][i], sudokuGrid[3][i]]);
+        if (rs.has(0)||rs.size!==4||cs.has(0)||cs.size!==4) { playTone(220,0.12,'triangle'); fb.textContent="❌ ยังมีช่องที่ซ้ำหรือยังไม่ครบ!"; fb.className="text-xs font-extrabold text-rose-600"; return; }
+      }
+      for (let br=0; br<4; br+=2) for (let bc=0; bc<4; bc+=2) {
+        if (new Set([sudokuGrid[br][bc], sudokuGrid[br][bc+1], sudokuGrid[br+1][bc], sudokuGrid[br+1][bc+1]]).size!==4) { playTone(220,0.12,'triangle'); fb.textContent="❌ ในกล่อง 2×2 ยังมีเลขซ้ำกันอยู่!"; fb.className="text-xs font-extrabold text-rose-600"; return; }
+      }
+      completeStage(5, () => renderModuleBoard(5));
+    }
+
+    // --- MODULE 6: MAGIC SQUARE 3x3 (5 PROGRESSIVE TARGET SUMS) ---
+    const M6_LEVELS = {
+      1: { sum: 15, p: [[8,1,0],[3,5,7],[0,9,2]], pool: [1,2,3,4,5,6,7,8,9], hint: "ผลรวม 15: แถวบนขาด 6, แถวล่างขาด 4" },
+      2: { sum: 15, p: [[0,9,4],[7,5,0],[6,0,8]], pool: [1,2,3,4,5,6,7,8,9], hint: "ผลรวม 15: แถวบนขาด 2, แถวกลางขาด 3, แถวล่างขาด 1" },
+      3: { sum: 18, p: [[9,2,0],[4,6,8],[0,10,3]], pool: [2,3,4,5,6,7,8,9,10], hint: "ผลรวม 18: แถวบน 9+2=11 ขาด 7 | แถวล่าง 10+3=13 ขาด 5" },
+      4: { sum: 21, p: [[0,3,8],[5,7,0],[6,0,4]], pool: [3,4,5,6,7,8,9,10,11], hint: "ผลรวม 21: แถวบน 3+8=11 ขาด 10 | แถวกลาง 5+7=12 ขาด 9 | แถวล่าง 6+4=10 ขาด 11" },
+      5: { sum: 15, p: [[0,0,6],[3,5,0],[4,0,0]], pool: [1,2,3,4,5,6,7,8,9], hint: "👑 บอส 5 ช่องว่าง! หาช่องกลางขวาจากแถว 2 (15-3-5=7) แล้วหาแนวทแยง 6+5+4=15 ได้เลย!" }
+    };
+    let magicPuzzle = [], magicGrid = [], selectedMagic = null, magicTargetSum = 15, magicPool = [];
+    function renderMagicSquare(lvl) {
+      const d = M6_LEVELS[lvl]; currentHintText = d.hint; magicTargetSum = d.sum; magicPool = d.pool;
+      magicPuzzle = d.p.map(r=>r.slice()); magicGrid = d.p.map(r=>r.slice()); selectedMagic = null; drawMagicBoard();
+    }
+    function drawMagicBoard() {
+      let html = '<div class="max-w-[250px] mx-auto space-y-1.5">';
+      for (let r=0; r<3; r++) {
+        const rs = magicGrid[r].reduce((a,b)=>a+b,0);
+        html += '<div class="grid grid-cols-4 gap-1.5 items-center">';
+        for (let c=0; c<3; c++) {
+          const isF = magicPuzzle[r][c] !== 0, v = magicGrid[r][c], isS = selectedMagic && selectedMagic[0]===r && selectedMagic[1]===c;
+          html += `<button onclick="${isF?'':`selectMagicCell(${r},${c})`}" class="h-14 rounded-xl math-font text-2xl font-bold flex items-center justify-center border-2 ${isF?'bg-violet-100 border-violet-200 text-violet-900 cursor-default':(isS?'bg-amber-100 border-amber-500 text-amber-800':'bg-white border-slate-200 text-indigo-600 cursor-pointer')}">${v===0?'?':v}</button>`;
+        }
+        html += `<div class="text-xs font-black text-center ${rs===magicTargetSum?'text-emerald-600':'text-slate-400'}">= ${rs}</div></div>`;
+      }
+      html += '</div>';
+      document.getElementById('puzzleBoard').innerHTML = `
+        <p class="text-xs text-center font-bold text-slate-600">เติมตัวเลขให้ทุกแถวและแนวตั้งรวมกันได้ <span class="text-violet-700 font-black">${magicTargetSum}</span></p>${html}
+        <div class="grid grid-cols-5 gap-1.5 max-w-[270px] mx-auto pt-1">${magicPool.map(n=>`<button onclick="fillMagic(${n})" class="py-2 rounded-xl bg-white hover:bg-violet-50 border border-violet-200 font-black text-violet-800 shadow-xs active:scale-95 cursor-pointer">${n}</button>`).join('')}</div>
+        <button onclick="checkMagic()" class="w-full py-3 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-extrabold text-sm shadow-sm cursor-pointer">ตรวจจัตุรัสกล ✓</button>`;
+    }
+    function selectMagicCell(r, c) { playTone(540, 0.04); selectedMagic = [r, c]; drawMagicBoard(); }
+    function fillMagic(n) { if (!selectedMagic) return; playTone(640, 0.05); magicGrid[selectedMagic[0]][selectedMagic[1]] = n; drawMagicBoard(); }
+    function checkMagic() {
+      const fb = document.getElementById('puzzleFeedback');
+      for (let i=0; i<3; i++) {
+        if (magicGrid[i].includes(0) || magicGrid[i][0]+magicGrid[i][1]+magicGrid[i][2]!==magicTargetSum || magicGrid[0][i]+magicGrid[1][i]+magicGrid[2][i]!==magicTargetSum) {
+          playTone(220,0.12,'triangle'); fb.textContent = `❌ ผลรวมทุกแถวและแนวตั้งต้องเท่ากับ ${magicTargetSum}!`; fb.className = "text-xs font-extrabold text-rose-600"; return;
+        }
+      }
+      completeStage(6, () => renderModuleBoard(6));
+    }
+
+    // --- MODULE 7: EQUATION CROSS (5 TWIST LEVELS: +, -, ×) ---
+    const M7_LEVELS = {
+      1: { sub: "ด่าน 1 · สมการบวกไขว้", a:8, op1:'+', b:2, c:10, op2:'+', d:6, ans:8, choices:[6,7,8,9], hint:"8+2=10 → 2+6=8" },
+      2: { sub: "ด่าน 2 · หักมุมมี 'ลบ' แนวตั้ง!", a:9, op1:'+', b:6, c:15, op2:'-', d:4, ans:2, choices:[1,2,3,4], hint:"แถวบน 9+6=15 (กลางคือ 6) → แนวตั้ง 6-4 = 2!" },
+      3: { sub: "ด่าน 3 · คูณไขว้บวก!", a:4, op1:'×', b:5, c:20, op2:'+', d:9, ans:14, choices: [12,13,14,15], hint:"4×5=20 (กลางคือ 5) → แนวตั้ง 5+9 = 14!" },
+      4: { sub: "ด่าน 4 · บวกไขว้คูณ!", a:12, op1:'-', b:7, c:5, op2:'×', d:6, ans:42, choices:[35,40,42,49], hint:"12-7=5 (กลางคือ 7) → แนวตั้ง 7×6 = 42!" },
+      5: { sub: "👑 Boss ด่าน 5 · ไขว้ 2 สเต็ป!", a:36, op1:'÷', b:4, c:9, op2:'×', d:8, ans:32, choices:[24,28,32,36], hint:"36÷4=9 (กลางคือ 4) → แนวตั้ง 4×8 = 32!" }
+    };
+    function renderEquationCross(lvl) {
+      const d = M7_LEVELS[lvl]; currentHintText = d.hint;
+      const grid = `
+        <div class="grid grid-cols-5 gap-1.5 max-w-[280px] mx-auto items-center text-center math-font font-bold text-xl py-2">
+          <div class="h-12 rounded-xl bg-white border border-slate-200 flex items-center justify-center">${d.a}</div>
+          <div class="text-slate-500">${d.op1}</div>
+          <div class="h-12 rounded-xl bg-indigo-100 border border-indigo-300 text-indigo-800 flex items-center justify-center">${d.b}</div>
+          <div class="text-slate-500">=</div>
+          <div class="h-12 rounded-xl bg-white border border-slate-200 flex items-center justify-center">${d.c}</div>
+          <div></div><div></div><div class="text-slate-500">${d.op2}</div><div></div><div></div>
+          <div></div><div></div><div class="h-12 rounded-xl bg-white border border-slate-200 flex items-center justify-center">${d.d}</div><div></div><div></div>
+          <div></div><div></div><div class="text-slate-500">=</div><div></div><div></div>
+          <div></div><div></div><div class="h-12 rounded-xl bg-amber-100 border-2 border-dashed border-amber-500 text-amber-700 flex items-center justify-center">?</div><div></div><div></div>
+        </div>`;
+      renderChoiceBoard(d.sub, grid, "ตัวเลขตรง ? คือเท่าไร?", d.choices, d.ans, 'blue');
+    }
+
+    // --- MODULE 8: VENN LOGIC (5 DISTINCT RULE PAIRS) ---
+    const M8_LEVELS = {
+      1: { num: 14, r1: "เลขคู่ (Even)", r2: "มากกว่า 10", ans: 2, hint: "14 เป็นเลขคู่ และมากกว่า 10 → ตรงทั้ง 2 ข้อ อยู่ตรงกลาง!" },
+      2: { num: 8, r1: "เลขคู่ (Even)", r2: "มากกว่า 10", ans: 1, hint: "8 เป็นเลขคู่ แต่น้อยกว่า 10 → อยู่แค่วงซ้าย!" },
+      3: { num: 15, r1: "แม่ 3 หารลงตัว", r2: "เลขคู่ (Even)", ans: 1, hint: "15 ÷ 3 = 5 (ลงตัว) แต่ไม่ใช่เลขคู่ → อยู่แค่วงซ้าย!" },
+      4: { num: 25, r1: "น้อยกว่า 20", r2: "ลงท้ายด้วย 5", ans: 3, hint: "25 ไม่น้อยกว่า 20 แต่ลงท้ายด้วย 5 → อยู่แค่วงขวา!" },
+      5: { num: 30, r1: "หาร 5 ลงตัว", r2: "หาร 6 ลงตัว", ans: 2, hint: "👑 30 ÷ 5 = 6 และ 30 ÷ 6 = 5 → ตรงทั้งคู่ อยู่ตรงกลาง!" }
+    };
+    function renderVennLogic(lvl) {
+      const d = M8_LEVELS[lvl]; currentHintText = d.hint;
+      document.getElementById('puzzleBoard').innerHTML = `
+        <div class="text-center space-y-3">
+          <div class="inline-block px-5 py-2.5 rounded-2xl bg-sky-600 text-white font-black text-2xl shadow-sm">เลข ${d.num} ควรอยู่ตรงไหน?</div>
+          <div class="grid grid-cols-3 gap-2 text-xs font-bold">
+            <div class="p-3 rounded-2xl bg-blue-100 border border-blue-200 text-blue-900">วงซ้าย:<br>${d.r1}</div>
+            <div class="p-3 rounded-2xl bg-indigo-100 border border-indigo-300 text-indigo-900">ตรงกลาง:<br>ตรงทั้ง 2 ข้อ</div>
+            <div class="p-3 rounded-2xl bg-emerald-100 border border-emerald-200 text-emerald-900">วงขวา:<br>${d.r2}</div>
+          </div>
+          <div class="grid grid-cols-3 gap-2 pt-1">
+            <button onclick="checkChoice(1, ${d.ans})" class="py-3 rounded-xl bg-white hover:bg-blue-50 border-2 border-slate-200 font-extrabold text-sm cursor-pointer">อยู่ซ้าย</button>
+            <button onclick="checkChoice(2, ${d.ans})" class="py-3 rounded-xl bg-white hover:bg-indigo-50 border-2 border-slate-200 font-extrabold text-sm cursor-pointer">อยู่ตรงกลาง</button>
+            <button onclick="checkChoice(3, ${d.ans})" class="py-3 rounded-xl bg-white hover:bg-emerald-50 border-2 border-slate-200 font-extrabold text-sm cursor-pointer">อยู่ขวา</button>
+          </div>
+        </div>`;
+    }
+
+    // --- MODULE 9: BALANCE SCALE LOGIC (5 TWIST LEVELS) ---
+    const M9_LEVELS = {
+      1: { s1L:"🔵 + 🔵", s1R:"12", s2L:"🔵 + 🔴", s2R:"15", ask:"🔴 = ?", ans:9, choices:[6,8,9,10], hint:"🔵=6 → 6+🔴=15 → 🔴=9" },
+      2: { s1L:"⭐ + ⭐ + ⭐", s1R:"18", s2L:"⭐ + 💎", s2R:"14", ask:"💎 = ?", ans:8, choices:[6,7,8,9], hint:"⭐=6 → 6+💎=14 → 💎=8" },
+      3: { s1L:"🟢 + 🟢", s1R:"10", s2L:"🟢 + 🟠 + 🟠", s2R:"19", ask:"🟠 = ?", ans:7, choices:[5,6,7,8], hint:"🟢=5 → เหลือ 🟠+🟠 = 19-5 = 14 → 🟠=7!" },
+      4: { s1L:"🟣 + 🟣", s1R:"🟡", s2L:"🟣 + 🟡", s2R:"18", ask:"🟡 = ?", ans:12, choices:[6,9,12,15], hint:"แทน 🟡 ด้วย 🟣+🟣 → 3 อัน = 18 (🟣=6) → ดังนั้น 🟡 = 6+6 = 12!" },
+      5: { s1L:"🔺 + 🔷", s1R:"15", s2L:"🔺 + 🔺 + 🔷", s2R:"23", ask:"🔷 = ?", ans:7, choices:[6,7,8,9], hint: "👑 ดูส่วนต่าง! ตราชั่งสองมี 🔺 เพิ่มมา 1 อัน ทำให้น้ำหนักเพิ่ม 23-15=8 (🔺=8) → ดังนั้น 🔷 = 15-8 = 7!" }
+    };
+    function renderBalanceScale(lvl) {
+      const d = M9_LEVELS[lvl]; currentHintText = d.hint;
+      const cards = `
+        <div class="p-3 bg-white rounded-2xl border border-amber-200"><div class="text-[10px] font-bold text-amber-600 mb-1">⚖️ ตราชั่งที่ 1</div><div class="flex items-center justify-between px-3 py-2 bg-amber-50/70 rounded-xl font-extrabold text-lg"><span>${d.s1L}</span><span class="text-amber-600">=</span><span>${d.s1R}</span></div></div>
+        <div class="p-3 bg-white rounded-2xl border border-amber-200"><div class="text-[10px] font-bold text-amber-600 mb-1">⚖️ ตราชั่งที่ 2</div><div class="flex items-center justify-between px-3 py-2 bg-amber-50/70 rounded-xl font-extrabold text-lg"><span>${d.s2L}</span><span class="text-amber-600">=</span><span>${d.s2R}</span></div></div>`;
+      renderChoiceBoard(`ด่าน ${lvl} · ตราชั่งสมดุล`, cards, d.ask, d.choices, d.ans, 'amber');
+    }
+
+    // --- MODULE 10: GRID PATH ALGORITHM (5 REAL MECHANIC LEVELS!) ---
+    const M10_LEVELS = {
+      1: { size:4, start:[0,0], goal:[3,3], rocks:["1,1","2,2","0,3"], star:null, key:null, maxSteps:10, title:"ด่าน 1 · เดินหลบหินไปหาปลา", hint:"⬇️ ➡️ ➡️ ➡️ ⬇️ ⬇️" },
+      2: { size:4, start:[3,0], goal:[0,3], rocks:["2,0","1,2","2,3"], star:[1,0], key:null, maxSteps:10, title:"ด่าน 2 · หักมุม: ต้องเก็บดาว ⭐ ก่อนไปหาปลา!", hint:"➡️ ⬆️ ⬆️ ⬅️ (เก็บ⭐) แล้ว ⬆️ ➡️ ➡️ ➡️" },
+      3: { size:4, start:[0,0], goal:[3,3], rocks:["0,2","2,1","2,2"], star:null, key:[3,0], maxSteps:10, title:"ด่าน 3 · เก็บกุญแจ 🔑 ก่อน! (ไม่งั้นประตู 🐟 ล็อก)", hint:"⬇️ ⬇️ ⬇️ (เก็บ🔑) ➡️ ➡️ ➡️" },
+      4: { size:4, start:[0,3], goal:[3,0], rocks:["0,1","1,2","2,1"], star:null, key:null, maxSteps:6, title:"ด่าน 4 · โหมดประหยัดพลังงาน (ห้ามเกิน 6 ก้าว!)", hint:"⬇️ ⬇️ ⬅️ ⬅️ ⬅️ ⬇️" },
+      5: { size:5, start:[0,0], goal:[4,4], rocks:["0,2","1,1","2,2","3,1","2,4","3,3"], star:[4,0], key:[0,4], maxSteps:14, title:"👑 Boss 5×5 · เก็บทั้งกุญแจ 🔑 และดาว ⭐!", hint:"⬇️ ➡️ ➡️ ⬆️ ➡️ ➡️ (เก็บ🔑) ⬅️ ⬅️ ⬅️ ⬇️ ⬇️ ⬇️ ⬅️ ⬇️ (เก็บ⭐) ➡️ ➡️ ➡️ ➡️" }
+    };
+    let catPos = [0,0], pathQueue = [], isRunningPath = false, gotStar = false, gotKey = false;
+    function renderGridPath(lvl) {
+      const d = M10_LEVELS[lvl]; currentHintText = d.hint;
+      catPos = d.start.slice(); pathQueue = []; isRunningPath = false; gotStar = false; gotKey = false;
+      drawGridPath();
+    }
+    function resetCatOnly() {
+      const d = M10_LEVELS[currentLevelByMod[10] || 1];
+      catPos = d.start.slice(); pathQueue = []; isRunningPath = false; gotStar = false; gotKey = false; drawGridPath();
+    }
+    function drawGridPath() {
+      const d = M10_LEVELS[currentLevelByMod[10] || 1];
+      let gridHtml = `<div class="grid gap-1 max-w-[260px] mx-auto bg-slate-200 p-2 rounded-2xl" style="grid-template-columns: repeat(${d.size}, minmax(0, 1fr))">`;
+      for (let r=0; r<d.size; r++) for (let c=0; c<d.size; c++) {
+        const isC = catPos[0]===r && catPos[1]===c;
+        const isG = d.goal[0]===r && d.goal[1]===c;
+        const isR = d.rocks.includes(`${r},${c}`);
+        const isS = d.star && !gotStar && d.star[0]===r && d.star[1]===c;
+        const isK = d.key && !gotKey && d.key[0]===r && d.key[1]===c;
+        let icon = '';
+        if (isC) icon = '🐱';
+        else if (isG) icon = (d.key && !gotKey) ? '🔒' : '🐟';
+        else if (isR) icon = '🧱';
+        else if (isK) icon = '🔑';
+        else if (isS) icon = '⭐';
+        gridHtml += `<div class="h-11 rounded-xl flex items-center justify-center text-xl ${isR?'bg-slate-400/50':'bg-white'} shadow-xs">${icon}</div>`;
+      }
+      gridHtml += '</div>';
+      const arrows = { U:'⬆️', D:'⬇️', L:'⬅️', R:'➡️' };
+      document.getElementById('puzzleBoard').innerHTML = `
+        <p class="text-xs font-extrabold text-center text-rose-700">${d.title}</p>
+        ${gridHtml}
+        <div class="p-2.5 bg-white rounded-xl border border-slate-200 min-h-[44px] flex flex-wrap items-center justify-between gap-1.5">
+          <div class="flex flex-wrap gap-1">${pathQueue.length===0?'<span class="text-xs text-slate-400">เรียงคำสั่งลูกศร...</span>':pathQueue.map(x=>`<span class="px-1.5 py-0.5 rounded bg-indigo-50 text-base">${arrows[x]}</span>`).join('')}</div>
+          <span class="text-[10px] font-bold text-slate-400">${pathQueue.length}/${d.maxSteps}</span>
+        </div>
+        <div class="grid grid-cols-4 gap-2"><button onclick="addPathCmd('U')" class="py-2.5 rounded-xl bg-white border border-slate-200 text-xl cursor-pointer">⬆️</button><button onclick="addPathCmd('D')" class="py-2.5 rounded-xl bg-white border border-slate-200 text-xl cursor-pointer">⬇️</button><button onclick="addPathCmd('L')" class="py-2.5 rounded-xl bg-white border border-slate-200 text-xl cursor-pointer">⬅️</button><button onclick="addPathCmd('R')" class="py-2.5 rounded-xl bg-white border border-slate-200 text-xl cursor-pointer">➡️</button></div>
+        <div class="grid grid-cols-2 gap-2"><button onclick="resetCatOnly()" class="py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs cursor-pointer">ล้างคำสั่ง ↺</button><button onclick="runGridPath()" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs cursor-pointer">▶️ รันคำสั่ง</button></div>`;
+    }
+    function addPathCmd(dir) {
+      const d = M10_LEVELS[currentLevelByMod[10] || 1];
+      if (!isRunningPath && pathQueue.length < d.maxSteps) { playTone(580, 0.04); pathQueue.push(dir); drawGridPath(); }
+    }
+    function runGridPath() {
+      const d = M10_LEVELS[currentLevelByMod[10] || 1];
+      if (isRunningPath || !pathQueue.length) return;
+      isRunningPath = true; catPos = d.start.slice(); gotStar = false; gotKey = false;
+      let step = 0; const fb = document.getElementById('puzzleFeedback'); fb.textContent = '';
+      const timer = setInterval(() => {
+        if (step >= pathQueue.length) {
+          clearInterval(timer); isRunningPath = false;
+          const okGoal = catPos[0]===d.goal[0] && catPos[1]===d.goal[1];
+          const okStar = !d.star || gotStar;
+          const okKey = !d.key || gotKey;
+          if (okGoal && okStar && okKey) {
+            completeStage(10, () => renderModuleBoard(10));
+          } else {
+            playTone(220, 0.12, 'triangle');
+            fb.textContent = !okKey ? "🔒 ยังไม่ได้เก็บกุญแจ 🔑!" : (!okStar ? "⭐ อย่าลืมแวะเก็บดาวก่อนนะ!" : "❌ น้องแมวยังเดินไม่ถึงปลา!");
+            fb.className = "text-xs font-extrabold text-rose-600";
+          }
+          return;
+        }
+        const dir = pathQueue[step]; let nr = catPos[0], nc = catPos[1];
+        if (dir==='U') nr--; if (dir==='D') nr++; if (dir==='L') nc--; if (dir==='R') nc++;
+        if (nr<0||nr>=d.size||nc<0||nc>=d.size||d.rocks.includes(`${nr},${nc}`)) {
+          clearInterval(timer); isRunningPath = false; playTone(220, 0.14, 'triangle'); fb.textContent = "💥 ชนหินหรือออกนอกตาราง!"; fb.className = "text-xs font-extrabold text-rose-600"; return;
+        }
+        catPos = [nr, nc];
+        if (d.star && nr===d.star[0] && nc===d.star[1]) { gotStar = true; playTone(880, 0.08); }
+        if (d.key && nr===d.key[0] && nc===d.key[1]) { gotKey = true; playTone(920, 0.08); }
+        playTone(620 + step*25, 0.04); drawGridPath(); step++;
+      }, 300);
+    }
+
+    // --- MODULE 11: SECRET CODE (5 DISTINCT CRYPTARITHM TWISTS) ---
+    const M11_LEVELS = {
+      1: { eq: "⭐3 + 2⭐ = 67", ask: "⭐ = ?", ans: 4, choices: [2,3,4,5], hint: "หลักหน่วย: 3 + ⭐ = 7 → ⭐ = 4 (ตรวจ: 43 + 24 = 67)" },
+      2: { eq: "8⭐ - ⭐2 = 33", ask: "⭐ = ?", ans: 5, choices: [3,4,5,6], hint: "หลักหน่วย: ⭐ - 2 = 3 → ⭐ = 5 (ตรวจ: 85 - 52 = 33)" },
+      3: { eq: "⭐⭐ + ⭐ = 84", ask: "⭐ = ?", ans: 7, choices: [6,7,8,9], hint: "77 + 7 = 84! ลองเช็ก 66+6=72, 77+7=84 เป๊ะ!" },
+      4: { eq: "⭐ × ⭐ + ⭐ = 30", ask: "⭐ = ?", ans: 5, choices: [4,5,6,7], hint: "5 × 5 + 5 = 25 + 5 = 30!" },
+      5: { eq: "👑 Boss: ⭐5 × 3 = 195", ask: "⭐ = ?", ans: 6, choices: [4,5,6,7], hint: "195 ÷ 3 = 65 → ดังนั้น ⭐ = 6!" }
+    };
+    function renderSecretCode(lvl) {
+      const d = M11_LEVELS[lvl]; currentHintText = d.hint;
+      renderChoiceBoard(`ด่าน ${lvl} · ถอดรหัสเลขโดด (0–9)`, `<div class="p-4 bg-white rounded-2xl border border-orange-200 math-font text-3xl font-bold text-slate-800">${d.eq}</div>`, d.ask, d.choices, d.ans, 'orange');
+    }
+
+    // --- MODULE 12: ORDERING LOGIC (5 DISTINCT DEDUCTION PUZZLES) ---
+    const M12_LEVELS = {
+      1: { clues:["1. 🦁 สิงโต วิ่งเร็วกว่า 🐯 เสือ","2. 🦊 จิ้งจอก วิ่งช้ากว่า 🐯 เสือ"], ask:"🏆 ใครวิ่งเร็วที่สุด?", choices:["🦁 สิงโต","🐯 เสือ","🦊 จิ้งจอก"], ans:0, hint:"🦁 > 🐯 > 🦊 → เร็วที่สุดคือ 🦁 สิงโต" },
+      2: { clues:["1. 🚀 จรวด สูงกว่า ✈️ เครื่องบิน","2. ✈️ เครื่องบิน สูงกว่า 🚁 เฮลิคอปเตอร์","3. 🚁 เฮลิคอปเตอร์ สูงกว่า 🎈 บอลลูน"], ask:"🏆 อะไรอยู่ 'ต่ำที่สุด'?", choices:["🚀 จรวด","✈️ เครื่องบิน","🎈 บอลลูน"], ans:2, hint:"เรียงจากสูงไปต่ำ: 🚀 > ✈️ > 🚁 > 🎈 → ต่ำสุดคือ 🎈 บอลลูน" },
+      3: { clues:["1. น้องฟ้า อ้วนกว่า น้องเมฆ","2. น้องฝน ผอมกว่า น้องเมฆ","3. น้องดาว อ้วนกว่า น้องฟ้า"], ask:"🏆 ใครอ้วนที่สุด?", choices:["น้องฟ้า","น้องเมฆ","น้องดาว"], ans:2, hint:"น้องดาว > น้องฟ้า > น้องเมฆ > น้องฝน → น้องดาว!" },
+      4: { clues:["1. แอปเปิล ไม่ใช่ผลไม้ที่แพงที่สุด","2. องุ่น แพงกว่า ส้ม และ แอปเปิล","3. ส้ม ถูกกว่า แอปเปิล"], ask:"🏆 ผลไม้ไหน 'ราคาถูกที่สุด'?", choices:["แอปเปิล","องุ่น","ส้ม"], ans:2, hint:"องุ่น > แอปเปิล > ส้ม → ถูกสุดคือ ส้ม!" },
+      5: { clues:["1. บ้านสีแดง อยู่ซ้ายมือของ บ้านสีฟ้า","2. บ้านสีเขียว อยู่ขวามือของ บ้านสีฟ้า","3. บ้านสีเหลือง อยู่ซ้ายสุด!"], ask:"👑 Boss: บ้านไหนอยู่ 'ตรงกลาง' พอดี?", choices:["บ้านสีแดง","บ้านสีฟ้า","บ้านสีเขียว"], ans:0, hint:"ซ้ายไปขวา (4 หลัง): เหลือง → แดง → ฟ้า → เขียว (Wait: แดงอยู่ซ้ายฟ้า → เหลือง, แดง, ฟ้า, เขียว → ที่ 2 คือแดง แต่ถ้า 3 หลัง: แดงอยู่ซ้ายฟ้า, เขียวอยู่ขวาฟ้า → แดง, ฟ้า, เขียว!) — เดี๋ยวเช็กคำใบ้: บ้านสีฟ้าอยู่ระหว่างแดงและเขียว!" }
+    };
+    M12_LEVELS[5] = {
+      clues:["1. 🏠แดง อยู่ซ้ายมือของ 🏠ฟ้า","2. 🏠เขียว อยู่ขวามือของ 🏠ฟ้า","3. ทั้งหมดมี 3 หลังเรียงติดกัน"],
+      ask:"👑 Boss: หลังไหนอยู่ 'ตรงกลาง'?",
+      choices:["🏠 แดง","🏠 ฟ้า","🏠 เขียว"], ans:1,
+      hint:"แดงอยู่ซ้ายฟ้า และเขียวอยู่ขวาฟ้า → เรียงเป็น แดง - ฟ้า - เขียว → ตรงกลางคือ 🏠 ฟ้า!"
+    };
+    function renderOrderingLogic(lvl) {
+      const d = M12_LEVELS[lvl]; currentHintText = d.hint;
+      document.getElementById('puzzleBoard').innerHTML = `
+        <div class="space-y-2">${d.clues.map(c=>`<div class="p-3 bg-white rounded-xl border border-purple-200 text-sm font-bold text-slate-700">${c}</div>`).join('')}
+          <div class="p-3 bg-purple-600 text-white rounded-xl text-center font-extrabold text-sm">${d.ask}</div>
+        </div>
+        <div class="grid grid-cols-3 gap-2 pt-2">${d.choices.map((ch, idx)=>`<button onclick="checkChoice(${idx}, ${d.ans})" class="py-3 px-2 rounded-xl bg-white hover:bg-purple-50 border-2 border-slate-200 hover:border-purple-400 text-xs sm:text-sm font-extrabold text-slate-800 shadow-sm active:scale-95 transition cursor-pointer">${ch}</button>`).join('')}</div>`;
+    }
+  </script>
+</body>
+</html>

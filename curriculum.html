@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <title>Kidobits · Learning & Study Lab</title>
+
+  <!-- PWA & Mobile Meta -->
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <!-- Tailwind CSS & Fonts -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=Space+Grotesk:wght@600;700&family=Noto+Sans+SC:wght@500;700;900&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Prompt', sans-serif;
+      background-color: #F8F9FD;
+      color: #1E1B4B;
+      margin: 0;
+      padding: 0;
+    }
+    .font-hanzi {
+      font-family: 'Noto Sans SC', sans-serif;
+    }
+    .font-label {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Tian Zi Ge Canvas Grid */
+    .tian-canvas-wrap {
+      position: relative;
+      background: #FFFFFF;
+      border: 3px solid #EF4444;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .tian-canvas-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .tian-canvas-bg::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      border-top: 2px dashed #FCA5A5;
+    }
+    .tian-canvas-bg::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      border-left: 2px dashed #FCA5A5;
+    }
+
+    .btn-press:active {
+      transform: scale(0.96);
+    }
+    .glow-card {
+      box-shadow: 0 10px 30px rgba(30, 27, 75, 0.06);
+    }
+  </style>
+
+  <!-- Core System Scripts -->
+  <script src="/js/kidobits_wallet.js"></script>
+  <script src="/js/kidobits_auth.js"></script>
+  <script src="/theme/js/kidobits_student_ssot.js"></script>
+</head>
+<body class="min-h-screen flex flex-col pb-24">
+
+  <!-- ================= TOP HEADER ================= -->
+  <header class="bg-white/95 backdrop-blur-md sticky top-0 z-30 border-b border-slate-100 shadow-sm px-4 py-3">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <a href="theme_home.html" class="w-10 h-10 rounded-2xl bg-slate-100 hover:bg-slate-200 grid place-items-center text-slate-700 transition btn-press">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </a>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-xl">🦁</span>
+            <h1 class="text-base font-extrabold text-slate-900 tracking-tight">Kidobits Study Lab</h1>
+            <span class="text-[9px] font-bold text-white px-2 py-0.5 rounded-full bg-indigo-600 font-label">Interactive</span>
+          </div>
+          <p class="text-[11px] text-slate-500 font-medium">ระบบแบบเรียน & ฝึกฝนอัจฉริยะ (3 วิชาหลัก + ใบงาน A4)</p>
+        </div>
+      </div>
+
+      <!-- Student Status Pill -->
+      <div class="flex items-center gap-2 bg-slate-50 border border-slate-200/80 rounded-2xl px-3 py-1.5">
+        <div id="curricAvatar" class="w-7 h-7 rounded-full bg-purple-100 grid place-items-center text-base overflow-hidden shrink-0">
+          🦁
+        </div>
+        <div class="text-left hidden sm:block">
+          <span id="curricStudentName" class="block text-xs font-bold text-slate-800 leading-tight">Putter</span>
+          <span class="text-[10px] text-slate-400 font-medium font-label">Learner</span>
+        </div>
+        <div class="flex items-center gap-1 text-xs font-bold text-amber-600 ml-1">
+          <span>⭐</span>
+          <span id="curricStars">28</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN CONTAINER ================= -->
+  <main class="max-w-5xl mx-auto px-4 py-4 w-full flex-1 space-y-4">
+
+    <!-- SUBJECT SELECTOR TABS -->
+    <div class="flex gap-2 p-1.5 bg-slate-200/70 rounded-2xl overflow-x-auto no-scrollbar">
+      <button onclick="switchSubject('english')" id="tab-english" class="subject-tab flex-1 min-w-[120px] py-2.5 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition btn-press bg-white text-indigo-700 shadow-sm">
+        <span class="text-base">🔤</span>
+        <span>English Phonics</span>
+      </button>
+      <button onclick="switchSubject('chinese')" id="tab-chinese" class="subject-tab flex-1 min-w-[120px] py-2.5 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition btn-press text-slate-600 hover:text-slate-900">
+        <span class="text-base">🇨🇳</span>
+        <span>Chinese PinYin</span>
+      </button>
+      <button onclick="switchSubject('math')" id="tab-math" class="subject-tab flex-1 min-w-[120px] py-2.5 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition btn-press text-slate-600 hover:text-slate-900">
+        <span class="text-base">📐</span>
+        <span>Singapore Math</span>
+      </button>
+      <button onclick="switchSubject('worksheets')" id="tab-worksheets" class="subject-tab flex-1 min-w-[120px] py-2.5 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition btn-press text-slate-600 hover:text-slate-900">
+        <span class="text-base">📄</span>
+        <span>Printable A4 (9)</span>
+      </button>
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- SECTION 1: ENGLISH PHONICS & READING LAB -->
+    <!-- ======================================================== -->
+    <div id="section-english" class="space-y-4 subject-panel">
+      <!-- Banner -->
+      <div class="bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 rounded-3xl p-5 text-white flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 shadow-md">
+        <div>
+          <span class="text-[10px] font-black uppercase tracking-widest bg-white/20 px-2.5 py-0.5 rounded-full inline-block mb-1">Interactive Phonics Lab</span>
+          <h2 class="text-2xl font-black">English Phonics & Decodable Reading</h2>
+          <p class="text-xs text-white/90 max-w-lg mt-0.5">ฝึกฟังเสียง Phonics แตะเพื่อฟังเสียงอ่านสะกดคำ คัดตัวอักษร และอ่านนิทานจับใจความ</p>
+        </div>
+        <div class="flex gap-2">
+          <a href="/docs/Kidobits_English_Alphabet_Phonics_K1_P1.pdf" target="_blank" class="px-3.5 py-2 rounded-xl bg-white text-indigo-700 font-extrabold text-xs shadow-sm hover:bg-slate-50 transition btn-press inline-flex items-center gap-1.5">
+            <span>📥</span> พิมพ์ใบงาน A4
+          </a>
+        </div>
+      </div>
+
+      <!-- Feature 1: Interactive Letter Sounds Grid -->
+      <div class="bg-white rounded-3xl p-5 border border-slate-200/80 glow-card space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">🔊</span>
+            <div>
+              <b class="text-sm text-slate-900">Tap-to-Speak Phonics Board (A to Z)</b>
+              <p class="text-[11px] text-slate-500">กดที่การ์ดตัวอักษรเพื่อฟังการออกเสียง Phonic sound ตามมาตรฐานสากล</p>
+            </div>
+          </div>
+          <span class="text-xs font-bold text-pink-600 bg-pink-50 px-2.5 py-1 rounded-full">26 Sounds</span>
+        </div>
+
+        <!-- 26 Letter Sound Chips -->
+        <div class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2" id="phonicsGrid">
+          <!-- Dynamically populated in JS -->
+        </div>
+      </div>
+
+      <!-- Feature 2: Interactive Decodable Story Reader with Quiz -->
+      <div class="bg-white rounded-3xl p-5 border border-slate-200/80 glow-card space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">📖</span>
+            <div>
+              <b class="text-sm text-slate-900">Decodable Story Reader & Quiz</b>
+              <p class="text-[11px] text-slate-500">อ่านเนื้อเรื่องสั้นและเลือกคำตอบที่ถูกต้องเพื่อรับดาวสะสม ⭐</p>
+            </div>
+          </div>
+          <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">+10 Stars</span>
+        </div>
+
+        <!-- Story Passage Card -->
+        <div class="bg-indigo-50/60 border border-indigo-100 rounded-2xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-extrabold text-indigo-950 flex items-center gap-2">
+              <span>🐶</span> Pip the Brave Pup
+            </h3>
+            <button onclick="speakText('Pip is a little brown pup with big floppy ears. One sunny day, Pip saw a red ball rolling into the green bush. Pip ran fast and pushed the ball with his nose happily!')" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1 transition btn-press">
+              <span>🔊</span> Read Aloud
+            </button>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+            "Pip is a little brown pup with big floppy ears. One sunny day, Pip saw a <b>red ball</b> rolling into the green bush. 
+            Pip ran fast and pushed the ball with his nose happily back to his cozy home!"
+          </p>
+        </div>
+
+        <!-- Quiz Question -->
+        <div class="space-y-2">
+          <b class="text-xs text-slate-800">Question: What did Pip use to push the red ball?</b>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs font-bold">
+            <button onclick="answerStoryQuiz(this, false)" class="quiz-btn p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 text-left transition btn-press">
+              A) His big tail
+            </button>
+            <button onclick="answerStoryQuiz(this, true)" class="quiz-btn p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 text-left transition btn-press">
+              B) His nose ✨ (Correct)
+            </button>
+            <button onclick="answerStoryQuiz(this, false)" class="quiz-btn p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 text-left transition btn-press">
+              C) His shiny wings
+            </button>
+          </div>
+          <div id="storyQuizResult" class="text-xs font-bold text-emerald-600 hidden py-1">
+            🎉 ถูกต้องยอดเยี่ยม! +10 Stars ได้รับบันทึกลงในกระเป๋าเหรียญของน้องแล้ว!
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature 3: Workbooks in this Unit -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <a href="/docs/Kidobits_English_Alphabet_Phonics_K1_P1.pdf" target="_blank" class="p-4 bg-white rounded-2xl border border-slate-200 shadow-sm hover:border-pink-300 transition flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">🔤</span>
+            <div>
+              <b class="text-xs text-slate-800 block">Alphabet Phonics K1-P1</b>
+              <span class="text-[10px] text-slate-400">8 Pages · A-Z Tracing</span>
+            </div>
+          </div>
+          <span class="text-xs font-bold text-indigo-600">PDF ›</span>
+        </a>
+        <a href="/docs/Kidobits_English_Phonics_Worksheet_Master.pdf" target="_blank" class="p-4 bg-white rounded-2xl border border-slate-200 shadow-sm hover:border-pink-300 transition flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">🦁</span>
+            <div>
+              <b class="text-xs text-slate-800 block">CVC & Digraphs Master</b>
+              <span class="text-[10px] text-slate-400">8 Pages · Magic E Rules</span>
+            </div>
+          </div>
+          <span class="text-xs font-bold text-indigo-600">PDF ›</span>
+        </a>
+        <a href="/docs/Kidobits_English_Reading_Comprehension_Master.pdf" target="_blank" class="p-4 bg-white rounded-2xl border border-slate-200 shadow-sm hover:border-pink-300 transition flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">📖</span>
+            <div>
+              <b class="text-xs text-slate-800 block">Reading Comprehension</b>
+              <span class="text-[10px] text-slate-400">8 Pages · 5 Stories</span>
+            </div>
+          </div>
+          <span class="text-xs font-bold text-indigo-600">PDF ›</span>
+        </a>
+      </div>
+    </div>
+
+
+    <!-- ======================================================== -->
+    <!-- SECTION 2: MANDARIN CHINESE LAB -->
+    <!-- ======================================================== -->
+    <div id="section-chinese" class="space-y-4 subject-panel hidden">
+      <!-- Banner -->
+      <div class="bg-gradient-to-r from-red-600 via-rose-600 to-amber-600 rounded-3xl p-5 text-white flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 shadow-md">
+        <div>
+          <span class="text-[10px] font-black uppercase tracking-widest bg-white/20 px-2.5 py-0.5 rounded-full inline-block mb-1">Mandarin Chinese Studio</span>
+          <h2 class="text-2xl font-black font-hanzi">汉语拼音与汉字规范书写</h2>
+          <p class="text-xs text-white/90 max-w-lg mt-0.5">ฝึกฟังและผันวรรณยุกต์พินอิน พร้อมกระดานคัดลายมือ田字格แบบอินเทอร์แอคทีฟ</p>
+        </div>
+        <div class="flex gap-2">
+          <a href="/docs/Kidobits_Chinese_PinYin_Mastery_Guide.pdf" target="_blank" class="px-3.5 py-2 rounded-xl bg-white text-red-700 font-extrabold text-xs shadow-sm hover:bg-slate-50 transition btn-press inline-flex items-center gap-1.5">
+            <span>📥</span> พิมพ์คู่มือพินอิน
+          </a>
+        </div>
+      </div>
+
+      <!-- Feature 1: Interactive PinYin Soundboard -->
+      <div class="bg-white rounded-3xl p-5 border border-slate-200/80 glow-card space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">🇨🇳</span>
+            <div>
+              <b class="text-sm text-slate-900">PinYin Soundboard (23 声母 & 6 单韵母)</b>
+              <p class="text-[11px] text-slate-500">แตะเพื่อฟังการออกเสียงพินอินสำเนียงปักกิ่งแท้</p>
+            </div>
+          </div>
+          <span class="text-xs font-bold text-red-600 bg-red-50 px-2.5 py-1 rounded-full font-label">Mandarin Audio</span>
+        </div>
+
+        <div class="space-y-2">
+          <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">Initials (声母):</span>
+          <div class="grid grid-cols-6 sm:grid-cols-8 md:grid-cols-12 gap-1.5" id="pinyinInitialsGrid">
+            <!-- Populated in JS -->
+          </div>
+
+          <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider block pt-2">Simple Finals (单韵母):</span>
+          <div class="grid grid-cols-6 gap-2" id="pinyinFinalsGrid">
+            <!-- Populated in JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature 2: Interactive Tian Zi Ge Writing Canvas -->
+      <div class="bg-white rounded-3xl p-5 border border-slate-200/80 glow-card space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">🖌️</span>
+            <div>
+              <b class="text-sm text-slate-900 font-hanzi">田字格互动练字板 (Hanzi Writing Canvas)</b>
+              <p class="text-[11px] text-slate-500">เลือกตัวอักษรจีน ใช้นิ้วหรือเมาส์ลากเส้นเขียนบนกระดานตามหลักลำดับขีด</p>
+            </div>
+          </div>
+          <button onclick="clearCanvas()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center gap-1 transition btn-press">
+            <span>🔄</span> ล้างกระดาน
+          </button>
+        </div>
+
+        <!-- Character Selector Chips -->
+        <div class="flex gap-2 overflow-x-auto no-scrollbar py-1" id="hanziPicker">
+          <!-- Populated in JS -->
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-6 py-2">
+          <!-- Canvas Box -->
+          <div class="tian-canvas-wrap w-[220px] h-[220px] shadow-inner">
+            <div class="tian-canvas-bg"></div>
+            <!-- Ghost guide character -->
+            <div id="ghostChar" class="absolute inset-0 flex items-center justify-center text-[150px] font-hanzi font-black text-rose-200 pointer-events-none select-none">
+              大
+            </div>
+            <canvas id="tianCanvas" width="220" height="220" class="relative z-10 w-full h-full cursor-crosshair touch-none"></canvas>
+          </div>
+
+          <!-- Character Detail & Controls -->
+          <div class="space-y-3 text-center sm:text-left">
+            <div>
+              <span id="charPinyin" class="text-base font-bold text-red-600 font-label">dà</span>
+              <h3 id="charMeaning" class="text-lg font-black text-slate-900">Big (ใหญ่) · 3 Strokes</h3>
+              <p class="text-xs text-slate-500 mt-1">Stroke Order: 横 ➔ 撇 ➔ 捺 (先横后撇捺)</p>
+            </div>
+            
+            <div class="flex flex-wrap gap-2 justify-center sm:justify-start">
+              <button onclick="speakChineseChar()" class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 font-bold text-xs flex items-center gap-1 hover:bg-rose-100 transition btn-press">
+                <span>🔊</span> ฟังเสียง
+              </button>
+              <button onclick="toggleGhostChar()" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs flex items-center gap-1 hover:bg-slate-200 transition btn-press">
+                <span>👁️</span> เปิด/ปิดรอยประ
+              </button>
+              <button onclick="rewardWriting()" class="px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs flex items-center gap-1 shadow-sm transition btn-press">
+                <span>⭐</span> ส่งผลงาน (+5 Stars)
+              </button>
+            </div>
+            <div id="writingRewardMsg" class="text-xs font-bold text-emerald-600 hidden">
+              🎉 ลายมือสวยงามมาก! ได้รับ +5 Stars เรียบร้อยแล้ว!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature 3: Workbooks in this Unit -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <a href="/docs/Kidobits_Chinese_PinYin_Mastery_Guide.pdf" target="_blank" class="p-4 bg-white rounded-2xl border border-slate-200 shadow-sm hover:border-red-300 transition flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">🇨🇳</span>
+            <div>
+              <b class="text-xs text-slate-800 block">PinYin Mastery Guide</b>
+              <span class="text-[10px] text-slate-400">8 Pages · Initials, Finals & Tones</span>
+            </div>
+          </div>
+          <span class="text-xs font-bold text-red-600">PDF ›</span>
+        </a>
+        <a href="/docs/Kidobits_Chinese_100_Basic_Hanzi_Writing_Book.pdf" target="_blank" class="p-4 bg-white rounded-2xl border border-slate-200 shadow-sm hover:border-red-300 transition flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">🖌️</span>
+            <div>
+              <b class="text-xs text-slate-800 block">100 Hanzi Writing Book</b>
+              <span class="text-[10px] text-slate-400">8 Pages · Tian Zi Ge Grid</span>
+            </div>
+          </div>
+          <span class="text-xs font-bold text-red-600">PDF ›</span>
+        </a>
+        <a href="/docs/Kidobits_Chinese_Mandarin_Worksheet_Master.pdf" target="_blank" class="p-4 bg-white rounded-2xl border border-slate-200 shadow-sm hover:border-red-300 transition flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">🥟</span>
+            <div>
+              <b class="text-xs text-slate-800 block">Daily Life & Dim Sum</b>
+              <span class="text-[10px] text-slate-400">8 Pages · YCT 1 Dialogue</span>
+            </div>
+          </div>
+          <span class="text-xs font-bold text-red-600">PDF ›</span>
+        </a>
+      </div>
+    </div>
+
+
+    <!-- ======================================================== -->
+    <!-- SECTION 3: SINGAPORE MATH & SPEED DRILLS LAB -->
+    <!-- ======================================================== -->
+    <div id="section-math" class="space-y-4 subject-panel hidden">
+      <!-- Banner -->
+      <div class="bg-gradient-to-r from-blue-600 via-cyan-600 to-teal-600 rounded-3xl p-5 text-white flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 shadow-md">
+        <div>
+          <span class="text-[10px] font-black uppercase tracking-widest bg-white/20 px-2.5 py-0.5 rounded-full inline-block mb-1">Singapore CPA Method</span>
+          <h2 class="text-2xl font-black">Singapore Math & Mental Speed Sprints</h2>
+          <p class="text-xs text-white/90 max-w-lg mt-0.5">การแก้โจทย์ปัญหาด้วยบาร์โมเดล (Bar Modeling) และเกมคิดเลขเร็ว Speed Math Sprint</p>
+        </div>
+        <div class="flex gap-2">
+          <a href="/docs/Kidobits_Singapore_Math_Bar_Modeling_Booklet.pdf" target="_blank" class="px-3.5 py-2 rounded-xl bg-white text-blue-700 font-extrabold text-xs shadow-sm hover:bg-slate-50 transition btn-press inline-flex items-center gap-1.5">
+            <span>📥</span> พิมพ์แบบเรียน Bar Model
+          </a>
+        </div>
+      </div>
+
+      <!-- Feature 1: Interactive Bar Model Calculator -->
+      <div class="bg-white rounded-3xl p-5 border border-slate-200/80 glow-card space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">📊</span>
+            <div>
+              <b class="text-sm text-slate-900">Interactive Part-Whole Bar Modeling</b>
+              <p class="text-[11px] text-slate-500">ปรับค่า Part A และ Part B เพื่อดูการขยายขนาดของแท่ง Bar Model แบบเห็นภาพจริง</p>
+            </div>
+          </div>
+          <span class="text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full font-label">Visual Heuristics</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-3">
+            <div>
+              <label class="text-xs font-bold text-slate-700 flex justify-between">
+                <span>Part 1 (Red Marbles):</span>
+                <span id="part1Val" class="text-blue-600 font-mono font-bold">14</span>
+              </label>
+              <input type="range" min="1" max="30" value="14" id="part1Input" oninput="updateBarModel()" class="w-full accent-blue-600 cursor-pointer">
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-700 flex justify-between">
+                <span>Part 2 (Blue Marbles):</span>
+                <span id="part2Val" class="text-cyan-600 font-mono font-bold">9</span>
+              </label>
+              <input type="range" min="1" max="30" value="9" id="part2Input" oninput="updateBarModel()" class="w-full accent-cyan-600 cursor-pointer">
+            </div>
+          </div>
+
+          <!-- Visual Bar Representation -->
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex flex-col justify-center space-y-3">
+            <div class="flex items-center gap-1.5 h-10 w-full overflow-hidden">
+              <div id="barPart1" class="bg-blue-500 text-white font-extrabold text-xs flex items-center justify-center rounded-xl transition-all duration-300" style="width: 60%;">
+                14
+              </div>
+              <div id="barPart2" class="bg-cyan-400 text-slate-900 font-extrabold text-xs flex items-center justify-center rounded-xl transition-all duration-300" style="width: 40%;">
+                9
+              </div>
+            </div>
+            <div class="text-center font-mono font-bold text-xs text-slate-700 border-t border-slate-200 pt-2">
+              Whole (Total) = <span id="barWhole" class="text-blue-700 text-base">23</span> marbles
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature 2: 60-Second Lightning Speed Math Sprint Game -->
+      <div class="bg-white rounded-3xl p-5 border border-slate-200/80 glow-card space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">⚡</span>
+            <div>
+              <b class="text-sm text-slate-900">60-Second Speed Math Sprint</b>
+              <p class="text-[11px] text-slate-500">ตอบโจทย์เลขบวกลบให้เร็วที่สุดใน 60 วินาที ฝึกสมองคิดเลขไว!</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="sprintTimer" class="px-3 py-1 rounded-full font-mono font-black text-xs bg-amber-100 text-amber-800">
+              ⏱️ 60s
+            </span>
+            <span id="sprintScore" class="px-3 py-1 rounded-full font-mono font-black text-xs bg-emerald-100 text-emerald-800">
+              Score: 0
+            </span>
+          </div>
+        </div>
+
+        <!-- Math Question Stage -->
+        <div class="text-center py-4 bg-slate-50 rounded-2xl border border-slate-200">
+          <div id="sprintProblem" class="text-4xl font-black text-slate-900 font-mono tracking-wider">
+            7 + 8 = ?
+          </div>
+          <p class="text-[11px] text-slate-400 mt-1 font-medium">กดเลือกคำตอบที่ถูกต้องด้านล่าง:</p>
+        </div>
+
+        <!-- 4 Option Buttons -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="sprintChoices">
+          <!-- Populated in JS -->
+        </div>
+
+        <div class="text-center">
+          <button id="sprintStartBtn" onclick="startMathSprint()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-sm transition btn-press">
+            ▶️ เริ่มการจับเวลา (Start Sprint)
+          </button>
+        </div>
+      </div>
+
+      <!-- Feature 3: Workbooks in this Unit -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <a href="/docs/Kidobits_Singapore_Math_Bar_Modeling_Booklet.pdf" target="_blank" class="p-4 bg-white rounded-2xl border border-slate-200 shadow-sm hover:border-blue-300 transition flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">📊</span>
+            <div>
+              <b class="text-xs text-slate-800 block">Bar Modeling Booklet</b>
+              <span class="text-[10px] text-slate-400">8 Pages · Part-Whole & Diff</span>
+            </div>
+          </div>
+          <span class="text-xs font-bold text-blue-600">PDF ›</span>
+        </a>
+        <a href="/docs/Kidobits_Speed_Mental_Math_1000_Drills.pdf" target="_blank" class="p-4 bg-white rounded-2xl border border-slate-200 shadow-sm hover:border-blue-300 transition flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">⚡</span>
+            <div>
+              <b class="text-xs text-slate-800 block">1000 Mental Math Drills</b>
+              <span class="text-[10px] text-slate-400">8 Pages · 6 Timed Sprints</span>
+            </div>
+          </div>
+          <span class="text-xs font-bold text-blue-600">PDF ›</span>
+        </a>
+        <a href="/docs/Kidobits_Singapore_Math_Worksheet_Master.pdf" target="_blank" class="p-4 bg-white rounded-2xl border border-slate-200 shadow-sm hover:border-blue-300 transition flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">🦁</span>
+            <div>
+              <b class="text-xs text-slate-800 block">Singapore Math Master</b>
+              <span class="text-[10px] text-slate-400">8 Pages · Number Bonds</span>
+            </div>
+          </div>
+          <span class="text-xs font-bold text-blue-600">PDF ›</span>
+        </a>
+      </div>
+    </div>
+
+
+    <!-- ======================================================== -->
+    <!-- SECTION 4: FULL PRINTABLE A4 WORKBOOK HUB -->
+    <!-- ======================================================== -->
+    <div id="section-worksheets" class="space-y-4 subject-panel hidden">
+      <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 rounded-3xl p-5 text-white flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 shadow-md">
+        <div>
+          <span class="text-[10px] font-black uppercase tracking-widest bg-white/20 px-2.5 py-0.5 rounded-full inline-block mb-1">Printable A4 Collection</span>
+          <h2 class="text-2xl font-black">Official Kidobits Printable Workbooks (72 Pages)</h2>
+          <p class="text-xs text-slate-300 max-w-lg mt-0.5">เอกสารแบบเรียนมาตรฐานสากล Vector คมชัดสูง ออกแบบสำหรับการพิมพ์ลงกระดาษ A4 พร้อมใบเกียรติบัตรท้ายเล่ม</p>
+        </div>
+        <a href="/docs/index.html" target="_blank" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs shadow-md transition btn-press inline-flex items-center gap-1.5 shrink-0">
+          <span>🌐</span> เปิดหน้าเว็บคลังใบงาน
+        </a>
+      </div>
+
+      <!-- 9 Books Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
+
+        <!-- 1 -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex flex-col justify-between space-y-3">
+          <div>
+            <div class="flex justify-between items-center text-[10px] font-bold text-slate-400 mb-1">
+              <span class="text-pink-600 bg-pink-50 px-2 py-0.5 rounded-full">English Phonics</span>
+              <span>8 Pages</span>
+            </div>
+            <h4 class="text-sm font-black text-slate-800">Alphabet Phonics & Letter Tracing</h4>
+            <p class="text-[11px] text-slate-500 mt-1">คัดลายมือ A-Z, Phonemic Awareness /æ/ ถึง /z/, แบบฝึกโยงภาพ</p>
+          </div>
+          <div class="flex gap-2 pt-2 border-t border-slate-100">
+            <a href="/docs/Kidobits_English_Alphabet_Phonics_K1_P1.pdf" target="_blank" class="flex-1 text-center py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs rounded-xl transition">ดาวน์โหลด PDF</a>
+          </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex flex-col justify-between space-y-3">
+          <div>
+            <div class="flex justify-between items-center text-[10px] font-bold text-slate-400 mb-1">
+              <span class="text-pink-600 bg-pink-50 px-2 py-0.5 rounded-full">English Phonics</span>
+              <span>8 Pages</span>
+            </div>
+            <h4 class="text-sm font-black text-slate-800">CVC & Digraphs Master</h4>
+            <p class="text-[11px] text-slate-500 mt-1">ผสมคำสระสั้น, ตัวสะกด sh/ch/th/ck, กฎ Magic E, Sight Words</p>
+          </div>
+          <div class="flex gap-2 pt-2 border-t border-slate-100">
+            <a href="/docs/Kidobits_English_Phonics_Worksheet_Master.pdf" target="_blank" class="flex-1 text-center py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs rounded-xl transition">ดาวน์โหลด PDF</a>
+          </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex flex-col justify-between space-y-3">
+          <div>
+            <div class="flex justify-between items-center text-[10px] font-bold text-slate-400 mb-1">
+              <span class="text-pink-600 bg-pink-50 px-2 py-0.5 rounded-full">English Reading</span>
+              <span>8 Pages</span>
+            </div>
+            <h4 class="text-sm font-black text-slate-800">Reading Comprehension Master</h4>
+            <p class="text-[11px] text-slate-500 mt-1">นิทาน 5 เรื่อง, แบบฝึก Sequencing 1-2-3, แต่งประโยค</p>
+          </div>
+          <div class="flex gap-2 pt-2 border-t border-slate-100">
+            <a href="/docs/Kidobits_English_Reading_Comprehension_Master.pdf" target="_blank" class="flex-1 text-center py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs rounded-xl transition">ดาวน์โหลด PDF</a>
+          </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex flex-col justify-between space-y-3">
+          <div>
+            <div class="flex justify-between items-center text-[10px] font-bold text-slate-400 mb-1">
+              <span class="text-red-600 bg-red-50 px-2 py-0.5 rounded-full font-hanzi">中文拼音</span>
+              <span>8 Pages</span>
+            </div>
+            <h4 class="text-sm font-black text-slate-800">Complete PinYin Mastery Guide</h4>
+            <p class="text-[11px] text-slate-500 mt-1">23 พยัญชนะ, 24 สระ, กฎผันวรรณยุกต์ 4 เสียง และ 16 พยางค์อ่านรวม</p>
+          </div>
+          <div class="flex gap-2 pt-2 border-t border-slate-100">
+            <a href="/docs/Kidobits_Chinese_PinYin_Mastery_Guide.pdf" target="_blank" class="flex-1 text-center py-2 bg-red-50 hover:bg-red-100 text-red-700 font-bold text-xs rounded-xl transition">ดาวน์โหลด PDF</a>
+          </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex flex-col justify-between space-y-3">
+          <div>
+            <div class="flex justify-between items-center text-[10px] font-bold text-slate-400 mb-1">
+              <span class="text-red-600 bg-red-50 px-2 py-0.5 rounded-full font-hanzi">汉字练字帖</span>
+              <span>8 Pages</span>
+            </div>
+            <h4 class="text-sm font-black text-slate-800">100 Essential Hanzi Writing Book</h4>
+            <p class="text-[11px] text-slate-500 mt-1">ตาราง田字格 100 อักษรจีนพื้นฐาน หมวดตัวเลข ธรรมชาติ ร่างกาย ครอบครัว</p>
+          </div>
+          <div class="flex gap-2 pt-2 border-t border-slate-100">
+            <a href="/docs/Kidobits_Chinese_100_Basic_Hanzi_Writing_Book.pdf" target="_blank" class="flex-1 text-center py-2 bg-red-50 hover:bg-red-100 text-red-700 font-bold text-xs rounded-xl transition">ดาวน์โหลด PDF</a>
+          </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex flex-col justify-between space-y-3">
+          <div>
+            <div class="flex justify-between items-center text-[10px] font-bold text-slate-400 mb-1">
+              <span class="text-red-600 bg-red-50 px-2 py-0.5 rounded-full font-hanzi">日常对话</span>
+              <span>8 Pages</span>
+            </div>
+            <h4 class="text-sm font-black text-slate-800">Mandarin Daily Life & Food Master</h4>
+            <p class="text-[11px] text-slate-500 mt-1">บทสนทนาสั่งอาหารติ่มซำ, คำศัพท์สัตว์, ครอบครัว, YCT 1</p>
+          </div>
+          <div class="flex gap-2 pt-2 border-t border-slate-100">
+            <a href="/docs/Kidobits_Chinese_Mandarin_Worksheet_Master.pdf" target="_blank" class="flex-1 text-center py-2 bg-red-50 hover:bg-red-100 text-red-700 font-bold text-xs rounded-xl transition">ดาวน์โหลด PDF</a>
+          </div>
+        </div>
+
+        <!-- 7 -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex flex-col justify-between space-y-3">
+          <div>
+            <div class="flex justify-between items-center text-[10px] font-bold text-slate-400 mb-1">
+              <span class="text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">Singapore Math</span>
+              <span>8 Pages</span>
+            </div>
+            <h4 class="text-sm font-black text-slate-800">Bar Modeling & Word Problem Mastery</h4>
+            <p class="text-[11px] text-slate-500 mt-1">CPA Part-Whole, Comparison, Equal Units คูณหาร, โจทย์ 2 ขั้นตอน</p>
+          </div>
+          <div class="flex gap-2 pt-2 border-t border-slate-100">
+            <a href="/docs/Kidobits_Singapore_Math_Bar_Modeling_Booklet.pdf" target="_blank" class="flex-1 text-center py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-xs rounded-xl transition">ดาวน์โหลด PDF</a>
+          </div>
+        </div>
+
+        <!-- 8 -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex flex-col justify-between space-y-3">
+          <div>
+            <div class="flex justify-between items-center text-[10px] font-bold text-slate-400 mb-1">
+              <span class="text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">Speed Drills</span>
+              <span>8 Pages</span>
+            </div>
+            <h4 class="text-sm font-black text-slate-800">1000 Mental Math Lightning Drills</h4>
+            <p class="text-[11px] text-slate-500 mt-1">แบบฝึกคิดเลขเร็ว 6 Sprints รวม 240 ข้อพร้อมช่องจับเวลา</p>
+          </div>
+          <div class="flex gap-2 pt-2 border-t border-slate-100">
+            <a href="/docs/Kidobits_Speed_Mental_Math_1000_Drills.pdf" target="_blank" class="flex-1 text-center py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-xs rounded-xl transition">ดาวน์โหลด PDF</a>
+          </div>
+        </div>
+
+        <!-- 9 -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex flex-col justify-between space-y-3">
+          <div>
+            <div class="flex justify-between items-center text-[10px] font-bold text-slate-400 mb-1">
+              <span class="text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">Singapore Math</span>
+              <span>8 Pages</span>
+            </div>
+            <h4 class="text-sm font-black text-slate-800">Singapore Math Master Workbook</h4>
+            <p class="text-[11px] text-slate-500 mt-1">Number Bonds, Make 10 Bridging, รูปเรขาคณิต 2 มิติ</p>
+          </div>
+          <div class="flex gap-2 pt-2 border-t border-slate-100">
+            <a href="/docs/Kidobits_Singapore_Math_Worksheet_Master.pdf" target="_blank" class="flex-1 text-center py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-xs rounded-xl transition">ดาวน์โหลด PDF</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ================= FLOATING BOTTOM NAVIGATION ================= -->
+  <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-md md:max-w-lg lg:max-w-xl bg-white/95 backdrop-blur-md shadow-[0_12px_32px_rgba(30,27,75,0.14)] rounded-full px-2 py-2 flex items-center justify-between border border-slate-100 z-50 transition-all duration-200">
+    <button onclick="window.location.href='theme_home.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full text-slate-400 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Home</span>
+    </button>
+
+    <button onclick="switchSubject('english')" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full text-slate-400 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/>
+          <path d="M6 6h10"/>
+          <path d="M6 10h10"/>
+        </svg>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Phonics</span>
+    </button>
+
+    <!-- Center Active: Study Lab -->
+    <button onclick="switchSubject('worksheets')" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-900 text-white shadow-sm">
+        <span class="text-base">📑</span>
+      </span>
+      <span class="text-[10px] font-label font-black text-slate-900 truncate">Study Lab</span>
+    </button>
+
+    <button onclick="switchSubject('chinese')" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full text-slate-400 hover:text-slate-900 transition">
+        <span class="text-sm font-bold">中</span>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Chinese</span>
+    </button>
+
+    <button onclick="window.location.href='theme_profile.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full text-slate-400 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Profile</span>
+    </button>
+  </nav>
+
+  <!-- ================= JAVASCRIPT SYSTEM ENGINE ================= -->
+  <script>
+    // 1. Audio Synthesizer (Web Speech API)
+    function speakText(text, lang='en-US') {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = lang;
+        u.rate = 0.9;
+        window.speechSynthesis.speak(u);
+      }
+    }
+
+    // 2. Tab Switcher
+    function switchSubject(sub) {
+      document.querySelectorAll('.subject-panel').forEach(p => p.classList.add('hidden'));
+      document.querySelectorAll('.subject-tab').forEach(t => {
+        t.classList.remove('bg-white', 'text-indigo-700', 'text-red-700', 'text-blue-700', 'shadow-sm');
+        t.classList.add('text-slate-600');
+      });
+
+      const target = document.getElementById('section-' + sub);
+      const tab = document.getElementById('tab-' + sub);
+      if (target) target.classList.remove('hidden');
+      if (tab) {
+        tab.classList.remove('text-slate-600');
+        tab.classList.add('bg-white', 'shadow-sm');
+        if (sub === 'english') tab.classList.add('text-indigo-700');
+        else if (sub === 'chinese') tab.classList.add('text-red-700');
+        else if (sub === 'math') tab.classList.add('text-blue-700');
+        else tab.classList.add('text-purple-700');
+      }
+
+      if (sub === 'chinese') {
+        setTimeout(initCanvas, 50);
+      }
+    }
+
+    // 3. Phonics Soundboard Initialization
+    const letters = [
+      { l: 'A', s: 'Apple', ph: 'æ' }, { l: 'B', s: 'Bear', ph: 'b' }, { l: 'C', s: 'Cat', ph: 'k' },
+      { l: 'D', s: 'Dog', ph: 'd' }, { l: 'E', s: 'Egg', ph: 'e' }, { l: 'F', s: 'Fish', ph: 'f' },
+      { l: 'G', s: 'Goat', ph: 'g' }, { l: 'H', s: 'Hat', ph: 'h' }, { l: 'I', s: 'Igloo', ph: 'ɪ' },
+      { l: 'J', s: 'Jam', ph: 'dʒ' }, { l: 'K', s: 'Kite', ph: 'k' }, { l: 'L', s: 'Lion', ph: 'l' },
+      { l: 'M', s: 'Moon', ph: 'm' }, { l: 'N', s: 'Nest', ph: 'n' }, { l: 'O', s: 'Octopus', ph: 'ɒ' },
+      { l: 'P', s: 'Panda', ph: 'p' }, { l: 'Q', s: 'Queen', ph: 'kw' }, { l: 'R', s: 'Rocket', ph: 'r' },
+      { l: 'S', s: 'Sun', ph: 's' }, { l: 'T', s: 'Tiger', ph: 't' }, { l: 'U', s: 'Umbrella', ph: 'ʌ' },
+      { l: 'V', s: 'Van', ph: 'v' }, { l: 'W', s: 'Watch', ph: 'w' }, { l: 'X', s: 'Fox', ph: 'ks' },
+      { l: 'Y', s: 'Yak', ph: 'j' }, { l: 'Z', s: 'Zebra', ph: 'z' }
+    ];
+
+    const phGrid = document.getElementById('phonicsGrid');
+    if (phGrid) {
+      letters.forEach(item => {
+        const btn = document.createElement('button');
+        btn.className = "p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-pink-50 hover:border-pink-300 text-center transition btn-press";
+        btn.innerHTML = `<b class="text-base font-black text-slate-800 block">${item.l}</b><span class="text-[9px] text-pink-600 block">/${item.ph}/</span>`;
+        btn.onclick = () => speakText(`${item.l}. /${item.ph}/ as in ${item.s}`);
+        phGrid.appendChild(btn);
+      });
+    }
+
+    // 4. Decodable Story Quiz
+    function answerStoryQuiz(btn, isCorrect) {
+      document.querySelectorAll('.quiz-btn').forEach(b => {
+        b.disabled = true;
+        b.classList.remove('bg-indigo-50', 'border-indigo-300');
+      });
+
+      if (isCorrect) {
+        btn.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900');
+        document.getElementById('storyQuizResult').classList.remove('hidden');
+        if (window.KidobitsWallet) {
+          KidobitsWallet.addStars(10);
+          updateWalletHeader();
+        }
+      } else {
+        btn.classList.add('bg-rose-100', 'border-rose-400', 'text-rose-900');
+      }
+    }
+
+    // 5. PinYin Soundboard
+    const initials = ['b', 'p', 'm', 'f', 'd', 't', 'n', 'l', 'g', 'k', 'h', 'j', 'q', 'x', 'zh', 'ch', 'sh', 'r', 'z', 'c', 's', 'y', 'w'];
+    const pInitGrid = document.getElementById('pinyinInitialsGrid');
+    if (pInitGrid) {
+      initials.forEach(init => {
+        const btn = document.createElement('button');
+        btn.className = "py-1.5 px-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-rose-50 hover:border-rose-300 text-center transition btn-press font-label font-bold text-xs text-slate-800";
+        btn.textContent = init;
+        btn.onclick = () => speakText(init, 'zh-CN');
+        pInitGrid.appendChild(btn);
+      });
+    }
+
+    const finals = [
+      { f: 'a', th: 'อา' }, { f: 'o', th: 'โอ' }, { f: 'e', th: 'เออ' },
+      { f: 'i', th: 'อี' }, { f: 'u', th: 'อู' }, { f: 'ü', th: 'อวี' }
+    ];
+    const pFinGrid = document.getElementById('pinyinFinalsGrid');
+    if (pFinGrid) {
+      finals.forEach(item => {
+        const btn = document.createElement('button');
+        btn.className = "p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-rose-50 text-center transition btn-press";
+        btn.innerHTML = `<b class="text-base text-red-600 block">${item.f}</b><span class="text-[9px] text-slate-400">${item.th}</span>`;
+        btn.onclick = () => speakText(item.f, 'zh-CN');
+        pFinGrid.appendChild(btn);
+      });
+    }
+
+    // 6. Interactive Tian Zi Ge Canvas
+    const hanziList = [
+      { c: '大', p: 'dà', m: 'Big (ใหญ่)', s: 3 },
+      { c: '中', p: 'zhōng', m: 'Middle (กลาง)', s: 4 },
+      { c: '小', p: 'xiǎo', m: 'Small (เล็ก)', s: 3 },
+      { c: '日', p: 'rì', m: 'Sun (พระอาทิตย์)', s: 4 },
+      { c: '月', p: 'yuè', m: 'Moon (พระจันทร์)', s: 4 },
+      { c: '水', p: 'shuǐ', m: 'Water (น้ำ)', s: 4 },
+      { c: '火', p: 'huǒ', m: 'Fire (ไฟ)', s: 4 },
+      { c: '山', p: 'shān', m: 'Mountain (ภูเขา)', s: 3 },
+      { c: '人', p: 'rén', m: 'Person (คน)', s: 2 },
+      { c: '口', p: 'kǒu', m: 'Mouth (ปาก)', s: 3 }
+    ];
+
+    let currentChar = hanziList[0];
+    const hPicker = document.getElementById('hanziPicker');
+    if (hPicker) {
+      hanziList.forEach((h, idx) => {
+        const btn = document.createElement('button');
+        btn.className = `px-3 py-1.5 rounded-xl border font-hanzi font-bold text-sm shrink-0 transition btn-press ${idx===0 ? 'bg-red-600 text-white border-red-600' : 'bg-slate-100 text-slate-700 border-slate-200'}`;
+        btn.textContent = h.c;
+        btn.onclick = () => selectHanzi(h, btn);
+        hPicker.appendChild(btn);
+      });
+    }
+
+    function selectHanzi(h, btnEl) {
+      currentChar = h;
+      document.querySelectorAll('#hanziPicker button').forEach(b => {
+        b.className = "px-3 py-1.5 rounded-xl border font-hanzi font-bold text-sm shrink-0 transition btn-press bg-slate-100 text-slate-700 border-slate-200";
+      });
+      btnEl.className = "px-3 py-1.5 rounded-xl border font-hanzi font-bold text-sm shrink-0 transition btn-press bg-red-600 text-white border-red-600";
+      
+      document.getElementById('ghostChar').textContent = h.c;
+      document.getElementById('charPinyin').textContent = h.p;
+      document.getElementById('charMeaning').textContent = `${h.m} · ${h.s} Strokes`;
+      clearCanvas();
+      speakChineseChar();
+    }
+
+    function speakChineseChar() {
+      speakText(currentChar.c, 'zh-CN');
+    }
+
+    let ghostVisible = true;
+    function toggleGhostChar() {
+      ghostVisible = !ghostVisible;
+      document.getElementById('ghostChar').style.display = ghostVisible ? 'flex' : 'none';
+    }
+
+    let canvas, ctx, isDrawing = false;
+    function initCanvas() {
+      canvas = document.getElementById('tianCanvas');
+      if (!canvas) return;
+      ctx = canvas.getContext('2d');
+      ctx.lineWidth = 10;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = '#1E1B4B';
+
+      function getPos(e) {
+        const r = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: (clientX - r.left) * (canvas.width / r.width),
+          y: (clientY - r.top) * (canvas.height / r.height)
+        };
+      }
+
+      function start(e) {
+        isDrawing = true;
+        const pos = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+        e.preventDefault();
+      }
+
+      function move(e) {
+        if (!isDrawing) return;
+        const pos = getPos(e);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+        e.preventDefault();
+      }
+
+      function stop() {
+        isDrawing = false;
+      }
+
+      canvas.onmousedown = start;
+      canvas.onmousemove = move;
+      window.onmouseup = stop;
+
+      canvas.ontouchstart = start;
+      canvas.ontouchmove = move;
+      window.ontouchend = stop;
+    }
+
+    function clearCanvas() {
+      if (ctx && canvas) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      document.getElementById('writingRewardMsg').classList.add('hidden');
+    }
+
+    function rewardWriting() {
+      document.getElementById('writingRewardMsg').classList.remove('hidden');
+      if (window.KidobitsWallet) {
+        KidobitsWallet.addStars(5);
+        updateWalletHeader();
+      }
+    }
+
+    // 7. Singapore Bar Model
+    function updateBarModel() {
+      const p1 = parseInt(document.getElementById('part1Input').value);
+      const p2 = parseInt(document.getElementById('part2Input').value);
+      document.getElementById('part1Val').textContent = p1;
+      document.getElementById('part2Val').textContent = p2;
+      
+      const sum = p1 + p2;
+      document.getElementById('barPart1').textContent = p1;
+      document.getElementById('barPart2').textContent = p2;
+      document.getElementById('barWhole').textContent = sum;
+
+      const pct1 = Math.round((p1 / sum) * 100);
+      const pct2 = 100 - pct1;
+      document.getElementById('barPart1').style.width = pct1 + '%';
+      document.getElementById('barPart2').style.width = pct2 + '%';
+    }
+
+    // 8. 60-Second Math Sprint Game
+    let sprintTimer = 60, sprintInterval = null, currentAns = 15, currentScore = 0;
+    function startMathSprint() {
+      if (sprintInterval) clearInterval(sprintInterval);
+      sprintTimer = 60;
+      currentScore = 0;
+      document.getElementById('sprintScore').textContent = 'Score: 0';
+      document.getElementById('sprintStartBtn').classList.add('hidden');
+      nextSprintProblem();
+
+      sprintInterval = setInterval(() => {
+        sprintTimer--;
+        document.getElementById('sprintTimer').textContent = `⏱️ ${sprintTimer}s`;
+        if (sprintTimer <= 0) {
+          clearInterval(sprintInterval);
+          sprintInterval = null;
+          alert(`⏱️ หมดเวลาแล้ว! คะแนนที่ทำได้คือ: ${currentScore} คะแนน 🎉`);
+          document.getElementById('sprintStartBtn').classList.remove('hidden');
+          document.getElementById('sprintStartBtn').textContent = '🔄 เล่นใหม่อีกครั้ง';
+          if (window.KidobitsWallet && currentScore > 0) {
+            KidobitsWallet.addStars(currentScore * 2);
+            updateWalletHeader();
+          }
+        }
+      }, 1000);
+    }
+
+    function nextSprintProblem() {
+      const n1 = Math.floor(Math.random() * 12) + 2;
+      const n2 = Math.floor(Math.random() * 12) + 2;
+      const isPlus = Math.random() > 0.3;
+      
+      let pText, ans;
+      if (isPlus) {
+        ans = n1 + n2;
+        pText = `${n1} + ${n2} = ?`;
+      } else {
+        const big = Math.max(n1, n2) + 4;
+        const small = Math.min(n1, n2);
+        ans = big - small;
+        pText = `${big} - ${small} = ?`;
+      }
+
+      currentAns = ans;
+      document.getElementById('sprintProblem').textContent = pText;
+
+      // Generate 4 distinct choices
+      const choices = [ans];
+      while (choices.length < 4) {
+        const offset = (Math.floor(Math.random() * 7) + 1) * (Math.random() > 0.5 ? 1 : -1);
+        const wrong = Math.max(1, ans + offset);
+        if (!choices.includes(wrong)) choices.push(wrong);
+      }
+      choices.sort(() => Math.random() - 0.5);
+
+      const chBox = document.getElementById('sprintChoices');
+      chBox.innerHTML = '';
+      choices.forEach(val => {
+        const btn = document.createElement('button');
+        btn.className = "py-3 px-4 rounded-xl border border-slate-200 bg-white hover:bg-blue-50 text-slate-800 font-mono font-black text-xl transition btn-press shadow-sm";
+        btn.textContent = val;
+        btn.onclick = () => {
+          if (val === currentAns) {
+            currentScore++;
+            document.getElementById('sprintScore').textContent = `Score: ${currentScore}`;
+            nextSprintProblem();
+          } else {
+            btn.classList.add('bg-rose-100', 'border-rose-400');
+            setTimeout(() => btn.classList.remove('bg-rose-100', 'border-rose-400'), 300);
+          }
+        };
+        chBox.appendChild(btn);
+      });
+    }
+
+    // Header & SSOT User Sync
+    function updateWalletHeader() {
+      if (window.KidobitsWallet) {
+        const w = KidobitsWallet.getUser();
+        const sEl = document.getElementById('curricStars');
+        if (sEl && w.stars) sEl.textContent = w.stars;
+      }
+      if (window.KidobitsStudent) {
+        const name = KidobitsStudent.getName();
+        const nEl = document.getElementById('curricStudentName');
+        if (nEl && name) nEl.textContent = name;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateWalletHeader();
+      initCanvas();
+      updateBarModel();
+    });
+  </script>
+</body>
+</html>

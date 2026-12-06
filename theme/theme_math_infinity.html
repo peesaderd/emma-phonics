@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Kidobits · Speed Math Infinity Mode ♾️</title>
+  <meta name="description" content="โหมดประลองคิดเลขเร็วไร้สิ้นสุด ปรับความยากอัตโนมัติตามฝีมือ สะสมคอมโบและดาวไต่อันดับ Leaderboard">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kidobits.m2igen.com/theme/theme_math_infinity.html">
+  <meta property="og:title" content="Kidobits · Speed Math Infinity Mode ♾️">
+  <meta property="og:description" content="โหมดประลองคิดเลขเร็วไร้สิ้นสุด ปรับความยากอัตโนมัติตามฝีมือ สะสมคอมโบและดาวไต่อันดับ Leaderboard">
+  <meta property="og:image" content="https://kidobits.m2igen.com/assets/og/og_math.png">
+  <meta property="og:image:secure_url" content="https://kidobits.m2igen.com/assets/og/og_math.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kidobits · Speed Math Infinity Mode">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://kidobits.m2igen.com/theme/theme_math_infinity.html">
+  <meta name="twitter:title" content="Kidobits · Speed Math Infinity Mode ♾️">
+  <meta name="twitter:description" content="โหมดประลองคิดเลขเร็วไร้สิ้นสุด ปรับความยากอัตโนมัติตามฝีมือ สะสมคอมโบและดาวไต่อันดับ Leaderboard">
+  <meta name="twitter:image" content="https://kidobits.m2igen.com/assets/og/og_math.png">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Prompt:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="/js/kidobits_wallet.js"></script>
+  <script src="/js/kidobits_auth.js"></script>
+  <script src="/theme/js/kidobits_student_ssot.js"></script>
+  <script src="/theme/js/kidobits_dynamic_island.js"></script>
+  <script src="/theme/js/kidobits_device_orientation.js"></script>
+  <style>
+    body { font-family: 'Prompt', 'Fredoka', sans-serif; background: #F5F3FF; touch-action: manipulation; }
+    @keyframes popIn { 0% { transform: scale(0.92); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    .anim-pop { animation: popIn 0.24s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  </style>
+</head>
+<body class="min-h-screen text-slate-800 pb-28">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-violet-100 pt-10 sm:pt-3 pb-3 px-4">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button onclick="window.location.href='theme_math_map.html'" class="w-9 h-9 rounded-full bg-violet-50 hover:bg-violet-100 text-violet-700 grid place-items-center shrink-0 cursor-pointer" aria-label="Back">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <div class="min-w-0">
+          <div class="text-[10px] font-extrabold text-violet-600 uppercase tracking-wider">♾️ INFINITY ARENA</div>
+          <h1 class="text-sm sm:text-base font-black text-slate-900 truncate">Speed Math Infinity Mode</h1>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="window.location.href='theme_leaderboard.html'" class="px-2.5 py-1.5 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-extrabold cursor-pointer whitespace-nowrap">🏆 อันดับ</button>
+        <div class="flex items-center gap-1 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full">
+          <span class="text-xs">⭐</span>
+          <span class="text-xs font-black text-amber-700" id="headerStars">0</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-3.5 sm:px-6 pt-4">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+
+      <!-- LEFT COLUMN: STATS & ADAPTIVE LEVEL LADDER -->
+      <aside class="md:col-span-4 space-y-3">
+        <div class="bg-gradient-to-br from-violet-600 via-indigo-600 to-purple-700 rounded-3xl p-4 text-white shadow-lg">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-violet-200">สถิติสูงสุดของคุณ</div>
+          <div class="grid grid-cols-3 gap-2 mt-2 text-center">
+            <div class="bg-white/15 rounded-2xl p-2">
+              <div class="text-lg font-black" id="bestScoreEl">0</div>
+              <div class="text-[10px] text-violet-100 font-bold">คะแนนสูงสุด</div>
+            </div>
+            <div class="bg-white/15 rounded-2xl p-2">
+              <div class="text-lg font-black" id="bestComboEl">0</div>
+              <div class="text-[10px] text-violet-100 font-bold">คอมโบสูงสุด</div>
+            </div>
+            <div class="bg-white/15 rounded-2xl p-2">
+              <div class="text-lg font-black" id="bestLvEl">Lv.1</div>
+              <div class="text-[10px] text-violet-100 font-bold">ระดับสูงสุด</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-4 border border-violet-100 shadow-sm space-y-2">
+          <div class="text-xs font-black text-slate-900">📈 ระบบไต่ระดับอัตโนมัติ (Adaptive)</div>
+          <div class="space-y-1.5 text-[11px] font-bold" id="tierLadder">
+            <div data-lv="1" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200">Lv.1 · จับคู่ 10 &amp; ลบง่าย (8วิ/ข้อ)</div>
+            <div data-lv="2" class="px-2.5 py-1.5 rounded-xl bg-slate-50 text-slate-500 border border-slate-100">Lv.2 · บวกลบ 2 หลัก ปัดกลม-ยืมเลข (7.5วิ)</div>
+            <div data-lv="3" class="px-2.5 py-1.5 rounded-xl bg-slate-50 text-slate-500 border border-slate-100">Lv.3 · สูตรลัดคูณ ×5, ×9, ×11, ×25 (7วิ)</div>
+            <div data-lv="4" class="px-2.5 py-1.5 rounded-xl bg-slate-50 text-slate-500 border border-slate-100">Lv.4 · หลายจำนวนต่อเนื่อง &amp; 3 หลัก (6.5วิ)</div>
+            <div data-lv="5" class="px-2.5 py-1.5 rounded-xl bg-slate-50 text-slate-500 border border-slate-100">Lv.5 · ผสมทุกสูตร + เปอร์เซ็นต์ไว (5.5วิ)</div>
+          </div>
+          <button onclick="window.location.href='theme_math_lessons.html'" class="w-full mt-2 py-2 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 text-xs font-extrabold cursor-pointer transition">
+            📖 กลับไปทบทวนบทเรียน 20 บท
+          </button>
+        </div>
+      </aside>
+
+      <!-- RIGHT COLUMN: GAME ARENA -->
+      <section class="md:col-span-8 bg-white rounded-3xl p-4 sm:p-6 border border-violet-100 shadow-md">
+
+        <!-- START SCREEN -->
+        <div id="startView" class="text-center py-6 space-y-4">
+          <div class="w-16 h-16 mx-auto rounded-3xl bg-gradient-to-br from-violet-500 to-fuchsia-600 text-white text-3xl grid place-items-center shadow-lg">♾️</div>
+          <div>
+            <span class="px-3 py-1 rounded-full bg-violet-100 text-violet-700 text-[11px] font-black uppercase">Adaptive Speed Challenge</span>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-900 mt-2">พร้อมไต่ระดับไร้สิ้นสุดหรือยัง?</h2>
+            <p class="text-xs sm:text-sm text-slate-500 font-semibold mt-1 max-w-md mx-auto">
+              มีหัวใจ 3 ดวง ❤️❤️❤️ ยิ่งตอบถูกติดกัน คะแนนคอมโบยิ่งคูณสูง และความยากจะค่อยๆ เพิ่มตามฝีมือ!
+            </p>
+          </div>
+          <button id="btnStartInfinity" onclick="startInfinityGame()" class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-black text-base shadow-lg active:scale-95 transition cursor-pointer">
+            🚀 เริ่มประลอง Infinity Mode!
+          </button>
+        </div>
+
+        <!-- ACTIVE GAMEPLAY -->
+        <div id="playView" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span id="hudLevel" class="px-2.5 py-1 rounded-full bg-violet-100 text-violet-800 text-xs font-black">Lv.1</span>
+              <span id="hudCombo" class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-black">🔥 Combo x0</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span id="hudHearts" class="text-base tracking-widest">❤️❤️❤️</span>
+              <span id="hudScore" class="px-3 py-1 rounded-full bg-slate-900 text-white text-xs font-black">0 pts</span>
+            </div>
+          </div>
+
+          <!-- TIMER BAR -->
+          <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+            <div id="timerBar" class="h-full bg-gradient-to-r from-emerald-400 to-violet-500 transition-all duration-100" style="width:100%"></div>
+          </div>
+
+          <!-- QUESTION CARD -->
+          <div class="rounded-3xl bg-gradient-to-br from-violet-50 to-indigo-50 border-2 border-violet-200 p-6 text-center">
+            <div class="text-[11px] font-extrabold text-violet-600 mb-1" id="qTag">ข้อที่ 1 · คู่ 10</div>
+            <div class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight anim-pop" id="qText">8 + 5 = ?</div>
+          </div>
+
+          <div id="optGrid" class="grid grid-cols-2 gap-2.5"></div>
+
+          <div id="playFeedback" class="min-h-[40px] px-3 py-2 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-bold text-slate-600 flex items-center justify-center text-center">
+            ⚡ ตอบให้ไวก่อนเวลาหมด!
+          </div>
+        </div>
+
+        <!-- GAME OVER / LEADERBOARD SUMMARY -->
+        <div id="endView" class="hidden text-center py-5 space-y-4">
+          <div class="text-4xl">🏆</div>
+          <h2 class="text-xl sm:text-2xl font-black text-slate-900" id="endTitle">จบการประลอง!</h2>
+          <div class="grid grid-cols-3 gap-2.5 max-w-md mx-auto">
+            <div class="rounded-2xl bg-violet-50 border border-violet-200 p-3">
+              <div class="text-xl font-black text-violet-700" id="endScore">0</div>
+              <div class="text-[10px] font-bold text-slate-500">คะแนนรวม</div>
+            </div>
+            <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3">
+              <div class="text-xl font-black text-amber-700" id="endCombo">0</div>
+              <div class="text-[10px] font-bold text-slate-500">Max Combo</div>
+            </div>
+            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3">
+              <div class="text-xl font-black text-emerald-700" id="endStars">+0 ⭐</div>
+              <div class="text-[10px] font-bold text-slate-500">ดาวที่ได้รับ</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+            <button onclick="startInfinityGame()" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-600 text-white font-black text-sm shadow-md cursor-pointer active:scale-95 transition">
+              🔄 เล่นอีกรอบ
+            </button>
+            <button onclick="window.location.href='theme_leaderboard.html'" class="px-5 py-3 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-900 font-black text-sm shadow-md cursor-pointer active:scale-95 transition">
+              🏆 ดูอันดับ Leaderboard
+            </button>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- STANDARD BOTTOM NAV (Verbatim from theme_home.html, Math Active) -->
+  <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-md md:max-w-lg lg:max-w-xl bg-white/95 backdrop-blur-md shadow-[0_12px_32px_rgba(30,27,75,0.14)] rounded-full px-4 sm:px-5 py-2 flex items-center justify-between border border-slate-100 z-50" aria-label="Main navigation">
+    <button onclick="window.location.href='theme_home.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Home">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Home</span>
+    </button>
+    <button onclick="window.location.href='theme_phonics_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Phonics">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Phonics</span>
+    </button>
+    <button onclick="window.location.href='theme_math_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Math">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-900 text-white shadow-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><line x1="8" x2="16" y1="12" y2="12"/><line x1="12" x2="12" y1="8" y2="16"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-black text-slate-900 truncate">Math</span>
+    </button>
+    <button onclick="window.location.href='theme_chinese_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Chinese">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <span class="text-sm font-bold">中</span>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Chinese</span>
+    </button>
+    <button onclick="window.location.href='theme_games.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Games">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="2"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Games</span>
+    </button>
+    <button onclick="window.location.href='theme_profile.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Profile">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Profile</span>
+    </button>
+  </nav>
+
+<script>
+const BEST_KEY = 'kidobits_math_infinity_best_v1';
+let best = { score: 0, combo: 0, lv: 1 };
+try {
+  const s = JSON.parse(localStorage.getItem(BEST_KEY) || 'null');
+  if (s) best = s;
+} catch(e) {}
+
+function syncStatsUI() {
+  if (window.KidobitsWallet) {
+    document.getElementById('headerStars').textContent = (KidobitsWallet.getUser().stars || 0).toLocaleString();
+  }
+  document.getElementById('bestScoreEl').textContent = (best.score || 0).toLocaleString();
+  document.getElementById('bestComboEl').textContent = best.combo || 0;
+  document.getElementById('bestLvEl').textContent = `Lv.${best.lv || 1}`;
+}
+
+function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+function makeBalancedOpts(ans, step = 1) {
+  const pos = randInt(0, 3);
+  const s = Math.max(1, step);
+  const below = Math.min(pos, Math.floor((ans - 1) / s));
+  const above = 3 - below;
+  const arr = [];
+  for (let k = below; k >= 1; k--) arr.push(ans - k * s);
+  arr.push(ans);
+  for (let k = 1; k <= above; k++) arr.push(ans + k * s);
+  return { opts: arr.map(v => v.toLocaleString()), ans: arr.indexOf(ans) };
+}
+
+function genAdaptiveQuestion(lv) {
+  let q = '', tag = '', ans = 0, step = 1;
+  if (lv === 1) {
+    if (Math.random() < 0.6) {
+      const a = randInt(6, 9), b = (10 - (a % 10)) + randInt(2, 6);
+      q = `${a} + ${b} = ?`; ans = a + b; tag = 'จับคู่ 10';
+    } else {
+      const a = randInt(2, 5) * 10 + randInt(1, 3), b = randInt(5, 9);
+      q = `${a} − ${b} = ?`; ans = a - b; tag = 'ยืม 1 สิบ';
+    }
+  } else if (lv === 2) {
+    const mode = randInt(0, 2);
+    if (mode === 0) {
+      const a = randInt(22, 79), b = randInt(1, 4) * 10 + randInt(8, 9);
+      q = `${a} + ${b} = ?`; ans = a + b; tag = 'บวกปัดกลม';
+    } else if (mode === 1) {
+      const b = randInt(1, 4) * 10 + randInt(8, 9), a = b + randInt(15, 55);
+      q = `${a} − ${b} = ?`; ans = a - b; tag = 'เติมเท่ากัน';
+    } else {
+      const b = randInt(14, 86);
+      q = `100 − ${b} = ?`; ans = 100 - b; tag = 'คู่ 9 คู่ 10';
+    }
+  } else if (lv === 3) {
+    const mode = randInt(0, 3);
+    if (mode === 0) {
+      const a = randInt(14, 96);
+      q = `${a} × 5 = ?`; ans = a * 5; step = 5; tag = 'คูณ ×5 คู่-คี่';
+    } else if (mode === 1) {
+      const d1 = randInt(1, 7), d2 = randInt(1, 9 - d1), a = d1 * 10 + d2;
+      q = `${a} × 11 = ?`; ans = a * 11; step = 10; tag = 'สูตรลัด ×11';
+    } else if (mode === 2) {
+      const a = randInt(3, 16) * 4;
+      q = `${a} × 25 = ?`; ans = a * 25; step = 100; tag = 'สูตรลัด ×25';
+    } else {
+      const f = randInt(2, 9), a = f * 10 + 5;
+      q = `${a} × ${a} = ?`; ans = a * a; step = 100; tag = 'ลงท้าย 5 กำลังสอง';
+    }
+  } else if (lv === 4) {
+    const mode = randInt(0, 2);
+    if (mode === 0) {
+      const o = randInt(1, 9), a = randInt(1, 6) * 10 + o, c = randInt(1, 4) * 10 + (10 - o), b = randInt(12, 39);
+      q = `${a} + ${b} + ${c} = ?`; ans = a + b + c; step = 2; tag = 'จับคู่บวกหลายตัว';
+    } else if (mode === 1) {
+      const b = randInt(2, 4) * 10 - 1, a = b * 2 + randInt(15, 65);
+      q = `${a} − ${b} − ${b} = ?`; ans = a - b - b; step = 2; tag = 'ลบต่อเนื่อง';
+    } else {
+      const k = randInt(1, 3), b = k * 100 - randInt(1, 3), a = b + randInt(21, 88);
+      q = `${a} − ${b} = ?`; ans = a - b; step = 2; tag = 'ลบ 3 หลัก';
+    }
+  } else {
+    const mode = randInt(0, 2);
+    if (mode === 0) {
+      const a = randInt(12, 35), b = randInt(11, 18);
+      q = `${a} × ${b} = ?`; ans = a * b; step = 10; tag = 'คูณ 2 หลัก';
+    } else if (mode === 1) {
+      const pct = [10, 25, 50][randInt(0, 2)];
+      const base = pct === 25 ? randInt(4, 25) * 4 : randInt(6, 40) * 10;
+      q = `${pct}% ของ ${base} = ?`; ans = (base * pct) / 100; step = 5; tag = 'เปอร์เซ็นต์ไว';
+    } else {
+      const a = randInt(110, 690);
+      q = `${a} × 5 = ?`; ans = a * 5; step = 5; tag = '3 หลัก × 5';
+    }
+  }
+  const o = makeBalancedOpts(ans, step);
+  return { q, tag, opts: o.opts, ans: o.ans };
+}
+
+let gameState = { active: false, qNum: 0, correct: 0, combo: 0, maxCombo: 0, hearts: 3, score: 0, lv: 1, locked: false, timerId: null, curQ: null };
+
+function highlightLadder(lv) {
+  document.querySelectorAll('#tierLadder [data-lv]').forEach(el => {
+    const n = parseInt(el.getAttribute('data-lv'), 10);
+    el.className = n === lv
+      ? 'px-2.5 py-1.5 rounded-xl bg-violet-100 text-violet-900 border border-violet-300 font-black'
+      : n < lv
+      ? 'px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200'
+      : 'px-2.5 py-1.5 rounded-xl bg-slate-50 text-slate-500 border border-slate-100';
+  });
+}
+
+function getTimeLimitMs(lv) {
+  return [8000, 8000, 7500, 7000, 6500, 5500][Math.min(lv, 5)];
+}
+
+function updateHud() {
+  document.getElementById('hudLevel').textContent = `Lv.${gameState.lv}`;
+  document.getElementById('hudCombo').textContent = `🔥 Combo x${gameState.combo}`;
+  document.getElementById('hudHearts').textContent = '❤️'.repeat(Math.max(0, gameState.hearts)) + '🖤'.repeat(Math.max(0, 3 - gameState.hearts));
+  document.getElementById('hudScore').textContent = `${gameState.score.toLocaleString()} pts`;
+  highlightLadder(gameState.lv);
+}
+
+function startInfinityGame() {
+  clearInterval(gameState.timerId);
+  gameState = { active: true, qNum: 0, correct: 0, combo: 0, maxCombo: 0, hearts: 3, score: 0, lv: 1, locked: false, timerId: null, curQ: null };
+  document.getElementById('startView').classList.add('hidden');
+  document.getElementById('endView').classList.add('hidden');
+  document.getElementById('playView').classList.remove('hidden');
+  nextInfinityQ();
+}
+
+function nextInfinityQ() {
+  if (!gameState.active) return;
+  if (gameState.hearts <= 0) { finishInfinityGame(); return; }
+  gameState.qNum++;
+  // Adaptive difficulty ramp based on correct answers
+  gameState.lv = gameState.correct < 4 ? 1 : gameState.correct < 10 ? 2 : gameState.correct < 17 ? 3 : gameState.correct < 25 ? 4 : 5;
+  gameState.locked = false;
+  const qObj = genAdaptiveQuestion(gameState.lv);
+  gameState.curQ = qObj;
+
+  updateHud();
+  document.getElementById('qTag').textContent = `ข้อที่ ${gameState.qNum} · ${qObj.tag}`;
+  document.getElementById('qText').textContent = qObj.q;
+  document.getElementById('optGrid').innerHTML = qObj.opts.map((o, idx) => `
+    <button onclick="answerInfinity(${idx}, this)" class="py-3.5 px-3 rounded-2xl bg-slate-50 hover:bg-violet-50 border-2 border-slate-200 hover:border-violet-300 font-black text-lg sm:text-xl text-slate-900 transition active:scale-95 cursor-pointer">${o}</button>
+  `).join('');
+  document.getElementById('playFeedback').textContent = '⚡ ตอบให้ไวก่อนเวลาหมด!';
+
+  const limit = getTimeLimitMs(gameState.lv);
+  const startTs = Date.now();
+  clearInterval(gameState.timerId);
+  document.getElementById('timerBar').style.width = '100%';
+  gameState.timerId = setInterval(() => {
+    if (!gameState.active || gameState.locked) return;
+    const pct = Math.max(0, 100 - ((Date.now() - startTs) / limit) * 100);
+    document.getElementById('timerBar').style.width = pct + '%';
+    if (pct <= 0) {
+      clearInterval(gameState.timerId);
+      handleWrongOrTimeout('⏰ หมดเวลา! เสีย 1 หัวใจ');
+    }
+  }, 60);
+}
+
+function handleWrongOrTimeout(msg) {
+  gameState.locked = true;
+  gameState.combo = 0;
+  gameState.hearts--;
+  updateHud();
+  document.getElementById('playFeedback').textContent = msg;
+  setTimeout(() => {
+    if (gameState.hearts <= 0) finishInfinityGame();
+    else nextInfinityQ();
+  }, 650);
+}
+
+function answerInfinity(idx, btn) {
+  if (!gameState.active || gameState.locked) return;
+  clearInterval(gameState.timerId);
+  if (idx === gameState.curQ.ans) {
+    gameState.locked = true;
+    gameState.correct++;
+    gameState.combo++;
+    if (gameState.combo > gameState.maxCombo) gameState.maxCombo = gameState.combo;
+    const mult = Math.min(4, 1 + Math.floor(gameState.combo / 4));
+    const pts = (10 * gameState.lv) * mult;
+    gameState.score += pts;
+    btn.className = 'py-3.5 px-3 rounded-2xl bg-emerald-100 border-2 border-emerald-500 font-black text-lg sm:text-xl text-emerald-900';
+    document.getElementById('playFeedback').textContent = `🎉 ถูกต้อง! +${pts} pts (Combo ×${mult})`;
+    updateHud();
+    setTimeout(nextInfinityQ, 380);
+  } else {
+    btn.className = 'py-3.5 px-3 rounded-2xl bg-rose-100 border-2 border-rose-400 font-bold text-lg sm:text-xl text-rose-700 opacity-75';
+    handleWrongOrTimeout(`❌ คำตอบที่ถูกคือ ${gameState.curQ.opts[gameState.curQ.ans]} (เสีย 1 หัวใจ)`);
+  }
+}
+
+function finishInfinityGame() {
+  gameState.active = false;
+  clearInterval(gameState.timerId);
+  const earnedStars = Math.max(1, Math.min(25, Math.floor(gameState.score / 80)));
+  if (gameState.score > best.score) best.score = gameState.score;
+  if (gameState.maxCombo > best.combo) best.combo = gameState.maxCombo;
+  if (gameState.lv > best.lv) best.lv = gameState.lv;
+  try { localStorage.setItem(BEST_KEY, JSON.stringify(best)); } catch(e) {}
+
+  if (window.KidobitsWallet && typeof KidobitsWallet.addReward === 'function') {
+    KidobitsWallet.addReward(earnedStars, earnedStars * 2, {
+      subject: 'MathInfinity',
+      subjectIcon: '♾️',
+      lessonId: 'INF_LV' + gameState.lv,
+      title: `Infinity Mode (${gameState.score} pts)`,
+      url: 'theme_math_infinity.html'
+    });
+  }
+  syncStatsUI();
+  document.getElementById('playView').classList.add('hidden');
+  document.getElementById('endView').classList.remove('hidden');
+  document.getElementById('endScore').textContent = gameState.score.toLocaleString();
+  document.getElementById('endCombo').textContent = gameState.maxCombo;
+  document.getElementById('endStars').textContent = `+${earnedStars} ⭐`;
+  if (typeof confetti === 'function' && gameState.score >= 100) confetti({ particleCount: 55, spread: 70 });
+}
+
+window.addEventListener('DOMContentLoaded', syncStatsUI);
+</script>
+</body>
+</html>

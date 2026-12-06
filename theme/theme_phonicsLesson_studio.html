@@ -1,0 +1,2425 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Open Graph / Facebook / LINE -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kidobits.m2igen.com/theme/theme_phonicsLesson_studio.html">
+  <meta property="og:title" content="Kidobits Phonics — บทเรียนสดและฝึกออกเสียง">
+  <meta property="og:description" content="บทเรียน Phonics พร้อมแบบฝึกหัดผสมเสียง 5 ขั้นตอน โค้ช AI ครูเอ็มม่า และตรวจจับเสียงอ่านสด">
+  <meta property="og:image" content="https://kidobits.m2igen.com/assets/og/og_phonics.png">
+  <meta property="og:image:secure_url" content="https://kidobits.m2igen.com/assets/og/og_phonics.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kidobits Phonics — บทเรียนสดและฝึกออกเสียง">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://kidobits.m2igen.com/theme/theme_phonicsLesson_studio.html">
+  <meta name="twitter:title" content="Kidobits Phonics — บทเรียนสดและฝึกออกเสียง">
+  <meta name="twitter:description" content="บทเรียน Phonics พร้อมแบบฝึกหัดผสมเสียง 5 ขั้นตอน โค้ช AI ครูเอ็มม่า และตรวจจับเสียงอ่านสด">
+  <meta name="twitter:image" content="https://kidobits.m2igen.com/assets/og/og_phonics.png">
+
+  <!-- Open Graph / Facebook / LINE -->
+
+  <!-- Twitter Card -->
+
+  <!-- Open Graph / Facebook / LINE -->
+
+  <!-- Twitter Card -->
+
+  <title>Kidobits Phonics — บทเรียนสด</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Prompt', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      background: #F8FAFC;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      display: none;
+    }
+    .custom-scroll {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    .animate-float {
+      animation: floaty 3s ease-in-out infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 201, 60, 0.7); }
+      50% { transform: scale(1.1); box-shadow: 0 0 0 8px rgba(255, 201, 60, 0); }
+    }
+    .chip-demo {
+      background-color: #FFD966 !important;
+      color: #2D2A4A !important;
+      animation: pulseGlow 0.45s ease-in-out;
+      font-weight: 900 !important;
+      border-color: #FFC93C !important;
+    }
+    /* Start Cover Overlay */
+    .tutorcover {
+      position: absolute;
+      inset: 0;
+      border-radius: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+      padding: 24px;
+      backdrop-filter: blur(8px);
+      background: rgba(45, 30, 80, 0.45);
+    }
+    .tutorcover.gone {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .tcinner {
+      background: #FFFDF8;
+      border-radius: 28px;
+      padding: 28px 22px;
+      text-align: center;
+      width: 100%;
+      max-width: 320px;
+      box-shadow: 0 20px 50px rgba(60, 30, 120, 0.35);
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  
+    /* Floating Continue Toast (ยกมาจาก v2/lesson.html) */
+    .resumetoast {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 24px;
+      z-index: 9999;
+      background: #1E9E5A;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      max-width: 92vw;
+      animation: toastFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      white-space: nowrap;
+    }
+    .resumetoast button {
+      background: rgba(255, 255, 255, 0.22);
+      border: 0;
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .resumetoast button:hover {
+      background: rgba(255, 255, 255, 0.38);
+    }
+    .resumetoast button:active {
+      transform: scale(0.95);
+    }
+    .resumetoast.toast-out {
+      opacity: 0;
+      transform: translate(-50%, 15px);
+      pointer-events: none;
+    }
+    @keyframes toastFadeIn {
+      from { opacity: 0; transform: translate(-50%, 15px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+  </style>
+<script src="/js/kidobits_wallet.js"></script>
+  <script src="/theme/js/kidobits-resume.js"></script>
+  <script src="/js/kidobits_wallet.js"></script>
+  <script src="/js/kidobits_auth.js"></script>
+  <script src="/theme/js/kidobits_curriculum_lock.js"></script>
+  <style id="pwa-safe-area-fix">
+    :root {
+      --sat: env(safe-area-inset-top, 0px);
+      --sab: env(safe-area-inset-bottom, 0px);
+    }
+    html {
+      background-color: #FFFFFF !important;
+    }
+    body {
+      background-color: #FFFFFF !important;
+    }
+    /* Safe Top for mobile frames and top sections */
+    .pt-7, [class*="pt-7"] {
+      padding-top: max(24px, calc(12px + env(safe-area-inset-top, 0px))) !important;
+    }
+    .pt-4, [class*="pt-4"] {
+      padding-top: max(16px, calc(10px + env(safe-area-inset-top, 0px))) !important;
+    }
+    /* Safe Bottom for floating navigation */
+    nav.fixed[class*="bottom-"] {
+      bottom: max(12px, calc(10px + env(safe-area-inset-bottom, 0px))) !important;
+    }
+    /* Safe Bottom padding for scrollable body/containers */
+    .pb-24, [class*="pb-24"] {
+      padding-bottom: max(96px, calc(88px + env(safe-area-inset-bottom, 0px))) !important;
+    }
+    .pb-28, [class*="pb-28"] {
+      padding-bottom: max(112px, calc(100px + env(safe-area-inset-bottom, 0px))) !important;
+    }
+  </style>
+
+  <!-- Kidobits Phonics Lesson Landscape Responsive Mode -->
+  <style id="kidobits-phonics-landscape">
+    @media (orientation: landscape) {
+      /* 1. Hide floating bottom navigation during lesson */
+      nav.fixed,
+      nav[class*="bottom-"] {
+        display: none !important;
+      }
+
+      /* 2. Expand screen container to wide landscape canvas */
+      body {
+        padding: 0 !important;
+        background-color: #FFFFFF !important;
+      }
+
+      .max-w-\[430px\] {
+        max-width: 960px !important;
+        width: 100% !important;
+        height: 100vh !important;
+        max-height: 100vh !important;
+        border-radius: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding-left: max(16px, calc(10px + env(safe-area-inset-left, 0px))) !important;
+        padding-right: max(16px, calc(10px + env(safe-area-inset-right, 0px))) !important;
+      }
+
+      /* 3. Streamline main content scrolling and safe bottom */
+      main.overflow-y-auto {
+        padding-bottom: max(20px, calc(12px + env(safe-area-inset-bottom, 0px))) !important;
+      }
+
+      /* 4. Compact Hero card */
+      #lesson-hero {
+        padding: 10px 14px !important;
+        border-radius: 18px !important;
+      }
+      #hero-icon {
+        width: 44px !important;
+        height: 44px !important;
+        font-size: 1.5rem !important;
+      }
+
+      /* 5. Short landscape screens (phones with height <= 480px) */
+      @media (max-height: 480px) {
+        #step-canvas {
+          padding: 10px 14px !important;
+        }
+      }
+    }
+  </style>
+  <link rel="manifest" href="/manifest.json">
+  <script src="/theme/js/kidobits_device_orientation.js"></script>
+  <link rel="stylesheet" href="/theme/kidobits_fonts.css">
+  <script src="/theme/js/kidobits_student_ssot.js"></script>
+</head>
+<body class="bg-gradient-to-br from-[#F5E6FF] via-[#EDE9FE] to-[#FCE7F3] min-h-screen flex items-center justify-center p-0 sm:p-4 text-[#2E2A3B]">
+
+  <!-- Mobile Screen Container (430px) -->
+  <div class="w-full max-w-[430px] h-[100dvh] sm:h-[890px] bg-white sm:rounded-[36px] shadow-2xl flex flex-col overflow-hidden relative border border-[#EDE8F5]">
+
+
+
+    <!-- Top Status Bar & Navigation -->
+    <header class="px-4 sm:px-5 pt-3.5 pb-3 bg-white/95 backdrop-blur-md sticky top-0 z-30 border-b border-slate-100 flex items-center justify-between gap-2 shadow-sm">
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button onclick="goBackToLevel()" 
+                class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1 active:scale-95 transition cursor-pointer"
+                title="ย้อนกลับ">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+          </svg>
+          <span>บทเรียน</span>
+        </button>
+
+        <button onclick="window.location.href='theme_phonicsHome.html'" 
+                class="px-2.5 sm:px-3 py-1.5 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold flex items-center gap-1 active:scale-95 transition cursor-pointer"
+                title="ดู 6 ระดับหลักสูตร">
+          <span>📚</span>
+          <span>6 ระดับ</span>
+        </button>
+      </div>
+
+      <!-- Student Metrics SSOT (Streak, Stars, Teacher Status) -->
+      <div class="flex items-center gap-1.5">
+        <div class="flex items-center gap-1 bg-amber-50 border border-amber-200 px-2 sm:px-2.5 py-1 rounded-full text-xs font-bold text-amber-700 shadow-sm" title="เข้าเรียนต่อเนื่อง">
+          <span>🔥</span>
+          <span id="streakCount">7</span>
+          <span class="text-[10px] text-amber-600 font-semibold hidden sm:inline">วัน</span>
+        </div>
+
+        <div class="flex items-center gap-1 bg-amber-500/10 border border-amber-300 px-2.5 py-1 rounded-full text-xs font-bold text-amber-700 shadow-sm" title="ดาวสะสม Kidobits">
+          <span>⭐</span>
+          <span id="headerStars">1,240</span>
+        </div>
+
+        <div class="hidden sm:flex items-center gap-1 bg-emerald-50 border border-emerald-200 px-2 py-1 rounded-full text-[11px] font-semibold text-emerald-700 shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>ครูเอ็มม่า AI</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Scrollable Lesson Body -->
+    <main class="flex-1 overflow-y-auto pb-24 custom-scroll px-4 pt-3 pb-24 space-y-3.5">
+
+      <!-- Lesson Hero Card (Horizon Modern Design) -->
+      <section id="lesson-hero" class="bg-gradient-to-br from-indigo-600 via-indigo-700 to-purple-800 text-white rounded-[26px] p-4.5 sm:p-5 shadow-[0_10px_28px_rgba(79,70,229,0.22)] relative overflow-hidden">
+        <div class="absolute -top-10 -right-10 w-36 h-36 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+
+        <div class="relative z-10 flex items-center gap-3.5">
+          <div id="hero-icon" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/15 backdrop-blur-md border border-white/20 flex items-center justify-center text-2xl sm:text-3xl shadow-inner shrink-0">
+            🐱
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="badge-code" class="px-2 py-0.5 rounded-full bg-white/20 border border-white/25 text-white font-bold text-[10px] tracking-wider uppercase">
+                L1.01
+              </span>
+              <button onclick="playUiClick(); replayCurrentScript()" class="px-2.5 py-0.5 rounded-full bg-emerald-400/25 border border-emerald-300/40 text-emerald-200 font-bold text-[11px] flex items-center gap-1 active:scale-95 transition cursor-pointer hover:bg-emerald-400/35">
+                <span>🎧</span>
+                <span>ฟังเสียงครูนำ</span>
+              </button>
+            </div>
+            <h1 id="hero-title" class="font-bold text-sm sm:text-base tracking-tight leading-snug mt-1 text-white">
+              ระดับ 1 • บทที่ 1 - Listening for first sounds
+            </h1>
+            <p id="hero-th" class="text-xs text-white/80 font-normal mt-0.5 truncate">
+              ฟังและระบุเสียงต้นคำ
+            </p>
+          </div>
+        </div>
+
+        <!-- Progress Bar inside Hero -->
+        <div class="mt-3.5 pt-2.5 border-t border-white/15 relative z-10">
+          <div class="flex items-center justify-between text-xs font-medium text-white/90 mb-1">
+            <span>ความคืบหน้าบทเรียน</span>
+            <span id="step-progress-label" class="font-bold text-white">ขั้นที่ 1/5 (ผสมเสียง)</span>
+          </div>
+          <div class="w-full bg-black/25 h-2 rounded-full overflow-hidden p-0.5">
+            <div id="step-progress-bar" class="h-full bg-gradient-to-r from-amber-300 to-white rounded-full transition-all duration-300" style="width: 20%;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step Navigation Tabs (Pills) -->
+      <div class="flex items-center justify-between gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-1.5 px-2" id="step-tabs">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Interactive Learning Canvas Area -->
+      <div class="bg-white rounded-[26px] border border-slate-200/90 p-5 shadow-[0_4px_24px_rgba(0,0,0,0.04)] text-center relative overflow-hidden" id="step-canvas">
+        <div id="step-box">
+          <!-- Step UI dynamically rendered based on Backend API -->
+          <div class="py-12 flex flex-col items-center justify-center gap-3">
+            <div class="w-8 h-8 border-4 border-[#8B7CFF] border-t-transparent rounded-full animate-spin"></div>
+            <p class="text-xs font-bold text-[#8E869E]">กำลังเตรียมบทเรียน...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Step Prev / Next Buttons -->
+      <div class="flex items-center justify-between gap-3 pt-2">
+        <button id="btn-prev" onclick="playUiClick(); handlePrev()" class="flex-1 h-12 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm active:scale-98 transition disabled:opacity-30 disabled:pointer-events-none flex items-center justify-center gap-1.5 shadow-sm">
+          <span>‹ ก่อนหน้า</span>
+        </button>
+        <button id="btn-next" onclick="playUiClick(); handleNext()" class="flex-1 h-12 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-bold text-sm shadow-md shadow-indigo-500/25 active:scale-98 transition flex items-center justify-center gap-1.5">
+          <span>ต่อไป ›</span>
+        </button>
+      </div>
+
+    </main>
+
+
+
+    <!-- Bottom Navigation Bar (Matches Screenshot 1 & 2) -->
+      <!-- Floating Bottom Navigation (Kidobits Theme Standard - 6 Tabs with Phonics Active) -->
+  <nav class="phonics-bottom-nav fixed bottom-3 left-3 right-3 max-w-[440px] mx-auto bg-white/95 backdrop-blur-md shadow-[0_12px_36px_rgba(30,20,50,0.16)] rounded-full px-2 py-2 flex justify-between border border-slate-100 z-50" aria-label="Main navigation">
+        
+        <!-- Tab 1: Home -->
+        <button onclick="playUiClick(); window.location.href='theme_home.html'" class="flex flex-col items-center gap-0.5 min-w-[50px] cursor-pointer group">
+          <span class="w-10 h-10 grid place-items-center rounded-full transition text-slate-400 group-hover:text-indigo-600 group-hover:bg-slate-50">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path>
+              <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            </svg>
+          </span>
+          <span class="text-[10px] font-medium text-slate-400 group-hover:text-slate-600">Home</span>
+        </button>
+
+        <!-- Tab 2: Phonics (ACTIVE) -->
+        <button onclick="playUiClick(); goBackToLevel()" class="flex flex-col items-center gap-0.5 min-w-[50px] cursor-pointer">
+          <span class="w-10 h-10 grid place-items-center rounded-full transition bg-slate-900 text-white shadow-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 7v14"></path>
+              <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path>
+            </svg>
+          </span>
+          <span class="text-[10px] font-bold text-slate-900">Phonics</span>
+        </button>
+
+        <!-- Tab 3: Math -->
+        <button onclick="playUiClick(); window.location.href='theme_math_lobby.html'" class="flex flex-col items-center gap-0.5 min-w-[50px] cursor-pointer group">
+          <span class="w-10 h-10 grid place-items-center rounded-full transition text-slate-400 group-hover:text-amber-500 group-hover:bg-slate-50">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="16" height="20" x="4" y="2" rx="2"></rect>
+              <line x1="8" x2="16" y1="6" y2="6"></line>
+              <line x1="16" x2="16" y1="14" y2="18"></line>
+              <path d="M16 10h.01"></path>
+              <path d="M12 10h.01"></path>
+              <path d="M8 10h.01"></path>
+              <path d="M12 14h.01"></path>
+              <path d="M8 14h.01"></path>
+              <path d="M12 18h.01"></path>
+              <path d="M8 18h.01"></path>
+            </svg>
+          </span>
+          <span class="text-[10px] font-medium text-slate-400 group-hover:text-slate-600">Math</span>
+        </button>
+
+        <!-- Tab 4: Chinese -->
+        <button onclick="playUiClick(); window.location.href='theme_chinese_map.html'" class="flex flex-col items-center gap-0.5 min-w-[50px] cursor-pointer group">
+          <span class="w-10 h-10 grid place-items-center rounded-full transition text-slate-400 group-hover:text-rose-500 group-hover:bg-slate-50">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+              <path d="M2 12h20"></path>
+            </svg>
+          </span>
+          <span class="text-[10px] font-medium text-slate-400 group-hover:text-slate-600">Chinese</span>
+        </button>
+
+        <!-- Tab 5: Games -->
+        <button onclick="playUiClick(); window.location.href='theme_games.html'" class="flex flex-col items-center gap-0.5 min-w-[50px] cursor-pointer group">
+          <span class="w-10 h-10 grid place-items-center rounded-full transition text-slate-400 group-hover:text-emerald-500 group-hover:bg-slate-50">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="6" x2="10" y1="11" y2="11"></line>
+              <line x1="8" x2="8" y1="9" y2="13"></line>
+              <line x1="15" x2="15.01" y1="12" y2="12"></line>
+              <line x1="18" x2="18.01" y1="10" y2="10"></line>
+              <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"></path>
+            </svg>
+          </span>
+          <span class="text-[10px] font-medium text-slate-400 group-hover:text-slate-600">Games</span>
+        </button>
+
+        <!-- Tab 6: Profile -->
+        <button onclick="playUiClick(); window.location.href='theme_profile.html'" class="flex flex-col items-center gap-0.5 min-w-[50px] cursor-pointer group">
+          <span class="w-10 h-10 grid place-items-center rounded-full transition text-slate-400 group-hover:text-purple-600 group-hover:bg-slate-50">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </span>
+          <span class="text-[10px] font-medium text-slate-400 group-hover:text-slate-600">Profile</span>
+        </button>
+
+      </nav>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       KIDOBITS BACKEND API INTEGRATION (/kidobits/api/session/*)
+       ========================================================================== */
+    const API_BASE = '/kidobits/api';
+    const STEPS = ["ผสมเสียง", "เรียงตัวอักษร", "ฟังเลือกรูป", "อ่านเอง", "อ่านประโยค"];
+
+    const WORD_EMOJIS = {
+      "air": "💨", "all": "🌐", "ant": "🐜", "apple": "🍎", "at": "🎯", "august": "📅", "ax": "🪓",
+      "back": "🔙", "ball": "⚽", "bat": "🦇", "bath": "🛁", "bear": "🐻", "bed": "🛏️", "big": "🐘",
+      "bike": "🚲", "bin": "🗑️", "bird": "🐦", "black": "⬛", "blew": "💨", "blue": "🟦", "boat": "⛵",
+      "boil": "🍲", "book": "📖", "box": "📦", "boy": "👦", "bright": "✨", "brown": "🟫", "bug": "🐛",
+      "bun": "🍞", "burn": "🔥", "cage": "🥅", "cake": "🎂", "can": "🥫", "candle": "🕯️", "cap": "🧢",
+      "cape": "🦸", "car": "🚗", "care": "💖", "cat": "🐱", "cent": "🪙", "chair": "🪑", "chin": "🧔",
+      "chip": "🍟", "chop": "🪓", "city": "🏙️", "clap": "👏", "cloud": "☁️", "coat": "🧥", "coin": "🪙",
+      "cook": "🍳", "corn": "🌽", "cot": "🛏️", "cow": "🐮", "crab": "🦀", "cry": "😢", "cub": "🐻",
+      "cube": "🧊", "cup": "🥛", "cut": "✂️", "cute": "🥰", "day": "☀️", "dear": "🦌", "dig": "⛏️",
+      "dish": "🍽️", "dog": "🐶", "dot": "🔴", "draw": "🎨", "drum": "🥁", "duck": "🦆", "egg": "🥚",
+      "elf": "🧝", "end": "🏁", "enjoy": "🎉", "face": "😀", "fair": "🎡", "fan": "🪭", "farm": "🚜",
+      "fast": "⚡", "fern": "🌿", "few": "🤏", "fin": "🦈", "fish": "🐟", "flag": "🚩", "fly": "🪰",
+      "fog": "🌫️", "food": "🍔", "foot": "🦶", "fork": "🍴", "fox": "🦊", "frog": "🐸", "fun": "🥳",
+      "funny": "😂", "gap": "↔️", "gem": "💎", "giant": "🧟", "girl": "👧", "glue": "🧴", "goat": "🐐",
+      "graph": "📊", "green": "🟩", "grew": "🌱", "grow": "🪴", "gum": "🍬", "hand": "✋", "happy": "😊",
+      "hat": "👒", "haul": "🚚", "have": "🤝", "hear": "👂", "hen": "🐔", "her": "👧", "home": "🏠",
+      "hop": "🦘", "hope": "🌟", "hot": "♨️", "hug": "🤗", "ink": "🖋️", "insect": "🐞", "it": "👉",
+      "jet": "✈️", "jog": "🏃", "jump": "🦘", "jumped": "🦘", "jumping": "🦘", "key": "🔑", "kid": "🧒",
+      "king": "👑", "kit": "🧰", "kite": "🪁", "knee": "🦵", "know": "💡", "lamb": "🐑", "lamp": "💡",
+      "leaf": "🍃", "lie": "🛏️", "light": "💡", "little": "🐥", "log": "🪵", "look": "👀", "mad": "😡",
+      "made": "🔨", "man": "👨", "map": "🗺️", "mat": "🧶", "mint": "🌿", "monkey": "🐒", "moon": "🌙",
+      "moth": "🦋", "much": "💯", "mug": "☕", "my": "🙋", "nap": "😴", "near": "📍", "nest": "🪺",
+      "net": "🕸️", "new": "✨", "night": "🌙", "not": "🚫", "note": "📝", "now": "⏰", "octopus": "🐙",
+      "on": "🔛", "one": "1️⃣", "out": "🚪", "ox": "🐂", "pan": "🍳", "park": "🏞️", "pat": "👋",
+      "path": "🛤️", "paw": "🐾", "pear": "🍐", "pen": "🖊️", "pet": "🐶", "phone": "📱", "picnic": "🧺",
+      "pie": "🥧", "pig": "🐷", "pin": "📌", "pine": "🌲", "play": "🎮", "played": "🎮", "playing": "🎮",
+      "plum": "🫐", "pond": "🦆", "pool": "🏊", "pot": "🍲", "queen": "👸", "quick": "⚡", "quiz": "❓",
+      "rabbit": "🐰", "rain": "🌧️", "red": "🔴", "redo": "🔄", "replay": "🔁", "rid": "🧹", "ride": "🚴",
+      "ring": "💍", "road": "🛣️", "robot": "🤖", "rod": "🎣", "rode": "🐎", "rug": "🧶", "run": "🏃",
+      "said": "💬", "sand": "🏖️", "sat": "🛋️", "sauce": "🥫", "saw": "🪚", "school": "🏫", "scrub": "🧽",
+      "sea": "🌊", "see": "👀", "share": "🤝", "ship": "🚢", "shop": "🏪", "short": "📏", "shout": "📢",
+      "sing": "🎤", "sit": "🪑", "skip": "🦘", "slip": "🍌", "slow": "🐢", "small": "🐜", "snow": "❄️",
+      "sock": "🧦", "soil": "🌱", "spin": "🌀", "splash": "💦", "spoon": "🥄", "spring": "🌸",
+      "square": "⏹️", "star": "⭐", "stay": "🏠", "stop": "🛑", "storm": "⛈️", "string": "🧵",
+      "sun": "☀️", "sunset": "🌅", "swim": "🏊", "tail": "🐈", "tap": "🚰", "tape": "📼", "team": "👥",
+      "ten": "🔟", "tent": "⛺", "that": "👉", "the": "📌", "them": "👥", "theme": "🎨", "then": "➡️",
+      "these": "👇", "thin": "📏", "this": "👇", "tie": "👔", "tin": "🥫", "tip": "💡", "top": "🔝",
+      "toy": "🧸", "train": "🚂", "tree": "🌳", "trip": "🧳", "true": "✅", "tub": "🛁", "tube": "🧪",
+      "turn": "🔄", "two": "2️⃣", "under": "⬇️", "unhappy": "🙁", "unlock": "🔓", "up": "⬆️",
+      "valley": "🏞️", "van": "🚐", "vest": "🦺", "vet": "🩺", "wanted": "💭", "water": "💧",
+      "wear": "👕", "web": "🕸️", "wet": "💦", "whack": "🔨", "when": "⏰", "which": "❓", "whip": "🍦",
+      "wig": "💇", "win": "🏆", "write": "✍️", "wrong": "❌", "you": "🫵", "zip": "🤐", "zoo": "🦁"
+    };
+
+    // State
+    const q = new URLSearchParams(location.search);
+    const LID = q.get('id') || q.get('lesson') || 'L1.01';
+
+    let currentSessionId = null;
+    let currentItem = null;
+    let currentExpect = null;
+    let currentScript = [];
+    let currentStepNo = 1;
+    let totalStepCount = 5;
+
+    let typedLetters = [];
+    let isCorrect = false;
+    let completedSteps = [];
+    let isLessonDone = false;
+
+    function markStepCompleted(step) {
+      if (step === null || step === undefined) return;
+      const idx = (typeof step === 'number' && step >= 1 && step <= 5) ? (step - 1) : Number(step);
+      if (!isNaN(idx) && idx >= 0 && idx < 5 && !completedSteps.includes(idx)) {
+        completedSteps.push(idx);
+        completedSteps.sort((a, b) => a - b);
+      }
+    }
+
+    // Stats
+    let streak = 7;
+    let gems = 1;
+    let coins = 240;
+
+    // Header & Meta Info
+    const lvMatch = LID.match(/^L(\d+)/i);
+    const lvNum = lvMatch ? parseInt(lvMatch[1], 10) : 1;
+    const isLv2 = lvNum === 2;
+    const isLv3 = lvNum === 3;
+    const isLv4 = lvNum === 4;
+    const isLv5 = lvNum === 5;
+    const isLv6 = lvNum === 6;
+
+    let heroEmoji = "🐱";
+    if (lvNum === 2) heroEmoji = "🐸";
+    else if (lvNum === 3) heroEmoji = "🦉";
+    else if (lvNum === 4) heroEmoji = "🦁";
+    else if (lvNum === 5) heroEmoji = "🐬";
+    else if (lvNum === 6) heroEmoji = "🦄";
+
+    document.getElementById('hero-icon').textContent = heroEmoji;
+    const _ca = document.getElementById('cover-avatar'); if (_ca) _ca.textContent = heroEmoji;
+    document.getElementById('badge-code').textContent = LID;
+
+    const LESSON_META = {
+      "L1.01": { n: 1, title: "Listening for first sounds", th: "ฟังและระบุเสียงต้นคำ" },
+      "L1.02": { n: 2, title: "A and S", th: "แยก /æ/ และ /s/" },
+      "L1.03": { n: 3, title: "T and P", th: "แยก /t/ และ /p/" },
+      "L1.04": { n: 4, title: "I and N", th: "แยก /ɪ/ และ /n/" },
+      "L1.05": { n: 5, title: "M and D", th: "แยก /m/ และ /d/" },
+      "L1.06": { n: 6, title: "G and O", th: "แยก /g/ และ /ɒ/" },
+      "L1.07": { n: 7, title: "C and K", th: "เสียง /k/ ต้นคำ" },
+      "L1.08": { n: 8, title: "E and U", th: "แยก /e/ และ /ʌ/" },
+      "L1.09": { n: 9, title: "R and H", th: "แยก /r/ และ /h/" },
+      "L1.10": { n: 10, title: "B and F", th: "แยก /b/ และ /f/" },
+      "L1.11": { n: 11, title: "L and J", th: "แยก /l/ และ /dʒ/" },
+      "L1.12": { n: 12, title: "V, W, Y, Z", th: "เสียงพยัญชนะท้ายเซ็ต" },
+
+      "L2.01": { n: 1, title: "s a t p — first blends", th: "ผสมคำสระ a" },
+      "L2.02": { n: 2, title: "i n m — short i", th: "ผสมเสียง i n m" },
+      "L2.03": { n: 3, title: "Short a word family -at", th: "อ่านคำลงท้าย -at" },
+      "L2.04": { n: 4, title: "Short a word family -an", th: "อ่านคำลงท้าย -an" },
+      "L2.05": { n: 5, title: "Short a word family -ap", th: "อ่านคำลงท้าย -ap" },
+      "L2.06": { n: 6, title: "Short e word family -en", th: "อ่านคำลงท้าย -en" },
+      "L2.07": { n: 7, title: "Short e word family -et", th: "อ่านคำลงท้าย -et" },
+      "L2.08": { n: 8, title: "Short i word family -ig", th: "อ่านคำลงท้าย -ig" },
+      "L2.09": { n: 9, title: "Short i word family -in", th: "อ่านคำลงท้าย -in" },
+      "L2.10": { n: 10, title: "Short o word family -og", th: "อ่านคำลงท้าย -og" },
+      "L2.11": { n: 11, title: "Short o word family -ot", th: "อ่านคำลงท้าย -ot" },
+      "L2.12": { n: 12, title: "Short u word family -ug", th: "อ่านคำลงท้าย -ug" },
+      "L2.13": { n: 13, title: "Short u word family -un", th: "อ่านคำลงท้าย -un" },
+      "L2.14": { n: 14, title: "Mixed CVC words", th: "เลือกสระที่ถูกต้อง" },
+      "L2.15": { n: 15, title: "Read short CVC sentences", th: "อ่านประโยคง่าย" },
+      "L2.16": { n: 16, title: "Level 2 checkpoint", th: "ทดสอบการผสมเสียงและอ่านคำ" },
+
+      "L3.01": { n: 1, title: "sh", th: "เสียง sh /ʃ/" },
+      "L3.02": { n: 2, title: "ch", th: "เสียง ch /tʃ/" },
+      "L3.03": { n: 3, title: "th unvoiced", th: "เสียง th /θ/" },
+      "L3.04": { n: 4, title: "th voiced", th: "เสียง th /ð/" },
+      "L3.05": { n: 5, title: "ck and ng", th: "เสียง ck /k/ และ ng /ŋ/" },
+      "L3.06": { n: 6, title: "wh; cumulative consonant review", th: "อ่าน wh เป็น /w/ และทบทวน" },
+      "L3.07": { n: 7, title: "Initial s blends", th: "พยัญชนะควบ s" },
+      "L3.08": { n: 8, title: "Initial l blends", th: "พยัญชนะควบ l" },
+      "L3.09": { n: 9, title: "Initial r blends", th: "พยัญชนะควบ r" },
+      "L3.10": { n: 10, title: "Final blends -nd -st", th: "เสียงควบท้าย -nd -st" },
+      "L3.11": { n: 11, title: "Final blends -mp -nt", th: "เสียงควบท้าย -mp -nt" },
+      "L3.12": { n: 12, title: "Three-consonant blends", th: "เสียงควบสามตัว" },
+      "L3.13": { n: 13, title: "Digraph vs blend", th: "แยกเสียงรวมและเสียงควบ" },
+      "L3.14": { n: 14, title: "Word-building with blends", th: "สร้างคำจากหน่วยเสียง" },
+      "L3.15": { n: 15, title: "Decodable consonant-pattern sentences", th: "อ่านประโยคที่มี digraph และ blend" },
+      "L3.16": { n: 16, title: "Level 3 checkpoint", th: "ทดสอบ digraph และ blend" }
+    ,
+
+      "L4.01": { n: 1, title: "Magic e: a_e", th: "สระเสียงยาว a_e (เช่น cape, tape, made)" },
+      "L4.02": { n: 2, title: "Magic e: i_e", th: "สระเสียงยาว i_e (เช่น pine, kite, ride)" },
+      "L4.03": { n: 3, title: "Magic e: o_e", th: "สระเสียงยาว o_e (เช่น hope, note, rode)" },
+      "L4.04": { n: 4, title: "Magic e: u_e", th: "สระเสียงยาว u_e (เช่น cube, tube, cute)" },
+      "L4.05": { n: 5, title: "ai and ay", th: "สระเสียงยาว ai / ay (เช่น rain, play, stay)" },
+      "L4.06": { n: 6, title: "ee and ea", th: "สระเสียงยาว ee / ea (เช่น tree, sea, leaf)" },
+      "L4.07": { n: 7, title: "oa and ow", th: "สระเสียงยาว oa / ow (เช่น boat, snow, grow)" },
+      "L4.08": { n: 8, title: "igh and y", th: "สระเสียงยาว igh / y (เช่น night, bright, fly)" },
+      "L4.09": { n: 9, title: "ue and ew", th: "สระเสียงยาว ue / ew (เช่น blue, glue, new)" },
+      "L4.10": { n: 10, title: "oo: long", th: "เสียง oo สระอูยาว (เช่น moon, food, spoon)" },
+      "L4.11": { n: 11, title: "oo: short", th: "เสียง oo สระอุสั้น (เช่น book, look, cook)" },
+      "L4.12": { n: 12, title: "ie and e_e", th: "สระเสียงยาว ie / e_e (เช่น pie, tie, these)" },
+      "L4.13": { n: 13, title: "Long vs Short", th: "เปรียบเทียบสระสั้นและยาว (cap vs cape)" },
+      "L4.14": { n: 14, title: "Mixed Vowel Teams", th: "ทบทวนสระผสม (rain, tree, boat)" },
+      "L4.15": { n: 15, title: "Long-vowel sentences", th: "ฝึกอ่านประโยคสระเสียงยาว" },
+      "L4.16": { n: 16, title: "Level 4 Checkpoint", th: "ทดสอบวัดระดับ Level 4" },
+
+      "L5.01": { n: 1, title: "ar", th: "เสียง ar สระอาร์" },
+      "L5.02": { n: 2, title: "or", th: "เสียง or สระออร์" },
+      "L5.03": { n: 3, title: "er ir ur", th: "สระเสียงเออร์ r-controlled" },
+      "L5.04": { n: 4, title: "air and are", th: "เสียง air / are สระแอร์" },
+      "L5.05": { n: 5, title: "ear patterns", th: "เสียง ear สระเอียร์และแอร์" },
+      "L5.06": { n: 6, title: "oi and oy", th: "เสียง oi / oy สระออย" },
+      "L5.07": { n: 7, title: "ou and ow", th: "เสียง ou / ow สระเอา" },
+      "L5.08": { n: 8, title: "au and aw", th: "เสียง au / aw สระออ" },
+      "L5.09": { n: 9, title: "Soft c and g", th: "พยัญชนะเสียงนุ่ม c /s/ และ g /dʒ/" },
+      "L5.10": { n: 10, title: "ph and silent consonants", th: "ph และพยัญชนะไม่ออกเสียง (kn, wr, mb)" },
+      "L5.11": { n: 11, title: "Final -le, y and ey", th: "คำลงท้าย -le, y และ ey" },
+      "L5.12": { n: 12, title: "Syllable division", th: "การแบ่งพยางค์คำ 2 พยางค์" },
+      "L5.13": { n: 13, title: "Prefixes un- re-", th: "คำอุปสรรค un- และ re-" },
+      "L5.14": { n: 14, title: "Suffixes -ing and -ed", th: "คำปัจจัย -ing และ -ed" },
+      "L5.15": { n: 15, title: "Exception words", th: "คำยกเว้นและการสะกดเสียงสระพิเศษ" },
+      "L5.16": { n: 16, title: "Level 5 checkpoint", th: "ทดสอบวัดระดับ Level 5" },
+
+      "L6.01": { n: 1, title: "Phrase reading", th: "ฝึกอ่านกลุ่มคำและวลีสั้น" },
+      "L6.02": { n: 2, title: "High-frequency words", th: "ทบทวนคำศัพท์พบบ่อย (Sight words)" },
+      "L6.03": { n: 3, title: "Punctuation & expression", th: "การอ่านตามเครื่องหมายวรรคตอนและน้ำเสียง" },
+      "L6.04": { n: 4, title: "Who and what", th: "จับใจความ: ใครและทำอะไร" },
+      "L6.05": { n: 5, title: "Where and when", th: "จับใจความ: ที่ไหนและเมื่อไหร่" },
+      "L6.06": { n: 6, title: "First, next, last", th: "ลำดับเหตุการณ์ในเรื่องสั้น" },
+      "L6.07": { n: 7, title: "Cause and effect", th: "เหตุและผลในเรื่องราว" },
+      "L6.08": { n: 8, title: "Making predictions", th: "การคาดคะเนเหตุการณ์" },
+      "L6.09": { n: 9, title: "Story 1: The Red Kite", th: "นิทานสั้น: ว่าวสีแดง" },
+      "L6.10": { n: 10, title: "The Lost Pup", th: "นิทานสั้น: ลูกสุนัขหลงทาง" },
+      "L6.11": { n: 11, title: "The Seed", th: "นิทานสั้น: เมล็ดพืชเติบโต" },
+      "L6.12": { n: 12, title: "A Rainy Day", th: "นิทานสั้น: วันฝนตกแสนสนุก" },
+      "L6.13": { n: 13, title: "Reading dialogue", th: "ฝึกอ่านบทสนทนาตัวละคร" },
+      "L6.14": { n: 14, title: "Retelling", th: "การเล่าเรื่องซ้ำด้วยตนเอง" },
+      "L6.15": { n: 15, title: "Fluency practice", th: "ฝึกอ่านออกเสียงอย่างคล่องแคล่ว" },
+      "L6.16": { n: 16, title: "Final reading assessment", th: "แบบทดสอบการอ่านวัดระดับจบหลักสูตร" },
+    };
+
+    const curMeta = LESSON_META[LID] || { n: parseInt(LID.split('.')[1] || '1', 10), title: LID, th: "บทเรียน Phonics" };
+    document.getElementById('hero-title').textContent = `ระดับ ${lvNum} • บทที่ ${curMeta.n} - ${curMeta.title}`;
+    document.getElementById('hero-th').textContent = curMeta.th;
+    const _ct = document.getElementById('cover-title'); if (_ct) _ct.textContent = `${LID} • ${curMeta.title}`;
+    const _cth = document.getElementById('cover-th'); if (_cth) _cth.textContent = curMeta.th;
+
+    if (isLv2) {
+      document.getElementById('lesson-hero').className = "bg-gradient-to-br from-[#7ED9A8] to-[#4EB87E] rounded-[24px] p-4 text-white shadow-md relative overflow-hidden";
+      document.getElementById('step-progress-bar').className = "h-full bg-[#7ED9A8] rounded-full transition-all duration-300";
+    } else if (isLv3) {
+      document.getElementById('lesson-hero').className = "bg-gradient-to-br from-[#6C5CE7] to-[#4834D4] rounded-[24px] p-4 text-white shadow-md relative overflow-hidden";
+      document.getElementById('step-progress-bar').className = "h-full bg-[#6C5CE7] rounded-full transition-all duration-300";
+    } else if (isLv4) {
+      document.getElementById('lesson-hero').className = "bg-gradient-to-br from-[#FF9F43] to-[#EE5253] rounded-[24px] p-4 text-white shadow-md relative overflow-hidden";
+      document.getElementById('step-progress-bar').className = "h-full bg-[#FF9F43] rounded-full transition-all duration-300";
+    } else if (isLv5) {
+      document.getElementById('lesson-hero').className = "bg-gradient-to-br from-[#00CEC9] to-[#0984E3] rounded-[24px] p-4 text-white shadow-md relative overflow-hidden";
+      document.getElementById('step-progress-bar').className = "h-full bg-[#00CEC9] rounded-full transition-all duration-300";
+    } else if (isLv6) {
+      document.getElementById('lesson-hero').className = "bg-gradient-to-br from-[#A29BFE] to-[#FD79A8] rounded-[24px] p-4 text-white shadow-md relative overflow-hidden";
+      document.getElementById('step-progress-bar').className = "h-full bg-[#A29BFE] rounded-full transition-all duration-300";
+    }
+
+    function goBackToLevel() {
+      location.href = `theme_phonicsLevel.html?lv=${lvNum}`;
+    }
+
+    /* -------------------------------------------------------------
+       AUDIO ENGINE (Non-blocking, Sequential Script Queue)
+       ------------------------------------------------------------- */
+    let AC = null;
+    let audioUnlocked = false;
+    let currentAudio = null;
+    let scriptSeq = 0;
+
+    function unlockAudio() {
+      if (audioUnlocked) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) {
+          AC = AC || new Ctx();
+          if (AC.state === 'suspended') AC.resume();
+          const buf = AC.createBuffer(1, 1, 22050);
+          const src = AC.createBufferSource();
+          src.buffer = buf;
+          src.connect(AC.destination);
+          src.start(0);
+        }
+        audioUnlocked = true;
+      } catch (e) {}
+    }
+
+    ['touchstart', 'touchend', 'click', 'pointerdown', 'keydown'].forEach(evt => {
+      document.addEventListener(evt, unlockAudio, { passive: true });
+    });
+
+    function showSoundBadge(txt) {
+      // Disabled
+    }
+
+    function stopAllAudio() {
+      scriptSeq++;
+      if (currentAudio) {
+        try {
+          currentAudio.pause();
+          currentAudio.currentTime = 0;
+        } catch (e) {}
+        currentAudio = null;
+      }
+    }
+
+    function playAudio(path, label, onEnd, onError) {
+      unlockAudio();
+      stopAllAudio();
+      const mySeq = scriptSeq;
+
+      if (label) showSoundBadge(label);
+
+      const realPath = path.startsWith('/') ? path : `/kidobits/v2/audio/${path}`;
+      const a = new Audio(realPath);
+      a.setAttribute('playsinline', '');
+      a.preload = 'auto';
+      a.volume = 1;
+
+      let finished = false;
+      const done = () => {
+        if (finished) return;
+        finished = true;
+        if (mySeq === scriptSeq && typeof onEnd === 'function') {
+          onEnd();
+        }
+      };
+      const fail = () => {
+        if (finished) return;
+        finished = true;
+        if (mySeq === scriptSeq) {
+          if (typeof onError === 'function') {
+            onError();
+          } else if (typeof onEnd === 'function') {
+            onEnd();
+          }
+        }
+      };
+
+      a.addEventListener('ended', done);
+      a.addEventListener('error', fail);
+
+      setTimeout(() => {
+        if (a.currentTime > 0.05) return;
+        fail();
+      }, 1500);
+
+      const p = a.play();
+      if (p && p.catch) {
+        p.catch(() => {
+          try {
+            unlockAudio();
+            a.play().catch(fail);
+          } catch(e) {
+            fail();
+          }
+        });
+      }
+
+      currentAudio = a;
+      window.currentAudio = a;
+      return a;
+    }
+
+    // Play Sequential Audio Script returned from Backend API
+    function playAudioScript(scriptList, onComplete) {
+      if (!scriptList || !scriptList.length) {
+        if (onComplete) onComplete();
+        return;
+      }
+
+      stopAllAudio();
+      const mySeq = ++scriptSeq;
+      let i = 0;
+      let doneCalled = false;
+      const callComplete = () => {
+        if (doneCalled) return;
+        doneCalled = true;
+        try { clearTimeout(safetyCeiling); } catch(e) {}
+        if (onComplete) onComplete();
+      };
+
+      // Safety ceiling: Ensure step advances to mic even if audio load hangs
+      const safetyCeiling = setTimeout(() => {
+        if (mySeq === scriptSeq) {
+          console.warn('playAudioScript safety ceiling reached -> calling onComplete');
+          callComplete();
+        }
+      }, 5000);
+
+      function playNextItem() {
+        if (mySeq !== scriptSeq) {
+          try { clearTimeout(safetyCeiling); } catch(e) {}
+          return;
+        }
+        if (i >= scriptList.length) {
+          callComplete();
+          return;
+        }
+
+        const item = scriptList[i++];
+        const filePath = item.say;
+        const wait = (item.wait !== false);
+
+        const a = new Audio(filePath);
+        a.setAttribute('playsinline', '');
+        a.volume = 1;
+
+        let finished = false;
+        const stepDone = () => {
+          if (finished) return;
+          finished = true;
+          if (wait) {
+            setTimeout(playNextItem, 200);
+          }
+        };
+
+        a.addEventListener('ended', stepDone);
+        a.addEventListener('error', stepDone);
+        setTimeout(() => { if (a.currentTime > 0.05) return; stepDone(); }, 2000);
+
+        a.play().catch(stepDone);
+        currentAudio = a;
+        window.currentAudio = a;
+
+        if (!wait) {
+          setTimeout(playNextItem, 250);
+        }
+      }
+
+      playNextItem();
+    }
+
+    /* -------------------------------------------------------------
+       API CALLS (open, answer, advance)
+       ------------------------------------------------------------- */
+    async function openSession(lid, targetStep = null) {
+      try {
+        const res = await fetch(`${API_BASE}/session/open`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ lesson: lid })
+        });
+        const data = await res.json();
+        if (!data || !data.ok) throw new Error('Cannot open session');
+
+        currentSessionId = data.session; window.currentSessionId = currentSessionId;
+
+        // If resuming to targetStep > 1, jump immediately without playing step 1!
+        if (targetStep && targetStep > 1 && targetStep <= 5) {
+          await jumpToStep(targetStep);
+          return;
+        }
+
+        currentItem = data.item; window.currentItem = currentItem;
+        currentExpect = data.expect;
+        currentScript = data.script || [];
+        currentStepNo = (data.progress && data.progress.step) ? data.progress.step : 1;
+        totalStepCount = (data.progress && data.progress.step_count) ? data.progress.step_count : 5;
+        progSaveLocal(currentStepNo, currentItem ? (currentItem.index || 0) : 0);
+
+        // Sync progress to API
+        try {
+          if (window.KidobitsWallet) {
+            KidobitsWallet.saveProgress({
+              lessonId: LID,
+              step: currentStepNo,
+              itemIndex: (currentItem ? currentItem.index || 0 : 0),
+              totalSteps: totalStepCount,
+              done: false
+            });
+          }
+        } catch(e) {}
+
+        typedLetters = [];
+        isCorrect = false;
+        completedSteps = [];
+        isLessonDone = false;
+
+        if (Array.isArray(data.completed_steps)) {
+          data.completed_steps.forEach(st => markStepCompleted(st));
+        }
+
+        renderStepTabs();
+        renderCurrentStep();
+
+        // Sync progress to API
+        try {
+          if (window.KidobitsWallet) {
+            KidobitsWallet.saveProgress({
+              lessonId: LID,
+              step: currentStepNo,
+              itemIndex: (currentItem ? currentItem.index || 0 : 0),
+              totalSteps: totalStepCount,
+              done: false
+            });
+          }
+        } catch(e) {}
+
+        // Play initial audio script from API (Filter out word spoiler for Step 1 Blending)
+        let script1 = (currentItem && currentItem.step === 1)
+          ? (currentScript || []).filter(it => !String(typeof it === 'string' ? it : (it.say || '')).includes('word_'))
+          : currentScript;
+
+        // Hello friends greeting filter: Only play once per session
+        try {
+          const hasGreeted = sessionStorage.getItem('kidobits_has_greeted') === '1';
+          if (hasGreeted) {
+            script1 = (script1 || []).filter(it => {
+              const u = String(typeof it === 'string' ? it : (it.say || ''));
+              return !u.includes('teach_intro');
+            });
+          } else {
+            const hasIntro = (script1 || []).some(it => {
+              const u = String(typeof it === 'string' ? it : (it.say || ''));
+              return u.includes('teach_intro');
+            });
+            if (hasIntro) {
+              sessionStorage.setItem('kidobits_has_greeted', '1');
+            }
+          }
+        } catch(e) { console.warn('sessionStorage error', e); }
+        playAudioScript(script1, () => {
+          if (currentItem && currentItem.step === 1) {
+            runTeacherSpellDemo();
+          } else if (currentItem && currentItem.step === 4) {
+            setTimeout(startMicStep4, 400);
+          } else if (currentItem && currentItem.step === 5) {
+            setTimeout(startMicStep5, 400);
+          }
+        });
+      } catch (err) {
+        console.error('Session open error:', err);
+      }
+    }
+
+    // Preloaded instant praise audio for 0ms zero-latency feedback (like A-Z)
+    const praiseAudioFast = new Audio('/kidobits/v2/audio/praise_great.mp3');
+    praiseAudioFast.preload = 'auto';
+
+    function playInstantPraise(onEnd) {
+      try {
+        praiseAudioFast.currentTime = 0;
+        const p = praiseAudioFast.play();
+        let endedCalled = false;
+        const done = () => {
+          if (!endedCalled) {
+            endedCalled = true;
+            if (onEnd) onEnd();
+          }
+        };
+        praiseAudioFast.onended = done;
+        if (p && p.catch) {
+          p.catch(() => done());
+        }
+        // Safety timeout so it never hangs
+        setTimeout(done, 1200);
+      } catch(e) {
+        if (onEnd) onEnd();
+      }
+    }
+
+    async function submitAnswer(givenInput, extraPayload = {}) {
+      if (!currentSessionId) return;
+
+      // INSTANT CLIENT CHECK: Draft answer already in memory (like A-Z)
+      const target = (currentItem && currentItem.word) ? currentItem.word.toLowerCase() : '';
+      const isClientHit = (target && givenInput.toLowerCase() === target) || extraPayload.fuzzy_ok || extraPayload.passed;
+
+      if (isClientHit) {
+        // Immediate local response: 0ms visual update
+        isCorrect = true;
+        coins += 10;
+        const scEl = document.getElementById('stat-coins');
+        if (scEl) scEl.textContent = coins;
+        renderCurrentStep();
+
+        // Educational reinforcement flow:
+        // When typing/blending a word (Steps 1 & 2):
+        // 1. Wait 400ms so the last letter sound (e.g. /t/) finishes cleanly
+        // 2. Pronounce the target word FIRST ("ant")
+        // 3. AFTER target word is spoken, THEN play praise ("Great job!")
+        // 4. AFTER praise finishes, advance to next item
+        if (currentItem && (currentItem.step === 1 || currentItem.step === 2)) {
+          setTimeout(() => {
+            playTargetWord(() => {
+              playInstantPraise(() => {
+                setTimeout(advanceNextItem, 300);
+              });
+            });
+          }, 400);
+        } else {
+          // For other steps (listening choice, speaking, sentences): play praise then advance
+          playInstantPraise(() => {
+            setTimeout(advanceNextItem, 300);
+          });
+        }
+      }
+
+      // Synchronize session progress in background
+      try {
+        const payload = Object.assign({ session: currentSessionId, input: givenInput }, extraPayload);
+        const res = await fetch(`${API_BASE}/session/answer`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!data || !data.ok) return;
+
+        if (data.correct) {
+          const isLastItemOfStep = currentItem && ((currentItem.index + 1) >= (currentItem.total || 5));
+          if (data.done || (data.next && data.next.step !== currentItem.step) || isLastItemOfStep) {
+            markStepCompleted(currentItem.step);
+          }
+          if (Array.isArray(data.completed_steps)) {
+            data.completed_steps.forEach(st => markStepCompleted(st));
+          }
+          renderStepTabs();
+        } else if (!isClientHit) {
+          showSoundBadge('ลองอีกครั้งนะ 🙂');
+          playAudioScript(data.script);
+        }
+      } catch (err) {
+        console.error('Answer submission error:', err);
+      }
+    }
+
+    async function advanceNextItem(force = false) {
+      if (!currentSessionId) return;
+      stopAllAudio();
+      micAttemptId++;
+      try {
+        const res = await fetch(`${API_BASE}/session/advance`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ session: currentSessionId, force: !!force })
+        });
+        const data = await res.json();
+        if (!data || !data.ok) {
+          if (!force) {
+            return advanceNextItem(true);
+          }
+          return;
+        }
+
+        const prevStep = currentItem ? currentItem.step : null;
+
+        if (data.done) {
+          isLessonDone = true;
+          progSaveLocal(currentStepNo, 0, true);
+          if (prevStep) markStepCompleted(prevStep);
+          for (let i = 0; i < 5; i++) markStepCompleted(i);
+          if (Array.isArray(data.completed_steps)) {
+            data.completed_steps.forEach(st => markStepCompleted(st));
+          }
+          renderStepTabs();
+          renderSummary();
+          return;
+        }
+
+        currentItem = data.item; window.currentItem = currentItem;
+        currentExpect = data.expect;
+        currentScript = data.script || [];
+        currentStepNo = (data.progress && data.progress.step) ? data.progress.step : currentStepNo;
+        progSaveLocal(currentStepNo, currentItem ? (currentItem.index || 0) : 0);
+
+        if (prevStep && currentItem && currentItem.step !== prevStep) {
+          markStepCompleted(prevStep);
+        }
+        if (Array.isArray(data.completed_steps)) {
+          data.completed_steps.forEach(st => markStepCompleted(st));
+        }
+
+        typedLetters = [];
+        isCorrect = false;
+
+        renderStepTabs();
+        renderCurrentStep();
+
+        // Play audio script of next item (Filter out word spoiler for Step 1 Blending)
+        const script2 = (currentItem && currentItem.step === 1)
+          ? (currentScript || []).filter(it => !String(typeof it === 'string' ? it : (it.say || '')).includes('word_'))
+          : currentScript;
+        playAudioScript(script2, () => {
+          if (currentItem && currentItem.step === 1) {
+            runTeacherSpellDemo();
+          } else if (currentItem && currentItem.step === 4) {
+            setTimeout(startMicStep4, 400);
+          } else if (currentItem && currentItem.step === 5) {
+            setTimeout(startMicStep5, 400);
+          }
+        });
+      } catch (err) {
+        console.error('Advance error:', err);
+      }
+    }
+
+    async function jumpToStep(targetStep) {
+      if (!currentSessionId) return;
+      stopAllAudio();
+      micAttemptId++;
+      try {
+        const res = await fetch(`${API_BASE}/session/jump`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ session: currentSessionId, step: targetStep, index: 0 })
+        });
+        const data = await res.json();
+        if (!data || !data.ok) {
+          console.warn('Jump rejected:', data);
+          return;
+        }
+
+        currentItem = data.item; window.currentItem = currentItem;
+        currentExpect = data.expect;
+        currentScript = data.script || [];
+        currentStepNo = (data.progress && data.progress.step) ? data.progress.step : currentStepNo;
+        progSaveLocal(currentStepNo, 0);
+
+        if (Array.isArray(data.completed_steps)) {
+          data.completed_steps.forEach(st => markStepCompleted(st));
+        }
+
+        typedLetters = [];
+        isCorrect = false;
+
+        renderStepTabs();
+        renderCurrentStep();
+
+        const script3 = (currentItem && currentItem.step === 1)
+          ? (currentScript || []).filter(it => !String(typeof it === 'string' ? it : (it.say || '')).includes('word_'))
+          : currentScript;
+        playAudioScript(script3, () => {
+          if (currentItem && currentItem.step === 1) {
+            runTeacherSpellDemo();
+          } else if (currentItem && currentItem.step === 4) {
+            setTimeout(startMicStep4, 400);
+          } else if (currentItem && currentItem.step === 5) {
+            setTimeout(startMicStep5, 400);
+          }
+        });
+      } catch (err) {
+        console.error('Jump error:', err);
+      }
+    }
+
+    function replayCurrentScript() {
+      unlockAudio();
+      if (currentItem && currentItem.step === 1) {
+        runTeacherSpellDemo();
+        return;
+      }
+      if (currentScript && currentScript.length) {
+        playAudioScript(currentScript, () => {
+          if (currentItem && currentItem.step === 1) {
+            runTeacherSpellDemo();
+          }
+        });
+      } else if (currentItem && currentItem.word) {
+        playAudio(`word_${currentItem.word}.mp3`, `🔊 ${currentItem.word}`);
+      }
+    }
+
+    function checkIsLevel1() {
+      const lid = (currentItem && currentItem.lesson_id) || new URLSearchParams(location.search).get('id') || '';
+      const lv = (currentItem && currentItem.level) || 0;
+      return lv === 1 || lid.toUpperCase().startsWith('L1');
+    }
+
+    // Helper: Play isolated phonics sound (Active for Levels 1, 2, and 3 with safe fallback)
+    function playLetterSound(l, onEnd) {
+      const clean = String(l || '').toLowerCase().trim().replace(/[^a-z0-9]/g, '');
+      const phonicsUrl = `/kidobits/v2/audio/phonics_bank/ph_${clean}.mp3`;
+      playAudio(phonicsUrl, `เสียง /${clean}/`, onEnd, () => {
+        // Fallback 1: legacy sp_
+        playAudio(`sp_${clean}.mp3`, `เสียง /${clean}/`, onEnd, () => {
+          // Fallback 2: Web Speech Synthesis
+          if ('speechSynthesis' in window) {
+            try {
+              window.speechSynthesis.cancel();
+              const ut = new SpeechSynthesisUtterance(clean);
+              ut.lang = 'en-US';
+              ut.rate = 0.8;
+              ut.pitch = 1.15;
+              ut.onend = () => { if (onEnd) onEnd(); };
+              ut.onerror = () => { if (onEnd) onEnd(); };
+              window.speechSynthesis.speak(ut);
+              return;
+            } catch(e) {}
+          }
+          if (typeof onEnd === 'function') onEnd();
+        });
+      });
+    }
+
+    // Teacher Spell Demo in Step 1 (Blending: sound out phonemes -> then blend into full word)
+    function runTeacherSpellDemo() {
+      if (!currentItem || currentItem.step !== 1) return;
+      const letters = currentItem.letters || currentItem.word.split('');
+      const word = currentItem.word;
+
+      let idx = 0;
+      function spellNext() {
+        if (!currentItem || currentItem.step !== 1) return;
+        if (idx < letters.length) {
+          const l = letters[idx];
+          const chip = document.getElementById(`btn-letter-${l}-${idx}`);
+          if (chip) chip.classList.add('chip-demo');
+          playLetterSound(l, () => {
+            if (chip) chip.classList.remove('chip-demo');
+            idx++;
+            setTimeout(spellNext, 350);
+          });
+        } else {
+          // All letters sounded out -> Blend into full target word!
+          setTimeout(() => {
+            if (!currentItem || currentItem.step !== 1) return;
+            playTargetWord();
+          }, 350);
+        }
+      }
+      setTimeout(spellNext, 300);
+    }
+
+    /* -------------------------------------------------------------
+       UI RENDERING
+       ------------------------------------------------------------- */
+    function renderStepTabs() {
+      const tabsEl = document.getElementById('step-tabs');
+      if (!tabsEl) return;
+      const curStepIdx = (currentItem && !isLessonDone) ? (currentItem.step - 1) : -1;
+
+      tabsEl.innerHTML = STEPS.map((s, idx) => {
+        const stepNum = idx + 1;
+        const isActive = (idx === curStepIdx);
+        const isDone = completedSteps.includes(idx);
+        const activeBg = isLv2 ? "bg-emerald-600 text-white shadow-sm ring-2 ring-emerald-300"
+          : isLv3 ? "bg-orange-500 text-white shadow-sm ring-2 ring-orange-300"
+          : isLv4 ? "bg-rose-500 text-white shadow-sm ring-2 ring-rose-300"
+          : isLv5 ? "bg-sky-600 text-white shadow-sm ring-2 ring-sky-300"
+          : isLv6 ? "bg-teal-600 text-white shadow-sm ring-2 ring-teal-300"
+          : "bg-indigo-600 text-white shadow-sm ring-2 ring-indigo-300";
+        const doneBg = "bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100";
+        const idleBg = "bg-slate-100 border border-slate-200/80 text-slate-600 hover:bg-slate-200";
+
+        const stateBg = isActive ? activeBg : isDone ? doneBg : idleBg;
+        const sizing = isActive 
+          ? "px-3.5 py-1.5 rounded-full" 
+          : "w-8 h-8 sm:w-auto sm:px-3 sm:py-1.5 rounded-full flex items-center justify-center";
+
+        const label = isActive 
+          ? `${stepNum}. ${s}` 
+          : `<span class="inline sm:hidden">${stepNum}${isDone ? '✓' : ''}</span><span class="hidden sm:inline">${stepNum}. ${s} ${isDone ? '✓' : ''}</span>`;
+
+        return `
+          <button onclick="jumpToStep(${stepNum})" class="shrink-0 ${sizing} text-xs font-extrabold cursor-pointer transition-all duration-200 active:scale-95 ${stateBg}" title="ขั้นที่ ${stepNum}: ${s}">
+            ${label}
+          </button>
+        `;
+      }).join('');
+
+      if (isLessonDone || completedSteps.length === 5) {
+        document.getElementById('step-progress-bar').style.width = '100%';
+        document.getElementById('step-progress-label').textContent = 'สำเร็จทุกขั้นตอน! (5/5)';
+      } else {
+        const activeIdx = curStepIdx >= 0 ? curStepIdx : (currentItem ? currentItem.step - 1 : 0);
+        const stepPercent = Math.min(100, Math.round(((activeIdx + 1) / 5) * 100));
+        document.getElementById('step-progress-bar').style.width = `${stepPercent}%`;
+        document.getElementById('step-progress-label').textContent = `ขั้นที่ ${activeIdx + 1}/5 (${STEPS[activeIdx] || ''})`;
+      }
+
+      if (currentItem && !isLessonDone) {
+        const _rt = document.getElementById('resume-text');
+        if (_rt) _rt.textContent = `เล่นต่อ: ขั้นที่ ${currentItem.step} • ข้อ ${(currentItem.index || 0) + 1}/${currentItem.total || 5}`;
+      }
+    }
+
+    function renderCurrentStep() {
+      const box = document.getElementById('step-box');
+      if (!currentItem) return;
+
+      const step = currentItem.step;
+      const targetWord = currentItem.word;
+      const letters = currentItem.letters || targetWord.split('');
+
+      if (step === 1) {
+        // STEP 1: ผสมเสียง (Blend)
+        const slotsHtml = letters.map((l, i) => `
+          <div class="w-12 h-14 rounded-2xl border-2 ${typedLetters[i] ? 'border-emerald-500 bg-emerald-50 text-emerald-700 shadow-sm' : 'border-indigo-300 border-dashed bg-indigo-50/40 text-slate-400'} mx-1 text-2xl font-bold flex items-center justify-center transition-all">
+            ${typedLetters[i] || "•"}
+          </div>
+        `).join('');
+
+        const letterButtons = letters.map((l, idx) => {
+          const occurrenceBefore = letters.slice(0, idx + 1).filter(x => x === l).length;
+          const typedCount = typedLetters.filter(x => x === l).length;
+          const used = occurrenceBefore <= typedCount;
+          return `
+            <button id="btn-letter-${l}-${idx}" onclick="playUiClick(); handleTypeLetter('${l}')" ${used ? 'disabled' : ''}
+                    class="w-14 h-14 rounded-2xl bg-indigo-50 hover:bg-indigo-100 active:bg-indigo-200 border-2 border-indigo-200 text-indigo-900 font-bold text-2xl shadow-sm hover:shadow active:scale-95 disabled:opacity-20 disabled:pointer-events-none transition cursor-pointer flex items-center justify-center">
+              ${l}
+            </button>
+          `;
+        }).join('');
+
+        box.innerHTML = `
+          <span class="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-bold uppercase tracking-wider">
+            ขั้นที่ 1 • ผสมเสียง
+          </span>
+          <div class="my-3 flex justify-center">
+            <div class="h-20 w-20 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center shadow-inner p-2">
+              <img src="/kidobits/v2/images/${targetWord.toLowerCase().trim()}.png?v=5" alt="${targetWord}" class="h-16 w-16 object-contain drop-shadow-sm" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='block';" />
+              <span class="text-4xl" style="display:none;">${WORD_EMOJIS[targetWord.toLowerCase().trim()] || '🎯'}</span>
+            </div>
+          </div>
+          <div class="mt-1 flex justify-center items-center gap-1.5">
+            ${slotsHtml}
+          </div>
+          <p class="text-xs font-medium text-slate-500 mt-2.5">
+            คำที่ ${(currentItem.index || 0) + 1} จาก ${currentItem.total || 5} • ฟังครูสะกดนำก่อน แล้วแตะตามลำดับ
+          </p>
+          <div class="flex justify-center gap-3 my-4">
+            ${letterButtons}
+          </div>
+          <div>
+            <button onclick="playUiClick(); runTeacherSpellDemo()" class="bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white px-7 py-3 rounded-2xl font-bold text-sm shadow-sm active:scale-95 transition cursor-pointer inline-flex items-center gap-2">
+              <span>🔊</span>
+              <span>ฟังครูสะกด</span>
+            </button>
+          </div>
+          <div class="mt-3">
+            <button onclick="playUiClick(); clearLetters()" class="text-xs font-semibold text-slate-400 hover:text-slate-600 cursor-pointer transition">
+              ล้างตัวอักษร ↺
+            </button>
+          </div>
+        `;
+      } else if (step === 2) {
+        // STEP 2: เรียงตัวอักษร (Segment)
+        box.innerHTML = `
+          <p class="text-xs font-extrabold text-[#8B7CFF]">ขั้นที่ 2 • เรียงตัวอักษรให้เป็นคำ</p>
+          <div class="my-2 flex justify-center">
+            <div class="h-16 w-16 flex items-center justify-center">
+              <img src="/kidobits/v2/images/${targetWord.toLowerCase().trim()}.png?v=5" alt="${targetWord}" class="h-16 w-16 object-contain drop-shadow-sm" onerror="this.style.display='none';" />
+            </div>
+          </div>
+          <div class="my-3">
+            <button onclick="playUiClick(); playTargetWord()" class="bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white px-7 py-3 rounded-2xl font-bold text-sm shadow-sm active:scale-95 transition cursor-pointer inline-flex items-center gap-2">
+              <span>🔊</span>
+              <span>ฟังคำแล้วสะกด</span>
+            </button>
+          </div>
+          <div class="mt-2 text-2xl font-extrabold text-[#1A1A1A]">
+            ${typedLetters.join('') || "<span class='text-gray-300'>แตะตัวอักษรด้านล่าง</span>"}
+          </div>
+          <div class="flex justify-center gap-3 my-4">
+            ${letters.slice().reverse().map((l, rIdx) => {
+              const origIdx = letters.length - 1 - rIdx;
+              const occurrenceBefore = letters.slice(0, origIdx + 1).filter(x => x === l).length;
+              const typedCount = typedLetters.filter(x => x === l).length;
+              const used = occurrenceBefore <= typedCount;
+              return `
+                <button onclick="handleTypeLetter('${l}')" ${used ? 'disabled' : ''}
+                        class="w-14 h-14 rounded-2xl bg-indigo-50 hover:bg-indigo-100 active:bg-indigo-200 border-2 border-indigo-200 text-indigo-900 font-bold text-2xl shadow-sm hover:shadow active:scale-95 disabled:opacity-20 disabled:pointer-events-none transition cursor-pointer flex items-center justify-center">
+                  ${l}
+                </button>
+              `;
+            }).join('')}
+          </div>
+          <button onclick="clearLetters()" class="text-xs font-bold text-[#8E869E] hover:underline">
+            ล้างคำ ↺
+          </button>
+        `;
+      } else if (step === 3) {
+        // STEP 3: ฟังเลือก (Listen Choose)
+        const rawOpts = (currentItem.options && currentItem.options.length)
+          ? currentItem.options
+          : [{ w: targetWord, e: '🎯' }, { w: 'sat', e: '🛋️' }, { w: 'mat', e: '🧶' }];
+
+        box.innerHTML = `
+          <p class="text-xs font-extrabold text-[#8B7CFF]">ขั้นที่ 3 • ฟังแล้วเลือกคำที่ถูกต้อง</p>
+          <div class="my-4">
+            <button onclick="playTargetWord()" class="bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white px-7 py-3 rounded-2xl font-bold text-sm shadow-sm active:scale-95 transition cursor-pointer inline-flex items-center justify-center gap-2 mx-auto">
+              <span>🔊 ฟังคำที่นี่</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-3 gap-3 my-4">
+            ${rawOpts.map(opt => {
+              const w = typeof opt === 'string' ? opt : (opt.w || opt.word || '');
+              const cleanW = w.toLowerCase().trim();
+              const emoji = (opt && opt.e && opt.e.trim()) ? opt.e : (WORD_EMOJIS[cleanW] || '✨');
+              return `
+                <button onclick="submitAnswer('${w}')"
+                        class="p-3 bg-white hover:bg-indigo-50/70 border-2 border-slate-200/90 hover:border-indigo-400 rounded-2xl flex flex-col items-center justify-between gap-1.5 active:scale-95 transition shadow-sm hover:shadow cursor-pointer min-h-[135px]">
+                  <div class="h-16 w-16 flex items-center justify-center">
+                    <img src="/kidobits/v2/images/${cleanW}.png?v=5" alt="${cleanW}" class="h-16 w-16 object-contain drop-shadow-sm" onerror="this.style.display='none'; if (this.nextElementSibling) this.nextElementSibling.style.display='block';" />
+                    <span class="text-4xl" style="display:none;">${emoji}</span>
+                  </div>
+                  <span class="text-lg font-extrabold text-[#5B4B8A]">${w}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (step === 4) {
+        // STEP 4: อ่านเอง (Independent Read)
+        const cleanW = targetWord.toLowerCase().trim();
+        const imgUrl = `/kidobits/v2/images/${cleanW}.png?v=5`;
+        const emoji = WORD_EMOJIS[cleanW] || '✨';
+
+        box.innerHTML = `
+          <p class="text-xs font-extrabold text-[#8B7CFF]">ขั้นที่ 4 • อ่านออกเสียงด้วยตัวเอง</p>
+          <div class="p-6 bg-[#F5F1FF] rounded-2xl my-3 flex flex-col items-center">
+            <div class="h-24 w-24 flex items-center justify-center mb-2">
+              <img src="${imgUrl}" onerror="this.style.display='none'; if (this.nextElementSibling) this.nextElementSibling.style.display='block';" class="h-24 w-24 object-contain drop-shadow-sm" alt="${targetWord}" />
+              <span class="text-5xl" style="display:none;">${emoji}</span>
+            </div>
+            <span class="text-5xl font-extrabold tracking-wider text-[#5B4B8A]">${targetWord}</span>
+            <span class="text-xs font-bold text-[#7B7488] mt-2">คำที่ ${(currentItem.index || 0) + 1} จาก ${currentItem.total || 5}</span>
+          </div>
+          <div id="mic-status-box-4" class="min-h-[28px] my-2 text-xs font-bold text-[#7B7488]">
+            แตะปุ่ม 🎙️ หรือรอระบบเปิดไมค์อัตโนมัติ
+          </div>
+          <div class="flex justify-center items-center gap-3 my-2">
+            <button onclick="playTargetWord()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-5 py-3 rounded-2xl font-bold text-xs active:scale-95 transition flex items-center gap-1.5 cursor-pointer">
+              <span>🔊 ฟังตัวอย่าง</span>
+            </button>
+            <button id="btn-mic-step4" onclick="startMicStep4()" class="bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white px-7 py-3 rounded-2xl font-bold text-sm shadow-md shadow-indigo-500/25 active:scale-95 transition flex items-center gap-2 cursor-pointer">
+              <span>🎙️ พูดคำนี้</span>
+            </button>
+          </div>
+          <div class="mt-3">
+            <button id="btn-skip-step4" onclick="submitAnswer('${targetWord}', { passed: true })" class="text-xs font-bold text-[#8E869E] hover:text-[#5B4B8A] hover:underline cursor-pointer transition">
+              ข้ามข้อนี้ / อ่านได้แล้ว ✔
+            </button>
+          </div>
+        `;
+      } else if (step === 5) {
+        // STEP 5: อ่านประโยค (Sentence Reading)
+        const sentence = currentItem.sentence || "The cat sat on the mat.";
+        const words = currentItem.words || sentence.replace(/[.?!]+$/,'').split(' ');
+
+        box.innerHTML = `
+          <p class="text-xs font-extrabold text-[#1B9A62]">ขั้นที่ 5 • อ่านประโยค</p>
+          <div class="p-5 bg-[#F9F6FF] border border-[#E9D8FD] rounded-2xl my-3">
+            <div class="flex flex-wrap justify-center items-center gap-2">
+              ${words.map(w => {
+                const clean = w.replace(/[^A-Za-z]/g, '').toLowerCase();
+                return `<button onclick="playWordSound('${clean}')" class="px-3 py-1.5 bg-white hover:bg-[#F3E8FF] border border-[#E9D8FD] hover:border-[#8B7CFF] rounded-xl text-xl font-extrabold text-[#5B4B8A] shadow-sm active:scale-95 transition cursor-pointer">${w}</button>`;
+              }).join(' ')}
+            </div>
+            <p class="text-xs text-[#7B7488] font-bold mt-3">แตะที่คำเพื่อฟังทีละคำ หรือฟังทั้งประโยค</p>
+          </div>
+          <div id="mic-status-box-5" class="min-h-[28px] my-2 text-xs font-bold text-[#7B7488]">
+            ฟังประโยคแล้วแตะปุ่ม 🎙️ เพื่ออ่านตามนะ
+          </div>
+          <div class="flex flex-wrap justify-center items-center gap-3 my-2">
+            <button onclick="playSentenceAudio()" class="bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white px-6 py-3 rounded-2xl font-bold text-sm shadow-sm active:scale-95 transition flex items-center gap-1.5 cursor-pointer">
+              <span>🔊 ฟังทั้งประโยค</span>
+            </button>
+            <button id="btn-mic-step5" onclick="startMicStep5()" class="bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white px-7 py-3 rounded-2xl font-bold text-sm shadow-sm active:scale-95 transition flex items-center gap-2 cursor-pointer">
+              <span>🎙️ อ่านประโยคนี้</span>
+            </button>
+          </div>
+          <div class="mt-4">
+            <button onclick="submitAnswer('${sentence}', { passed: true })" class="w-full h-12 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white rounded-2xl font-bold text-sm shadow-md shadow-emerald-600/25 active:scale-98 transition cursor-pointer flex items-center justify-center gap-2">
+              อ่านจบแล้ว ดูสรุปผล 🏆
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    let autoNextTimer = null;
+    function goToNextLesson(nextLID) {
+      if (autoNextTimer) clearInterval(autoNextTimer);
+      if (nextLID) {
+        window.location.href = `theme_phonicsLesson.html?lesson=${nextLID}`;
+      } else {
+        goBackToLevel();
+      }
+    }
+
+    function renderSummary() {
+      isLessonDone = true;
+      for (let i = 0; i < 5; i++) markStepCompleted(i);
+      renderStepTabs();
+
+      // Sequential Lock & Unlock: Unlock next lesson
+      const curNum = (curMeta && curMeta.n) ? curMeta.n : parseInt((LID.split('.')[1] || '1'), 10);
+      const nextNum = curNum + 1;
+      const nextLID = `L${lvNum}.${nextNum < 10 ? '0' + nextNum : nextNum}`;
+      const hasNext = (nextNum <= 12); // standard 12 lessons per level
+
+      if (window.KidobitsLock) {
+        KidobitsLock.markCompleted('phonics', LID, nextNum);
+      }
+
+      const box = document.getElementById('step-box');
+      box.innerHTML = `
+        <div class="py-4 text-center">
+          <span class="text-5xl block animate-bounce">🏆</span>
+          <h2 class="text-2xl font-extrabold mt-2 text-[#1A1A1A]">Great job! Lesson Complete 🏆</h2>
+          <p class="text-xs font-bold text-[#7B7488] mt-1">${LID} สำเร็จแล้ว</p>
+          <div class="flex justify-center gap-2 my-3 flex-wrap">
+            <span class="bg-[#FFF8E0] border border-[#FFE8A3] px-3 py-1 rounded-full text-xs font-extrabold text-[#8C6D1F]">
+              🪙 +50 เหรียญ
+            </span>
+            <span class="bg-[#E8FFF0] border border-[#BDE8CC] px-3 py-1 rounded-full text-xs font-extrabold text-[#1B9A62]">
+              💎 +1 เพชร
+            </span>
+            <span class="bg-[#FFF0F5] border border-[#FDE3EC] px-3 py-1 rounded-full text-xs font-extrabold text-[#D81B60]">
+              🔥 7 วันต่อเนื่อง
+            </span>
+          </div>
+
+          <!-- Auto Next & Next Lesson Buttons -->
+          <div class="space-y-2 max-w-xs mx-auto mt-4">
+            ${hasNext ? `
+              <button id="btnAutoNext" onclick="goToNextLesson('${nextLID}')" 
+                      class="w-full bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white py-3.5 px-4 rounded-full font-extrabold text-sm shadow-md active:scale-95 transition flex items-center justify-center gap-2 cursor-pointer">
+                <span>แบบฝึกหัดต่อไป (${nextLID})</span>
+                <span id="autoNextCount" class="bg-black/30 text-white px-2 py-0.5 rounded-full text-xs font-mono">3s</span>
+                <span>▶</span>
+              </button>
+            ` : ''}
+
+            <button onclick="if(autoNextTimer) clearInterval(autoNextTimer); goBackToLevel()" 
+                    class="w-full ${hasNext ? 'bg-slate-100 hover:bg-slate-200 text-slate-700 py-2.5 text-xs' : 'bg-black text-white py-3.5 text-sm'} rounded-full font-extrabold transition active:scale-95 cursor-pointer">
+              กลับหน้ารวมบทเรียน
+            </button>
+          </div>
+        </div>
+      `;
+      playAudio('/kidobits/audio/l2/prompt_lesson_done.mp3');
+
+      // Auto-Next countdown (3 seconds)
+      if (hasNext) {
+        let remain = 3;
+        const countEl = document.getElementById('autoNextCount');
+        if (autoNextTimer) clearInterval(autoNextTimer);
+        autoNextTimer = setInterval(() => {
+          remain--;
+          if (countEl) countEl.textContent = remain + 's';
+          if (remain <= 0) {
+            clearInterval(autoNextTimer);
+            goToNextLesson(nextLID);
+          }
+        }, 1000);
+      }
+    }
+
+    // Step 1 Blending Handlers
+    function handleTypeLetter(l) {
+      unlockAudio();
+      playLetterSound(l);
+      typedLetters.push(l);
+      renderCurrentStep();
+
+      if (currentItem && currentItem.word) {
+        if (typedLetters.join('') === currentItem.word) {
+          // Instant check like A-Z: 0ms delay!
+          submitAnswer(currentItem.word);
+        }
+      }
+    }
+
+    function clearLetters() {
+      typedLetters = [];
+      isCorrect = false;
+      renderCurrentStep();
+    }
+
+    function playTargetWord(onEnd) {
+      if (currentItem && currentItem.word) {
+        const clean = String(currentItem.word).toLowerCase().replace(/[^a-z0-9']/g, '');
+        playAudio(`word_${clean}.mp3`, `🔊 ${clean}`, onEnd, () => {
+          // Fallback to Web Speech API
+          if ('speechSynthesis' in window) {
+            try {
+              window.speechSynthesis.cancel();
+              const ut = new SpeechSynthesisUtterance(clean);
+              ut.lang = 'en-US';
+              ut.rate = 0.85;
+              ut.pitch = 1.15;
+              ut.onend = () => { if (onEnd) onEnd(); };
+              ut.onerror = () => { if (onEnd) onEnd(); };
+              window.speechSynthesis.speak(ut);
+              return;
+            } catch(e) {}
+          }
+          if (typeof onEnd === 'function') onEnd();
+        });
+      } else if (typeof onEnd === 'function') {
+        onEnd();
+      }
+    }
+
+    function handleNext() {
+      advanceNextItem(true);
+    }
+
+    function handlePrev() {
+      // Re-trigger current word
+      typedLetters = [];
+      isCorrect = false;
+      renderCurrentStep();
+      replayCurrentScript();
+    }
+
+    function restartSession() {
+      openSession(LID);
+    }
+
+    /* ---------- per-lesson progress (resume / marked) ---------- */
+    const PKEY = 'kb_prog_v1';
+    function progAll() {
+      try { return JSON.parse(localStorage.getItem(PKEY)) || {}; } catch(e) { return {}; }
+    }
+    function progLoad() {
+      try {
+        const all = progAll();
+        if (all[LID] && !all[LID].done && all[LID].step != null) {
+          const st = (all[LID].step >= 1 && all[LID].step <= 5) ? all[LID].step : (all[LID].step + 1);
+          return { step: st, itemIndex: all[LID].i || 0 };
+        }
+      } catch(e) {}
+      try {
+        if (window.KidobitsWallet) {
+          const u = window.KidobitsWallet.getUser();
+          if (u.lastLesson && u.lastLesson.lessonId === LID && !u.lastLesson.done && u.lastLesson.step > 1) {
+            return { step: u.lastLesson.step, itemIndex: 0 };
+          }
+        }
+      } catch(e) {}
+      return null;
+    }
+    function progSaveLocal(stepNo, idx = 0, isDone = false) {
+      try {
+        const all = progAll();
+        all[LID] = {
+          step: stepNo,
+          i: idx,
+          done: isDone,
+          updatedAt: Date.now()
+        };
+        all.__last = LID;
+        localStorage.setItem(PKEY, JSON.stringify(all));
+      } catch(e) {}
+
+      // Module KidobitsResume sync
+      try {
+        if (window.KidobitsResume) {
+          if (isDone) {
+            KidobitsResume.markDone(PKEY, LID);
+          } else {
+            const STEP_NAMES = ['ฟังเสียง', 'จับคู่', 'สะกดคำ', 'อ่านออกเสียง', 'อ่านประโยค'];
+            const stepName = STEP_NAMES[stepNo - 1] || ('ขั้นที่ ' + stepNo);
+            const wordName = currentItem ? (currentItem.word || currentItem.text || '') : '';
+            KidobitsResume.save(PKEY, LID, {
+              title: (typeof LESSON_TITLE !== 'undefined' && LESSON_TITLE) ? LESSON_TITLE : ('บทเรียน ' + LID),
+              subtitle: 'ขั้นที่ ' + stepNo + ' (' + stepName + ')' + (wordName ? ' · ' + wordName : ''),
+              step: stepNo,
+              index: idx,
+              done: false
+            });
+          }
+        }
+      } catch(e) {}
+    }
+    function progClear() {
+      try {
+        const a = progAll();
+        delete a[LID];
+        localStorage.setItem(PKEY, JSON.stringify(a));
+      } catch(e) {}
+      try {
+        fetch(`${API_BASE}/progress/clear`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ user_id: 'guest', lesson_id: LID })
+        }).catch(()=>{});
+      } catch(e) {}
+    }
+
+    let resumeToastTimer = null;
+    /* ป้าย Floating ปุ่ม Continue หน้าบทเรียน (หายเองใน 6 วินาที ถ้าไม่กด) */
+    function resumeToast(savedStep, onAction) {
+      const existing = document.getElementById('resumetoast');
+      if (existing) existing.remove();
+      if (resumeToastTimer) clearTimeout(resumeToastTimer);
+
+      const stepName = STEPS[savedStep - 1] || '';
+      const el = document.createElement('div');
+      el.id = 'resumetoast';
+      el.className = 'resumetoast';
+      el.innerHTML = `
+        <span>▶️ เล่นต่อ: ขั้นที่ ${savedStep} (${stepName})</span>
+        <button id="rsContinue" class="bg-white/30 text-white font-black">เล่นต่อ</button>
+        <button id="rsReset">เริ่มใหม่</button>
+      `;
+      document.body.appendChild(el);
+
+      // หายไปเองใน 6 วินาที ถ้าไม่กด
+      resumeToastTimer = setTimeout(() => {
+        try {
+          el.classList.add('toast-out');
+          setTimeout(() => el.remove(), 400);
+        } catch(e) {}
+      }, 6000);
+
+      const btnGo = el.querySelector('#rsContinue');
+      if (btnGo) {
+        btnGo.onclick = (e) => {
+          e.stopPropagation();
+          clearTimeout(resumeToastTimer);
+          try { el.remove(); } catch(e) {}
+          if (typeof onAction === 'function') onAction('continue');
+        };
+      }
+
+      const btnReset = el.querySelector('#rsReset');
+      if (btnReset) {
+        btnReset.onclick = (e) => {
+          e.stopPropagation();
+          clearTimeout(resumeToastTimer);
+          try { el.remove(); } catch(e) {}
+          if (typeof onAction === 'function') onAction('reset');
+        };
+      }
+    }
+
+    // Direct Lesson Start & Clean Resume (NO Popups / NO Cover Overlay)
+    function restartLessonFromBeginning() {
+      try {
+        if (window.KidobitsResume) KidobitsResume.clear(PKEY, LID);
+        progClear();
+      } catch(e) {}
+      jumpToStep(1);
+    }
+
+    async function startLessonWithAudio(forcedStep = null) {
+      unlockAudio();
+
+      const queryStep = parseInt(q.get('step') || '0', 10);
+      const saved = (window.KidobitsResume ? KidobitsResume.load(PKEY, LID) : null) || progLoad();
+      const targetStep = forcedStep || queryStep || (saved && !saved.done ? saved.step : null);
+
+      await openSession(LID, targetStep);
+
+      if (targetStep && targetStep > 1 && targetStep <= 5) {
+        resumeToast(targetStep, (act) => {
+          if (act === 'reset') {
+            restartLessonFromBeginning();
+          }
+        });
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        const curNum = (curMeta && curMeta.n) ? curMeta.n : parseInt((LID.split('.')[1] || '1'), 10);
+        if (window.KidobitsLock && curNum > 1) {
+          KidobitsLock.unlockTo('phonics', curNum);
+        }
+      } catch (e) {
+        console.warn('Phonics auto-unlock failed', e);
+      }
+      startLessonWithAudio();
+    });
+  
+    /* -------------------------------------------------------------
+       SPEECH RECOGNITION (MIC + STT)
+       ------------------------------------------------------------- */
+    
+    const WORD_ALIASES = {
+      "at": ["at", "add", "ad", "et", "ed", "hat", "att"],
+      "big": ["big", "pig", "beak", "bic", "beg", "bick", "bigs"],
+      "bin": ["bin", "been", "bean", "pin", "bing", "bins"],
+      "bug": ["bug", "back", "buck", "bag", "bog", "bugs"],
+      "bun": ["bun", "ban", "pan", "burn", "buns"],
+      "cap": ["cap", "cup", "cab", "cat", "caps"],
+      "cot": ["cot", "cut", "cod", "cat", "caught", "cots"],
+      "dig": ["dig", "dick", "deek", "deck", "digs"],
+      "dot": ["dot", "dat", "dock", "duck", "dots"],
+      "fin": ["fin", "thin", "fan", "pin", "thing", "fins"],
+      "fog": ["fog", "fork", "fox", "fock", "frog", "fogs"],
+      "fun": ["fun", "fan", "fang", "fine", "funs"],
+      "hot": ["hot", "hat", "heart", "hard", "hod"],
+      "hug": ["hug", "hack", "hook", "hawk", "hugs"],
+      "jet": ["jet", "jed", "check", "jack", "chat", "jets"],
+      "jog": ["jog", "jock", "chock", "shock", "joke", "jogs"],
+      "pan": ["pan", "pen", "pin", "fan", "pam", "pans"],
+      "pat": ["pat", "pet", "pad", "bad", "bat", "pats"],
+      "pet": ["pet", "pat", "ped", "bet", "pets"],
+      "pig": ["pig", "pick", "peek", "peg", "pigs"],
+      "pin": ["pin", "pen", "bin", "tin", "peen", "ping", "pins"],
+      "pot": ["pot", "pod", "part", "hot", "pots"],
+      "rug": ["rug", "rag", "rock", "rack", "rugs"],
+      "run": ["run", "ran", "rum", "one", "ren", "runs"],
+      "sat": ["sat", "set", "sad", "sed", "sack", "sap", "sats"],
+      "sit": ["sit", "set", "seed", "sick", "seat", "sits"],
+      "sun": ["sun", "son", "san", "some", "sung", "suns"],
+      "ten": ["ten", "tin", "tan", "den", "tens"],
+      "tip": ["tip", "tib", "deep", "dip", "teep", "tips"],
+      "win": ["win", "wen", "when", "one", "wind", "wing", "wins"],
+
+      'van': ['van', 'when', 'wham', 'vien', 'ven', 'wen', 'fan', 'fen', 'ban', 'one', 'wan', 'vae', 'vans'],
+      'vest': ['vest', 'west', 'best', 'fest', 'fast', 'vests'],
+      'wet': ['wet', 'wait', 'went', 'wed', 'weld'],
+      'wig': ['wig', 'wick', 'weak', 'week', 'wing', 'wigs'],
+      'zebra': ['zebra', 'zebras', 'sebra', 'sibwan', 'see bra', 'c bra', 'z bra'],
+      'yak': ['yak', 'yack', 'yag', 'yuck'],
+      'jar': ['jar', 'char', 'jaw', 'jars'],
+      'jug': ['jug', 'jack', 'chug', 'chuck', 'jugs'],
+      'leg': ['leg', 'lake', 'lec', 'legs'],
+      'log': ['log', 'lock', 'look', 'logs'],
+      'fox': ['fox', 'focus', 'foxs', 'forks', 'folks'],
+      'fan': ['fan', 'fun', 'van', 'fen'],
+      'boy': ['boy', 'boi', 'voice', 'boys'],
+      'bat': ['bat', 'bad', 'bed', 'bats'],
+      'hen': ['hen', 'hand', 'hem', 'hens'],
+      'hat': ['hat', 'had', 'hut', 'hats'],
+      'rat': ['rat', 'red', 'rad', 'rats'],
+      'ring': ['ring', 'rings', 'rin', 'wrung'],
+      'robot': ['robot', 'rowboat', 'robots', 'raw bot'],
+      'egg': ['egg', 'ek', 'ache', 'eggs', 'eg'],
+      'elf': ['elf', 'help', 'elph', 'elves'],
+      'cat': ['cat', 'cut', 'cad', 'cats'],
+      'cup': ['cup', 'cub', 'cap', 'cups'],
+      'can': ['can', 'ken', 'cans'],
+      'king': ['king', 'kin', 'kings'],
+      'kite': ['kite', 'kind', 'kites'],
+      'ox': ['ox', 'box', 'ocks', 'oxen'],
+      'owl': ['owl', 'hour', 'owls'],
+      'girl': ['girl', 'gurl', 'girls'],
+      'gift': ['gift', 'give', 'gifts'],
+      'gun': ['gun', 'gan', 'guns'],
+      'man': ['man', 'men'],
+      'mug': ['mug', 'mark', 'mag', 'mugs'],
+      'mat': ['mat', 'met', 'mad', 'mats'],
+      'dog': ['dog', 'dock', 'dark', 'dogs'],
+      'duck': ['duck', 'dark', 'dock', 'ducks'],
+      'insect': ['insect', 'insects', 'insert'],
+      'ink': ['ink', 'inc'],
+      'it': ['it', 'eat', 'hit'],
+      'nut': ['nut', 'not', 'nuts'],
+      'net': ['net', 'ned', 'nets'],
+      'nap': ['nap', 'map', 'naps'],
+      'tin': ['tin', 'ten', 'teen', 'tins'],
+      'tap': ['tap', 'tab', 'top', 'taps'],
+      'top': ['top', 'tap', 'tub', 'tops'],
+      'pen': ['pen', 'pan', 'pin', 'pens'],
+      'pig': ['pig', 'pick', 'pink', 'pigs'],
+      'pot': ['pot', 'pod', 'part', 'pots'],
+      'ant': ['ant', 'aunt', 'and', 'end', 'an', 'ants'],
+      'apple': ['apple', 'apples', 'appel', 'app'],
+      'ax': ['ax', 'axe', 'act', 'ask', 'x'],
+      'sun': ['sun', 'son', 'some', 'san', 'suns'],
+      'sock': ['sock', 'socks', 'sog'],
+      'sit': ['sit', 'seat', 'set', 'sid', 'sits'],
+      'moon': ['moon', 'moons', 'move'],
+      'map': ['map', 'maps', 'mat']
+    };
+    let step4Attempts = 0;
+
+    const STT_URL = '/kidobits/stt';
+    const MIN_SPEECH_MS = 200;
+    const VOICE_LO_HZ = 200;
+    const SPEECH_RMS = 0.030;
+    const REC_WINDOW_MS = 5000;
+    const SILENCE_HOLD_MS = 600;
+    const NO_SPEECH_MS = 4500;
+
+    // Phonetic tolerance helpers
+    function levenshtein(a, b) {
+      const m = a.length, n = b.length;
+      const dp = Array.from({ length: m + 1 }, () => new Uint8Array(n + 1));
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+        }
+      }
+      return dp[m][n];
+    }
+
+    function soundKey(w) {
+      if (!w) return '';
+      let x = String(w).toLowerCase().replace(/[^a-z]/g, '');
+      if (!x) return '';
+      x = x.replace(/^c(?=[eiy])/, 's');
+      x = x.replace(/c(?=[eiy])/g, 's');
+      x = x.replace(/x/g, 'ks').replace(/qu/g, 'kw');
+      x = x.replace(/ck/g, 'k').replace(/ph/g, 'f').replace(/gh/g, '');
+      x = x.replace(/th/g, 't').replace(/sh/g, 's').replace(/ch/g, 'k');
+      x = x.replace(/wh/g, 'w').replace(/wr/g, 'r');
+      x = x.replace(/[aeiouy]+/g, 'a');
+      x = x.replace(/(.)\1+/g, '$1');
+      return x;
+    }
+
+    function soundsLike(token, target) {
+      const tk = soundKey(target);
+      const sk = soundKey(token);
+      if (!tk || !sk) return false;
+      if (sk === tk) return true;
+      if (tk.length >= 3 && sk.length >= 3 && levenshtein(sk, tk) <= 1) return true;
+      if (tk.length >= 4 && sk.startsWith(tk.slice(0, 3))) return true;
+      return false;
+    }
+
+    let micStream = null;
+    let micAttemptId = 0;
+    let isMicRecording = false;
+    let micPrewarmed = false;
+
+    async function ensureMic() {
+      if (micStream && micStream.active) return micStream;
+      micStream = await navigator.mediaDevices.getUserMedia({
+        audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+      });
+      micPrewarmed = true;
+      return micStream;
+    }
+
+    // Pre-warm mic permission on first touch/click anywhere on page
+    (function prewarmMicOnFirstInteraction() {
+      const handler = () => {
+        if (!micPrewarmed && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          ensureMic().catch(() => {});
+        }
+      };
+      window.addEventListener('pointerdown', handler, { once: true, passive: true });
+      window.addEventListener('touchstart', handler, { once: true, passive: true });
+    })();
+
+    function pickMime() {
+      if (typeof MediaRecorder === 'undefined') return '';
+      const c = ['audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus', 'audio/mp4'];
+      for (const x of c) { try { if (MediaRecorder.isTypeSupported(x)) return x; } catch (e) {} }
+      return '';
+    }
+
+    /* -------------------------------------------------------------
+       DUAL-ENGINE STT:
+       Engine A: Instant In-Browser Web Speech API (0ms Match!)
+       Engine B: MediaRecorder + Whisper Fallback with 600ms Silence VAD
+       ------------------------------------------------------------- */
+    async function listenOnce(targetWord, onState) {
+      const myId = ++micAttemptId;
+      const stub = { text: '', raw: '', fuzzy_ok: false, via: 'error', decision: 'error' };
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        onState && onState('nomedia', 'เบราว์เซอร์ไม่รองรับไมค์ 😢');
+        return stub;
+      }
+      let stream;
+      try {
+        stream = await ensureMic();
+      } catch (e) {
+        onState && onState('noperm', 'กรุณาอนุญาตไมค์ 🎙️');
+        return stub;
+      }
+
+      return await new Promise((resolve) => {
+        let resolved = false;
+        let rec = null;
+        let recognizer = null;
+        let vuCtx = null, analyser = null, rafId = null, ceiling = null;
+        const chunks = [];
+        let speechDetected = false, lastVoiceTs = 0, voicedMs = 0, recStart = Date.now();
+        const mime = pickMime();
+
+        const doResolve = (result) => {
+          if (resolved) return;
+          resolved = true;
+          cleanup();
+          resolve(result);
+        };
+
+        const cleanup = () => {
+          isMicRecording = false;
+          try { if (rafId) cancelAnimationFrame(rafId); } catch (e) {}
+          try { if (ceiling) clearTimeout(ceiling); } catch (e) {}
+          try { if (vuCtx) vuCtx.close(); } catch (e) {}
+          try {
+            if (recognizer) {
+              recognizer.onresult = null;
+              recognizer.onerror = null;
+              recognizer.onend = null;
+              recognizer.stop();
+            }
+          } catch (e) {}
+          try {
+            if (rec && rec.state !== 'inactive') rec.stop();
+          } catch (e) {}
+        };
+
+        const targetClean = String(targetWord || '').toLowerCase().trim();
+        const isSentence = targetClean.includes(' ') || (targetClean.length > 15);
+
+        // 1. ENGINE A: Instant In-Browser Web Speech API
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (SpeechRec) {
+          try {
+            recognizer = new SpeechRec();
+            recognizer.lang = 'en-US';
+            recognizer.continuous = true;
+            recognizer.interimResults = true;
+            recognizer.maxAlternatives = 3;
+
+            recognizer.onresult = (e) => {
+              if (resolved || myId !== micAttemptId) return;
+              let liveTranscript = '';
+              for (let i = e.resultIndex; i < e.results.length; ++i) {
+                const r = e.results[i];
+                if (r[0] && r[0].transcript) liveTranscript += r[0].transcript + ' ';
+              }
+              const liveText = liveTranscript.trim().toLowerCase();
+              if (liveText) {
+                speechDetected = true;
+                lastVoiceTs = Date.now();
+                voicedMs += 80;
+                onState && onState('interim', liveText);
+              }
+
+              for (let i = e.resultIndex; i < e.results.length; ++i) {
+                const r = e.results[i];
+                for (let j = 0; j < r.length; ++j) {
+                  const heard = (r[j].transcript || '').trim().toLowerCase();
+                  if (!heard) continue;
+
+                  let isMatch = false;
+                  if (isSentence) {
+                    const sc = scoreSentence(targetClean, heard);
+                    if (sc.ratio >= 0.4 || sc.hit.length >= 2) isMatch = true;
+                    if (!isMatch) {
+                      const tw = targetClean.replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 2);
+                      const hw = heard.replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 2);
+                      const hits = tw.filter(w => hw.includes(w));
+                      if (hits.length >= Math.ceil(tw.length * 0.4)) isMatch = true;
+                    }
+                  } else {
+                    const heardTokens = heard.replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean);
+                    const aliases = (typeof WORD_ALIASES !== 'undefined' && WORD_ALIASES[targetClean]) || [];
+                    const aliasMatch = aliases.some(a => heard === a || heardTokens.includes(a) || heard.includes(a));
+                    const soundMatch = heardTokens.some(tok => soundsLike(tok, targetClean));
+                    isMatch = (heard === targetClean) || heardTokens.includes(targetClean) || heard.includes(targetClean) || aliasMatch || soundMatch;
+                    if (!isMatch && targetClean.length >= 4) {
+                      isMatch = heardTokens.some(tok => tok.length >= 4 && tok.startsWith(targetClean.slice(0, 3)));
+                    }
+                  }
+
+                  if (isMatch) {
+                    onState && onState('instant_ok', heard);
+                    doResolve({
+                      text: heard,
+                      raw: heard,
+                      fuzzy_ok: true,
+                      via: 'web_speech',
+                      decision: 'instant',
+                      elapsed: Date.now() - recStart
+                    });
+                    return;
+                  }
+                }
+              }
+            };
+
+            recognizer.onerror = (err) => {
+              console.warn('Web Speech error (Whisper fallback ready):', err.error);
+            };
+
+            recognizer.start();
+          } catch (e) {
+            console.warn('Web Speech init error:', e);
+          }
+        }
+
+        // 2. ENGINE B: MediaRecorder + Whisper Fallback with Silence VAD
+        try {
+          rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+        } catch (e) {
+          if (!recognizer) {
+            onState && onState('nocorder', 'อัดเสียงไม่ได้');
+            return doResolve(stub);
+          }
+        }
+
+        if (rec) {
+          rec.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
+          rec.onerror = () => { doResolve(stub); };
+          rec.onstop = async () => {
+            if (resolved) return;
+            const blob = new Blob(chunks, { type: mime || 'audio/webm' });
+            if (blob.size < 1200 || !speechDetected || voicedMs < MIN_SPEECH_MS) {
+              onState && onState('tooshort', 'ไม่ได้ยินเสียงชัด — ลองอีกครั้งนะ 🙂');
+              return doResolve(stub);
+            }
+            onState && onState('thinking', 'กำลังตรวจเสียง… 🎧');
+            const fd = new FormData();
+            fd.append('audio', blob, 'child.webm');
+            const tw = String(targetWord || '').toLowerCase();
+            const sentWords = tw.replace(/[^a-z ]/g, ' ').split(/\s+/).filter(Boolean);
+            const hint = (sentWords.length > 1 ? sentWords : [tw]).filter(Boolean);
+            fd.append('hint', Array.from(new Set(hint)).join(','));
+            const ctrl = new AbortController();
+            const to = setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, 15000);
+            try {
+              const resp = await fetch(STT_URL, { method: 'POST', body: fd, signal: ctrl.signal });
+              clearTimeout(to);
+              if (myId !== micAttemptId || resolved) return doResolve(stub);
+              const data = await resp.json();
+              const raw = (data && data.text) || '';
+              const clean = raw.toLowerCase().replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?"']/g, ' ').replace(/\s+/g, ' ').trim();
+              doResolve({
+                text: clean,
+                raw: raw,
+                fuzzy_ok: !!(data && data.fuzzy_ok),
+                via: (data && data.via) || 'asr',
+                decision: (data && data.decision) || 'asr',
+                spelled: !!(data && data.spelled),
+                elapsed: data && data.elapsed,
+              });
+            } catch (e) {
+              clearTimeout(to);
+              doResolve(stub);
+            }
+          };
+
+          try {
+            rec.start();
+            isMicRecording = true;
+          } catch (e) {
+            if (!recognizer) {
+              onState && onState('nocorder', 'อัดเสียงไม่ได้');
+              return doResolve(stub);
+            }
+          }
+        }
+
+        onState && onState('recording', '🎙️ กำลังฟัง… พูดเลยจ้ะ');
+
+        // 3. AudioContext VAD
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) {
+            vuCtx = new Ctx();
+            const src = vuCtx.createMediaStreamSource(stream);
+            analyser = vuCtx.createAnalyser();
+            analyser.fftSize = 256;
+            src.connect(analyser);
+          }
+        } catch (e) {}
+
+        const stopRecording = () => {
+          try { if (recognizer) recognizer.stop(); } catch (e) {}
+          try { if (rec && rec.state !== 'inactive') rec.stop(); } catch (e) {}
+        };
+
+        const poll = () => {
+          if (resolved || myId !== micAttemptId) return stopRecording();
+          const dur = Date.now() - recStart;
+          if (analyser) {
+            try {
+              const freq = new Uint8Array(analyser.frequencyBinCount);
+              analyser.getByteFrequencyData(freq);
+              const hzPerBin = (vuCtx.sampleRate || 48000) / 2 / freq.length;
+              const lo = Math.max(1, Math.floor(VOICE_LO_HZ / hzPerBin));
+              const hi = Math.min(freq.length - 1, Math.ceil(3500 / hzPerBin));
+              let sum = 0, n = 0;
+              for (let i = lo; i <= hi; i++) { sum += freq[i] * freq[i]; n++; }
+              const bandRms = n ? Math.sqrt(sum / n) / 255 : 0;
+              if (bandRms > SPEECH_RMS) { speechDetected = true; lastVoiceTs = Date.now(); voicedMs += 16; }
+            } catch (e) {}
+          }
+          if (dur >= REC_WINDOW_MS) return stopRecording();
+          if (speechDetected) {
+            if (Date.now() - lastVoiceTs >= SILENCE_HOLD_MS) return stopRecording();
+          } else if (dur >= NO_SPEECH_MS) {
+            return stopRecording();
+          }
+          if (speechDetected && voicedMs < MIN_SPEECH_MS) speechDetected = false;
+          rafId = requestAnimationFrame(poll);
+        };
+        rafId = requestAnimationFrame(poll);
+        ceiling = setTimeout(stopRecording, REC_WINDOW_MS + 400);
+      });
+    }
+
+    const SENT_FUNC_WORDS = new Set(['the', 'a', 'an', 'is', 'in', 'on', 'at', 'by', 'to', 'it', 'and', 'was', 'were', 'of', 'with', 'his', 'her', 'he', 'she', 'they', 'we', 'you', 'said', 'can', 'us', 'be', 'for', 'that', 'this']);
+    function sentWordsOf(txt) {
+      return String(txt || '').toLowerCase().replace(/[^a-z ]/g, ' ').split(/\s+/).filter(Boolean);
+    }
+    function scoreSentence(target, heard) {
+      const tw = sentWordsOf(target).filter(w => !SENT_FUNC_WORDS.has(w));
+      const hw = sentWordsOf(heard);
+      if (!tw.length) return { ratio: 0, hit: [], miss: [] };
+      const pool = hw.slice();
+      const hit = [], miss = [];
+      for (const w of tw) {
+        let idx = pool.indexOf(w);
+        if (idx === -1) {
+          const aliases = (typeof WORD_ALIASES !== 'undefined' && WORD_ALIASES[w]) || [];
+          idx = pool.findIndex(x => aliases.includes(x));
+        }
+        if (idx === -1) {
+          idx = pool.findIndex(x => soundsLike(x, w));
+        }
+        if (idx === -1) {
+          idx = pool.findIndex(x => x.length > 3 && w.length > 3 && x[0] === w[0] && x.slice(0, 3) === w.slice(0, 3));
+        }
+        if (idx > -1) { hit.push(w); pool.splice(idx, 1); }
+        else miss.push(w);
+      }
+      return { ratio: hit.length / Math.max(1, tw.length), hit, miss };
+    }
+
+    function playWordSound(w) {
+      const clean = w.replace(/[^A-Za-z]/g, '').toLowerCase();
+      if (!clean || clean === 'a') {
+        playSentenceAudio();
+      } else {
+        playAudio(`word_${clean}.mp3`, `🔊 ${clean}`);
+      }
+    }
+
+    function playSentenceAudio() {
+      if (!currentItem || currentItem.step !== 5) return;
+      unlockAudio();
+      const lidClean = String(LID || "").toLowerCase().replace(".", "_");
+      const sentAudio = currentItem.sentence_audio || `/kidobits/v2/audio/sent_${lidClean}.mp3`;
+      playAudio(sentAudio, `🔊 ${currentItem.sentence || currentItem.word}`, () => {}, (err) => {
+        if (currentItem && currentItem.words && currentItem.words.length) {
+          const wordList = currentItem.words.map(w => w.toLowerCase().replace(/[^a-z]/g, '')).filter(Boolean);
+          let wIdx = 0;
+          function playNextWord() {
+            if (wIdx < wordList.length) {
+              const curW = wordList[wIdx++];
+              playAudio(`/kidobits/v2/audio/word_${curW}.mp3`, `🔊 ${curW}`, playNextWord, playNextWord);
+            }
+          }
+          playNextWord();
+        }
+      });
+    }
+
+    async function startMicStep4() {
+      if (!currentItem || currentItem.step !== 4) return;
+      stopAllAudio(); // Cut any teacher audio instantly
+      const target = String(currentItem.word || '').toLowerCase().trim();
+      const statusBox = document.getElementById('mic-status-box-4');
+      const micBtn = document.getElementById('btn-mic-step4');
+      if (micBtn) micBtn.classList.add('animate-pulse', 'ring-4', 'ring-[#8B7CFF]');
+
+      const res = await listenOnce(target, (state, msg) => {
+        if (statusBox) {
+          if (state === 'recording') {
+            statusBox.innerHTML = `<span class="text-[#D81B60] font-bold animate-pulse">🎙️ กำลังฟัง... พูดคำว่า "${target}" เลยจ้ะ</span>`;
+          } else if (state === 'interim') {
+            statusBox.innerHTML = `<span class="text-[#8B7CFF] font-bold">🗣️ กำลังได้ยิน: <span class="text-base underline font-extrabold text-[#2E2856]">"${msg}"</span></span>`;
+          } else if (state === 'instant_ok') {
+            statusBox.innerHTML = `<span class="text-[#1B9A62] font-extrabold animate-bounce">⚡ Great job! Correct 🎉</span>`;
+          } else if (state === 'thinking') {
+            statusBox.innerHTML = `<span class="text-[#8B7CFF] font-bold">🎧 กำลังตรวจเสียงอ่าน...</span>`;
+          } else {
+            statusBox.innerHTML = `<span class="text-[#7B7488] font-bold">${msg || ''}</span>`;
+          }
+        }
+      });
+
+      if (micBtn) micBtn.classList.remove('animate-pulse', 'ring-4', 'ring-[#8B7CFF]');
+      const heard = (res.text || '').trim();
+      const heardTokens = heard.split(/\s+/).filter(Boolean);
+      const aliases = WORD_ALIASES[target] || [];
+      const isAliasMatch = aliases.some(a => heard === a || heardTokens.includes(a) || heard.includes(a));
+      const isSoundMatch = heardTokens.some(tok => soundsLike(tok, target));
+      const isHit = (heard === target) || res.fuzzy_ok || (heard.includes(target)) || heardTokens.includes(target) || isAliasMatch || isSoundMatch;
+
+      if (isHit) {
+        step4Attempts = 0;
+        if (statusBox) statusBox.innerHTML = `<span class="text-[#1B9A62] font-extrabold">✅ Great job! Correct 🎉</span>`;
+        submitAnswer(target, { fuzzy_ok: true });
+      } else if (!heard) {
+        if (statusBox) statusBox.innerHTML = `<span class="text-[#E67E22] font-bold">ไม่ได้ยินเสียงชัด — กดปุ่ม 🎙️ แล้วลองพูดอีกครั้งนะ 🙂</span>`;
+      } else {
+        step4Attempts = (step4Attempts || 0) + 1;
+        let hintMsg = '';
+        if (step4Attempts >= 2) {
+          hintMsg = `<br/><span class="text-xs text-[#8B7CFF] font-bold mt-1 inline-block animate-pulse">💡 หากติดขัด สามารถแตะปุ่ม "ข้ามข้อนี้ / อ่านได้แล้ว ✔" ด้านล่างได้เลยนะ</span>`;
+          const skipBtn = document.getElementById('btn-skip-step4');
+          if (skipBtn) {
+            skipBtn.classList.remove('text-[#8E869E]');
+            skipBtn.classList.add('bg-[#8B7CFF]', 'text-white', 'px-4', 'py-1.5', 'rounded-full', 'shadow', 'font-extrabold');
+          }
+        }
+        if (statusBox) statusBox.innerHTML = `<span class="text-[#E74C3C] font-bold">ได้ยินว่า "${heard}" — กดปุ่ม 🎙️ แล้วลองใหม่อีกทีนะ 🙂</span>${hintMsg}`;
+        playAudio('/kidobits/v2/audio/try_again.mp3', 'ลองอีกครั้ง');
+      }
+    }
+
+    async function startMicStep5() {
+      if (!currentItem || currentItem.step !== 5) return;
+      stopAllAudio(); // Cut any teacher audio instantly
+      const sentence = currentItem.sentence || currentItem.word || '';
+      const statusBox = document.getElementById('mic-status-box-5');
+      const micBtn = document.getElementById('btn-mic-step5');
+      if (micBtn) micBtn.classList.add('animate-pulse', 'ring-4', 'ring-[#1B9A62]');
+
+      const res = await listenOnce(sentence, (state, msg) => {
+        if (statusBox) {
+          if (state === 'recording') {
+            statusBox.innerHTML = `<span class="text-[#D81B60] font-bold animate-pulse">🎙️ กำลังฟัง... อ่านประโยคเลยจ้ะ</span>`;
+          } else if (state === 'interim') {
+            statusBox.innerHTML = `<span class="text-[#1B9A62] font-bold">🗣️ กำลังได้ยิน: <span class="text-base underline font-extrabold text-[#2E2856]">"${msg}"</span></span>`;
+          } else if (state === 'instant_ok') {
+            statusBox.innerHTML = `<span class="text-[#1B9A62] font-extrabold animate-bounce">⚡ Great job! Correct 🎉</span>`;
+          } else if (state === 'thinking') {
+            statusBox.innerHTML = `<span class="text-[#8B7CFF] font-bold">🎧 กำลังตรวจเสียงอ่าน...</span>`;
+          } else {
+            statusBox.innerHTML = `<span class="text-[#7B7488] font-bold">${msg || ''}</span>`;
+          }
+        }
+      });
+
+      if (micBtn) micBtn.classList.remove('animate-pulse', 'ring-4', 'ring-[#1B9A62]');
+      const heard = (res.text || '').trim();
+      const sc = scoreSentence(sentence, heard);
+      const isHit = (sc.ratio >= 0.4) || (heard.toLowerCase() === sentence.toLowerCase()) || res.fuzzy_ok;
+
+      if (isHit) {
+        if (statusBox) statusBox.innerHTML = `<span class="text-[#1B9A62] font-extrabold">✅ Great job! ${sc.hit.length} from ${sc.hit.length + sc.miss.length} words! 🎉</span>`;
+        submitAnswer(sentence, { fuzzy_ok: true });
+      } else if (!heard) {
+        if (statusBox) statusBox.innerHTML = `<span class="text-[#E67E22] font-bold">ไม่ได้ยินเสียงชัด — กดปุ่ม 🎙️ แล้วลองอ่านอีกครั้งนะ 🙂</span>`;
+      } else {
+        const missTxt = sc.miss.length ? (` (ลองคำ: ${sc.miss.join(', ')})`) : '';
+        if (statusBox) statusBox.innerHTML = `<span class="text-[#E74C3C] font-bold">ได้ยินว่า "${heard}" — ลองอีกครั้งนะ 🙂${missTxt}</span>`;
+        playAudio('/kidobits/v2/audio/try_again.mp3', 'ลองอีกครั้ง');
+      }
+    }
+  </script>
+  <script src="/theme/js/kidobits_dynamic_island.js"></script>
+
+  <script>
+    let audioCtx = null;
+    function playUiClick() {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(540, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.08);
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.08);
+      } catch (e) {}
+    }
+
+    // SSOT Wallet sync
+    document.addEventListener('DOMContentLoaded', function() {
+      try {
+        if (window.KidobitsStudentSSOT) {
+          const profile = window.KidobitsStudentSSOT.getProfile();
+          if (profile && profile.stars) {
+            const starEl = document.getElementById('headerStars');
+            if (starEl) starEl.textContent = Number(profile.stars).toLocaleString();
+          }
+          if (profile && profile.streak) {
+            const streakEl = document.getElementById('streakCount');
+            if (streakEl) streakEl.textContent = profile.streak;
+          }
+        } else if (window.KidobitsWallet) {
+          const w = (typeof KidobitsWallet.get === 'function') ? KidobitsWallet.get() : ((typeof KidobitsWallet.getUser === 'function') ? KidobitsWallet.getUser() : {});
+          if (w && w.streak && document.getElementById('streakCount')) {
+            document.getElementById('streakCount').textContent = w.streak;
+          }
+          if (w && w.stars != null && document.getElementById('headerStars')) {
+            document.getElementById('headerStars').textContent = Number(w.stars).toLocaleString();
+          }
+        }
+      } catch (e) {
+        console.error('SSOT sync error:', e);
+      }
+    });
+  </script>
+</body>
+
+</html>

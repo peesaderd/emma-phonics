@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Kidobits • Brain Gym (ฝึกสมอง อนุบาล – ป.6)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="/js/kidobits_wallet.js"></script>
+  <script src="/js/kidobits_auth.js"></script>
+  <script src="/theme/js/kidobits_student_ssot.js"></script>
+  <script src="/theme/js/kidobits_dynamic_island.js"></script>
+  <script src="/theme/js/kidobits_device_orientation.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Prompt:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Prompt', -apple-system, sans-serif;
+      background: #F5F3FF;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+    .gym-font { font-family: 'Fredoka', 'Prompt', sans-serif; }
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0.5; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .pop-in { animation: popIn 0.2s ease-out; }
+  </style>
+
+  <!-- Open Graph / Social Share Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kidobits.m2igen.com/theme/theme_brain_gym.html">
+  <meta property="og:title" content="Kidobits • Brain Gym (ฝึกสมอง อนุบาล – ป.6)">
+  <meta property="og:description" content="ฝึกสมอง ความจำ ตรรกะ และสมาธิสำหรับเด็กอย่างสนุกสนานบน Kidobits">
+  <meta property="og:image" content="https://kidobits.m2igen.com/assets/og/og_kidobits_main.png">
+  <meta property="og:image:secure_url" content="https://kidobits.m2igen.com/assets/og/og_kidobits_main.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kidobits • Brain Gym (ฝึกสมอง อนุบาล – ป.6)">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://kidobits.m2igen.com/theme/theme_brain_gym.html">
+  <meta name="twitter:title" content="Kidobits • Brain Gym (ฝึกสมอง อนุบาล – ป.6)">
+  <meta name="twitter:description" content="ฝึกสมอง ความจำ ตรรกะ และสมาธิสำหรับเด็กอย่างสนุกสนานบน Kidobits">
+  <meta name="twitter:image" content="https://kidobits.m2igen.com/assets/og/og_kidobits_main.png">
+</head>
+<body class="min-h-screen bg-gradient-to-b from-violet-50 via-white to-fuchsia-50/40 text-slate-800 pb-28">
+
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-violet-100 shadow-sm px-4 sm:px-6 md:px-8 py-3">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/theme/theme_home.html" class="w-10 h-10 rounded-2xl bg-violet-50 hover:bg-violet-100 flex items-center justify-center text-violet-700 font-bold text-lg transition shadow-sm">
+          ‹
+        </a>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-violet-700 bg-violet-100 px-2 py-0.5 rounded-full">BRAIN GYM (K1–P6)</span>
+            <span class="text-xs font-bold text-amber-500 flex items-center gap-0.5">🔥 <span id="streakCount">7</span> วัน</span>
+          </div>
+          <h1 class="text-base sm:text-lg md:text-xl font-extrabold text-slate-800 tracking-tight leading-tight">ฝึกสมอง สมาธิ &amp; ความจำ (24 โมดูล)</h1>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="/Kidobits_Brain_Gym_Curriculum_K_to_P6.pdf" target="_blank" class="px-3 py-1.5 rounded-xl bg-violet-50 hover:bg-violet-100 text-violet-700 text-xs font-bold border border-violet-200 transition hidden sm:inline-flex items-center gap-1">
+          📄 หลักสูตร PDF
+        </a>
+        <div class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 text-xs font-extrabold flex items-center gap-1 shadow-sm">
+          ⭐ <span id="totalCoins">1,240</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 md:px-8 pt-4 pb-8">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+
+      <!-- MOBILE COMPACT MODULE PICKER -->
+      <div class="md:hidden flex items-center justify-between gap-2 bg-white rounded-2xl p-2.5 border border-violet-200 shadow-sm">
+        <button onclick="document.getElementById('leftSidebar').classList.toggle('hidden')" class="px-3 py-1.5 rounded-xl bg-violet-50 text-violet-800 font-extrabold text-xs flex items-center gap-1.5 cursor-pointer">
+          <span>🧠</span> <span id="mobileModuleLabel">เลือกด่าน (1/24)</span> <span>▾</span>
+        </button>
+        <div class="text-xs font-extrabold text-violet-700" id="mobileProgBadge">0/24 ผ่าน</div>
+      </div>
+
+      <!-- LEFT COLUMN: CURRICULUM & 24 MODULES (COLLAPSIBLE ON MOBILE) -->
+      <div id="leftSidebar" class="hidden md:block md:col-span-5 lg:col-span-4 space-y-4">
+        <div class="bg-gradient-to-br from-violet-600 via-purple-600 to-fuchsia-600 rounded-3xl p-5 text-white shadow-lg">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-2">
+                <span>🧠</span> 8 Levels • 24 Modules
+              </div>
+              <h2 class="text-lg sm:text-xl font-black">อนุบาล ➔ ป.6+ Master</h2>
+              <p class="text-xs text-violet-100 mt-1">ฝึกสมาธิ ความจำ และการคิดไว</p>
+            </div>
+            <div class="w-14 h-14 rounded-2xl bg-white/20 border border-white/30 flex items-center justify-center text-3xl shrink-0">⚡</div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/20 flex items-center justify-between text-xs">
+            <span class="text-violet-100 font-semibold" id="overallProgText">ผ่านแล้ว 0/24 โมดูล</span>
+            <span class="font-extrabold text-amber-300" id="overallProgPct">0%</span>
+          </div>
+          <div class="w-full bg-black/20 h-2 rounded-full overflow-hidden mt-1.5">
+            <div id="overallProgBar" class="bg-amber-400 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- MODULE LIST -->
+        <div class="bg-white rounded-3xl p-4 border border-violet-100 shadow-sm space-y-2 max-h-[540px] overflow-y-auto">
+          <div class="flex items-center justify-between mb-1">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">เลือกภารกิจ (24 ด่าน)</h3>
+            <a href="/Kidobits_Brain_Gym_Curriculum_K_to_P6.pdf" target="_blank" class="text-[11px] font-bold text-violet-600 hover:underline">📄 แผนการสอน PDF</a>
+          </div>
+          <div class="grid grid-cols-1 gap-2" id="moduleTabs"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: ACTIVE BRAIN GYM ARENA -->
+      <div class="md:col-span-7 lg:col-span-8">
+        <div class="bg-white rounded-3xl p-4 sm:p-6 md:p-7 border border-violet-100 shadow-md space-y-4">
+
+          <!-- MODULE HEADER -->
+          <div class="flex items-center justify-between gap-3 pb-3 border-b border-slate-100">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="text-3xl sm:text-4xl shrink-0" id="modEmoji">🐶</span>
+              <div class="min-w-0">
+                <span class="text-[10px] font-extrabold uppercase tracking-wide text-violet-700 bg-violet-50 px-2.5 py-0.5 rounded-full border border-violet-200" id="modLevelBadge">อนุบาล (K1–K3)</span>
+                <h3 class="text-base sm:text-xl font-black text-slate-800 mt-0.5 truncate" id="modTitle">M1. Memory Match 2x2</h3>
+              </div>
+            </div>
+            <button onclick="restartModule()" class="px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-extrabold text-xs sm:text-sm shrink-0 shadow-sm transition active:scale-95 cursor-pointer">
+              🔄 เริ่มใหม่
+            </button>
+          </div>
+
+          <!-- STATUS / INSTRUCTION STRIP -->
+          <div id="gymInstruction" class="bg-violet-50/80 border border-violet-200 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs sm:text-sm font-bold text-violet-900">
+            <span id="gymPromptText">จำตำแหน่งภาพให้ดี แล้วจับคู่ให้ครบ!</span>
+            <span id="gymRoundBadge" class="px-2.5 py-0.5 rounded-full bg-white text-violet-700 border border-violet-200 text-xs font-extrabold shrink-0">รอบ 1/3</span>
+          </div>
+
+          <!-- INTERACTIVE GAME STAGE -->
+          <div id="gymStage" class="min-h-[260px] flex flex-col items-center justify-center"></div>
+
+          <!-- FEEDBACK BAR -->
+          <div id="gymFeedback" class="min-h-[44px] p-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-center text-xs sm:text-sm font-bold text-slate-600 flex items-center justify-center">
+            แตะเล่นได้เลยครับ!
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- STANDARD BOTTOM NAV (FROM theme_home.html WITH GAMES ACTIVE) -->
+  <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-md md:max-w-lg lg:max-w-xl bg-white/95 backdrop-blur-md shadow-[0_12px_32px_rgba(30,27,75,0.14)] rounded-full px-4 sm:px-5 py-2 flex items-center justify-between border border-slate-100 z-50 transition-all duration-200" aria-label="Main navigation">
+    <button onclick="window.location.href='theme_home.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Home">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Home</span>
+    </button>
+    <button onclick="window.location.href='theme_phonics_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Phonics">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Phonics</span>
+    </button>
+    <button onclick="window.location.href='theme_math_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Math">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><line x1="8" x2="16" y1="12" y2="12"/><line x1="12" x2="12" y1="8" y2="16"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Math</span>
+    </button>
+    <button onclick="window.location.href='theme_chinese_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Chinese">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <span class="text-sm font-bold">中</span>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Chinese</span>
+    </button>
+    <button onclick="window.location.href='theme_games.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Games">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-900 text-white shadow-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="2"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-black text-slate-900 truncate">Games</span>
+    </button>
+    <button onclick="window.location.href='theme_profile.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Profile">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Profile</span>
+    </button>
+  </nav>
+
+  <script>
+    // 24-MODULE PROGRESSIVE BRAIN GYM CURRICULUM (K1 - P6+)
+    const MODULES = [
+      // Level 1: อนุบาล (K1-K3)
+      { id: 'M1', level: 'อนุบาล (K1–K3)', title: 'Memory Match 2x2', emoji: '🐶', type: 'memory', cols: 2, rows: 2, rounds: 2, peekMs: 2200, stars: 2, prompt: 'จำตำแหน่งภาพสัตว์ให้ดี แล้วจับคู่ให้ครบ!' },
+      { id: 'M2', level: 'อนุบาล (K1–K3)', title: 'Odd One Out (สี/รูปทรง)', emoji: '🔴', type: 'odd', size: 2, pool: 'shapes', rounds: 5, stars: 2, prompt: 'แตะภาพที่ต่างจากพวก!' },
+      { id: 'M3', level: 'อนุบาล (K1–K3)', title: 'Schulte Grid 1–6', emoji: '🔢', type: 'schulte', cols: 3, maxNum: 6, reverse: false, rounds: 1, stars: 2, prompt: 'กดตัวเลข 1 ➔ 6 เรียงลำดับให้ไว!' },
+
+      // Level 2: ป.1
+      { id: 'M4', level: 'ประถม 1 (G1)', title: 'Memory Match 2x3', emoji: '🍎', type: 'memory', cols: 3, rows: 2, rounds: 2, peekMs: 2400, stars: 2, prompt: 'จำคู่ผลไม้ 6 ใบ แล้วเปิดจับคู่!' },
+      { id: 'M5', level: 'ประถม 1 (G1)', title: 'Simon Sequence (3–4 ขั้น)', emoji: '🎵', type: 'simon', steps: 3, speedMs: 650, rounds: 2, stars: 2, prompt: 'ดูลำดับสีที่กระพริบ แล้วกดตามให้ถูก!' },
+      { id: 'M6', level: 'ประถม 1 (G1)', title: 'Schulte Grid 1–9', emoji: '🎯', type: 'schulte', cols: 3, maxNum: 9, reverse: false, rounds: 1, stars: 2, prompt: 'กดเลข 1 ➔ 9 เรียงลำดับในตาราง 3x3!' },
+
+      // Level 3: ป.2
+      { id: 'M7', level: 'ประถม 2 (G2)', title: 'Stroop Focus (ไทย)', emoji: '🎨', type: 'stroop', lang: 'th', rounds: 5, stars: 3, prompt: 'กดเลือก "สีของตัวหนังสือ" ห้ามโดนคำหลอก!' },
+      { id: 'M8', level: 'ประถม 2 (G2)', title: 'Pattern Sequence', emoji: '🧩', type: 'pattern', rounds: 5, stars: 3, prompt: 'เลือกรูปที่หายไปในลำดับ!' },
+      { id: 'M9', level: 'ประถม 2 (G2)', title: 'Odd One Out 3x3 (b/d)', emoji: '🔎', type: 'odd', size: 3, pool: 'letters', rounds: 5, stars: 3, prompt: 'หาตัวอักษรที่ต่างจากพวกใน 9 ช่อง!' },
+
+      // Level 4: ป.3
+      { id: 'M10', level: 'ประถม 3 (G3)', title: 'Memory Match 3x4', emoji: '🦊', type: 'memory', cols: 4, rows: 3, rounds: 1, peekMs: 2800, stars: 3, prompt: 'จำคู่ภาพ 12 ใบ แล้วจับคู่ให้ครบ!' },
+      { id: 'M11', level: 'ประถม 3 (G3)', title: 'Schulte Grid 1–16', emoji: '⚡', type: 'schulte', cols: 4, maxNum: 16, reverse: false, rounds: 1, stars: 3, prompt: 'กดเลข 1 ➔ 16 เรียงลำดับในตาราง 4x4!' },
+      { id: 'M12', level: 'ประถม 3 (G3)', title: 'Simon Sequence (5 ขั้น)', emoji: '🌈', type: 'simon', steps: 5, speedMs: 560, rounds: 2, stars: 3, prompt: 'จำลำดับไฟ 5 จังหวะให้แม่น!' },
+
+      // Level 5: ป.4
+      { id: 'M13', level: 'ประถม 4 (G4)', title: 'Stroop Focus (English)', emoji: '🇬🇧', type: 'stroop', lang: 'en', rounds: 6, stars: 3, prompt: 'เลือก "สีของตัวหนังสือ" (ไม่ใช่ความหมายคำ)!' },
+      { id: 'M14', level: 'ประถม 4 (G4)', title: 'Reverse Span (3–4 หลัก)', emoji: '🔁', type: 'reverse', digits: 4, rounds: 3, stars: 3, prompt: 'จำตัวเลข แล้วกดพิมพ์ "ย้อนกลับจากหลังมาหน้า"!' },
+      { id: 'M15', level: 'ประถม 4 (G4)', title: 'Odd One Out 4x4', emoji: '👁️', type: 'odd', size: 4, pool: 'numbers', rounds: 5, stars: 3, prompt: 'หาตัวเลขที่ต่างจากพวกใน 16 ช่อง!' },
+
+      // Level 6: ป.5
+      { id: 'M16', level: 'ประถม 5 (G5)', title: 'Schulte Grid 1–25 Pro', emoji: '🚀', type: 'schulte', cols: 5, maxNum: 25, reverse: false, rounds: 1, stars: 4, prompt: 'ตารางโปร 5x5: กดเลข 1 ➔ 25 ให้ไว!' },
+      { id: 'M17', level: 'ประถม 5 (G5)', title: 'Memory Match 4x4', emoji: '🌌', type: 'memory', cols: 4, rows: 4, rounds: 1, peekMs: 3200, stars: 4, prompt: 'จำคู่ภาพ 16 ใบ แล้วจับคู่ให้ครบ!' },
+      { id: 'M18', level: 'ประถม 5 (G5)', title: 'N-Back Challenge (1-Back)', emoji: '🧠', type: 'nback', n: 1, rounds: 8, stars: 4, prompt: 'ภาพนี้ "เหมือนภาพเมื่อ 1 ตาก่อนหน้า" ไหม?' },
+
+      // Level 7: ป.6
+      { id: 'M19', level: 'ประถม 6 (G6)', title: 'Stroop Speed Master', emoji: '🔥', type: 'stroop', lang: 'mix', rounds: 8, stars: 4, prompt: 'ไทย+อังกฤษผสม! กดสีตัวหนังสือให้ไว!' },
+      { id: 'M20', level: 'ประถม 6 (G6)', title: 'Reverse Span Pro (5 หลัก)', emoji: '🔐', type: 'reverse', digits: 5, rounds: 3, stars: 4, prompt: 'จำเลข 5 หลัก แล้วกดย้อนกลับ!' },
+      { id: 'M21', level: 'ประถม 6 (G6)', title: 'N-Back Pro (2-Back)', emoji: '💎', type: 'nback', n: 2, rounds: 8, stars: 4, prompt: 'ภาพนี้ "เหมือนภาพเมื่อ 2 ตาก่อนหน้า" ไหม?' },
+
+      // Level 8: Master Arena
+      { id: 'M22', level: 'Master Arena (ป.6+)', title: 'Schulte Reverse (25 ➔ 1)', emoji: '👑', type: 'schulte', cols: 5, maxNum: 25, reverse: true, rounds: 1, stars: 5, prompt: 'โหมดท้าทาย! กดถอยหลังจาก 25 ลงมาถึง 1' },
+      { id: 'M23', level: 'Master Arena (ป.6+)', title: 'Simon Master (6 ขั้น)', emoji: '⚡', type: 'simon', steps: 6, speedMs: 450, rounds: 2, stars: 5, prompt: 'จำลำดับไฟ 6 จังหวะความเร็วสูง!' },
+      { id: 'M24', level: 'Master Arena (ป.6+)', title: 'Odd One Out 5x5', emoji: '🏆', type: 'odd', size: 5, pool: 'hard', rounds: 5, stars: 5, prompt: 'หาจุดต่างในตาราง 25 ช่อง!' }
+    ];
+
+    const STORAGE_KEY = 'kidobits_brain_gym_progress_v1';
+    let currentModIdx = 0;
+    let currentRound = 1;
+    let runToken = 0;
+    let autoFlowEnabled = true;
+
+    function getDoneMap() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) { return {}; } }
+
+    function markModuleDone(idx) {
+      const m = MODULES[idx];
+      const map = getDoneMap();
+      if (!map[idx]) {
+        map[idx] = true;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+        if (window.KidobitsStudentSSOT && typeof window.KidobitsStudentSSOT.addStars === 'function') window.KidobitsStudentSSOT.addStars(m.stars);
+        else if (window.KidobitsWallet && typeof window.KidobitsWallet.addCoins === 'function') window.KidobitsWallet.addCoins(m.stars, { subject: 'BrainGym', subjectIcon: '🧠', lessonId: 'Brain_' + m.id, title: m.title, url: 'theme_brain_gym.html' });
+      }
+      updateOverallProgress();
+      renderModuleTabs();
+    }
+
+    function updateOverallProgress() {
+      const map = getDoneMap();
+      const count = Object.keys(map).length;
+      const total = MODULES.length;
+      const pct = Math.round((count / total) * 100);
+      document.getElementById('overallProgText').textContent = `ผ่านแล้ว ${count}/${total} โมดูล`;
+      document.getElementById('overallProgPct').textContent = `${pct}%`;
+      document.getElementById('overallProgBar').style.width = `${pct}%`;
+      const mp = document.getElementById('mobileProgBadge'); if (mp) mp.textContent = `${count}/${total} ผ่าน`;
+      if (window.KidobitsStudentSSOT) {
+        const st = window.KidobitsStudentSSOT.getStudentData();
+        if (st.stars !== undefined) document.getElementById('totalCoins').textContent = st.stars.toLocaleString();
+        if (st.streak !== undefined) document.getElementById('streakCount').textContent = st.streak;
+      }
+    }
+
+    function renderModuleTabs() {
+      const map = getDoneMap();
+      document.getElementById('moduleTabs').innerHTML = MODULES.map((m, idx) => {
+        const active = idx === currentModIdx;
+        const done = !!map[idx];
+        return `
+          <button onclick="selectModule(${idx})" class="p-2.5 rounded-2xl flex items-center gap-3 transition cursor-pointer border text-left ${
+            active ? 'bg-violet-600 text-white border-violet-600 shadow-sm'
+            : done ? 'bg-violet-50/80 text-violet-950 border-violet-200 hover:bg-violet-100/80'
+            : 'bg-white hover:bg-violet-50/50 text-slate-700 border-slate-200'
+          }">
+            <span class="text-2xl shrink-0">${m.emoji}</span>
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-extrabold truncate">${m.id}. ${m.title} ${done ? '✅' : ''}</div>
+              <div class="text-[10px] ${active ? 'text-violet-100' : 'text-slate-400'}">${m.level}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectModule(idx) {
+      document.getElementById('leftSidebar')?.classList.add('hidden');
+      currentModIdx = idx;
+      currentRound = 1;
+      renderModuleTabs();
+      loadModule();
+    }
+
+    function restartModule() {
+      currentRound = 1;
+      loadModule();
+    }
+
+    function setFeedback(msg, tone = 'neutral') {
+      const fb = document.getElementById('gymFeedback');
+      const styles = {
+        neutral: 'bg-slate-50 border-slate-200 text-slate-600',
+        good: 'bg-emerald-50 border-emerald-300 text-emerald-800',
+        warn: 'bg-amber-50 border-amber-200 text-amber-800',
+        info: 'bg-violet-50 border-violet-200 text-violet-800'
+      };
+      fb.className = `min-h-[44px] p-2.5 rounded-2xl border text-center text-xs sm:text-sm font-bold flex items-center justify-center ${styles[tone] || styles.neutral}`;
+      fb.textContent = msg;
+    }
+
+    function speakTh(text) {
+      if (!('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'th-TH';
+        u.rate = 1.0;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function playTone(freq = 520, dur = 0.14) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    function finishRoundOrModule() {
+      const m = MODULES[currentModIdx];
+      const tok = runToken;
+      playTone(660, 0.12);
+      setTimeout(() => playTone(880, 0.18), 110);
+      if (currentRound < m.rounds) {
+        setFeedback(`🎉 ผ่านรอบ ${currentRound}/${m.rounds} แล้ว!`, 'good');
+        currentRound++;
+        setTimeout(() => { if (tok === runToken) renderRound(); }, 850);
+      } else {
+        markModuleDone(currentModIdx);
+        if (typeof confetti === 'function') confetti({ particleCount: 40, spread: 65, origin: { y: 0.78 } });
+        setFeedback(`🏆 ผ่าน ${m.id} ครบแล้ว (+${m.stars} ⭐)! กำลังไปด่านถัดไป...`, 'good');
+        speakTh('เก่งมากครับ ผ่านด่านแล้ว');
+        if (autoFlowEnabled && currentModIdx < MODULES.length - 1) {
+          setTimeout(() => {
+            if (tok === runToken) selectModule(currentModIdx + 1);
+          }, 1700);
+        }
+      }
+    }
+
+    function loadModule() {
+      runToken++;
+      const m = MODULES[currentModIdx];
+      document.getElementById('modEmoji').textContent = m.emoji;
+      document.getElementById('modLevelBadge').textContent = m.level;
+      document.getElementById('modTitle').textContent = `${m.id}. ${m.title}`;
+      document.getElementById('gymPromptText').textContent = m.prompt;
+      const ml = document.getElementById('mobileModuleLabel');
+      if (ml) ml.textContent = `เลือกด่าน (${currentModIdx + 1}/${MODULES.length})`;
+      renderRound();
+    }
+
+    function renderRound() {
+      const m = MODULES[currentModIdx];
+      document.getElementById('gymRoundBadge').textContent = `รอบ ${currentRound}/${m.rounds}`;
+      const stage = document.getElementById('gymStage');
+      stage.innerHTML = '';
+
+      if (m.type === 'memory') renderMemory(m, stage);
+      else if (m.type === 'odd') renderOddOneOut(m, stage);
+      else if (m.type === 'schulte') renderSchulte(m, stage);
+      else if (m.type === 'simon') renderSimon(m, stage);
+      else if (m.type === 'stroop') renderStroop(m, stage);
+      else if (m.type === 'pattern') renderPattern(m, stage);
+      else if (m.type === 'reverse') renderReverseSpan(m, stage);
+      else if (m.type === 'nback') renderNBack(m, stage);
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // 1. MEMORY MATCH ENGINE
+    function renderMemory(m, stage) {
+      const icons = shuffle(['🐶','🐱','🐼','🦊','🐸','🦁','🐨','🐙','🦄','🐝','🍎','🍓','🚀','⭐']);
+      const pairs = (m.cols * m.rows) / 2;
+      const deck = shuffle([...icons.slice(0, pairs), ...icons.slice(0, pairs)]);
+      let revealed = Array(deck.length).fill(true);
+      let matched = Array(deck.length).fill(false);
+      let picked = [];
+      let lock = true;
+      const tok = runToken;
+
+      const grid = document.createElement('div');
+      grid.className = 'grid gap-2.5 w-full max-w-sm pop-in';
+      grid.style.gridTemplateColumns = `repeat(${m.cols}, minmax(0, 1fr))`;
+      stage.appendChild(grid);
+
+      function draw() {
+        grid.innerHTML = deck.map((icon, i) => {
+          const isOpen = revealed[i] || matched[i];
+          return `
+            <button data-i="${i}" class="aspect-square rounded-2xl border-2 text-3xl sm:text-4xl font-bold flex items-center justify-center transition active:scale-95 cursor-pointer ${
+              matched[i] ? 'bg-emerald-50 border-emerald-400 shadow-xs'
+              : isOpen ? 'bg-white border-violet-400 shadow-sm'
+              : 'bg-gradient-to-br from-violet-500 to-purple-600 border-violet-600 text-white shadow-sm'
+            }">${isOpen ? icon : '❓'}</button>
+          `;
+        }).join('');
+        grid.querySelectorAll('button').forEach(btn => {
+          btn.onclick = () => tapCard(Number(btn.dataset.i));
+        });
+      }
+
+      function tapCard(i) {
+        if (lock || revealed[i] || matched[i] || tok !== runToken) return;
+        revealed[i] = true;
+        picked.push(i);
+        playTone(480, 0.08);
+        draw();
+
+        if (picked.length === 2) {
+          lock = true;
+          const [a, b] = picked;
+          if (deck[a] === deck[b]) {
+            matched[a] = matched[b] = true;
+            picked = [];
+            lock = false;
+            playTone(680, 0.12);
+            draw();
+            if (matched.every(Boolean)) finishRoundOrModule();
+          } else {
+            setTimeout(() => {
+              if (tok !== runToken) return;
+              revealed[a] = revealed[b] = false;
+              picked = [];
+              lock = false;
+              draw();
+            }, 600);
+          }
+        }
+      }
+
+      draw();
+      setFeedback('👀 จำตำแหน่งภาพก่อนการ์ดคว่ำนะครับ...', 'info');
+      setTimeout(() => {
+        if (tok !== runToken) return;
+        revealed = Array(deck.length).fill(false);
+        lock = false;
+        draw();
+        setFeedback('แตะเปิดการ์ดจับคู่ให้ครบได้เลย!', 'neutral');
+      }, m.peekMs);
+    }
+
+    // 2. ODD ONE OUT ENGINE
+    function renderOddOneOut(m, stage) {
+      const pools = {
+        shapes: [['🔴','🔵'],['🟢','🟡'],['⭐','🌙'],['🔺','🔷'],['🐶','🐱']],
+        letters: [['b','d'],['p','q'],['m','n'],['u','v'],['E','F']],
+        numbers: [['6','9'],['3','8'],['5','2'],['1','7'],['4','9']],
+        hard: [['O','0'],['I','l'],['S','5'],['B','8'],['Z','2']]
+      };
+      const pair = pools[m.pool][Math.floor(Math.random() * pools[m.pool].length)];
+      const flip = Math.random() > 0.5;
+      const base = flip ? pair[0] : pair[1];
+      const odd = flip ? pair[1] : pair[0];
+      const total = m.size * m.size;
+      const oddIdx = Math.floor(Math.random() * total);
+      let locked = false;
+
+      const grid = document.createElement('div');
+      grid.className = 'grid gap-2 w-full max-w-sm pop-in';
+      grid.style.gridTemplateColumns = `repeat(${m.size}, minmax(0, 1fr))`;
+      stage.appendChild(grid);
+
+      for (let i = 0; i < total; i++) {
+        const b = document.createElement('button');
+        const isOdd = i === oddIdx;
+        b.className = `aspect-square rounded-2xl bg-slate-50 hover:bg-violet-50 border-2 border-slate-200 font-black gym-font flex items-center justify-center transition active:scale-95 cursor-pointer ${
+          m.size >= 5 ? 'text-xl sm:text-2xl' : m.size === 4 ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-4xl'
+        }`;
+        b.textContent = isOdd ? odd : base;
+        b.onclick = () => {
+          if (locked) return;
+          if (isOdd) {
+            locked = true;
+            b.className += ' bg-emerald-100 border-emerald-500 text-emerald-800';
+            finishRoundOrModule();
+          } else {
+            b.className += ' bg-rose-100 border-rose-400 opacity-60';
+            setFeedback('❌ ตัวนี้เหมือนเพื่อน ลองหาตัวที่ต่างกันอีกทีครับ', 'warn');
+          }
+        };
+        grid.appendChild(b);
+      }
+      setFeedback('แตะตัวที่ต่างจากพวกได้เลย!', 'neutral');
+    }
+
+    // 3. SCHULTE GRID ENGINE
+    function renderSchulte(m, stage) {
+      const nums = shuffle(Array.from({ length: m.maxNum }, (_, i) => i + 1));
+      let expected = m.reverse ? m.maxNum : 1;
+      const startTime = Date.now();
+
+      const grid = document.createElement('div');
+      grid.className = 'grid gap-2 w-full max-w-sm pop-in';
+      grid.style.gridTemplateColumns = `repeat(${m.cols}, minmax(0, 1fr))`;
+      stage.appendChild(grid);
+
+      setFeedback(`กดเลข ${expected} เป็นตัวแรก!`, 'info');
+
+      nums.forEach(n => {
+        const b = document.createElement('button');
+        b.className = `aspect-square rounded-2xl bg-white hover:bg-violet-50 border-2 border-slate-200 font-black gym-font text-slate-800 flex items-center justify-center transition active:scale-95 cursor-pointer shadow-xs ${
+          m.cols >= 5 ? 'text-lg sm:text-xl' : 'text-xl sm:text-2xl'
+        }`;
+        b.textContent = n;
+        b.onclick = () => {
+          if (n === expected) {
+            playTone(440 + expected * 14, 0.07);
+            b.className = b.className.replace('bg-white', 'bg-emerald-100 border-emerald-400 text-emerald-800');
+            b.disabled = true;
+            if (m.reverse) expected--; else expected++;
+            if ((m.reverse && expected < 1) || (!m.reverse && expected > m.maxNum)) {
+              const sec = ((Date.now() - startTime) / 1000).toFixed(1);
+              setFeedback(`⚡ เยี่ยมมาก! ใช้เวลา ${sec} วินาที`, 'good');
+              finishRoundOrModule();
+            } else {
+              setFeedback(`ต่อไป: กดเลข ${expected}`, 'info');
+            }
+          } else {
+            playTone(220, 0.12);
+            setFeedback(`❌ ตอนนี้ต้องกดเลข ${expected} ครับ`, 'warn');
+          }
+        };
+        grid.appendChild(b);
+      });
+    }
+
+    // 4. SIMON SEQUENCE ENGINE
+    function renderSimon(m, stage) {
+      const pads = [
+        { name: 'แดง', bg: 'bg-rose-500', ring: 'ring-rose-300', freq: 392 },
+        { name: 'น้ำเงิน', bg: 'bg-sky-500', ring: 'ring-sky-300', freq: 440 },
+        { name: 'เขียว', bg: 'bg-emerald-500', ring: 'ring-emerald-300', freq: 523 },
+        { name: 'เหลือง', bg: 'bg-amber-400', ring: 'ring-amber-200', freq: 659 }
+      ];
+      const seq = Array.from({ length: m.steps }, () => Math.floor(Math.random() * 4));
+      let userIdx = 0;
+      let isPlaying = true;
+      const tok = runToken;
+
+      const grid = document.createElement('div');
+      grid.className = 'grid grid-cols-2 gap-3 w-full max-w-xs pop-in';
+      stage.appendChild(grid);
+
+      const padBtns = pads.map((p, i) => {
+        const b = document.createElement('button');
+        b.className = `aspect-square rounded-3xl ${p.bg} text-white font-black text-base shadow-md transition transform active:scale-95 opacity-85 cursor-pointer`;
+        b.textContent = p.name;
+        b.onclick = () => {
+          if (isPlaying || tok !== runToken) return;
+          flashPad(i, 220);
+          if (i === seq[userIdx]) {
+            userIdx++;
+            if (userIdx >= seq.length) {
+              isPlaying = true;
+              finishRoundOrModule();
+            } else {
+              setFeedback(`ถูกแล้ว! เหลืออีก ${seq.length - userIdx} จังหวะ`, 'info');
+            }
+          } else {
+            isPlaying = true;
+            setFeedback('❌ ผิดจังหวะ! ดูตัวอย่างใหม่อีกรอบนะ', 'warn');
+            setTimeout(() => { if (tok === runToken) playSeq(); }, 900);
+          }
+        };
+        grid.appendChild(b);
+        return b;
+      });
+
+      function flashPad(idx, ms = 320) {
+        const b = padBtns[idx];
+        if (!b) return;
+        b.classList.add('scale-105', 'ring-4', pads[idx].ring, 'opacity-100');
+        playTone(pads[idx].freq, 0.16);
+        setTimeout(() => b.classList.remove('scale-105', 'ring-4', pads[idx].ring, 'opacity-100'), ms);
+      }
+
+      function playSeq() {
+        isPlaying = true;
+        userIdx = 0;
+        setFeedback('👀 ดูและจำลำดับไฟกระพริบ...', 'info');
+        seq.forEach((padIdx, step) => {
+          setTimeout(() => {
+            if (tok !== runToken) return;
+            flashPad(padIdx, m.speedMs * 0.6);
+            if (step === seq.length - 1) {
+              setTimeout(() => {
+                if (tok !== runToken) return;
+                isPlaying = false;
+                setFeedback('👆 ตาคุณแล้ว! กดตามลำดับเลย', 'neutral');
+              }, m.speedMs * 0.8);
+            }
+          }, 450 + step * m.speedMs);
+        });
+      }
+
+      playSeq();
+    }
+
+    // 5. STROOP FOCUS ENGINE
+    function renderStroop(m, stage) {
+      const colors = [
+        { th: 'แดง', en: 'RED', hex: '#EF4444', cls: 'bg-rose-500 text-white' },
+        { th: 'น้ำเงิน', en: 'BLUE', hex: '#3B82F6', cls: 'bg-blue-500 text-white' },
+        { th: 'เขียว', en: 'GREEN', hex: '#10B981', cls: 'bg-emerald-500 text-white' },
+        { th: 'เหลือง', en: 'YELLOW', hex: '#F59E0B', cls: 'bg-amber-400 text-slate-900' }
+      ];
+      const wordIdx = Math.floor(Math.random() * 4);
+      let inkIdx = Math.floor(Math.random() * 4);
+      if (inkIdx === wordIdx) inkIdx = (inkIdx + 1) % 4;
+      const useEn = m.lang === 'en' || (m.lang === 'mix' && Math.random() > 0.5);
+      let locked = false;
+
+      const wrap = document.createElement('div');
+      wrap.className = 'w-full max-w-sm space-y-5 text-center pop-in';
+      wrap.innerHTML = `
+        <div class="bg-slate-50 border-2 border-slate-200 rounded-3xl py-7 px-4">
+          <div class="text-xs font-bold text-slate-400 mb-1">สีของตัวหนังสือคือสีอะไร?</div>
+          <div class="text-4xl sm:text-5xl font-black gym-font tracking-wide" style="color:${colors[inkIdx].hex}">
+            ${useEn ? colors[wordIdx].en : colors[wordIdx].th}
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5" id="stroopBtns"></div>
+      `;
+      stage.appendChild(wrap);
+
+      const btnGrid = wrap.querySelector('#stroopBtns');
+      colors.forEach((c, idx) => {
+        const b = document.createElement('button');
+        b.className = `py-3.5 rounded-2xl font-black text-sm sm:text-base shadow-sm transition active:scale-95 cursor-pointer ${c.cls}`;
+        b.textContent = useEn ? c.en : c.th;
+        b.onclick = () => {
+          if (locked) return;
+          if (idx === inkIdx) {
+            locked = true;
+            finishRoundOrModule();
+          } else {
+            setFeedback('❌ โดนคำหลอกแล้ว! ดูที่ "สีของตัวหนังสือ" นะครับ', 'warn');
+          }
+        };
+        btnGrid.appendChild(b);
+      });
+      setFeedback('เลือกสีที่เห็น ห้ามอ่านตามคำ!', 'neutral');
+    }
+
+    // 6. PATTERN SEQUENCE ENGINE
+    function renderPattern(m, stage) {
+      const patterns = [
+        { seq: ['🔴','🔵','🔴','🔵','🔴'], ans: '🔵', opts: ['🔵','🔴','🟢','🟡'] },
+        { seq: ['⭐','⭐','🌙','⭐','⭐'], ans: '🌙', opts: ['⭐','🌙','☀️','⚡'] },
+        { seq: ['🔺','🔷','🟢','🔺','🔷'], ans: '🟢', opts: ['🔺','🔷','🟢','🟠'] },
+        { seq: ['🐶','🐱','🐰','🐶','🐱'], ans: '🐰', opts: ['🐶','🐱','🐰','🐼'] },
+        { seq: ['1️⃣','2️⃣','3️⃣','1️⃣','2️⃣'], ans: '3️⃣', opts: ['1️⃣','2️⃣','3️⃣','4️⃣'] }
+      ];
+      const p = patterns[(currentRound - 1) % patterns.length];
+      let locked = false;
+
+      const wrap = document.createElement('div');
+      wrap.className = 'w-full max-w-md space-y-5 text-center pop-in';
+      wrap.innerHTML = `
+        <div class="bg-slate-50 border-2 border-slate-200 rounded-3xl p-4 flex items-center justify-center gap-2 sm:gap-3 text-2xl sm:text-3xl">
+          ${p.seq.map(x => `<span>${x}</span>`).join('')}
+          <span class="w-11 h-11 rounded-xl bg-violet-100 border-2 border-dashed border-violet-400 flex items-center justify-center font-black text-violet-700">?</span>
+        </div>
+        <div class="grid grid-cols-4 gap-2.5" id="patOpts"></div>
+      `;
+      stage.appendChild(wrap);
+
+      const og = wrap.querySelector('#patOpts');
+      shuffle(p.opts).forEach(opt => {
+        const b = document.createElement('button');
+        b.className = 'py-4 rounded-2xl bg-white hover:bg-violet-50 border-2 border-slate-200 text-2xl sm:text-3xl shadow-xs transition active:scale-95 cursor-pointer';
+        b.textContent = opt;
+        b.onclick = () => {
+          if (locked) return;
+          if (opt === p.ans) {
+            locked = true;
+            finishRoundOrModule();
+          } else {
+            b.className += ' bg-rose-100 border-rose-400 opacity-60';
+            setFeedback('❌ ยังไม่ถูกจังหวะ ลองดูรูปแบบซ้ำด้านบนอีกทีครับ', 'warn');
+          }
+        };
+        og.appendChild(b);
+      });
+      setFeedback('เลือกรูปที่ต่อท้ายลำดับได้ถูกต้อง!', 'neutral');
+    }
+
+    // 7. REVERSE DIGIT SPAN ENGINE
+    function renderReverseSpan(m, stage) {
+      const target = Array.from({ length: m.digits }, () => Math.floor(Math.random() * 9) + 1).join('');
+      const reversedTarget = target.split('').reverse().join('');
+      let typed = '';
+      const tok = runToken;
+
+      const wrap = document.createElement('div');
+      wrap.className = 'w-full max-w-xs space-y-4 text-center pop-in';
+      wrap.innerHTML = `
+        <div id="revDisplay" class="bg-violet-50 border-2 border-violet-200 rounded-3xl py-5 px-4 text-3xl sm:text-4xl font-black gym-font tracking-[0.25em] text-violet-900">
+          ${target}
+        </div>
+        <div id="revPad" class="hidden grid grid-cols-3 gap-2"></div>
+      `;
+      stage.appendChild(wrap);
+
+      const disp = wrap.querySelector('#revDisplay');
+      const pad = wrap.querySelector('#revPad');
+
+      setFeedback(`👀 จำตัวเลข ${m.digits} หลักนี้ไว้!`, 'info');
+      setTimeout(() => {
+        if (tok !== runToken) return;
+        disp.textContent = '_ '.repeat(m.digits).trim();
+        pad.classList.remove('hidden');
+        setFeedback('🔁 กดพิมพ์ตัวเลข "ย้อนกลับจากหลังมาหน้า"!', 'neutral');
+      }, 2200);
+
+      [1,2,3,4,5,6,7,8,9,'⌫',0,'✓'].forEach(k => {
+        const b = document.createElement('button');
+        b.className = 'py-3 rounded-2xl bg-slate-50 hover:bg-violet-50 border-2 border-slate-200 font-black text-lg text-slate-800 transition active:scale-95 cursor-pointer';
+        b.textContent = k;
+        b.onclick = () => {
+          if (k === '⌫') { typed = typed.slice(0, -1); }
+          else if (k === '✓') {
+            if (typed === reversedTarget) finishRoundOrModule();
+            else {
+              setFeedback(`❌ ยังไม่ถูกครับ (ต้องย้อนจากหลังมาหน้า) ลองใหม่!`, 'warn');
+              typed = '';
+            }
+          } else if (typed.length < m.digits) {
+            typed += String(k);
+            playTone(500, 0.06);
+            if (typed.length === m.digits && typed === reversedTarget) {
+              disp.textContent = typed.split('').join(' ');
+              finishRoundOrModule();
+              return;
+            }
+          }
+          disp.textContent = typed ? typed.split('').join(' ') : '_ '.repeat(m.digits).trim();
+        };
+        pad.appendChild(b);
+      });
+    }
+
+    // 8. N-BACK ENGINE
+    function renderNBack(m, stage) {
+      const items = ['🐶','🐱','🦊','⭐','🚀'];
+      const history = [];
+      for (let i = 0; i < m.rounds; i++) {
+        if (i >= m.n && Math.random() < 0.45) history.push(history[i - m.n]);
+        else history.push(items[Math.floor(Math.random() * items.length)]);
+      }
+      const idx = currentRound - 1;
+      const canAsk = idx >= m.n;
+      const isMatch = canAsk && history[idx] === history[idx - m.n];
+      // Store sequence per module run
+      if (!window._nbackSeq || idx === 0) window._nbackSeq = history;
+      const seq = window._nbackSeq;
+      const curItem = seq[idx];
+      const matchNow = canAsk && seq[idx] === seq[idx - m.n];
+
+      const wrap = document.createElement('div');
+      wrap.className = 'w-full max-w-xs space-y-5 text-center pop-in';
+      wrap.innerHTML = `
+        <div class="bg-violet-50 border-2 border-violet-200 rounded-3xl py-8 text-6xl shadow-xs">
+          ${curItem}
+        </div>
+        <div id="nbackBtns" class="grid ${canAsk ? 'grid-cols-2' : 'grid-cols-1'} gap-2.5"></div>
+      `;
+      stage.appendChild(wrap);
+
+      const bg = wrap.querySelector('#nbackBtns');
+      if (!canAsk) {
+        const b = document.createElement('button');
+        b.className = 'py-3.5 rounded-2xl bg-violet-600 hover:bg-violet-700 text-white font-black text-sm shadow-sm cursor-pointer';
+        b.textContent = `จำภาพนี้ไว้ ➔ ถัดไป`;
+        b.onclick = () => finishRoundOrModule();
+        bg.appendChild(b);
+        setFeedback(`จำภาพแรกๆ ไว้ก่อนนะครับ (อีก ${m.n - idx} ตาเริ่มถาม)`, 'info');
+      } else {
+        [
+          { label: '✅ เหมือน', val: true, cls: 'bg-emerald-500 hover:bg-emerald-600 text-white' },
+          { label: '❌ ไม่เหมือน', val: false, cls: 'bg-rose-500 hover:bg-rose-600 text-white' }
+        ].forEach(opt => {
+          const b = document.createElement('button');
+          b.className = `py-3.5 rounded-2xl font-black text-sm sm:text-base shadow-sm transition active:scale-95 cursor-pointer ${opt.cls}`;
+          b.textContent = opt.label;
+          b.onclick = () => {
+            if (opt.val === matchNow) finishRoundOrModule();
+            else setFeedback(`❌ ยังไม่ใช่ครับ! ลองนึกย้อน ${m.n} ตาดูอีกที`, 'warn');
+          };
+          bg.appendChild(b);
+        });
+        setFeedback(`ภาพนี้เหมือนเมื่อ ${m.n} ตาก่อนหน้าไหม?`, 'neutral');
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderModuleTabs();
+      loadModule();
+      updateOverallProgress();
+    });
+  </script>
+</body>
+</html>

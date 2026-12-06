@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Kidobits • English Writing & Spelling (ฝึกเขียน A-Z & สะกดคำ)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="/js/kidobits_wallet.js"></script>
+  <script src="/js/kidobits_auth.js"></script>
+  <script src="/theme/js/kidobits_student_ssot.js"></script>
+  <script src="/theme/js/kidobits_dynamic_island.js"></script>
+  <script src="/theme/js/kidobits_device_orientation.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Prompt:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Prompt', -apple-system, sans-serif;
+      background: #EEF2FF;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+    .write-font { font-family: 'Fredoka', 'Prompt', sans-serif; }
+  </style>
+  <script src="/theme/js/kidobits_curriculum_lock.js"></script>
+
+  <!-- Open Graph / Social Share Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kidobits.m2igen.com/theme/theme_english_writing.html">
+  <meta property="og:title" content="Kidobits • English Writing &amp; Spelling (ฝึกเขียน A-Z &amp; สะกดคำ)">
+  <meta property="og:description" content="ฝึกเขียนอักษรและคำศัพท์ภาษาอังกฤษตามเส้นประอย่างถูกวิธี">
+  <meta property="og:image" content="https://kidobits.m2igen.com/assets/og/og_phonics.png">
+  <meta property="og:image:secure_url" content="https://kidobits.m2igen.com/assets/og/og_phonics.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kidobits • English Writing &amp; Spelling (ฝึกเขียน A-Z &amp; สะกดคำ)">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://kidobits.m2igen.com/theme/theme_english_writing.html">
+  <meta name="twitter:title" content="Kidobits • English Writing &amp; Spelling (ฝึกเขียน A-Z &amp; สะกดคำ)">
+  <meta name="twitter:description" content="ฝึกเขียนอักษรและคำศัพท์ภาษาอังกฤษตามเส้นประอย่างถูกวิธี">
+  <meta name="twitter:image" content="https://kidobits.m2igen.com/assets/og/og_phonics.png">
+</head>
+<body class="min-h-screen bg-gradient-to-b from-indigo-50 via-white to-sky-50/40 text-slate-800 pb-28">
+
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-indigo-100 shadow-sm px-4 sm:px-6 md:px-8 py-3">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/theme/theme_phonics_map.html" class="w-10 h-10 rounded-2xl bg-indigo-50 hover:bg-indigo-100 flex items-center justify-center text-indigo-700 font-bold text-lg transition shadow-sm">
+          ‹
+        </a>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded-full">ENGLISH WRITING LAB</span>
+            <span class="text-xs font-bold text-amber-500 flex items-center gap-0.5">🔥 <span id="streakCount">7</span> วัน</span>
+          </div>
+          <h1 class="text-base sm:text-lg md:text-xl font-extrabold text-slate-800 tracking-tight leading-tight">ฝึกเขียน A–Z &amp; สะกดคำ (K1–P6)</h1>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <div class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 text-xs font-extrabold flex items-center gap-1 shadow-sm">
+          ⭐ <span id="totalCoins">1,240</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 md:px-8 pt-4 pb-8">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+
+      <!-- MOBILE COMPACT ITEM PICKER -->
+      <div class="md:hidden flex items-center justify-between gap-2 bg-white rounded-2xl p-2.5 border border-indigo-200 shadow-sm">
+        <button onclick="document.getElementById('leftSidebar').classList.toggle('hidden')" class="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-800 font-extrabold text-xs flex items-center gap-1.5 cursor-pointer">
+          <span>✍️</span> <span id="mobileItemLabel">เลือกตัวอักษร (1/52)</span> <span>▾</span>
+        </button>
+        <div class="text-xs font-extrabold text-indigo-700" id="mobileProgBadge">0 ผ่าน</div>
+      </div>
+
+      <!-- LEFT COLUMN: CURRICULUM LIST (COLLAPSIBLE ON MOBILE) -->
+      <div id="leftSidebar" class="hidden md:block md:col-span-5 lg:col-span-4 space-y-4">
+        <div class="bg-gradient-to-br from-indigo-600 via-blue-600 to-sky-600 rounded-3xl p-5 text-white shadow-lg">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-2">
+                <span>✍️</span> A–Z + 24 Spelling Words
+              </div>
+              <h2 class="text-lg sm:text-xl font-black">เขียนคล่อง &amp; สะกดแม่น</h2>
+              <p class="text-xs text-indigo-100 mt-1">ลากเส้น Auto-Next + ฟังเสียงสะกดคำ</p>
+            </div>
+            <div class="w-14 h-14 rounded-2xl bg-white/20 border border-white/30 flex items-center justify-center text-3xl shrink-0">📝</div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/20 flex items-center justify-between text-xs">
+            <span class="text-indigo-100 font-semibold" id="overallProgText">ผ่านแล้ว 0/76 รายการ</span>
+            <span class="font-extrabold text-amber-300" id="overallProgPct">0%</span>
+          </div>
+          <div class="w-full bg-black/20 h-2 rounded-full overflow-hidden mt-1.5">
+            <div id="overallProgBar" class="bg-amber-400 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-4 border border-indigo-100 shadow-sm space-y-2 max-h-[520px] overflow-y-auto">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500" id="sidebarListTitle">ตัวอักษร A–Z / a–z</h3>
+          <div class="grid grid-cols-4 gap-2" id="itemTabs"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: WRITING & SPELLING WORKSPACE -->
+      <div class="md:col-span-7 lg:col-span-8">
+        <div class="bg-white rounded-3xl p-4 sm:p-6 md:p-7 border border-indigo-100 shadow-md space-y-4">
+
+          <!-- MODE SWITCHER (TRACE vs SPELLING) -->
+          <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-2xl">
+            <button id="modeBtnTrace" onclick="setMode('trace')" class="py-2 px-3 rounded-xl font-extrabold text-xs sm:text-sm bg-indigo-600 text-white shadow-xs transition cursor-pointer">
+              ✍️ ลากเส้น A–Z / a–z
+            </button>
+            <button id="modeBtnSpell" onclick="setMode('spell')" class="py-2 px-3 rounded-xl font-extrabold text-xs sm:text-sm text-slate-600 hover:bg-white transition cursor-pointer">
+              🔤 ฟังเสียงสะกดคำ (24 คำ)
+            </button>
+          </div>
+
+          <!-- MODE 1: LETTER TRACING -->
+          <div id="tracePanel" class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wide text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full border border-indigo-200" id="traceCaseBadge">พิมพ์ใหญ่ (Uppercase)</span>
+                <h3 class="text-xl sm:text-2xl font-black text-slate-800 mt-0.5" id="traceTitle">Letter A</h3>
+              </div>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <button onclick="animateStrokeGuide()" class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 font-extrabold text-xs transition active:scale-95 cursor-pointer" title="ดูตัวอย่างลำดับขีด">
+                  ▶️ ตัวอย่างขีด
+                </button>
+                <button id="btnToggleGuide" onclick="toggleStrokeGuide()" class="px-2.5 py-1.5 rounded-xl bg-emerald-100 text-emerald-700 font-extrabold text-xs transition active:scale-95 cursor-pointer" title="เปิด/ปิดเส้นนำทาง">
+                  👁️ ไกด์
+                </button>
+                <button onclick="speakCurrent()" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs sm:text-sm shadow-sm transition active:scale-95 cursor-pointer">
+                  🔊 ฟังเสียง
+                </button>
+                <button onclick="clearCanvas()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition active:scale-95 cursor-pointer">
+                  🧹 ล้าง
+                </button>
+              </div>
+            </div>
+
+            <div class="relative bg-slate-50 border-2 border-dashed border-indigo-200 rounded-3xl overflow-hidden flex items-center justify-center mx-auto max-w-[320px] aspect-square touch-none">
+              <div id="traceGuideGlyph" class="absolute inset-0 flex items-center justify-center text-[170px] sm:text-[190px] font-bold write-font text-indigo-200/55 pointer-events-none select-none leading-none">A</div>
+              <svg id="strokeGuideSvg" viewBox="0 0 320 320" class="absolute inset-0 w-full h-full pointer-events-none select-none z-0"></svg>
+              <canvas id="traceCanvas" width="320" height="320" class="relative z-10 w-full h-full cursor-crosshair touch-none"></canvas>
+            </div>
+
+            <div id="traceFeedback" class="min-h-[42px] p-2.5 rounded-2xl bg-indigo-50 border border-indigo-200 text-center text-xs sm:text-sm font-bold text-indigo-800 flex items-center justify-center">
+              ✍️ ลากเส้นตามตัวอักษรได้เลย — ปล่อยมือแล้วไปตัวถัดไปอัตโนมัติ!
+            </div>
+          </div>
+
+          <!-- MODE 2: AUDIO DICTATION & SPELLING -->
+          <div id="spellPanel" class="hidden space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wide text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded-full border border-sky-200" id="spellLevelBadge">ป.1 · CVC Words</span>
+                <h3 class="text-lg sm:text-xl font-black text-slate-800 mt-0.5" id="spellMeaning">🐱 แมว (แคท)</h3>
+              </div>
+              <button onclick="speakCurrent()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs sm:text-sm shadow-sm transition active:scale-95 cursor-pointer">
+                🔊 ฟังคำ
+              </button>
+            </div>
+
+            <!-- Answer Slots -->
+            <div id="spellSlots" class="flex flex-wrap items-center justify-center gap-2 py-4 px-3 bg-indigo-50/60 border border-indigo-200 rounded-3xl min-h-[76px]"></div>
+
+            <!-- Letter Tiles -->
+            <div id="spellTiles" class="flex flex-wrap items-center justify-center gap-2"></div>
+
+            <div class="flex items-center justify-center gap-2">
+              <button onclick="resetSpellingWord()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer">
+                🧹 ล้างคำตอบ
+              </button>
+            </div>
+
+            <div id="spellFeedback" class="min-h-[44px] p-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-center text-xs sm:text-sm font-bold text-slate-600 flex items-center justify-center">
+              🔊 กดตัวอักษรเรียงให้เป็นคำที่ได้ยินครับ!
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- STANDARD BOTTOM NAV (FROM theme_home.html WITH PHONICS ACTIVE) -->
+  <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-md md:max-w-lg lg:max-w-xl bg-white/95 backdrop-blur-md shadow-[0_12px_32px_rgba(30,27,75,0.14)] rounded-full px-4 sm:px-5 py-2 flex items-center justify-between border border-slate-100 z-50 transition-all duration-200" aria-label="Main navigation">
+    <button onclick="window.location.href='theme_home.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Home">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Home</span>
+    </button>
+    <button onclick="window.location.href='theme_phonics_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Phonics">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-900 text-white shadow-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-black text-slate-900 truncate">Phonics</span>
+    </button>
+    <button onclick="window.location.href='theme_math_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Math">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><line x1="8" x2="16" y1="12" y2="12"/><line x1="12" x2="12" y1="8" y2="16"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Math</span>
+    </button>
+    <button onclick="window.location.href='theme_chinese_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Chinese">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <span class="text-sm font-bold">中</span>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Chinese</span>
+    </button>
+    <button onclick="window.location.href='theme_games.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Games">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="2"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Games</span>
+    </button>
+    <button onclick="window.location.href='theme_profile.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Profile">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Profile</span>
+    </button>
+  </nav>
+
+  <script>
+    const LETTERS = [
+      ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''),
+      ...'abcdefghijklmnopqrstuvwxyz'.split('')
+    ];
+
+    const SPELL_WORDS = [
+      { word: 'cat', th: '🐱 แมว (แคท)', level: 'อนุบาล–ป.1 · CVC' },
+      { word: 'dog', th: '🐶 สุนัข (ด็อก)', level: 'อนุบาล–ป.1 · CVC' },
+      { word: 'sun', th: '☀️ พระอาทิตย์ (ซัน)', level: 'อนุบาล–ป.1 · CVC' },
+      { word: 'bus', th: '🚌 รถบัส (บัส)', level: 'อนุบาล–ป.1 · CVC' },
+      { word: 'hat', th: '👒 หมวก (แฮท)', level: 'อนุบาล–ป.1 · CVC' },
+      { word: 'milk', th: '🥛 นม (มิลค์)', level: 'ป.1–ป.2 · Daily' },
+      { word: 'book', th: '📖 หนังสือ (บุ๊ค)', level: 'ป.1–ป.2 · Daily' },
+      { word: 'tree', th: '🌳 ต้นไม้ (ทรี)', level: 'ป.1–ป.2 · Daily' },
+      { word: 'fish', th: '🐟 ปลา (ฟิช)', level: 'ป.1–ป.2 · Daily' },
+      { word: 'star', th: '⭐ ดวงดาว (สตาร์)', level: 'ป.1–ป.2 · Daily' },
+      { word: 'apple', th: '🍎 แอปเปิล (แอปเพิล)', level: 'ป.2–ป.3 · Food' },
+      { word: 'water', th: '💧 น้ำ (วอเทอร์)', level: 'ป.2–ป.3 · Daily' },
+      { word: 'happy', th: '😊 มีความสุข (แฮปปี้)', level: 'ป.2–ป.3 · Feeling' },
+      { word: 'green', th: '💚 สีเขียว (กรีน)', level: 'ป.2–ป.3 · Color' },
+      { word: 'school', th: '🏫 โรงเรียน (สคูล)', level: 'ป.3–ป.4 · Place' },
+      { word: 'tiger', th: '🐯 เสือ (ไทเกอร์)', level: 'ป.3–ป.4 · Animal' },
+      { word: 'rabbit', th: '🐰 กระต่าย (แรบบิท)', level: 'ป.3–ป.4 · Animal' },
+      { word: 'friend', th: '🤝 เพื่อน (เฟรนด์)', level: 'ป.3–ป.4 · Social' },
+      { word: 'morning', th: '🌅 ตอนเช้า (มอร์นิง)', level: 'ป.4–ป.5 · Time' },
+      { word: 'kitchen', th: '🍳 ห้องครัว (คิทเชิน)', level: 'ป.4–ป.5 · Home' },
+      { word: 'library', th: '📚 ห้องสมุด (ไลบรารี)', level: 'ป.5 · Place' },
+      { word: 'weather', th: '🌦️ อากาศ (เวเธอร์)', level: 'ป.5 · Nature' },
+      { word: 'science', th: '🔬 วิทยาศาสตร์ (ไซเอนซ์)', level: 'ป.6 · Subject' },
+      { word: 'planet', th: '🪐 ดาวเคราะห์ (แพลเนท)', level: 'ป.6 · Space' }
+    ];
+
+    const STORAGE_KEY = 'kidobits_english_writing_progress_v1';
+    let currentMode = 'trace'; // 'trace' | 'spell'
+    let traceIdx = 0;
+    let spellIdx = 0;
+    let autoFlowEnabled = true;
+    let hasUserInteracted = false;
+
+    document.addEventListener('pointerdown', () => { hasUserInteracted = true; }, { once: true });
+
+    function getDoneMap() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) { return {}; } }
+
+    function markDone(key) {
+      const map = getDoneMap();
+      if (!map[key]) {
+        map[key] = true;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+        if (window.KidobitsStudentSSOT && typeof window.KidobitsStudentSSOT.addStars === 'function') window.KidobitsStudentSSOT.addStars(1);
+        else if (window.KidobitsWallet && typeof window.KidobitsWallet.addCoins === 'function') window.KidobitsWallet.addCoins(1);
+      }
+      updateOverallProgress();
+      renderSidebarTabs();
+    }
+
+    function updateOverallProgress() {
+      const map = getDoneMap();
+      const count = Object.keys(map).length;
+      const total = LETTERS.length + SPELL_WORDS.length;
+      const pct = Math.round((count / total) * 100);
+      document.getElementById('overallProgText').textContent = `ผ่านแล้ว ${count}/${total} รายการ`;
+      document.getElementById('overallProgPct').textContent = `${pct}%`;
+      document.getElementById('overallProgBar').style.width = `${pct}%`;
+      const mp = document.getElementById('mobileProgBadge'); if (mp) mp.textContent = `${count} ผ่าน`;
+      if (window.KidobitsStudentSSOT) {
+        const st = window.KidobitsStudentSSOT.getStudentData();
+        if (st.stars !== undefined) document.getElementById('totalCoins').textContent = st.stars.toLocaleString();
+        if (st.streak !== undefined) document.getElementById('streakCount').textContent = st.streak;
+      }
+    }
+
+    function renderSidebarTabs() {
+      const map = getDoneMap();
+      const container = document.getElementById('itemTabs');
+      const titleEl = document.getElementById('sidebarListTitle');
+      if (currentMode === 'trace') {
+        titleEl.textContent = 'ตัวอักษร A–Z / a–z (52 ตัว)';
+        container.className = 'grid grid-cols-4 gap-2';
+        container.innerHTML = LETTERS.map((ch, idx) => {
+          const active = idx === traceIdx;
+          const done = !!map['T_' + ch];
+          return `
+            <button onclick="selectItem(${idx})" class="py-2 rounded-xl font-black write-font text-base border transition cursor-pointer ${
+              active ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
+              : done ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+              : 'bg-white hover:bg-indigo-50 text-slate-700 border-slate-200'
+            }">${ch}${done ? '✓' : ''}</button>
+          `;
+        }).join('');
+      } else {
+        titleEl.textContent = 'คำศัพท์สะกดคำ (24 คำ)';
+        container.className = 'grid grid-cols-1 gap-1.5';
+        container.innerHTML = SPELL_WORDS.map((w, idx) => {
+          const active = idx === spellIdx;
+          const done = !!map['S_' + w.word];
+          return `
+            <button onclick="selectItem(${idx})" class="p-2.5 rounded-xl flex items-center justify-between border text-left transition cursor-pointer ${
+              active ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
+              : done ? 'bg-emerald-50 text-emerald-900 border-emerald-200'
+              : 'bg-white hover:bg-indigo-50 text-slate-700 border-slate-200'
+            }">
+              <span class="text-xs font-extrabold">${idx + 1}. ${w.word} ${done ? '✅' : ''}</span>
+              <span class="text-[10px] ${active ? 'text-indigo-100' : 'text-slate-400'}">${w.level}</span>
+            </button>
+          `;
+        }).join('');
+      }
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      const tp = document.getElementById('tracePanel');
+      const sp = document.getElementById('spellPanel');
+      const bt = document.getElementById('modeBtnTrace');
+      const bs = document.getElementById('modeBtnSpell');
+      if (mode === 'trace') {
+        sp.classList.add('hidden');
+        tp.classList.remove('hidden');
+        bt.className = 'py-2 px-3 rounded-xl font-extrabold text-xs sm:text-sm bg-indigo-600 text-white shadow-xs transition cursor-pointer';
+        bs.className = 'py-2 px-3 rounded-xl font-extrabold text-xs sm:text-sm text-slate-600 hover:bg-white transition cursor-pointer';
+        loadTraceChar(hasUserInteracted);
+      } else {
+        tp.classList.add('hidden');
+        sp.classList.remove('hidden');
+        bs.className = 'py-2 px-3 rounded-xl font-extrabold text-xs sm:text-sm bg-indigo-600 text-white shadow-xs transition cursor-pointer';
+        bt.className = 'py-2 px-3 rounded-xl font-extrabold text-xs sm:text-sm text-slate-600 hover:bg-white transition cursor-pointer';
+        loadSpellWord(hasUserInteracted);
+      }
+      renderSidebarTabs();
+    }
+
+    function selectItem(idx) {
+      hasUserInteracted = true;
+      document.getElementById('leftSidebar')?.classList.add('hidden');
+      if (currentMode === 'trace') { traceIdx = idx; loadTraceChar(true); }
+      else { spellIdx = idx; loadSpellWord(true); }
+      renderSidebarTabs();
+    }
+
+    function speakEn(text, onEnd) {
+      if (!('speechSynthesis' in window)) { if (onEnd) onEnd(); return; }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = 0.86;
+      u.onend = () => { if (onEnd) onEnd(); };
+      u.onerror = () => { if (onEnd) onEnd(); };
+      window.speechSynthesis.speak(u);
+    }
+
+    function speakCurrent() {
+      hasUserInteracted = true;
+      if (currentMode === 'trace') speakEn(LETTERS[traceIdx]);
+      else speakEn(SPELL_WORDS[spellIdx].word);
+    }
+
+    // --- MODE 1: CANVAS TRACING + STROKE ORDER GUIDE ---
+    const canvas = document.getElementById('traceCanvas');
+    const ctx = canvas.getContext('2d');
+    let drawing = false;
+    let strokeDistance = 0;
+    let lastPt = null;
+    let traceAdvanceLock = false;
+    let showStrokeGuide = true;
+    let currentStrokeIdx = 0;
+    let currentStrokePts = [];
+    let lastGoodImageData = null;
+
+    // 320x320 normalized stroke-order paths for A-Z & a-z
+    const STROKE_GUIDES = {
+      A: ['M160 64 L92 246', 'M160 64 L228 246', 'M116 184 L204 184'],
+      B: ['M104 68 L104 246', 'M104 68 C196 68 196 154 104 154', 'M104 154 C208 154 208 246 104 246'],
+      C: ['M216 96 C160 44 86 88 86 158 C86 228 160 270 216 220'],
+      D: ['M102 68 L102 246', 'M102 68 C222 68 222 246 102 246'],
+      E: ['M106 68 L106 246', 'M106 68 L214 68', 'M106 154 L196 154', 'M106 246 L214 246'],
+      F: ['M108 68 L108 246', 'M108 68 L214 68', 'M108 154 L196 154'],
+      G: ['M216 96 C158 46 86 88 86 158 C86 232 162 268 214 222 L214 166 L162 166'],
+      H: ['M102 68 L102 246', 'M218 68 L218 246', 'M102 156 L218 156'],
+      I: ['M160 68 L160 246', 'M122 68 L198 68', 'M122 246 L198 246'],
+      J: ['M196 68 L196 202 C196 254 114 256 106 206'],
+      K: ['M104 68 L104 246', 'M212 68 L108 160', 'M132 140 L216 246'],
+      L: ['M108 68 L108 246 L216 246'],
+      M: ['M88 246 L88 68', 'M88 68 L160 190', 'M232 68 L160 190', 'M232 68 L232 246'],
+      N: ['M98 246 L98 68', 'M98 68 L222 246', 'M222 246 L222 68'],
+      O: ['M160 66 C86 66 86 248 160 248 C234 248 234 66 160 66'],
+      P: ['M106 68 L106 246', 'M106 68 C214 68 214 164 106 164'],
+      Q: ['M160 66 C86 66 86 246 160 246 C234 246 234 66 160 66', 'M178 198 L228 254'],
+      R: ['M104 68 L104 246', 'M104 68 C208 68 208 160 104 160', 'M152 160 L214 246'],
+      S: ['M210 92 C164 52 98 76 104 118 C110 164 214 156 212 206 C210 250 132 260 98 220'],
+      T: ['M88 72 L232 72', 'M160 72 L160 246'],
+      U: ['M102 68 L102 190 C102 256 218 256 218 190 L218 68'],
+      V: ['M92 68 L160 246', 'M228 68 L160 246'],
+      W: ['M74 68 L112 246', 'M112 246 L160 120', 'M160 120 L208 246', 'M208 246 L246 68'],
+      X: ['M94 68 L226 246', 'M226 68 L94 246'],
+      Y: ['M94 68 L160 160', 'M226 68 L160 160', 'M160 160 L160 246'],
+      Z: ['M96 72 L224 72 L96 244 L224 244'],
+      a: ['M204 146 C150 110 96 146 98 194 C100 242 160 254 204 216', 'M204 128 L204 242'],
+      b: ['M110 66 L110 244', 'M110 156 C188 112 224 174 214 214 C202 250 138 252 110 222'],
+      c: ['M210 150 C160 114 98 144 98 190 C98 238 162 256 210 222'],
+      d: ['M204 150 C142 114 96 154 98 194 C100 238 156 254 204 218', 'M204 66 L204 244'],
+      e: ['M106 186 L216 186 C216 130 112 118 104 184 C98 238 168 258 212 224'],
+      f: ['M196 86 C164 56 140 78 140 120 L140 246', 'M106 144 L188 144'],
+      g: ['M204 148 C144 114 98 152 100 190 C102 230 156 244 204 210', 'M204 134 L204 252 C204 294 128 298 108 264'],
+      h: ['M108 66 L108 244', 'M108 162 C134 124 208 126 208 176 L208 244'],
+      i: ['M160 134 L160 244', 'M160 92 L160 96'],
+      j: ['M174 134 L174 252 C174 290 122 290 110 264', 'M174 92 L174 96'],
+      k: ['M110 66 L110 244', 'M204 132 L114 190', 'M140 174 L208 244'],
+      l: ['M160 66 L160 244'],
+      m: ['M78 134 L78 244', 'M78 160 C98 124 158 124 158 172 L158 244', 'M158 160 C178 124 238 124 238 172 L238 244'],
+      n: ['M108 134 L108 244', 'M108 164 C134 124 210 126 210 176 L210 244'],
+      o: ['M160 130 C98 130 98 244 160 244 C222 244 222 130 160 130'],
+      p: ['M110 132 L110 284', 'M110 156 C182 116 220 160 212 204 C204 242 142 246 110 218'],
+      q: ['M204 152 C142 118 98 160 104 204 C112 242 170 244 204 214', 'M204 132 L204 284'],
+      r: ['M122 134 L122 244', 'M122 168 C140 132 186 128 206 146'],
+      s: ['M202 146 C164 118 108 136 114 164 C120 192 204 186 202 218 C200 246 134 252 106 224'],
+      t: ['M156 80 L156 224 C156 246 184 248 202 236', 'M116 138 L198 138'],
+      u: ['M108 134 L108 202 C108 248 208 248 208 202 L208 134', 'M208 134 L208 244'],
+      v: ['M102 134 L160 244', 'M218 134 L160 244'],
+      w: ['M78 134 L112 244', 'M112 244 L160 154', 'M160 154 L208 244', 'M208 244 L242 134'],
+      x: ['M104 134 L216 244', 'M216 134 L104 244'],
+      y: ['M104 134 L158 232', 'M216 134 L132 284'],
+      z: ['M106 138 L214 138 L106 242 L214 242']
+    };
+
+    function renderStrokeGuide() {
+      const svg = document.getElementById('strokeGuideSvg');
+      if (!svg) return;
+      svg.classList.toggle('hidden', !showStrokeGuide);
+      svg.style.display = showStrokeGuide ? '' : 'none';
+      if (!showStrokeGuide) { svg.innerHTML = ''; return; }
+      const ch = LETTERS[traceIdx];
+      const paths = STROKE_GUIDES[ch] || [];
+      let html = `
+        <defs>
+          <marker id="sgArrow" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#10B981"/>
+          </marker>
+        </defs>`;
+      paths.forEach((d, idx) => {
+        const m = d.match(/^M(\d+)\s+(\d+)/);
+        const sx = m ? Number(m[1]) : 160;
+        const sy = m ? Number(m[2]) : 160;
+        const isDone = idx < currentStrokeIdx;
+        const isActive = idx === currentStrokeIdx;
+        const strokeCol = isDone ? '#10B981' : isActive ? '#F59E0B' : '#94A3B8';
+        const badgeCol = isDone ? '#059669' : isActive ? '#D97706' : '#64748B';
+        const dash = isDone ? 'none' : '6 6';
+        const sw = isActive ? '5' : '3.5';
+        const op = isDone ? '0.9' : isActive ? '0.95' : '0.45';
+        html += `<path id="sgPath_${idx}" d="${d}" fill="none" stroke="${strokeCol}" stroke-width="${sw}" stroke-dasharray="${dash}" stroke-linecap="round" opacity="${op}" ${isActive ? 'marker-end="url(#sgArrow)"' : ''}/>`;
+        html += `<circle cx="${sx}" cy="${sy}" r="11" fill="${badgeCol}" opacity="${isDone || isActive ? '1' : '0.65'}"/><text x="${sx}" y="${sy + 4}" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">${isDone ? '✓' : idx + 1}</text>`;
+      });
+      svg.innerHTML = html;
+    }
+
+    function toggleStrokeGuide() {
+      showStrokeGuide = !showStrokeGuide;
+      const btn = document.getElementById('btnToggleGuide');
+      if (btn) {
+        btn.className = showStrokeGuide
+          ? 'px-2.5 py-1.5 rounded-xl bg-emerald-100 text-emerald-700 font-extrabold text-xs transition active:scale-95 cursor-pointer'
+          : 'px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-500 font-extrabold text-xs transition active:scale-95 cursor-pointer';
+      }
+      renderStrokeGuide();
+    }
+
+    function animateStrokeGuide() {
+      if (!showStrokeGuide) toggleStrokeGuide();
+      const ch = LETTERS[traceIdx];
+      const paths = STROKE_GUIDES[ch] || [];
+      let i = 0;
+      function step() {
+        if (i >= paths.length) { renderStrokeGuide(); return; }
+        const p = document.getElementById(`sgPath_${i}`);
+        if (p) {
+          p.setAttribute('stroke', '#F59E0B');
+          p.setAttribute('stroke-width', '7');
+          p.setAttribute('stroke-dasharray', 'none');
+          p.setAttribute('opacity', '0.95');
+        }
+        setTimeout(() => {
+          if (p) {
+            p.setAttribute('stroke', '#10B981');
+            p.setAttribute('stroke-width', '3.5');
+            p.setAttribute('stroke-dasharray', '6 6');
+            p.setAttribute('opacity', '0.72');
+          }
+          i++;
+          step();
+        }, 550);
+      }
+      step();
+    }
+
+    function clearCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      strokeDistance = 0;
+      currentStrokeIdx = 0;
+      currentStrokePts = [];
+      lastGoodImageData = null;
+      traceAdvanceLock = false;
+      renderStrokeGuide();
+    }
+
+    function loadTraceChar(autoSpeak = false) {
+      clearCanvas();
+      const ch = LETTERS[traceIdx];
+      const isUpper = ch === ch.toUpperCase();
+      document.getElementById('traceCaseBadge').textContent = isUpper ? 'พิมพ์ใหญ่ (Uppercase)' : 'พิมพ์เล็ก (Lowercase)';
+      document.getElementById('traceTitle').textContent = `Letter ${ch}`;
+      document.getElementById('traceGuideGlyph').textContent = ch;
+      renderStrokeGuide();
+      const ml = document.getElementById('mobileItemLabel');
+      if (ml) ml.textContent = `เลือกตัวอักษร (${traceIdx + 1}/${LETTERS.length})`;
+      document.getElementById('traceFeedback').textContent = '✍️ ลากเส้นตามเลขลำดับขีด 1 → 2 → 3 ได้เลย!';
+      if (autoSpeak && autoFlowEnabled) speakEn(ch);
+    }
+
+    function getCanvasPt(e) {
+      const r = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: ((clientX - r.left) / r.width) * canvas.width,
+        y: ((clientY - r.top) / r.height) * canvas.height
+      };
+    }
+
+    function startDraw(e) {
+      e.preventDefault();
+      hasUserInteracted = true;
+      if (traceAdvanceLock) return;
+      try { lastGoodImageData = ctx.getImageData(0, 0, canvas.width, canvas.height); } catch(err) { lastGoodImageData = null; }
+      drawing = true;
+      strokeDistance = 0;
+      lastPt = getCanvasPt(e);
+      currentStrokePts = [lastPt];
+      ctx.lineWidth = 14;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = '#4F46E5';
+      ctx.beginPath();
+      ctx.moveTo(lastPt.x, lastPt.y);
+    }
+
+    function moveDraw(e) {
+      if (!drawing) return;
+      e.preventDefault();
+      const pt = getCanvasPt(e);
+      strokeDistance += Math.hypot(pt.x - lastPt.x, pt.y - lastPt.y);
+      currentStrokePts.push(pt);
+      ctx.lineTo(pt.x, pt.y);
+      ctx.stroke();
+      lastPt = pt;
+    }
+
+    const _measurePathEl = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    function validateStrokeAgainstGuide(pathD, pts) {
+      if (!pathD || !pts || pts.length < 2) return { ok: false, coverage: 0, precision: 0 };
+      _measurePathEl.setAttribute('d', pathD);
+      const totalLen = _measurePathEl.getTotalLength();
+      if (!totalLen || totalLen < 5) return { ok: strokeDistance >= 20, coverage: 1, precision: 1 };
+
+      const sampleCount = 18;
+      const guidePts = [];
+      for (let i = 0; i <= sampleCount; i++) {
+        const p = _measurePathEl.getPointAtLength((totalLen * i) / sampleCount);
+        guidePts.push({ x: p.x, y: p.y });
+      }
+
+      // 1. Coverage: fraction of guide points covered within 44px by drawn stroke
+      let covered = 0;
+      for (const gp of guidePts) {
+        let minDist = Infinity;
+        for (const dp of pts) {
+          const dist = Math.hypot(dp.x - gp.x, dp.y - gp.y);
+          if (dist < minDist) minDist = dist;
+          if (minDist <= 44) break;
+        }
+        if (minDist <= 44) covered++;
+      }
+      const coverage = covered / guidePts.length;
+
+      // 2. Precision: fraction of drawn points staying within 46px of the guide path
+      let onTrack = 0;
+      for (const dp of pts) {
+        let minDist = Infinity;
+        for (const gp of guidePts) {
+          const dist = Math.hypot(dp.x - gp.x, dp.y - gp.y);
+          if (dist < minDist) minDist = dist;
+          if (minDist <= 46) break;
+        }
+        if (minDist <= 46) onTrack++;
+      }
+      const precision = onTrack / pts.length;
+
+      return {
+        ok: coverage >= 0.62 && precision >= 0.58 && strokeDistance >= Math.min(24, totalLen * 0.45),
+        coverage,
+        precision
+      };
+    }
+
+    function endDraw() {
+      if (!drawing) return;
+      drawing = false;
+      if (traceAdvanceLock) return;
+
+      const ch = LETTERS[traceIdx];
+      const paths = STROKE_GUIDES[ch] || [];
+      if (!paths.length) return;
+
+      // Ignore tiny accidental taps
+      if (strokeDistance < 12) {
+        if (lastGoodImageData) ctx.putImageData(lastGoodImageData, 0, 0);
+        return;
+      }
+
+      const activePathD = paths[Math.min(currentStrokeIdx, paths.length - 1)];
+      const res = validateStrokeAgainstGuide(activePathD, currentStrokePts);
+
+      if (!res.ok) {
+        if (lastGoodImageData) ctx.putImageData(lastGoodImageData, 0, 0);
+        document.getElementById('traceFeedback').textContent = `❌ ยังไม่ตรงเส้นประ ลองลากตามขีดที่ ${currentStrokeIdx + 1} อีกครั้งนะ`;
+        const pEl = document.getElementById(`sgPath_${currentStrokeIdx}`);
+        if (pEl) {
+          pEl.setAttribute('stroke', '#EF4444');
+          setTimeout(() => renderStrokeGuide(), 450);
+        }
+        return;
+      }
+
+      currentStrokeIdx++;
+      renderStrokeGuide();
+
+      if (currentStrokeIdx < paths.length) {
+        document.getElementById('traceFeedback').textContent = `✅ ขีดที่ ${currentStrokeIdx}/${paths.length} ถูกแล้ว! ลากขีดที่ ${currentStrokeIdx + 1} ต่อเลย`;
+        return;
+      }
+
+      // All strokes completed accurately!
+      if (autoFlowEnabled) {
+        traceAdvanceLock = true;
+        markDone('T_' + ch);
+        document.getElementById('traceFeedback').textContent = `🎉 เขียน "${ch}" ถูกต้องครบ ${paths.length} ขีด (+1 ⭐)! กำลังไปตัวถัดไป...`;
+        speakEn(ch, () => {
+          setTimeout(() => {
+            if (traceIdx < LETTERS.length - 1) {
+              traceIdx++;
+              renderSidebarTabs();
+              loadTraceChar(true);
+            } else {
+              traceAdvanceLock = false;
+              if (typeof confetti === 'function') confetti({ particleCount: 45, spread: 70 });
+              document.getElementById('traceFeedback').textContent = '🏆 เขียนครบ A–Z และ a–z แล้ว! ลองโหมดสะกดคำต่อได้เลยครับ';
+            }
+          }, 550);
+        });
+      } else {
+        markDone('T_' + ch);
+        document.getElementById('traceFeedback').textContent = `🎉 เขียน "${ch}" ถูกต้องครบ ${paths.length} ขีด (+1 ⭐)!`;
+      }
+    }
+
+    canvas.addEventListener('pointerdown', startDraw);
+    canvas.addEventListener('pointermove', moveDraw);
+    window.addEventListener('pointerup', endDraw);
+    canvas.addEventListener('touchcancel', endDraw);
+
+    // --- MODE 2: SPELLING / DICTATION ---
+    let targetWord = '';
+    let typedLetters = [];
+    let tilePool = [];
+    let usedTileIndices = [];
+    let spellLock = false;
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function loadSpellWord(autoSpeak = false) {
+      spellLock = false;
+      const item = SPELL_WORDS[spellIdx];
+      targetWord = item.word.toLowerCase();
+      typedLetters = [];
+      usedTileIndices = [];
+
+      const extraCount = spellIdx >= 14 ? 3 : 2;
+      const extras = shuffle('abcdefghijklmnopqrstuvwxyz'.split('').filter(c => !targetWord.includes(c))).slice(0, extraCount);
+      tilePool = shuffle([...targetWord.split(''), ...extras]);
+
+      document.getElementById('spellLevelBadge').textContent = item.level;
+      document.getElementById('spellMeaning').textContent = item.th;
+      const ml = document.getElementById('mobileItemLabel');
+      if (ml && currentMode === 'spell') ml.textContent = `เลือกคำศัพท์ (${spellIdx + 1}/${SPELL_WORDS.length})`;
+
+      const fb = document.getElementById('spellFeedback');
+      fb.className = 'min-h-[44px] p-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-center text-xs sm:text-sm font-bold text-slate-600 flex items-center justify-center';
+      fb.textContent = '🔊 กดตัวอักษรเรียงให้เป็นคำที่ได้ยินครับ!';
+
+      renderSpellingUI();
+      if (autoSpeak && autoFlowEnabled) speakEn(targetWord);
+    }
+
+    function resetSpellingWord() {
+      if (spellLock) return;
+      typedLetters = [];
+      usedTileIndices = [];
+      renderSpellingUI();
+    }
+
+    function renderSpellingUI() {
+      const slotsEl = document.getElementById('spellSlots');
+      slotsEl.innerHTML = targetWord.split('').map((_, i) => {
+        const ch = typedLetters[i] || '';
+        return `
+          <div class="w-11 h-12 sm:w-12 sm:h-14 rounded-2xl border-2 flex items-center justify-center text-2xl font-black write-font uppercase ${
+            ch ? 'bg-white border-indigo-500 text-indigo-800 shadow-xs' : 'bg-white/60 border-dashed border-indigo-300 text-slate-300'
+          }">${ch || '•'}</div>
+        `;
+      }).join('');
+
+      const tilesEl = document.getElementById('spellTiles');
+      tilesEl.innerHTML = tilePool.map((ch, idx) => {
+        const used = usedTileIndices.includes(idx);
+        return `
+          <button onclick="tapSpellTile(${idx})" ${used ? 'disabled' : ''} class="w-11 h-12 sm:w-12 sm:h-14 rounded-2xl border-2 font-black write-font text-xl uppercase transition active:scale-95 ${
+            used ? 'bg-slate-100 border-slate-200 text-slate-300' : 'bg-white hover:bg-indigo-50 border-indigo-200 text-slate-800 shadow-xs cursor-pointer'
+          }">${ch}</button>
+        `;
+      }).join('');
+    }
+
+    function tapSpellTile(idx) {
+      if (spellLock || usedTileIndices.includes(idx) || typedLetters.length >= targetWord.length) return;
+      hasUserInteracted = true;
+      usedTileIndices.push(idx);
+      typedLetters.push(tilePool[idx]);
+      renderSpellingUI();
+
+      if (typedLetters.length === targetWord.length) {
+        const attempt = typedLetters.join('');
+        const fb = document.getElementById('spellFeedback');
+        if (attempt === targetWord) {
+          spellLock = true;
+          markDone('S_' + targetWord);
+          if (typeof confetti === 'function') confetti({ particleCount: 35, spread: 60, origin: { y: 0.8 } });
+          fb.className = 'min-h-[44px] p-2.5 rounded-2xl bg-emerald-50 border border-emerald-300 text-center text-xs sm:text-sm font-black text-emerald-800 flex items-center justify-center';
+          fb.textContent = `🎉 สะกด "${targetWord}" ถูกต้อง (+1 ⭐)!`;
+          speakEn(`Great! ${targetWord}!`, () => {
+            if (autoFlowEnabled && spellIdx < SPELL_WORDS.length - 1) {
+              setTimeout(() => {
+                spellIdx++;
+                renderSidebarTabs();
+                loadSpellWord(true);
+              }, 700);
+            }
+          });
+        } else {
+          fb.className = 'min-h-[44px] p-2.5 rounded-2xl bg-amber-50 border border-amber-200 text-center text-xs sm:text-sm font-bold text-amber-800 flex items-center justify-center';
+          fb.textContent = '❌ ยังไม่ถูกครับ ลองกดฟังเสียงและเรียงใหม่อีกทีนะ';
+          setTimeout(() => resetSpellingWord(), 700);
+        }
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSidebarTabs();
+      loadTraceChar(false);
+      updateOverallProgress();
+    });
+  </script>
+</body>
+</html>

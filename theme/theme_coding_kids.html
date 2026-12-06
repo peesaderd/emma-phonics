@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <title>Kidobits · Coding for Kids 🤖</title>
+
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=Space+Grotesk:wght@600;700&family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="/js/kidobits_wallet.js"></script>
+  <script src="/js/kidobits_auth.js"></script>
+  <script src="/theme/js/kidobits_student_ssot.js"></script>
+  <script src="/theme/js/kidobits_curriculum_lock.js"></script>
+  <script src="/theme/js/kidobits_dynamic_island.js"></script>
+  <script src="/theme/js/kidobits_device_orientation.js"></script>
+
+  <style>
+    * { -webkit-tap-highlight-color: transparent; user-select: none; box-sizing: border-box; }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Prompt', -apple-system, sans-serif;
+      background-color: #F8F9FD;
+      color: #1E1B4B;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+    .font-label { font-family: 'Space Grotesk', sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Arena Grid */
+    #gridCanvas {
+      display: grid;
+      gap: 4px;
+    }
+    .cell {
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.18s ease, background-color 0.18s ease;
+      position: relative;
+      font-weight: 800;
+    }
+    .cell-empty { background: #1e293b; border: 1px solid rgba(148,163,184,0.16); }
+    .cell-wall  { background: #334155; border: 1px solid rgba(148,163,184,0.28); }
+    .cell-star  { background: #1e293b; border: 1px solid rgba(250,204,21,0.35); }
+    .cell-goal  { background: linear-gradient(135deg,#065f46,#047857); border: 1px solid rgba(52,211,153,0.5); }
+    .cell-robot { background: linear-gradient(135deg,#4338ca,#6366f1); border: 2px solid #a5b4fc; box-shadow: 0 0 14px rgba(99,102,241,0.45); }
+
+    /* Command Queue */
+    .cmd-pill {
+      flex-shrink: 0;
+      height: 30px;
+      min-width: 30px;
+      padding: 0 7px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #ffffff;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .cmd-pill:active { transform: scale(0.9); }
+    .cmd-dir  { background: #2563eb; }
+    .cmd-loop { background: #7c3aed; }
+    .cmd-if   { background: #0d9488; }
+    .cmd-fn   { background: #d97706; }
+    .cmd-active { box-shadow: 0 0 0 3px #facc15; transform: scale(1.06); }
+
+    /* Keypad Buttons */
+    .pad-btn {
+      height: 46px;
+      min-width: 48px;
+      padding: 0 10px;
+      border-radius: 14px;
+      font-weight: 800;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: transform 0.1s ease, filter 0.12s ease;
+      box-shadow: 0 4px 10px rgba(15,23,42,0.16);
+    }
+    .pad-btn:active { transform: scale(0.93); }
+
+    @keyframes popIn {
+      0%   { transform: scale(0.6); opacity: 0; }
+      75%  { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .pop-in { animation: popIn 0.3s ease forwards; }
+
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      25%     { transform: translateX(-6px); }
+      75%     { transform: translateX(6px); }
+    }
+    .shake { animation: shake 0.3s ease; }
+
+    nav.fixed[class*="bottom-"] {
+      bottom: max(12px, calc(10px + env(safe-area-inset-bottom, 0px))) !important;
+    }
+  </style>
+
+  <!-- Open Graph / Social Share Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kidobits.m2igen.com/theme/theme_coding_kids.html">
+  <meta property="og:title" content="Kidobits · Coding for Kids 🤖">
+  <meta property="og:description" content="เรียนรู้พื้นฐาน Coding และตรรกะโปรแกรมมิ่งสำหรับเด็กผ่านภารกิจเกมแสนสนุก">
+  <meta property="og:image" content="https://kidobits.m2igen.com/assets/og/og_kidobits_main.png">
+  <meta property="og:image:secure_url" content="https://kidobits.m2igen.com/assets/og/og_kidobits_main.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kidobits · Coding for Kids 🤖">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://kidobits.m2igen.com/theme/theme_coding_kids.html">
+  <meta name="twitter:title" content="Kidobits · Coding for Kids 🤖">
+  <meta name="twitter:description" content="เรียนรู้พื้นฐาน Coding และตรรกะโปรแกรมมิ่งสำหรับเด็กผ่านภารกิจเกมแสนสนุก">
+  <meta name="twitter:image" content="https://kidobits.m2igen.com/assets/og/og_kidobits_main.png">
+</head>
+<body class="min-h-screen bg-[#F8F9FD]">
+
+  <!-- ══════════ VIEW 1: MODULE HUB (24 Levels) ══════════ -->
+  <div id="viewModules" class="w-full max-w-6xl mx-auto px-4 pt-9 sm:pt-4 pb-28">
+    <!-- Top Header -->
+    <header class="flex items-center justify-between gap-2 mb-3">
+      <div class="flex items-center gap-2.5">
+        <button onclick="window.location.href='theme_games.html'" class="w-10 h-10 rounded-full bg-white border border-slate-200 shadow-sm grid place-items-center text-slate-700 active:scale-95 transition" aria-label="Back to Games">
+          <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
+        <div>
+          <span class="text-[10px] font-label font-extrabold text-indigo-600 uppercase tracking-wider">K1 – ป.6 · COMPUTATIONAL THINKING</span>
+          <h1 class="text-lg sm:text-xl font-black text-slate-900 leading-tight">Coding for Kids 🤖</h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="/Kidobits_Coding_Curriculum_K_to_P6.pdf" target="_blank" class="hidden sm:inline-flex items-center gap-1.5 bg-white border border-indigo-200 text-indigo-700 text-xs font-extrabold px-3 py-2 rounded-full shadow-sm hover:bg-indigo-50 transition">
+          📄 คู่มือหลักสูตร PDF
+        </a>
+        <div class="flex items-center gap-1 bg-amber-50 border border-amber-200 rounded-full px-3 py-1.5 shadow-sm">
+          <span>⭐</span>
+          <span class="text-xs font-black text-amber-700" id="hubStarCount">0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <div class="rounded-3xl p-4 sm:p-5 text-white shadow-lg mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3" style="background: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #7c3aed 100%);">
+      <div class="flex items-center gap-3.5">
+        <div class="w-14 h-14 rounded-2xl bg-white/20 border border-white/30 grid place-items-center text-3xl shrink-0">🤖</div>
+        <div>
+          <div class="flex items-center gap-1.5 mb-0.5">
+            <span class="text-[10px] font-label font-black bg-amber-300 text-slate-900 px-2 py-0.5 rounded-full">24 MISSIONS</span>
+            <span class="text-[10px] font-label font-bold bg-white/20 px-2 py-0.5 rounded-full">8 Tiers</span>
+          </div>
+          <h2 class="text-base sm:text-lg font-black leading-snug">เขียนโค้ดสั่งหุ่นยนต์ · Sequence → Loop → If → Function</h2>
+          <p class="text-xs text-indigo-100 mt-0.5">ฝึกคิดเป็นระบบ แก้บั๊ก และวางแผนอัลกอริทึม</p>
+        </div>
+      </div>
+      <button onclick="resumeLatestLevel()" class="bg-white text-indigo-700 text-xs font-black px-4 py-2.5 rounded-2xl shadow-md active:scale-95 transition shrink-0">
+        ▶ เล่นด่านถัดไป
+      </button>
+    </div>
+
+    <!-- Mobile PDF Pill -->
+    <div class="sm:hidden mb-3 flex justify-end">
+      <a href="/Kidobits_Coding_Curriculum_K_to_P6.pdf" target="_blank" class="inline-flex items-center gap-1 bg-white border border-indigo-200 text-indigo-700 text-[11px] font-extrabold px-3 py-1.5 rounded-full shadow-xs">
+        📄 ดาวน์โหลดคู่มือ Coding (K1–ป.6) PDF
+      </a>
+    </div>
+
+    <!-- 8 Skill Tiers Grid -->
+    <div id="modulesContainer" class="space-y-4"></div>
+  </div>
+
+  <!-- ══════════ VIEW 2: CODING STUDIO (No-scroll mobile 390x844 + 2-col desktop) ══════════ -->
+  <div id="viewGame" class="hidden w-full max-w-6xl mx-auto px-3 sm:px-5 pt-9 sm:pt-3 pb-20 min-h-[100dvh] flex-col">
+    <!-- Compact Top Bar -->
+    <div class="flex items-center justify-between gap-2 mb-2 shrink-0">
+      <button onclick="showView('modules')" class="w-9 h-9 rounded-full bg-white border border-slate-200 shadow-xs grid place-items-center text-slate-700 active:scale-95 transition" aria-label="All Modules">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+
+      <div class="text-center min-w-0 flex-1 px-1">
+        <div class="text-[10px] font-label font-black text-indigo-600 uppercase truncate" id="topTierLabel">TIER 1 · SEQUENCE</div>
+        <h2 class="text-sm font-black text-slate-900 truncate" id="levelName">Level 1</h2>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="autoFlowBtn" onclick="toggleAutoFlow()" class="text-[10px] font-extrabold px-2.5 py-1.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200 active:scale-95 transition">
+          ⚡ Auto
+        </button>
+        <div class="flex items-center gap-1 bg-amber-50 border border-amber-200 rounded-full px-2.5 py-1">
+          <span class="text-xs">⭐</span>
+          <span class="text-xs font-black text-amber-700" id="gameStarCount">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Studio Layout: Mobile stacked (fits 390x844), Desktop 12-col -->
+    <div class="flex-1 grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch min-h-0">
+
+      <!-- LEFT: ROBOT ARENA (7 cols on desktop) -->
+      <div class="md:col-span-7 bg-slate-900 rounded-3xl p-3 sm:p-4 flex flex-col justify-between shadow-xl border border-slate-800">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-bold text-indigo-200 truncate" id="levelDesc">สั่งหุ่นยนต์เดินไปที่ 🏁</span>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="text-[11px] font-black text-amber-300 bg-white/10 px-2 py-0.5 rounded-full" id="starProgress">⭐ 0/0</span>
+            <span class="text-[10px] font-bold text-slate-300 bg-white/10 px-2 py-0.5 rounded-full" id="cmdLimitBadge">0/8</span>
+          </div>
+        </div>
+
+        <!-- Grid Container -->
+        <div class="flex-1 flex items-center justify-center py-1">
+          <div id="gridCanvas"></div>
+        </div>
+
+        <!-- Status / Hint Strip -->
+        <div class="mt-2 flex items-center justify-between gap-2 bg-slate-800/80 rounded-xl px-3 py-1.5">
+          <span class="text-[11px] text-slate-300 truncate" id="studioStatus">💡 เพิ่มคำสั่งแล้วกด ▶ RUN</span>
+          <button onclick="speakHint()" class="text-[11px] font-extrabold text-indigo-300 hover:text-white shrink-0">🔊 ฟังคำใบ้</button>
+        </div>
+      </div>
+
+      <!-- RIGHT: CODE EDITOR & CONTROLS (5 cols on desktop) -->
+      <div class="md:col-span-5 bg-white rounded-3xl p-3 sm:p-4 border border-slate-200 shadow-sm flex flex-col justify-between gap-2">
+
+        <!-- Optional F1 Function Definition Bar (Levels with 'fn') -->
+        <div id="fnDefBox" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-2">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[10px] font-black text-amber-800">⚙️ ฟังก์ชัน F1 (กดบล็อกเมื่อเลือกโหมด F1)</span>
+            <div class="flex items-center gap-1.5">
+              <button id="targetModeBtn" onclick="toggleTargetMode()" class="text-[10px] font-black px-2 py-0.5 rounded-lg bg-amber-500 text-white active:scale-95">กำลังใส่: Main</button>
+              <button onclick="clearFnQueue()" class="text-[10px] font-bold text-rose-600">ล้าง F1</button>
+            </div>
+          </div>
+          <div id="fnQueue" class="flex flex-wrap items-center gap-1.5 min-h-[36px] bg-white rounded-xl px-2 py-1 border border-amber-200/70"></div>
+        </div>
+
+        <!-- Main Command Queue -->
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[11px] font-extrabold text-slate-500 uppercase tracking-wide">ลำดับคำสั่ง (แตะเพื่อลบ)</span>
+            <div class="flex items-center gap-2">
+              <button onclick="popLastCmd()" class="text-[11px] font-bold text-amber-600 hover:text-amber-800">⌫ ลบท้าย</button>
+              <button onclick="resetRobotOnly()" class="text-[11px] font-bold text-slate-500 hover:text-slate-800">↺ รีเซ็ตหุ่น</button>
+              <button onclick="clearQueue()" class="text-[11px] font-extrabold text-rose-500 hover:text-rose-700">✕ ล้าง</button>
+            </div>
+          </div>
+          <div id="cmdQueue" class="flex flex-wrap items-center gap-1.5 min-h-[46px] max-h-[84px] overflow-y-auto bg-slate-100 rounded-2xl px-2.5 py-1.5 border border-slate-200"></div>
+        </div>
+
+        <!-- Block Palette + RUN -->
+        <div class="space-y-2">
+          <!-- Direction Pad -->
+          <div class="flex items-center justify-center gap-1.5 flex-wrap">
+            <button class="pad-btn bg-blue-600 hover:bg-blue-700 text-lg" onclick="addCmd('up')" title="ขึ้น">↑</button>
+            <button class="pad-btn bg-blue-600 hover:bg-blue-700 text-lg" onclick="addCmd('down')" title="ลง">↓</button>
+            <button class="pad-btn bg-blue-600 hover:bg-blue-700 text-lg" onclick="addCmd('left')" title="ซ้าย">←</button>
+            <button class="pad-btn bg-blue-600 hover:bg-blue-700 text-lg" onclick="addCmd('right')" title="ขวา">→</button>
+            <button id="btnRun" class="pad-btn bg-emerald-600 hover:bg-emerald-700 px-4 text-sm" onclick="runProgram()">▶ RUN</button>
+          </div>
+
+          <!-- Logic Blocks (Loop / If / Fn) shown only when unlocked -->
+          <div id="extraBlocksRow" class="hidden flex items-center justify-center gap-1.5 flex-wrap">
+            <button id="btnLoop2" class="hidden pad-btn bg-violet-600 text-xs" onclick="addCmd('loop2')">🔁 ×2</button>
+            <button id="btnLoop3" class="hidden pad-btn bg-violet-700 text-xs" onclick="addCmd('loop3')">🔁 ×3</button>
+            <button id="btnIfWall" class="hidden pad-btn bg-teal-600 text-xs" onclick="addCmd('if_avoid')">❓หลบ🧱</button>
+            <button id="btnFnCall" class="hidden pad-btn bg-amber-600 text-xs" onclick="addCmd('fn1')">⚙️ F1</button>
+          </div>
+        </div>
+
+        <!-- Level Dots -->
+        <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+          <button onclick="prevLevel()" class="text-[11px] font-bold text-slate-400 hover:text-slate-700">‹ ก่อนหน้า</button>
+          <div id="levelDots" class="flex items-center gap-1.5"></div>
+          <button onclick="nextLevel()" class="text-[11px] font-bold text-indigo-600 hover:text-indigo-800">ข้าม ›</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ VIEW 3: WIN OVERLAY ══════════ -->
+  <div id="viewWin" class="hidden fixed inset-0 z-50 flex items-center justify-center px-5" style="background:rgba(15,23,42,0.72);backdrop-filter:blur(4px);">
+    <div class="bg-white rounded-3xl p-6 w-full max-w-xs text-center shadow-2xl pop-in">
+      <div class="text-5xl mb-2" id="winEmoji">🏆</div>
+      <h2 class="text-xl font-black text-slate-900" id="winTitle">ยอดเยี่ยม!</h2>
+      <p class="text-xs text-slate-500 font-semibold mt-1 mb-3" id="winMsg">หุ่นยนต์ถึงเส้นชัยแล้ว</p>
+      <div class="flex justify-center gap-2 mb-3 text-3xl" id="winStars"></div>
+      <p id="autoCountdownText" class="text-[11px] font-extrabold text-indigo-600 mb-4 hidden">⚡ กำลังไปด่านถัดไปอัตโนมัติ...</p>
+      <div class="flex gap-2">
+        <button onclick="retryLevel()" class="flex-1 py-2.5 rounded-2xl bg-slate-100 text-slate-700 font-extrabold text-xs active:scale-95">🔄 ลองใหม่</button>
+        <button onclick="cancelAutoAndNext()" id="btnNext" class="flex-1 py-2.5 rounded-2xl text-white font-extrabold text-xs active:scale-95" style="background:linear-gradient(135deg,#4f46e5,#7c3aed);">ด่านถัดไป ›</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ STANDARD BOTTOM NAV (Verbatim from theme_home.html, Games active) ══════════ -->
+  <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-md md:max-w-lg lg:max-w-xl bg-white/95 backdrop-blur-md shadow-[0_12px_32px_rgba(30,27,75,0.14)] rounded-full px-4 sm:px-5 py-2 flex items-center justify-between border border-slate-100 z-40 transition-all duration-200" aria-label="Main navigation">
+    <!-- 1. Home -->
+    <button onclick="window.location.href='theme_home.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition" aria-label="Home">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Home</span>
+    </button>
+
+    <!-- 2. Phonics -->
+    <button onclick="window.location.href='theme_phonics_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition" aria-label="Phonics">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Phonics</span>
+    </button>
+
+    <!-- 3. Math -->
+    <button onclick="window.location.href='theme_math_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition" aria-label="Math">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><line x1="8" x2="16" y1="12" y2="12"/><line x1="12" x2="12" y1="8" y2="16"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Math</span>
+    </button>
+
+    <!-- 4. Chinese -->
+    <button onclick="window.location.href='theme_chinese_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition" aria-label="Chinese">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <span class="text-sm font-bold">中</span>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Chinese</span>
+    </button>
+
+    <!-- 5. Games (Active) -->
+    <button onclick="window.location.href='theme_games.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition" aria-label="Games">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-900 text-white shadow-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="2"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-black text-slate-900 truncate">Games</span>
+    </button>
+
+    <!-- 6. Profile -->
+    <button onclick="window.location.href='theme_profile.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition" aria-label="Profile">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Profile</span>
+    </button>
+  </nav>
+
+<script>
+// ════════════════════════════════════════════════════════
+//  CURRICULUM DATA — 8 Tiers × 3 Modules = 24 Solvable Levels (K1–ป.6)
+// ════════════════════════════════════════════════════════
+const SKILL_GROUPS = [
+  {
+    id: 'seq1', label: 'Tier 1 · Sequence Start', emoji: '📋',
+    desc: 'ก้าวแรกของการสั่งงานเป็นลำดับ · K1–K2',
+    grad: 'from-blue-500 to-indigo-600',
+    levels: [
+      {
+        name: 'L1 · ตรงไปเส้นชัย', grade: 'K1',
+        desc: 'กด → 4 ครั้ง แล้วกด ▶ RUN',
+        hint: 'กดลูกศรชี้ขวา 4 ครั้ง แล้วกดปุ่มรันสีเขียว',
+        maxCmds: 6, optimal: 4,
+        grid: [['S',0,0,0,'G']],
+        startPos:[0,0]
+      },
+      {
+        name: 'L2 · หักมุมขวาลง', grade: 'K1',
+        desc: 'เดินขวาแล้วเลี้ยวลงไปหา 🏁',
+        hint: 'ขวา 2 ครั้ง แล้วลง 2 ครั้ง',
+        maxCmds: 8, optimal: 4,
+        grid: [
+          ['S',0,0,1],
+          [1,  1,0,1],
+          [1,  1,'G',1]
+        ],
+        startPos:[0,0]
+      },
+      {
+        name: 'L3 · ไต่ขึ้นเก็บธง', grade: 'K2',
+        desc: 'เริ่มจากข้างล่าง เดินขึ้นไป 🏁',
+        hint: 'ขึ้น 2 ครั้ง แล้วไปขวา 3 ครั้ง',
+        maxCmds: 8, optimal: 5,
+        grid: [
+          [0, 0, 0,'G'],
+          [0, 1, 1, 1],
+          ['S',1, 1, 1]
+        ],
+        startPos:[2,0]
+      }
+    ]
+  },
+  {
+    id: 'stars', label: 'Tier 2 · Star Collector', emoji: '⭐',
+    desc: 'วางแผนเก็บดาวระหว่างทาง · K3',
+    grad: 'from-sky-500 to-blue-700',
+    levels: [
+      {
+        name: 'L4 · แวะเก็บดาว', grade: 'K3',
+        desc: 'เก็บ ⭐ แล้วเดินต่อถึง 🏁',
+        hint: 'ขวา 2 ลง 1 ขวา 2',
+        maxCmds: 8, optimal: 5,
+        grid: [
+          ['S',0,'*',1,1],
+          [1,  1, 0, 0,'G']
+        ],
+        startPos:[0,0]
+      },
+      {
+        name: 'L5 · บันได 2 ดาว', grade: 'K3',
+        desc: 'เดินเป็นขั้นบันไดเก็บ ⭐ ทั้ง 2 ดวง',
+        hint: 'ขวา ลง ขวา ลง ขวา',
+        maxCmds: 8, optimal: 5,
+        grid: [
+          ['S','*',1, 1],
+          [1,  0, '*',1],
+          [1,  1,  0,'G']
+        ],
+        startPos:[0,0]
+      },
+      {
+        name: 'L6 · อ้อมกำแพงเก็บดาว', grade: 'K3',
+        desc: 'อ้อมสิ่งกีดขวางเพื่อเก็บ ⭐ แล้วไป 🏁',
+        hint: 'ลง 2 ขวา 3 ขึ้น 2',
+        maxCmds: 10, optimal: 7,
+        grid: [
+          ['S',1, 1,'G'],
+          [0,  1, 1, 0],
+          [0,'*',0, 0]
+        ],
+        startPos:[0,0]
+      }
+    ]
+  },
+  {
+    id: 'maze', label: 'Tier 3 · Path & Maze', emoji: '🧭',
+    desc: 'วางแผนเส้นทางหลบสิ่งกีดขวาง · ป.1',
+    grad: 'from-cyan-500 to-teal-700',
+    levels: [
+      {
+        name: 'L7 · ทางคดเคี้ยว', grade: 'ป.1',
+        desc: 'หลบ 🧱 หาทางไปถึง 🏁',
+        hint: 'ลง 2 ขวา 2 ขึ้น 2 ขวา 2',
+        maxCmds: 12, optimal: 8,
+        grid: [
+          ['S',1, 0,'*', 'G'],
+          [0,  1, 0, 1,   1],
+          [0,  0, 0, 1,   1]
+        ],
+        startPos:[0,0]
+      },
+      {
+        name: 'L8 · เขาวงกตสวนสัตว์', grade: 'ป.1',
+        desc: 'เก็บดาวกลางเขาวงกตแล้วออกทางขวา',
+        hint: 'ขวา 3 ลง 2 ซ้าย 2 ลง 1 ขวา 3',
+        maxCmds: 14, optimal: 10,
+        grid: [
+          ['S',0,0,0,1],
+          [1,  1,1,0,1],
+          [1,'*',0,0,1],
+          [1, 0, 1,1,1],
+          [1, 0, 0,0,'G']
+        ],
+        startPos:[0,0]
+      },
+      {
+        name: 'L9 · สวนรูปตัว U', grade: 'ป.1',
+        desc: 'เดินตามขอบนอกหลบเกาะกลาง',
+        hint: 'ลง 3 ขวา 4 ขึ้น 3',
+        maxCmds: 12, optimal: 10,
+        grid: [
+          ['S',1, 1, 1,'G'],
+          [0,  1, 1, 1, 0],
+          [0,  1,'*',1, 0],
+          [0,  0, 0, 0, 0]
+        ],
+        startPos:[0,0]
+      }
+    ]
+  },
+  {
+    id: 'loop', label: 'Tier 4 · Loop Magic', emoji: '🔁',
+    desc: 'ย่อคำสั่งซ้ำๆ ด้วยบล็อก Loop · ป.2',
+    grad: 'from-violet-600 to-purple-800',
+    levels: [
+      {
+        name: 'L10 · พลัง Loop ×3', grade: 'ป.2',
+        desc: 'ใช้ [🔁×3] + [→] แทนการกด → 3 ที',
+        hint: 'กด 🔁×3 แล้วกด → แล้วกด → อีกครั้ง (หรือ 🔁×2 ตามด้วย 🔁×2)',
+        maxCmds: 5, optimal: 3,
+        features: ['loop'],
+        grid: [['S',0,'*',0,'G']],
+        startPos:[0,0]
+      },
+      {
+        name: 'L11 · รูปตัว L ด้วย Loop', grade: 'ป.2',
+        desc: 'ใช้ Loop วิ่งยาว 2 ด้านถึงเส้นชัย',
+        hint: '🔁×3 → แล้ว 🔁×3 ↓',
+        maxCmds: 6, optimal: 4,
+        features: ['loop'],
+        grid: [
+          ['S',0,0,'*',1],
+          [1,  1,1, 0, 1],
+          [1,  1,1, 0, 1],
+          [1,  1,1,'G',1]
+        ],
+        startPos:[0,0]
+      },
+      {
+        name: 'L12 · สี่เหลี่ยม Loop', grade: 'ป.2',
+        desc: 'ใช้ Loop เก็บดาวแล้วเดินเข้าธง',
+        hint: '🔁×3 → แล้ว 🔁×2 ↓ แล้ว 🔁×3 ←',
+        maxCmds: 8, optimal: 6,
+        features: ['loop'],
+        grid: [
+          ['S',0,'*',0],
+          [1,  1, 1, 0],
+          ['G',0, 0,'*']
+        ],
+        startPos:[0,0]
+      }
+    ]
+  },
+  {
+    id: 'cond', label: 'Tier 5 · Smart If / Else', emoji: '❓',
+    desc: 'หุ่นยนต์คิดและหลบอัตโนมัติ · ป.3–ป.4',
+    grad: 'from-teal-600 to-emerald-700',
+    levels: [
+      {
+        name: 'L13 · ถ้าเจอกำแพงให้หลบ!', grade: 'ป.3',
+        desc: 'ใช้ [❓หลบ🧱] เพื่อเดินขวา หรือลงอัตโนมัติเมื่อเจอหิน',
+        hint: 'กด 🔁×3 แล้ว ❓หลบ🧱 แล้ว 🔁×3 ❓หลบ🧱',
+        maxCmds: 8, optimal: 4,
+        features: ['loop','if'],
+        grid: [
+          ['S',0,'*',1],
+          [1,  1, 0, 1],
+          [1,  1, 0,'G']
+        ],
+        startPos:[0,0]
+      },
+      {
+        name: 'L14 · เซนเซอร์อัจฉริยะ', grade: 'ป.4',
+        desc: 'รวม Loop + ❓หลบ🧱 เดินข้ามทางสลับซับซ้อน',
+        hint: 'ใช้ 🔁×3 + ❓หลบ🧱 ซ้ำๆ',
+        maxCmds: 8, optimal: 4,
+        features: ['loop','if'],
+        grid: [
+          ['S',0,1,1,1],
+          [1,  0,'*',1,1],
+          [1,  1, 0, 0,'G']
+        ],
+        startPos:[0,0]
+      },
+      {
+        name: 'L15 · Auto-Path Explorer', grade: 'ป.4',
+        desc: 'ปล่อยให้ ❓หลบ🧱 นำทางฝ่าเขาวงกต',
+        hint: 'ลองใช้ 🔁×3 ❓หลบ🧱 แล้วตามด้วยลูกศร',
+        maxCmds: 10, optimal: 6,
+        features: ['loop','if'],
+        grid: [
+          ['S',0,'*',1],
+          [1,  1, 0, 1],
+          [1,  1, 0, 0],
+          [1,  1, 1,'G']
+        ],
+        startPos:[0,0]
+      }
+    ]
+  },
+  {
+    id: 'fn', label: 'Tier 6 · Functions', emoji: '⚙️',
+    desc: 'สร้างคำสั่งชุด F1 แล้วเรียกใช้ซ้ำ · ป.5',
+    grad: 'from-amber-500 to-orange-600',
+    levels: [
+      {
+        name: 'L16 · สร้าง F1 เดินบันได', grade: 'ป.5',
+        desc: 'ตั้งค่า F1 = [→, ↓] แล้วเรียกใช้ 3 ครั้ง!',
+        hint: 'สลับโหมดเป็น F1 ใส่ → ↓ จากนั้นสลับกลับ Main ใส่ 🔁×3 F1',
+        maxCmds: 6, optimal: 2,
+        features: ['loop','fn'],
+        grid: [
+          ['S',0, 1, 1],
+          [1, '*',0, 1],
+          [1,  1,'*',0],
+          [1,  1, 1,'G']
+        ],
+        startPos:[0,0]
+      },
+      {
+        name: 'L17 · F1 วิ่งทางยาว', grade: 'ป.5',
+        desc: 'ตั้ง F1 = [→, →] แล้วเรียก F1 สองรอบ + ↓',
+        hint: 'F1 = [→, →] · Main = [F1, F1, ↓, ↓]',
+        maxCmds: 6, optimal: 4,
+        features: ['loop','fn'],
+        grid: [
+          ['S',0,'*',0,0],
+          [1,  1, 1, 1,0],
+          [1,  1, 1, 1,'G']
+        ],
+        startPos:[0,0]
+      },
+      {
+        name: 'L18 · F1 + Loop คอมโบ', grade: 'ป.5',
+        desc: 'ตั้ง F1 = [↓, →, →] แล้ววนซ้ำ 2 รอบ',
+        hint: 'F1 = [↓, →, →] · Main = [🔁×2, F1]',
+        maxCmds: 6, optimal: 2,
+        features: ['loop','fn'],
+        grid: [
+          ['S',1, 1, 1, 1],
+          [0,  0,'*',1, 1],
+          [1,  1, 0, 0,'G']
+        ],
+        startPos:[0,0]
+      }
+    ]
+  },
+  {
+    id: 'debug', label: 'Tier 7 · Bug Hunter', emoji: '🐛',
+    desc: 'หาและแก้ไขโค้ดที่ผิดพลาด · ป.5–ป.6',
+    grad: 'from-rose-500 to-red-700',
+    levels: [
+      {
+        name: 'L19 · แก้บั๊กหลงทาง', grade: 'ป.5',
+        desc: 'มีคำสั่งผิด 1 ตัว แตะเพื่อลบแล้วใส่ตัวที่ถูก',
+        hint: 'ลบ ↓ ตัวกลาง แล้วใส่ → แทน',
+        maxCmds: 6, optimal: 4,
+        grid: [['S',0,0,0,'G']],
+        startPos:[0,0],
+        preloaded: ['right','right','down','right']
+      },
+      {
+        name: 'L20 · โค้ดขาดหาย', grade: 'ป.6',
+        desc: 'คำสั่งสั้นไป เติมให้หุ่นถึง 🏁',
+        hint: 'ขาด → อีก 1 ตัวตอนเริ่มต้น',
+        maxCmds: 8, optimal: 4,
+        grid: [
+          ['S',0,0,1],
+          [1,  1,0,1],
+          [1,  1,'G',1]
+        ],
+        startPos:[0,0],
+        preloaded: ['right','down','down']
+      },
+      {
+        name: 'L21 · คำสั่งเกินพิกัด', grade: 'ป.6',
+        desc: 'แตะบล็อกเกินเพื่อลบออก 1 ตัว',
+        hint: 'ลบ ← ที่เกินออกแล้วกด RUN',
+        maxCmds: 8, optimal: 5,
+        grid: [
+          ['S',0,'*',1],
+          [1,  1, 0, 1],
+          [1,  1, 0,'G']
+        ],
+        startPos:[0,0],
+        preloaded: ['right','right','left','down','down','right']
+      }
+    ]
+  },
+  {
+    id: 'master', label: 'Tier 8 · Grand Master', emoji: '🏆',
+    desc: 'รวมทุกสกิลสู่ปรมาจารย์โค้ด · ป.6',
+    grad: 'from-emerald-600 to-green-800',
+    levels: [
+      {
+        name: 'L22 · Robot City', grade: 'ป.6',
+        desc: 'ใช้ Loop & Function ฝ่าเมืองหุ่นยนต์',
+        hint: 'เก็บ ⭐ ให้ครบระหว่างทางไป 🏁',
+        maxCmds: 12, optimal: 7,
+        features: ['loop','if','fn'],
+        grid: [
+          ['S',0,'*',1, 1],
+          [1,  1, 0, 1, 1],
+          [1,  1, 0,'*',0],
+          [1,  1, 1, 1,'G']
+        ],
+        startPos:[0,0]
+      },
+      {
+        name: 'L23 · Space Station', grade: 'ป.6',
+        desc: 'เดินทางรอบสถานีอวกาศ 5×5',
+        hint: 'ใช้ Loop ย่อทางยาวๆ ทั้งด้านขวาและด้านล่าง',
+        maxCmds: 14, optimal: 8,
+        features: ['loop','if','fn'],
+        grid: [
+          ['S',0, 0,'*',0],
+          [1,  1, 1, 1, 0],
+          [1,  1,'*',0, 0],
+          [1,  1, 0, 1, 1],
+          [1,  1, 0, 0,'G']
+        ],
+        startPos:[0,0]
+      },
+      {
+        name: 'L24 · Grand Finale 🏆', grade: 'ป.6',
+        desc: 'ภารกิจสุดท้าย — ครบทุกดาว ครบทุกเทคนิค!',
+        hint: 'ใช้ F1=[→,→,↓] หรือ Loop ผสมลูกศรเดินเก็บ 3 ⭐',
+        maxCmds: 14, optimal: 9,
+        features: ['loop','if','fn'],
+        grid: [
+          ['S',0,'*',1, 1],
+          [1,  1, 0, 1, 1],
+          [1,  1, 0,'*',0],
+          [1,  1, 1, 1, 0],
+          [1,  1,'G',0,'*']
+        ],
+        startPos:[0,0]
+      }
+    ]
+  }
+];
+
+// ════════════════════════════════════════════════════════
+//  STATE
+// ════════════════════════════════════════════════════════
+const ALL_LEVELS = [];
+const LEVEL_GROUP_MAP = [];
+SKILL_GROUPS.forEach((g, gi) => {
+  g.levels.forEach((lv, li) => {
+    ALL_LEVELS.push(lv);
+    LEVEL_GROUP_MAP.push({ gi, li });
+  });
+});
+
+let currentLevelIdx = 0;
+let levelData = null;
+let robotPos = [0, 0];
+let cmdQueue = [];
+let fnQueue = [];
+let targetMode = 'main'; // 'main' | 'fn'
+let starsCollected = 0;
+let isRunning = false;
+let runToken = 0;
+let autoFlowEnabled = true;
+let autoNextTimer = null;
+let levelStars = {};
+try {
+  levelStars = JSON.parse(localStorage.getItem('kidobits_coding_stars_v1') || '{}');
+} catch(e) { levelStars = {}; }
+
+// ════════════════════════════════════════════════════════
+//  NAVIGATION / VIEWS
+// ════════════════════════════════════════════════════════
+function showView(name) {
+  cancelAutoNext();
+  runToken++;
+  isRunning = false;
+
+  const vMod  = document.getElementById('viewModules');
+  const vGame = document.getElementById('viewGame');
+  const vWin  = document.getElementById('viewWin');
+
+  vMod.classList.toggle('hidden', name !== 'modules');
+  vGame.classList.toggle('hidden', name !== 'game' && name !== 'win');
+  if (name === 'game' || name === 'win') vGame.classList.add('flex');
+  else vGame.classList.remove('flex');
+
+  vWin.classList.toggle('hidden', name !== 'win');
+  if (name === 'modules') renderModules();
+}
+
+function updateStarTotals() {
+  const total = Object.values(levelStars).reduce((a, b) => a + b, 0);
+  const h = document.getElementById('hubStarCount');
+  const g = document.getElementById('gameStarCount');
+  if (h) h.textContent = total;
+  if (g) g.textContent = total;
+}
+
+function resumeLatestLevel() {
+  let nextIdx = 0;
+  for (let i = 0; i < ALL_LEVELS.length; i++) {
+    if (!levelStars[i]) { nextIdx = i; break; }
+    nextIdx = Math.min(i + 1, ALL_LEVELS.length - 1);
+  }
+  loadLevel(nextIdx);
+}
+
+// ════════════════════════════════════════════════════════
+//  MODULE HUB
+// ════════════════════════════════════════════════════════
+function renderModules() {
+  updateStarTotals();
+  const container = document.getElementById('modulesContainer');
+  container.innerHTML = '';
+
+  SKILL_GROUPS.forEach((group, gi) => {
+    const wrap = document.createElement('section');
+    wrap.className = 'bg-white rounded-3xl p-3.5 sm:p-4 border border-slate-200/80 shadow-xs';
+
+    wrap.innerHTML = `
+      <div class="flex items-center justify-between mb-2.5">
+        <div class="flex items-center gap-2">
+          <span class="w-9 h-9 rounded-xl bg-gradient-to-br ${group.grad} text-white grid place-items-center text-lg shadow-xs">${group.emoji}</span>
+          <div>
+            <h3 class="text-sm font-black text-slate-900 leading-tight">${group.label}</h3>
+            <p class="text-[11px] text-slate-500 font-medium">${group.desc}</p>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const grid = document.createElement('div');
+    grid.className = 'grid grid-cols-1 sm:grid-cols-3 gap-2.5';
+
+    group.levels.forEach((lv) => {
+      const flatIdx = ALL_LEVELS.indexOf(lv);
+      const earned = levelStars[flatIdx] || 0;
+      const unlocked = (window.KidobitsLock ? KidobitsLock.isUnlocked('coding', flatIdx + 1) : true) || flatIdx === 0 || !!levelStars[flatIdx] || !!levelStars[flatIdx - 1];
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = `text-left rounded-2xl p-3 text-white bg-gradient-to-br ${group.grad} shadow-sm active:scale-[0.98] transition flex flex-col justify-between ${unlocked ? '' : 'opacity-60 grayscale-[35%]'}`;
+      card.innerHTML = `
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-[10px] font-black bg-white/25 px-2 py-0.5 rounded-full">${lv.grade}</span>
+          <span class="text-xs">${unlocked ? ('⭐'.repeat(earned) + '☆'.repeat(3 - earned)) : '🔒'}</span>
+        </div>
+        <div class="text-xs font-extrabold leading-snug">${lv.name}</div>
+        <div class="text-[10px] text-white/85 mt-0.5 line-clamp-1">${unlocked ? lv.desc : 'ผ่านด่านก่อนหน้าเพื่อปลดล็อก'}</div>
+      `;
+      card.onclick = () => {
+        if (!unlocked) {
+          if (window.KidobitsLock && KidobitsLock.shakeAndNotify) KidobitsLock.shakeAndNotify(card, lv.name, false);
+          return;
+        }
+        loadLevel(flatIdx);
+      };
+      grid.appendChild(card);
+    });
+
+    wrap.appendChild(grid);
+    container.appendChild(wrap);
+  });
+}
+
+// ════════════════════════════════════════════════════════
+//  LEVEL LOADER
+// ════════════════════════════════════════════════════════
+function loadLevel(flatIdx) {
+  cancelAutoNext();
+  currentLevelIdx = Math.max(0, Math.min(ALL_LEVELS.length - 1, flatIdx));
+  levelData = ALL_LEVELS[currentLevelIdx];
+  robotPos = [...levelData.startPos];
+  starsCollected = 0;
+  isRunning = false;
+  runToken++;
+
+  cmdQueue = levelData.preloaded ? [...levelData.preloaded] : [];
+  fnQueue = [];
+  targetMode = 'main';
+
+  const { gi } = LEVEL_GROUP_MAP[currentLevelIdx];
+  document.getElementById('topTierLabel').textContent = SKILL_GROUPS[gi].label;
+  document.getElementById('levelName').textContent = `${levelData.name} (${levelData.grade})`;
+  document.getElementById('levelDesc').textContent = levelData.desc;
+  document.getElementById('studioStatus').textContent = '💡 เพิ่มคำสั่งแล้วกด ▶ RUN';
+
+  // Feature buttons
+  const feats = levelData.features || [];
+  const hasLoop = feats.includes('loop');
+  const hasIf   = feats.includes('if');
+  const hasFn   = feats.includes('fn');
+
+  document.getElementById('extraBlocksRow').classList.toggle('hidden', !hasLoop && !hasIf && !hasFn);
+  document.getElementById('btnLoop2').classList.toggle('hidden', !hasLoop);
+  document.getElementById('btnLoop3').classList.toggle('hidden', !hasLoop);
+  document.getElementById('btnIfWall').classList.toggle('hidden', !hasIf);
+  document.getElementById('btnFnCall').classList.toggle('hidden', !hasFn);
+  document.getElementById('fnDefBox').classList.toggle('hidden', !hasFn);
+  updateTargetModeUI();
+
+  renderGrid(levelData.grid);
+  renderQueue();
+  renderFnQueue();
+  renderDots();
+  updateStarProgress();
+  updateStarTotals();
+  showView('game');
+}
+
+// ════════════════════════════════════════════════════════
+//  GRID RENDERING
+// ════════════════════════════════════════════════════════
+function countLevelStars() {
+  let n = 0;
+  levelData.grid.forEach(r => r.forEach(c => { if (c === '*') n++; }));
+  return n;
+}
+
+function updateStarProgress() {
+  document.getElementById('starProgress').textContent = `⭐ ${starsCollected}/${countLevelStars()}`;
+}
+
+function renderGrid(liveGrid, activeOverride) {
+  if (!levelData) return;
+  const canvas = document.getElementById('gridCanvas');
+  const rows = levelData.grid.length;
+  const cols = levelData.grid[0].length;
+  const isDesktop = window.innerWidth >= 768;
+  const maxW = isDesktop ? 420 : Math.min(window.innerWidth - 52, 340);
+  const maxH = isDesktop ? 320 : Math.min(window.innerHeight * 0.30, 230);
+  const cellSize = Math.max(36, Math.floor(Math.min(maxW / cols, maxH / rows)));
+
+  canvas.style.gridTemplateColumns = `repeat(${cols}, ${cellSize}px)`;
+  canvas.style.gridTemplateRows    = `repeat(${rows}, ${cellSize}px)`;
+  canvas.style.fontSize = `${Math.max(16, Math.floor(cellSize * 0.48))}px`;
+  canvas.innerHTML = '';
+
+  const src = liveGrid || levelData.grid;
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const cell = document.createElement('div');
+      const v = src[r][c];
+      const base = levelData.grid[r][c];
+      if (r === robotPos[0] && c === robotPos[1]) {
+        cell.className = 'cell cell-robot';
+        cell.textContent = '🤖';
+      } else if (v === 1) {
+        cell.className = 'cell cell-wall';
+        cell.textContent = '🧱';
+      } else if (v === '*') {
+        cell.className = 'cell cell-star';
+        cell.textContent = '⭐';
+      } else if (base === 'G') {
+        cell.className = 'cell cell-goal';
+        cell.textContent = '🏁';
+      } else {
+        cell.className = 'cell cell-empty';
+      }
+      canvas.appendChild(cell);
+    }
+  }
+}
+
+// ════════════════════════════════════════════════════════
+//  QUEUE & FUNCTION BUILDER
+// ════════════════════════════════════════════════════════
+const CMD_META = {
+  up:       { label:'↑', cls:'cmd-dir', speech:'ขึ้น' },
+  down:     { label:'↓', cls:'cmd-dir', speech:'ลง' },
+  left:     { label:'←', cls:'cmd-dir', speech:'ซ้าย' },
+  right:    { label:'→', cls:'cmd-dir', speech:'ขวา' },
+  loop2:    { label:'🔁×2', cls:'cmd-loop', speech:'วนซ้ำ 2 รอบ' },
+  loop3:    { label:'🔁×3', cls:'cmd-loop', speech:'วนซ้ำ 3 รอบ' },
+  if_avoid: { label:'❓หลบ🧱', cls:'cmd-if', speech:'เดินหลบกำแพง' },
+  fn1:      { label:'⚙️F1', cls:'cmd-fn', speech:'ฟังก์ชัน 1' }
+};
+
+function toggleTargetMode() {
+  targetMode = targetMode === 'main' ? 'fn' : 'main';
+  updateTargetModeUI();
+}
+
+function updateTargetModeUI() {
+  const btn = document.getElementById('targetModeBtn');
+  if (!btn) return;
+  if (targetMode === 'fn') {
+    btn.textContent = 'กำลังใส่: F1';
+    btn.className = 'text-[10px] font-black px-2 py-0.5 rounded-lg bg-amber-600 text-white active:scale-95';
+  } else {
+    btn.textContent = 'กำลังใส่: Main';
+    btn.className = 'text-[10px] font-black px-2 py-0.5 rounded-lg bg-slate-800 text-white active:scale-95';
+  }
+}
+
+function addCmd(cmd) {
+  if (isRunning) return;
+  if (targetMode === 'fn' && (levelData.features || []).includes('fn')) {
+    if (cmd === 'fn1' || cmd === 'loop2' || cmd === 'loop3') {
+      speak('ในฟังก์ชัน F1 ให้ใส่ลูกศรเดินได้เลย');
+      return;
+    }
+    if (fnQueue.length >= 6) {
+      speak('ฟังก์ชัน F1 เต็มแล้ว');
+      return;
+    }
+    fnQueue.push(cmd);
+    renderFnQueue();
+    speak(CMD_META[cmd]?.speech || cmd);
+    return;
+  }
+
+  if (cmdQueue.length >= levelData.maxCmds) {
+    document.getElementById('studioStatus').textContent = '⚠️ คำสั่งเต็มโควตาแล้ว ลองลบหรือใช้ Loop';
+    speak('คำสั่งเต็มแล้ว ลองใช้ลูปหรือลบออกก่อนนะ');
+    return;
+  }
+  cmdQueue.push(cmd);
+  renderQueue();
+  speak(CMD_META[cmd]?.speech || cmd);
+}
+
+function popLastCmd() {
+  if (isRunning) return;
+  if (targetMode === 'fn' && (levelData.features || []).includes('fn')) {
+    if (fnQueue.length > 0) {
+      fnQueue.pop();
+      renderFnQueue();
+    }
+    return;
+  }
+  if (cmdQueue.length > 0) {
+    cmdQueue.pop();
+    renderQueue();
+  }
+}
+
+function clearQueue() {
+  if (isRunning) return;
+  cmdQueue = [];
+  resetRobotOnly();
+  renderQueue();
+}
+
+function clearFnQueue() {
+  if (isRunning) return;
+  fnQueue = [];
+  renderFnQueue();
+}
+
+function resetRobotOnly() {
+  runToken++;
+  isRunning = false;
+  robotPos = [...levelData.startPos];
+  starsCollected = 0;
+  renderGrid(levelData.grid);
+  updateStarProgress();
+  renderQueue(-1);
+}
+
+function renderQueue(activeMainIdx = -1) {
+  const el = document.getElementById('cmdQueue');
+  document.getElementById('cmdLimitBadge').textContent = `${cmdQueue.length}/${levelData ? levelData.maxCmds : 8}`;
+  if (cmdQueue.length === 0) {
+    el.innerHTML = '<span class="text-xs text-slate-400 italic">แตะลูกศรด้านล่างเพื่อเพิ่มคำสั่ง</span>';
+    return;
+  }
+  el.innerHTML = '';
+  cmdQueue.forEach((cmd, i) => {
+    const m = CMD_META[cmd] || { label: cmd, cls: 'cmd-dir' };
+    const pill = document.createElement('button');
+    pill.type = 'button';
+    pill.className = `cmd-pill ${m.cls} ${i === activeMainIdx ? 'cmd-active' : ''}`;
+    pill.textContent = m.label;
+    pill.onclick = () => {
+      if (!isRunning) {
+        cmdQueue.splice(i, 1);
+        renderQueue();
+      }
+    };
+    el.appendChild(pill);
+    if (i === activeMainIdx) {
+      try { pill.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch(e) {}
+    }
+  });
+}
+
+function renderFnQueue() {
+  const el = document.getElementById('fnQueue');
+  if (!el) return;
+  if (fnQueue.length === 0) {
+    el.innerHTML = '<span class="text-[11px] text-amber-700/60 italic">สลับ "กำลังใส่: F1" แล้วเพิ่มคำสั่ง...</span>';
+    return;
+  }
+  el.innerHTML = '';
+  fnQueue.forEach((cmd, i) => {
+    const m = CMD_META[cmd] || { label: cmd, cls: 'cmd-dir' };
+    const pill = document.createElement('button');
+    pill.type = 'button';
+    pill.className = `cmd-pill ${m.cls}`;
+    pill.style.height = '28px';
+    pill.style.minWidth = '28px';
+    pill.style.fontSize = '0.8rem';
+    pill.textContent = m.label;
+    pill.onclick = () => {
+      if (!isRunning) {
+        fnQueue.splice(i, 1);
+        renderFnQueue();
+      }
+    };
+    el.appendChild(pill);
+  });
+}
+
+function renderDots() {
+  const { gi } = LEVEL_GROUP_MAP[currentLevelIdx];
+  const group = SKILL_GROUPS[gi];
+  const container = document.getElementById('levelDots');
+  container.innerHTML = '';
+  group.levels.forEach((lv) => {
+    const idx = ALL_LEVELS.indexOf(lv);
+    const cur = idx === currentLevelIdx;
+    const d = document.createElement('button');
+    d.type = 'button';
+    d.className = 'rounded-full transition-all';
+    d.style.width = cur ? '18px' : '8px';
+    d.style.height = '8px';
+    d.style.background = cur ? '#4f46e5' : (levelStars[idx] ? '#10b981' : '#cbd5e1');
+    d.onclick = () => loadLevel(idx);
+    container.appendChild(d);
+  });
+}
+
+// ════════════════════════════════════════════════════════
+//  PROGRAM EXECUTION ENGINE
+// ════════════════════════════════════════════════════════
+function expandProgram() {
+  const steps = [];
+  for (let i = 0; i < cmdQueue.length; i++) {
+    const cmd = cmdQueue[i];
+    if (cmd === 'loop2' || cmd === 'loop3') {
+      const times = cmd === 'loop2' ? 2 : 3;
+      const nextCmd = cmdQueue[i + 1];
+      if (nextCmd && nextCmd !== 'loop2' && nextCmd !== 'loop3') {
+        for (let t = 0; t < times; t++) {
+          if (nextCmd === 'fn1') {
+            fnQueue.forEach(fc => steps.push({ cmd: fc, srcIdx: i + 1 }));
+          } else {
+            steps.push({ cmd: nextCmd, srcIdx: i + 1 });
+          }
+        }
+        i++;
+      }
+    } else if (cmd === 'fn1') {
+      fnQueue.forEach(fc => steps.push({ cmd: fc, srcIdx: i }));
+    } else {
+      steps.push({ cmd, srcIdx: i });
+    }
+  }
+  return steps;
+}
+
+const DIR_DELTA = { up: [-1, 0], down: [1, 0], left: [0, -1], right: [0, 1] };
+
+function tryStep(pos, delta, liveGrid) {
+  const nr = pos[0] + delta[0];
+  const nc = pos[1] + delta[1];
+  const rows = levelData.grid.length;
+  const cols = levelData.grid[0].length;
+  if (nr < 0 || nr >= rows || nc < 0 || nc >= cols) return { ok: false };
+  if (liveGrid[nr][nc] === 1) return { ok: false };
+  return { ok: true, pos: [nr, nc], star: liveGrid[nr][nc] === '*' };
+}
+
+async function runProgram() {
+  if (isRunning) return;
+  if (cmdQueue.length === 0) {
+    document.getElementById('studioStatus').textContent = '⚠️ กดเพิ่มลูกศรก่อนนะ';
+    speak('กดเพิ่มคำสั่งก่อนนะ');
+    return;
+  }
+
+  const steps = expandProgram();
+  if (steps.length === 0) {
+    document.getElementById('studioStatus').textContent = '⚠️ อย่าลืมใส่คำสั่งใน F1 หรือหลัง Loop นะ';
+    speak('อย่าลืมใส่คำสั่งในฟังก์ชันหรือหลังลูปนะ');
+    return;
+  }
+
+  isRunning = true;
+  runToken++;
+  const token = runToken;
+
+  const liveGrid = levelData.grid.map(r => [...r]);
+  robotPos = [...levelData.startPos];
+  starsCollected = 0;
+  let lastMoveDir = 'right';
+  let reachedGoal = false;
+
+  renderGrid(liveGrid);
+  updateStarProgress();
+  document.getElementById('studioStatus').textContent = '🤖 หุ่นยนต์กำลังเดิน...';
+
+  for (let s = 0; s < steps.length; s++) {
+    if (runToken !== token) return;
+    const step = steps[s];
+    renderQueue(step.srcIdx);
+
+    let res;
+    if (step.cmd === 'if_avoid') {
+      // Smart conditional move: prefer right -> down -> left -> up (skipping walls & reverse if possible)
+      const order = ['right', 'down', 'up', 'left'];
+      const opposite = { right:'left', left:'right', up:'down', down:'up' };
+      const sorted = [
+        lastMoveDir,
+        ...order.filter(d => d !== lastMoveDir && d !== opposite[lastMoveDir]),
+        opposite[lastMoveDir]
+      ];
+      res = { ok: false };
+      for (const cand of sorted) {
+        const probe = tryStep(robotPos, DIR_DELTA[cand], liveGrid);
+        if (probe.ok) {
+          res = probe;
+          lastMoveDir = cand;
+          break;
+        }
+      }
+    } else {
+      lastMoveDir = step.cmd;
+      res = tryStep(robotPos, DIR_DELTA[step.cmd], liveGrid);
+    }
+
+    if (!res.ok) {
+      document.getElementById('gridCanvas').classList.add('shake');
+      document.getElementById('studioStatus').textContent = '💥 ชนสิ่งกีดขวาง! ลองปรับคำสั่งใหม่';
+      speak('โอ๊ะโอ ชนกำแพงแล้ว ลองปรับคำสั่งดูนะ');
+      await delay(350);
+      document.getElementById('gridCanvas').classList.remove('shake');
+      break;
+    }
+
+    robotPos = res.pos;
+    if (res.star) {
+      liveGrid[robotPos[0]][robotPos[1]] = 0;
+      starsCollected++;
+    }
+    renderGrid(liveGrid);
+    updateStarProgress();
+    await delay(260);
+
+    if (levelData.grid[robotPos[0]][robotPos[1]] === 'G') {
+      reachedGoal = true;
+      break;
+    }
+  }
+
+  if (runToken !== token) return;
+  renderQueue(-1);
+  isRunning = false;
+
+  if (reachedGoal) {
+    const totalStars = countLevelStars();
+    const collectedAll = starsCollected >= totalStars;
+    const optimal = levelData.optimal || cmdQueue.length;
+    let earned = 1;
+    if (collectedAll && cmdQueue.length <= optimal + 1) earned = 3;
+    else if (collectedAll || cmdQueue.length <= optimal + 2) earned = 2;
+
+    const prevBest = levelStars[currentLevelIdx] || 0;
+    levelStars[currentLevelIdx] = Math.max(prevBest, earned);
+    try { localStorage.setItem('kidobits_coding_stars_v1', JSON.stringify(levelStars)); } catch(e) {}
+    if (window.KidobitsLock && KidobitsLock.markCompleted) {
+      try { KidobitsLock.markCompleted('coding', 'L' + (currentLevelIdx + 1), currentLevelIdx + 2); } catch(e) {}
+    }
+
+    if (window.KidobitsWallet && typeof KidobitsWallet.addStars === 'function' && earned > prevBest) {
+      try {
+        KidobitsWallet.addStars((earned - prevBest) * 2, {
+          subject: 'Coding',
+          subjectIcon: '🤖',
+          lessonId: `Coding_L${currentLevelIdx + 1}`,
+          title: levelData.name,
+          url: 'theme_coding_kids.html'
+        });
+      } catch(e) {}
+    }
+
+    updateStarTotals();
+    renderDots();
+    showWin(earned, starsCollected, totalStars);
+    if (window.confetti) confetti({ particleCount: 95, spread: 70, origin: { y: 0.55 } });
+  } else {
+    document.getElementById('studioStatus').textContent = '💡 ยังไม่ถึงเส้นชัย ลองปรับคำสั่งแล้วกด ▶ RUN';
+  }
+}
+
+// ════════════════════════════════════════════════════════
+//  WIN & AUTO-FLOW
+// ════════════════════════════════════════════════════════
+function showWin(earned, collected, totalStars) {
+  document.getElementById('winEmoji').textContent = earned === 3 ? '🏆' : '🎉';
+  document.getElementById('winTitle').textContent = earned === 3 ? 'โค้ดสมบูรณ์แบบ!' : 'ภารกิจสำเร็จ!';
+  document.getElementById('winMsg').textContent   = `เก็บดาว ${collected}/${totalStars} · ใช้ ${cmdQueue.length} บล็อก`;
+
+  const starBox = document.getElementById('winStars');
+  starBox.innerHTML = '';
+  for (let i = 0; i < 3; i++) {
+    const s = document.createElement('span');
+    s.textContent = i < earned ? '⭐' : '☆';
+    starBox.appendChild(s);
+  }
+
+  const hasNext = currentLevelIdx < ALL_LEVELS.length - 1;
+  document.getElementById('btnNext').style.display = hasNext ? '' : 'none';
+
+  speak(earned === 3 ? 'เก่งมาก โค้ดสมบูรณ์แบบเลย' : 'เยี่ยมมาก ผ่านด่านแล้ว');
+  showView('win');
+
+  const cdText = document.getElementById('autoCountdownText');
+  if (autoFlowEnabled && hasNext) {
+    let sec = 2;
+    cdText.classList.remove('hidden');
+    cdText.textContent = `⚡ กำลังไปด่านถัดไปอัตโนมัติใน ${sec} วิ...`;
+    autoNextTimer = setInterval(() => {
+      sec--;
+      if (sec <= 0) {
+        cancelAutoNext();
+        nextLevel();
+      } else {
+        cdText.textContent = `⚡ กำลังไปด่านถัดไปอัตโนมัติใน ${sec} วิ...`;
+      }
+    }, 1000);
+  } else {
+    cdText.classList.add('hidden');
+  }
+}
+
+function cancelAutoNext() {
+  if (autoNextTimer) {
+    clearInterval(autoNextTimer);
+    autoNextTimer = null;
+  }
+  const cdText = document.getElementById('autoCountdownText');
+  if (cdText) cdText.classList.add('hidden');
+}
+
+function cancelAutoAndNext() {
+  cancelAutoNext();
+  nextLevel();
+}
+
+function retryLevel() {
+  cancelAutoNext();
+  cmdQueue = levelData.preloaded ? [...levelData.preloaded] : [];
+  showView('game');
+  resetRobotOnly();
+  renderQueue();
+}
+
+function prevLevel() {
+  if (currentLevelIdx > 0) loadLevel(currentLevelIdx - 1);
+}
+
+function nextLevel() {
+  if (currentLevelIdx < ALL_LEVELS.length - 1) loadLevel(currentLevelIdx + 1);
+  else showView('modules');
+}
+
+function toggleAutoFlow() {
+  autoFlowEnabled = !autoFlowEnabled;
+  const btn = document.getElementById('autoFlowBtn');
+  if (autoFlowEnabled) {
+    btn.textContent = '⚡ Auto';
+    btn.className = 'text-[10px] font-extrabold px-2.5 py-1.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200 active:scale-95 transition';
+  } else {
+    btn.textContent = '⏸ Manual';
+    btn.className = 'text-[10px] font-extrabold px-2.5 py-1.5 rounded-full bg-slate-100 text-slate-500 border border-slate-200 active:scale-95 transition';
+    cancelAutoNext();
+  }
+}
+
+function speakHint() {
+  if (levelData) {
+    document.getElementById('studioStatus').textContent = `💡 ${levelData.hint}`;
+    speak(levelData.hint);
+  }
+}
+
+function speak(text) {
+  if (!window.speechSynthesis || !text) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'th-TH';
+    u.rate = 1.08;
+    speechSynthesis.speak(u);
+  } catch(e) {}
+}
+
+function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+document.addEventListener('DOMContentLoaded', () => {
+  showView('modules');
+});
+</script>
+</body>
+</html>

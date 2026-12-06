@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <!-- Open Graph / Facebook / LINE -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kidobits.m2igen.com/theme/theme_chinese_map.html">
+  <meta property="og:title" content="Kidobits · Chinese World Map (อาณาจักรภาษาจีนสำหรับเด็ก)">
+  <meta property="og:description" content="ผจญภัยอาณาจักรพินอิน 4 วรรณยุกต์ คัดอักษรจีน Hanzi และฝึกสนทนาภาษาจีนกลาง">
+  <meta property="og:image" content="https://kidobits.m2igen.com/assets/og/og_chinese.png">
+  <meta property="og:image:secure_url" content="https://kidobits.m2igen.com/assets/og/og_chinese.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://kidobits.m2igen.com/assets/og/og_chinese.png">
+  <title>Kidobits • Chinese World Map (แผนที่โลกผจญภัยภาษาจีน)</title>
+  
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/kidobits_wallet.js"></script>
+  <script src="/js/kidobits_auth.js"></script>
+  <script src="/theme/js/kidobits_student_ssot.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700;800&family=Noto+Sans+SC:wght@500;700;900&family=Prompt:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: 'Prompt', -apple-system, sans-serif;
+      background: #FDF4F5;
+      color: #1E293B;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .font-hanzi { font-family: 'Noto Sans SC', sans-serif; }
+    .font-fredoka { font-family: 'Fredoka', 'Prompt', sans-serif; }
+    
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .floating-island { animation: floatSlow 3.5s ease-in-out infinite; }
+    
+    .island-card {
+      transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .island-card:active {
+      transform: scale(0.97);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+
+  <style id="pwa-safe-area-fix">
+    :root {
+      --sat: env(safe-area-inset-top, 0px);
+      --sab: env(safe-area-inset-bottom, 0px);
+    }
+    .pt-safe-top {
+      padding-top: max(16px, calc(10px + env(safe-area-inset-top, 0px))) !important;
+    }
+    nav.fixed[class*="bottom-"] {
+      bottom: max(12px, calc(10px + env(safe-area-inset-bottom, 0px))) !important;
+    }
+    .pb-safe-nav {
+      padding-bottom: max(96px, calc(88px + env(safe-area-inset-bottom, 0px))) !important;
+    }
+  </style>
+
+  <link rel="stylesheet" href="/theme/kidobits_fonts.css">
+  <script src="/js/kidobits_wallet.js"></script>
+  <script src="/js/kidobits_auth.js"></script>
+  <script src="/theme/js/kidobits_student_ssot.js"></script>
+  <script src="/theme/js/kidobits-spa-feel.js" defer></script>
+  <script src="/theme/js/kidobits_device_orientation.js"></script>
+  <script src="/theme/js/kidobits_dynamic_island.js"></script>
+  <script src="/theme/js/kidobits_curriculum_lock.js"></script>
+</head>
+<body class="flex justify-center min-h-screen bg-rose-50/40 pb-20">
+
+  <!-- Mobile Frame (Max 430px) -->
+  <div class="w-full max-w-5xl md:px-8 min-h-screen bg-gradient-to-b from-rose-100 via-orange-50/40 to-slate-50 relative flex flex-col px-4 pt-safe-top pb-safe-nav shadow-xl">
+
+    <!-- TOP BAR -->
+    <header class="flex items-center justify-between gap-2 py-2 mb-3">
+      <button onclick="window.location.href='theme_home.html'" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white shadow-sm border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50 transition active:scale-95" title="กลับหน้าแรก">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5"></path>
+          <path d="M12 19l-7-7 7-7"></path>
+        </svg>
+        <span>หน้าหลัก</span>
+      </button>
+
+      <div class="flex items-center gap-1.5">
+        <div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-50 border border-rose-200 text-[11px] font-black text-rose-600 shadow-sm">
+          <span>🔥</span>
+          <span id="streakChip">7 วัน</span>
+        </div>
+        <div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-[11px] font-black text-amber-600 shadow-sm">
+          <span>⭐</span>
+          <span id="starsChip">28</span>
+        </div>
+        <!-- Share button -->
+        <button onclick="window.location.href='theme_chinese_lobby.html'" class="px-2.5 py-1 rounded-full bg-white border border-rose-200 text-rose-600 text-xs font-extrabold flex items-center gap-1 shadow-sm active:scale-95 transition" title="คลังแบบฝึกหัดทั้งหมด"><span>📚 คลังบทเรียน</span></button>
+        <button onclick="shareChineseWorld()" class="w-8 h-8 rounded-full bg-rose-100 border border-rose-200 text-rose-600 flex items-center justify-center transition active:scale-95 shadow-sm" title="แชร์">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- TITLE BANNER -->
+    <div class="mb-4 text-center">
+      <span class="inline-block px-3 py-1 rounded-full bg-red-600 text-white text-[10px] font-black uppercase tracking-wider mb-1.5 shadow-sm">
+        🏮 Kidobits Chinese Universe
+      </span>
+      <h1 class="text-2xl font-black text-slate-800 tracking-tight leading-tight">Chinese World Map</h1>
+      <p class="text-xs text-slate-500 mt-0.5">เลือกเกาะผจญภัยภาษาจีน 4 ทักษะ (ฟัง • พูด • อ่าน • เขียน) 🐼</p>
+      <div class="mt-2 flex items-center justify-center gap-2">
+        <a href="/docs/kidobits_chinese_spoken_curriculum.pdf" target="_blank" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white shadow-sm border border-red-200 text-xs font-extrabold text-red-600 hover:bg-rose-50 transition active:scale-95">
+          <span>📄</span> แผนการสอนฟัง-พูด (PDF)
+        </a>
+        <a href="theme_chinese_talk.html" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-red-600 shadow-sm text-xs font-extrabold text-white hover:bg-red-700 transition active:scale-95">
+          <span>🎙️</span> เข้าห้องฝึกพูด AI
+        </a>
+      </div>
+    </div>
+
+    <!-- WORLD MAP PATH / ISLANDS -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5 relative">
+
+      <!-- PATH DECORATION LINE -->
+      <div class="absolute left-8 top-10 bottom-10 w-1 bg-gradient-to-b from-red-400 via-rose-300 to-amber-200 rounded-full -z-0"></div>
+
+      <!-- ================= ISLAND 1: PINYIN KINGDOM ================= -->
+      <div onclick="window.location.href='theme_chinese_pinyin.html'" class="island-card relative z-10 w-full rounded-3xl p-5 text-white shadow-xl shadow-red-500/20 cursor-pointer overflow-hidden" style="background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);">
+        <div class="flex items-start justify-between">
+          <div class="flex items-center gap-3.5">
+            <div class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center text-3xl shadow-inner shrink-0 floating-island">
+              🇨🇳
+            </div>
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-900 text-[10px] font-black uppercase tracking-wider">
+                  🔥 เกาะที่ 1 • พื้นฐาน
+                </span>
+                <span class="text-[10px] text-rose-100 font-bold">23 声母 • 24 韵母</span>
+              </div>
+              <h2 class="text-lg font-black leading-tight text-white">PinYin Kingdom (อาณาจักรพินอิน)</h2>
+              <p class="text-xs text-rose-100 mt-1 leading-snug">ฝึกออกเสียงพินอิน ผันวรรณยุกต์ 4 เสียง และเทคนิคการสะกดคำ</p>
+            </div>
+          </div>
+          <span class="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center text-white font-bold shrink-0 text-sm">
+            ›
+          </span>
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-white/20 flex items-center justify-between text-xs">
+          <div class="flex items-center gap-1.5 font-bold text-amber-300">
+            <span>🎯 เป้าหมาย: ออกเสียงสำเนียงเป๊ะ</span>
+          </div>
+          <a href="/docs/Kidobits_Chinese_PinYin_Mastery_Guide.pdf" target="_blank" onclick="event.stopPropagation();" class="px-2.5 py-1 rounded-xl bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold flex items-center gap-1 transition">
+            📄 ใบงานพินอิน A4
+          </a>
+        </div>
+      </div>
+
+      <!-- ================= ISLAND 2: HANZI MOUNTAIN ================= -->
+      <div onclick="window.location.href='theme_chinese_writing.html'" class="island-card relative z-10 w-full rounded-3xl p-5 text-white shadow-lg shadow-amber-500/15 cursor-pointer overflow-hidden" style="background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);">
+        <div class="flex items-start justify-between">
+          <div class="flex items-center gap-3.5">
+            <div class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center text-3xl shadow-inner shrink-0">
+              🖌️
+            </div>
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2 py-0.5 rounded-full bg-white/25 text-white text-[10px] font-black uppercase tracking-wider backdrop-blur-xs font-hanzi">
+                  田字格 • 常用汉字
+                </span>
+                <span class="text-[10px] text-amber-100 font-bold">100 อักษรหลัก</span>
+              </div>
+              <h2 class="text-lg font-black leading-tight text-white">Hanzi Mountain (ยอดเขาอักษรจีน)</h2>
+              <p class="text-xs text-amber-100 mt-1 leading-snug">ฝึกคัดลายมือตามลำดับขีดมาตรฐาน (ตัวเลข, ธรรมชาติ, ร่างกาย, ครอบครัว)</p>
+            </div>
+          </div>
+          <span class="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center text-white font-bold shrink-0 text-sm">
+            ›
+          </span>
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-white/20 flex items-center justify-between text-xs">
+          <span class="text-xs font-bold text-amber-100">一, 二, 三, 日, 月, 水, 火...</span>
+          <a href="/docs/Kidobits_Chinese_100_Basic_Hanzi_Writing_Book.pdf" target="_blank" onclick="event.stopPropagation();" class="px-2.5 py-1 rounded-xl bg-white/20 hover:bg-white/30 text-white text-[11px] font-bold flex items-center gap-1 transition">
+            📄 ใบงานคัด 100 คำ
+          </a>
+        </div>
+      </div>
+
+      <!-- ================= ISLAND 3: DIM SUM CAFÉ & SPOKEN LAB ================= -->
+      <div onclick="window.location.href='theme_chinese_talk.html'" class="island-card relative z-10 w-full rounded-3xl p-5 text-white shadow-lg shadow-rose-500/15 cursor-pointer overflow-hidden" style="background: linear-gradient(135deg, #EC4899 0%, #BE185D 100%);">
+        <div class="flex items-start justify-between">
+          <div class="flex items-center gap-3.5">
+            <div class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center text-3xl shadow-inner shrink-0">
+              🥟
+            </div>
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2 py-0.5 rounded-full bg-white/25 text-white text-[10px] font-black uppercase tracking-wider backdrop-blur-xs">
+                  🔥 ฝึกพูดฟัง • 6 สถานการณ์
+                </span>
+                <span class="text-[10px] text-pink-100 font-bold">30 ประโยคทอง</span>
+              </div>
+              <h2 class="text-lg font-black leading-tight text-white">Daily Spoken Chinese (ฝึกสนทนา)</h2>
+              <p class="text-xs text-pink-100 mt-1 leading-snug">ฟังเสียงแท้ • กดไมค์พูดตาม AI ตรวจจับสำเนียง สั่งติ่มซำ ทักทาย นับเลข</p>
+            </div>
+          </div>
+          <span class="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center text-white font-bold shrink-0 text-sm">
+            ›
+          </span>
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-white/20 flex items-center justify-between text-xs">
+          <span class="text-xs font-bold text-pink-100">🎙️ กดไมค์พูดตาม AI ตรวจทันที</span>
+          <a href="/docs/kidobits_chinese_spoken_curriculum.pdf" target="_blank" onclick="event.stopPropagation();" class="px-2.5 py-1 rounded-xl bg-white/20 hover:bg-white/30 text-white text-[11px] font-bold flex items-center gap-1 transition">
+            📄 แผนการสอน PDF
+          </a>
+        </div>
+      </div>
+
+      <!-- ================= ISLAND 4: CHINESE VOICE LAB ================= -->
+      <div onclick="window.location.href='theme_chinese_talk.html'" class="island-card relative z-10 w-full rounded-3xl p-5 text-white shadow-lg shadow-purple-500/15 cursor-pointer overflow-hidden" style="background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);">
+        <div class="flex items-start justify-between">
+          <div class="flex items-center gap-3.5">
+            <div class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center text-3xl shadow-inner shrink-0">
+              🎙️
+            </div>
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2 py-0.5 rounded-full bg-white/25 text-white text-[10px] font-black uppercase tracking-wider backdrop-blur-xs">
+                  SPEECH AI • SHADOWING
+                </span>
+                <span class="text-[10px] text-purple-200 font-bold">ตรวจเสียงไมค์</span>
+              </div>
+              <h2 class="text-lg font-black leading-tight text-white">Chinese Speech AI Lab</h2>
+              <p class="text-xs text-purple-100 mt-1 leading-snug">พูดใส่ไมค์ ให้ระบบ AI ตรวจจับความแม่นยำของคำและวรรณยุกต์</p>
+            </div>
+          </div>
+          <span class="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center text-white font-bold shrink-0 text-sm">
+            ›
+          </span>
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-white/20 flex items-center justify-between text-xs font-bold text-purple-100">
+          <span>🎧 ตรวจสอบวรรณยุกต์ Real-time</span>
+          <span class="px-3 py-1 rounded-xl bg-white text-purple-700 font-black text-xs shadow-sm">
+            เข้าแล็บ ›
+          </span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- DAILY CHINESE QUEST WIDGET -->
+    <div class="mt-6 p-4 rounded-2xl bg-rose-50 border border-rose-200 shadow-sm flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="text-2xl">🎯</span>
+        <div>
+          <h4 class="text-xs font-black text-rose-900">ภารกิจภาษาจีนวันนี้</h4>
+          <p class="text-[11px] text-rose-700">ฝึกพูดพินอิน 5 ตัว หรือทายคำศัพท์ติ่มซำ รับ 150 เหรียญทอง</p>
+        </div>
+      </div>
+      <button onclick="window.location.href='/chinese_lab.html'" class="px-3.5 py-1.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-black text-xs shadow-sm active:scale-95 transition">
+        เริ่มเลย 🐼
+      </button>
+    </div>
+
+  </div>
+
+  <!-- ================= FLOATING BOTTOM NAV (STANDARD 6 TABS) ================= -->
+  <nav id="chineseMapBottomNav" class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-md md:max-w-lg lg:max-w-xl bg-white/95 backdrop-blur-md shadow-[0_10px_30px_rgba(60,30,90,.18)] rounded-full px-4 sm:px-5 py-2 flex items-center justify-between border border-[#F3EDF8] z-50 transition-all duration-200" aria-label="Main navigation">
+    <!-- 1. Home -->
+    <button onclick="window.location.href='theme_home.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5" aria-label="Home">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:bg-slate-50 hover:text-black transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+      </span>
+      <span class="text-[10px] font-extrabold text-[#9A8FA8] truncate max-w-full text-center">Home</span>
+    </button>
+
+    <!-- 2. Phonics -->
+    <button onclick="window.location.href='theme_phonics_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5" aria-label="Phonics">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:bg-slate-50 hover:text-[#8B7CFF] transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/>
+          <path d="M6 6h10"/>
+          <path d="M6 10h10"/>
+        </svg>
+      </span>
+      <span class="text-[10px] font-extrabold text-[#9A8FA8] truncate max-w-full text-center">Phonics</span>
+    </button>
+
+    <!-- 3. Math -->
+    <button onclick="window.location.href='theme_math_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5" aria-label="Math">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:bg-slate-50 hover:text-[#FF7A00] transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="16" height="20" x="4" y="2" rx="2"/>
+          <line x1="8" x2="16" y1="6" y2="6"/>
+          <line x1="16" x2="16" y1="14" y2="18"/>
+          <path d="M16 10h.01"/>
+          <path d="M12 10h.01"/>
+          <path d="M8 10h.01"/>
+          <path d="M12 14h.01"/>
+          <path d="M8 14h.01"/>
+        </svg>
+      </span>
+      <span class="text-[10px] font-extrabold text-[#9A8FA8] truncate max-w-full text-center">Math</span>
+    </button>
+
+    <!-- 4. Chinese (ACTIVE) -->
+    <button onclick="window.location.href='theme_chinese_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5" aria-label="Chinese">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-[#EF4444] text-white shadow-sm">
+        <span class="text-sm font-bold font-hanzi">中</span>
+      </span>
+      <span class="text-[10px] font-black text-[#EF4444] truncate max-w-full text-center">Chinese</span>
+    </button>
+
+    <!-- 5. Games -->
+    <button onclick="window.location.href='theme_games.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5" aria-label="Games">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:bg-slate-50 hover:text-black transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="6" x2="10" y1="11" y2="11"/>
+          <line x1="8" x2="8" y1="9" y2="13"/>
+          <line x1="15" x2="15.01" y1="12" y2="12"/>
+          <line x1="18" x2="18.01" y1="10" y2="10"/>
+          <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/>
+        </svg>
+      </span>
+      <span class="text-[10px] font-extrabold text-[#9A8FA8] truncate max-w-full text-center">Games</span>
+    </button>
+
+    <!-- 6. Profile -->
+    <button onclick="window.location.href='theme_profile.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5" aria-label="Profile">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:bg-slate-50 hover:text-black transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+      </span>
+      <span class="text-[10px] font-extrabold text-[#9A8FA8] truncate max-w-full text-center">Profile</span>
+    </button>
+  </nav>
+
+  <script>
+    function syncUserData() {
+      if (window.KidobitsWallet) {
+        const w = KidobitsWallet.getUser();
+        const sc = document.getElementById('starsChip');
+        const st = document.getElementById('streakChip');
+        if (sc && w.stars != null) sc.textContent = Number(w.stars).toLocaleString();
+        if (st && w.streak) st.textContent = w.streak + ' วัน';
+      }
+    }
+    function shareChineseWorld() {
+      if (navigator.share) {
+        navigator.share({
+          title: 'Kidobits Chinese World Map',
+          text: 'มาผจญภัยเรียนภาษาจีน 4 ทักษะบน Kidobits กันเถอะ! 🇨🇳',
+          url: window.location.href
+        }).catch(e => console.log('Share canceled'));
+      } else {
+        navigator.clipboard.writeText(window.location.href).then(() => {
+          alert('คัดลอกลิงก์เรียบร้อยแล้ว! ส่งให้เพื่อนได้เลย 📋✨');
+        });
+      }
+    }
+    window.addEventListener('kidobits_wallet_updated', syncUserData);
+    document.addEventListener('DOMContentLoaded', syncUserData);
+    syncUserData();
+  </script>
+</body>
+</html>

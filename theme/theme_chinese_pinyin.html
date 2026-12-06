@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <!-- Open Graph / Facebook / LINE -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kidobits.m2igen.com/theme/theme_chinese_pinyin.html">
+  <meta property="og:title" content="Kidobits · PinYin Kingdom (อาณาจักรพินอิน & วรรณยุกต์ 4 เสียง)">
+  <meta property="og:description" content="ฝึกออกเสียงพยัญชนะ 23 ตัว สระพินอิน ผันวรรณยุกต์ 4 เสียง ā á ǎ à พร้อมเกมทายเสียงจีนกลาง">
+  <meta property="og:image" content="https://kidobits.m2igen.com/assets/og/og_chinese.png">
+  <meta property="og:image:secure_url" content="https://kidobits.m2igen.com/assets/og/og_chinese.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://kidobits.m2igen.com/assets/og/og_chinese.png">
+
+  <title>Kidobits • PinYin Kingdom (อาณาจักรพินอิน & วรรณยุกต์ 4 เสียง)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="/js/kidobits_wallet.js"></script>
+  <script src="/js/kidobits_auth.js"></script>
+  <script src="/theme/js/kidobits_student_ssot.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Noto+Sans+SC:wght@500;700;900&family=Prompt:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Prompt', -apple-system, sans-serif;
+      background: #FFF1F2;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      -webkit-font-smoothing: antialiased;
+    }
+    .hanzi { font-family: 'Noto Sans SC', sans-serif; }
+    .fredoka { font-family: 'Fredoka', cursive; }
+  </style>
+  <script src="/theme/js/kidobits_device_orientation.js"></script>
+  <script src="/theme/js/kidobits_dynamic_island.js"></script>
+  <script src="/theme/js/kidobits_curriculum_lock.js"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-rose-50 via-white to-amber-50/40 text-slate-800 pb-28">
+
+  <!-- TOP APP BAR -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-rose-100 shadow-sm px-4 py-3">
+    <div class="max-w-4xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/theme/theme_chinese_map.html" class="w-10 h-10 rounded-2xl bg-rose-50 hover:bg-rose-100 flex items-center justify-center text-rose-600 font-bold text-lg transition shadow-sm">
+          ‹
+        </a>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-rose-600 bg-rose-100 px-2 py-0.5 rounded-full">PinYin Kingdom</span>
+            <span class="text-xs font-bold text-amber-500 flex items-center gap-0.5">🔥 <span id="streakCount">7</span> วัน</span>
+          </div>
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-800 tracking-tight leading-tight">อาณาจักรพินอินจีนกลาง</h1>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="voiceToggleBtn" onclick="toggleVoice()" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold flex items-center gap-1 transition cursor-pointer">
+          <span id="voiceIcon">🔊</span>
+          <span class="hidden sm:inline" id="voiceLabel">เสียงเปิด</span>
+        </button>
+        <a href="/docs/Kidobits_Chinese_PinYin_Mastery_Guide.pdf" target="_blank" class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs font-bold flex items-center gap-1 transition">
+          📄 <span class="hidden sm:inline">คู่มือ</span> PDF
+        </a>
+        <div class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 text-xs font-extrabold flex items-center gap-1 shadow-sm">
+          ⭐ <span id="totalCoins">1,240</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 pt-4 space-y-4">
+
+    <!-- HERO BANNER -->
+    <div class="bg-gradient-to-br from-rose-600 via-red-600 to-amber-600 rounded-3xl p-5 text-white shadow-lg relative overflow-hidden">
+      <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-white/10 blur-xl pointer-events-none"></div>
+      <div class="relative z-10 flex items-center justify-between gap-3">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-2">
+            🏮 ฝึกพินอินเหมือน Phonics ภาษาจีน!
+          </div>
+          <h2 class="text-xl font-extrabold leading-snug">กดฟังเสียงพยัญชนะ &amp; 4 วรรณยุกต์</h2>
+          <p class="text-xs text-rose-100 mt-1">พยัญชนะ 23 ตัว · สระเดี่ยว/ผสม · ผันเสียง ā á ǎ à · เกม 5 ด่าน</p>
+        </div>
+        <div class="w-16 h-16 rounded-2xl bg-white/20 border border-white/30 flex items-center justify-center text-4xl font-black hanzi shrink-0">
+          拼
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 MODE TABS -->
+    <div class="bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm grid grid-cols-3 gap-1.5">
+      <button onclick="switchTab('board')" id="tab-board" class="py-2.5 px-2 rounded-xl text-xs font-extrabold transition cursor-pointer bg-rose-600 text-white shadow-sm">
+        🎵 พยัญชนะ &amp; สระ
+      </button>
+      <button onclick="switchTab('tones')" id="tab-tones" class="py-2.5 px-2 rounded-xl text-xs font-extrabold transition cursor-pointer text-slate-600 hover:bg-slate-50">
+        🎶 วรรณยุกต์ 4 เสียง
+      </button>
+      <button onclick="switchTab('quiz')" id="tab-quiz" class="py-2.5 px-2 rounded-xl text-xs font-extrabold transition cursor-pointer text-slate-600 hover:bg-slate-50">
+        🎯 เกม 5 ด่าน + Boss
+      </button>
+    </div>
+
+    <!-- TAB 1: SOUNDBOARD -->
+    <section id="viewBoard" class="space-y-4">
+      <div id="soundActiveCard" class="bg-white rounded-3xl p-4 border-2 border-rose-200 shadow-sm flex items-center justify-between">
+        <div class="flex items-center gap-3.5">
+          <div id="sbBigChar" class="w-16 h-16 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center fredoka text-3xl font-bold shadow-inner">b</div>
+          <div>
+            <div class="text-xs font-bold text-rose-500">แตะตัวอักษรด้านล่างเพื่อฟังเสียงจีนกลาง</div>
+            <div id="sbReading" class="text-lg font-extrabold text-slate-800">b (ปัว) · ตัวอย่าง: 爸爸 (bàba - พ่อ)</div>
+          </div>
+        </div>
+        <button onclick="replayLastBoard()" class="w-11 h-11 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white flex items-center justify-center text-xl shadow-sm active:scale-95 cursor-pointer">🔊</button>
+      </div>
+
+      <div class="bg-white rounded-3xl p-4 border border-slate-200 shadow-sm space-y-3">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">พยัญชนะต้น 23 ตัว (Initials · 声母)</h3>
+        <div id="initialsGrid" class="grid grid-cols-5 sm:grid-cols-6 gap-2"></div>
+      </div>
+
+      <div class="bg-white rounded-3xl p-4 border border-slate-200 shadow-sm space-y-3">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">สระเดี่ยว &amp; สระผสมยอดนิยม (Finals · 韵母)</h3>
+        <div id="finalsGrid" class="grid grid-cols-4 sm:grid-cols-6 gap-2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 4 TONES STUDIO -->
+    <section id="viewTones" class="hidden space-y-4">
+      <div class="bg-white rounded-3xl p-5 border border-rose-100 shadow-md space-y-4">
+        <div>
+          <span class="text-xs font-extrabold text-rose-600">เลือกพยางค์ที่ต้องการฝึกผันเสียง:</span>
+          <div id="toneSyllablesBar" class="flex flex-wrap gap-2 mt-2"></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3" id="tonesCardsGrid"></div>
+
+        <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 leading-relaxed">
+          💡 <b>เคล็ดลับจำ 4 วรรณยุกต์:</b> เสียง 1 (ˉ) เสียงสูงเรียบ | เสียง 2 (ˊ) เสียงขึ้นเหมือนถาม "หือ?" | เสียง 3 (ˇ) เสียงต่ำลงแล้วขึ้น | เสียง 4 (ˋ) เสียงตกลงสั้นๆ หนักแน่น!
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 5-STAGE TWIST QUIZ + BOSS -->
+    <section id="viewQuiz" class="hidden space-y-4">
+      <div class="bg-white rounded-3xl p-5 border border-rose-100 shadow-md space-y-4">
+        <div id="quizStageBar" class="grid grid-cols-5 gap-1.5"></div>
+
+        <div class="text-center space-y-2">
+          <div id="quizSubTitle" class="text-xs font-extrabold text-rose-600">ด่าน 1 · ฟังเสียงแล้วเลือกพยัญชนะ</div>
+          <div id="quizPromptBox" class="p-5 bg-rose-50/70 rounded-2xl border border-rose-200 space-y-2">
+            <button onclick="playQuizAudio()" class="px-6 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold text-sm shadow-md active:scale-95 transition inline-flex items-center gap-2 cursor-pointer">
+              <span class="text-xl">🔊</span>
+              <span>กดฟังเสียงคำถาม</span>
+            </button>
+            <div id="quizVisualClue" class="text-sm font-bold text-slate-600"></div>
+          </div>
+        </div>
+
+        <div id="quizChoicesGrid" class="grid grid-cols-2 gap-2.5"></div>
+        <div id="quizFeedback" class="text-center text-xs font-extrabold min-h-[20px]"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FLOATING BOTTOM NAV (CHINESE ACTIVE) -->
+  <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-md md:max-w-lg lg:max-w-xl bg-white/95 backdrop-blur-md shadow-[0_12px_32px_rgba(30,27,75,0.14)] rounded-full px-4 sm:px-5 py-2 flex items-center justify-between border border-slate-100 z-50" aria-label="Main navigation">
+    <button onclick="window.location.href='theme_home.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </span>
+      <span class="text-[10px] font-bold text-slate-400 truncate">Home</span>
+    </button>
+    <button onclick="window.location.href='theme_phonics_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg>
+      </span>
+      <span class="text-[10px] font-bold text-slate-400 truncate">Phonics</span>
+    </button>
+    <button onclick="window.location.href='theme_math_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><line x1="8" x2="16" y1="12" y2="12"/><line x1="12" x2="12" y1="8" y2="16"/></svg>
+      </span>
+      <span class="text-[10px] font-bold text-slate-400 truncate">Math</span>
+    </button>
+    <button onclick="window.location.href='theme_chinese_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-rose-600 text-white shadow-sm">
+        <span class="text-sm font-bold hanzi">中</span>
+      </span>
+      <span class="text-[10px] font-black text-rose-600 truncate">Chinese</span>
+    </button>
+    <button onclick="window.location.href='theme_games.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="2"/></svg>
+      </span>
+      <span class="text-[10px] font-bold text-slate-400 truncate">Games</span>
+    </button>
+    <button onclick="window.location.href='theme_profile.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </span>
+      <span class="text-[10px] font-bold text-slate-400 truncate">Profile</span>
+    </button>
+  </nav>
+
+  <audio id="audioGreatJob" src="/kidobits/audio/great_job.mp3" preload="auto"></audio>
+
+  <script>
+    // =========================================================================
+    // 1. UNIFIED SSOT WALLET & MANDARIN AUDIO ENGINE
+    // =========================================================================
+    let voiceEnabled = localStorage.getItem('kidobits_zh_voice') !== 'off';
+    let lastSpokenZh = '爸爸';
+
+    function syncWallet() {
+      if (window.KidobitsWallet) {
+        const u = KidobitsWallet.getUser();
+        document.getElementById('totalCoins').textContent = (Number(u.stars) || 0).toLocaleString();
+        document.getElementById('streakCount').textContent = Number(u.streak) || 1;
+      }
+    }
+    window.addEventListener('kidobits_wallet_updated', syncWallet);
+    syncWallet();
+
+    function toggleVoice() {
+      voiceEnabled = !voiceEnabled;
+      localStorage.setItem('kidobits_zh_voice', voiceEnabled ? 'on' : 'off');
+      document.getElementById('voiceIcon').textContent = voiceEnabled ? '🔊' : '🔇';
+      document.getElementById('voiceLabel').textContent = voiceEnabled ? 'เสียงเปิด' : 'เสียงปิด';
+    }
+
+    function speakZh(text, rate = 0.85) {
+      lastSpokenZh = text;
+      if (!voiceEnabled || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const ut = new SpeechSynthesisUtterance(text);
+        ut.lang = 'zh-CN';
+        ut.rate = rate;
+        ut.pitch = 1.05;
+        window.speechSynthesis.speak(ut);
+      } catch (e) {}
+    }
+
+    function playGreatJob() {
+      const a = document.getElementById('audioGreatJob');
+      if (a) { a.currentTime = 0; a.play().catch(() => {}); }
+    }
+
+    // =========================================================================
+    // 2. TAB 1: SOUNDBOARD (23 INITIALS + 18 FINALS)
+    // =========================================================================
+    const INITIALS = [
+      { p:'b', th:'ปัว', zh:'波', ex:'爸爸 (bàba - พ่อ)' },
+      { p:'p', th:'พัว', zh:'坡', ex:'朋友 (péngyou - เพื่อน)' },
+      { p:'m', th:'มัว', zh:'摸', ex:'妈妈 (māma - แม่)' },
+      { p:'f', th:'ฟัว', zh:'佛', ex:'飞机 (fēijī - เครื่องบิน)' },
+      { p:'d', th:'เตอ', zh:'得', ex:'大 (dà - ใหญ่)' },
+      { p:'t', th:'เทอ', zh:'特', ex:'他 (tā - เขา)' },
+      { p:'n', th:'เนอ', zh:'讷', ex:'你 (nǐ - เธอ)' },
+      { p:'l', th:'เลอ', zh:'勒', ex:'老师 (lǎoshī - ครู)' },
+      { p:'g', th:'เกอ', zh:'哥', ex:'哥哥 (gēge - พี่ชาย)' },
+      { p:'k', th:'เคอ', zh:'科', ex:'看 (kàn - ดู)' },
+      { p:'h', th:'เฮอ', zh:'喝', ex:'好 (hǎo - ดี)' },
+      { p:'j', th:'จี', zh:'鸡', ex:'家 (jiā - บ้าน)' },
+      { p:'q', th:'ชี', zh:'七', ex:'七 (qī - เจ็ด)' },
+      { p:'x', th:'ซี', zh:'西', ex:'谢谢 (xièxie - ขอบคุณ)' },
+      { p:'zh', th:'จือ', zh:'知', ex:'中国 (Zhōngguó - จีน)' },
+      { p:'ch', th:'ชือ', zh:'吃', ex:'吃 (chī - กิน)' },
+      { p:'sh', th:'ซือ', zh:'诗', ex:'水 (shuǐ - น้ำ)' },
+      { p:'r', th:'ยือ', zh:'日', ex:'日 (rì - พระอาทิตย์)' },
+      { p:'z', th:'จือ', zh:'资', ex:'再见 (zàijiàn - ลาก่อน)' },
+      { p:'c', th:'ชือ', zh:'雌', ex:'菜 (cài - อาหาร)' },
+      { p:'s', th:'ซือ', zh:'思', ex:'三 (sān - สาม)' },
+      { p:'y', th:'อี', zh:'衣', ex:'一 (yī - หนึ่ง)' },
+      { p:'w', th:'อู', zh:'乌', ex:'我 (wǒ - ฉัน)' }
+    ];
+
+    const FINALS = [
+      { p:'a', th:'อา', zh:'啊', ex:'爸爸 (bàba)' },
+      { p:'o', th:'ออ', zh:'喔', ex:'我 (wǒ)' },
+      { p:'e', th:'เออ', zh:'鹅', ex:'喝 (hē)' },
+      { p:'i', th:'อี', zh:'衣', ex:'一 (yī)' },
+      { p:'u', th:'อู', zh:'乌', ex:'书 (shū)' },
+      { p:'ü', th:'อวี', zh:'鱼', ex:'鱼 (yú - ปลา)' },
+      { p:'ai', th:'ไอ', zh:'爱', ex:'爱 (ài - รัก)' },
+      { p:'ei', th:'เอย', zh:'杯', ex:'杯 (bēi - แก้ว)' },
+      { p:'ao', th:'เอา', zh:'好', ex:'好 (hǎo - ดี)' },
+      { p:'ou', th:'โอว', zh:'狗', ex:'狗 (gǒu - หมา)' },
+      { p:'an', th:'อัน', zh:'安', ex:'山 (shān - ภูเขา)' },
+      { p:'en', th:'เอิน', zh:'门', ex:'门 (mén - ประตู)' },
+      { p:'ang', th:'อัง', zh:'汤', ex:'汤 (tāng - ซุป)' },
+      { p:'eng', th:'เอิง', zh:'风', ex:'风 (fēng - ลม)' },
+      { p:'ing', th:'อิง', zh:'星', ex:'星 (xīng - ดาว)' },
+      { p:'ong', th:'อง', zh:'红', ex:'红 (hóng - สีแดง)' }
+    ];
+
+    function renderSoundboard() {
+      document.getElementById('initialsGrid').innerHTML = INITIALS.map((it, idx) => `
+        <button onclick="playBoardItem('init', ${idx})" class="py-2.5 px-1 rounded-2xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-center transition active:scale-95 cursor-pointer">
+          <div class="fredoka text-xl font-bold text-rose-700">${it.p}</div>
+          <div class="text-[10px] font-bold text-slate-500">${it.th}</div>
+        </button>
+      `).join('');
+
+      document.getElementById('finalsGrid').innerHTML = FINALS.map((it, idx) => `
+        <button onclick="playBoardItem('fin', ${idx})" class="py-2.5 px-1 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-center transition active:scale-95 cursor-pointer">
+          <div class="fredoka text-lg font-bold text-amber-800">${it.p}</div>
+          <div class="text-[10px] font-bold text-slate-500">${it.th}</div>
+        </button>
+      `).join('');
+    }
+
+    function playBoardItem(type, idx) {
+      const it = type === 'init' ? INITIALS[idx] : FINALS[idx];
+      document.getElementById('sbBigChar').textContent = it.p;
+      document.getElementById('sbReading').textContent = `${it.p} (${it.th}) · ตัวอย่าง: ${it.ex}`;
+      speakZh(it.zh);
+    }
+    function replayLastBoard() { speakZh(lastSpokenZh); }
+    renderSoundboard();
+
+    // =========================================================================
+    // 3. TAB 2: 4 TONES STUDIO
+    // =========================================================================
+    const TONE_SETS = {
+      ma: [
+        { py:'mā', zh:'妈', th:'แม่', curve:'ˉ เสียง 1 (สูงเรียบ)' },
+        { py:'má', zh:'麻', th:'ป่าน / ชา', curve:'ˊ เสียง 2 (ไต่ขึ้น)' },
+        { py:'mǎ', zh:'马', th:'ม้า 🐴', curve:'ˇ เสียง 3 (ต่ำแล้วขึ้น)' },
+        { py:'mà', zh:'骂', th:'ดุ / ว่า', curve:'ˋ เสียง 4 (ตกสั้น)' }
+      ],
+      ba: [
+        { py:'bā', zh:'八', th:'เลข 8', curve:'ˉ เสียง 1 (สูงเรียบ)' },
+        { py:'bá', zh:'拔', th:'ดึง / ถอน', curve:'ˊ เสียง 2 (ไต่ขึ้น)' },
+        { py:'bǎ', zh:'把', th:'จับ / กำ', curve:'ˇ เสียง 3 (ต่ำแล้วขึ้น)' },
+        { py:'bà', zh:'爸', th:'คุณพ่อ 👨', curve:'ˋ เสียง 4 (ตกสั้น)' }
+      ],
+      ni: [
+        { py:'nī', zh:'妮', th:'เด็กหญิง', curve:'ˉ เสียง 1' },
+        { py:'ní', zh:'泥', th:'โคลน', curve:'ˊ เสียง 2' },
+        { py:'nǐ', zh:'你', th:'เธอ / คุณ', curve:'ˇ เสียง 3' },
+        { py:'nì', zh:'逆', th:'ย้อนกลับ', curve:'ˋ เสียง 4' }
+      ],
+      hao: [
+        { py:'hāo', zh:'薅', th:'ถอนหญ้า', curve:'ˉ เสียง 1' },
+        { py:'háo', zh:'豪', th:'ยิ่งใหญ่', curve:'ˊ เสียง 2' },
+        { py:'hǎo', zh:'好', th:'ดี / เยี่ยม 👍', curve:'ˇ เสียง 3' },
+        { py:'hào', zh:'号', th:'หมายเลข', curve:'ˋ เสียง 4' }
+      ]
+    };
+    let curToneSyllable = 'ma';
+
+    function renderTonesTab() {
+      document.getElementById('toneSyllablesBar').innerHTML = Object.keys(TONE_SETS).map(k => `
+        <button onclick="selectToneSyllable('${k}')" class="px-3.5 py-1.5 rounded-xl font-extrabold text-xs transition cursor-pointer ${k===curToneSyllable?'bg-rose-600 text-white shadow-sm':'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${k}</button>
+      `).join('');
+
+      document.getElementById('tonesCardsGrid').innerHTML = TONE_SETS[curToneSyllable].map((t, i) => `
+        <button onclick="speakZh('${t.zh}')" class="p-4 rounded-2xl bg-rose-50/70 hover:bg-rose-100 border-2 border-rose-200 text-center space-y-1 active:scale-95 transition cursor-pointer">
+          <div class="text-[11px] font-bold text-rose-600">${t.curve}</div>
+          <div class="text-3xl font-black text-slate-800">${t.py} <span class="hanzi text-rose-600">${t.zh}</span></div>
+          <div class="text-xs font-bold text-slate-600">${t.th}</div>
+          <div class="text-[11px] font-extrabold text-amber-600 pt-1">🔊 กดฟัง</div>
+        </button>
+      `).join('');
+    }
+    function selectToneSyllable(k) { curToneSyllable = k; renderTonesTab(); }
+    renderTonesTab();
+
+    // =========================================================================
+    // 4. TAB 3: 5-STAGE TWIST QUIZ + BOSS
+    // =========================================================================
+    const QUIZ_STAGES = {
+      1: { sub:"ด่าน 1 · ฟังเสียงแล้วเลือกพยัญชนะ", speak:"波", clue:"เสียง 'ปัว' ตรงกับพินอินตัวไหน?", choices:["b","p","m","f"], ans:0 },
+      2: { sub:"ด่าน 2 · ฟังเสียงวรรณยุกต์ 4 เสียง", speak:"马", clue:"เสียงต่ำแล้วขึ้น (แปลว่า ม้า 🐴)", choices:["mā","má","mǎ","mà"], ans:2 },
+      3: { sub:"ด่าน 3 · ฟังคำศัพท์พื้นฐาน", speak:"水", clue:"เสียง 'สุ่ย' แปลว่า น้ำ 💧", choices:["huǒ","shuǐ","shān","rì"], ans:1 },
+      4: { sub:"ด่าน 4 · จับคู่คำศัพท์ครอบครัว", speak:"妈妈", clue:"เสียง 'มามะ' แปลว่าอะไร?", choices:["คุณพ่อ","คุณแม่","พี่ชาย","คุณครู"], ans:1 },
+      5: { sub:"👑 Boss ด่าน 5 · ทักทาย 2 พยางค์!", speak:"谢谢", clue:"เสียง 'เซี่ยเซี่ย' แปลว่าอะไร?", choices:["สวัสดี","ลาก่อน","ขอบคุณ 🙏","ขอโทษ"], ans:2 }
+    };
+    let curQuizStage = 1;
+    let clearedQuiz = JSON.parse(localStorage.getItem('kidobits_zh_quiz_cleared') || '[]');
+
+    function renderQuizStage() {
+      const q = QUIZ_STAGES[curQuizStage];
+      document.getElementById('quizStageBar').innerHTML = [1,2,3,4,5].map(l => {
+        const act = l === curQuizStage, clr = clearedQuiz.includes(l);
+        return `<button onclick="goQuizStage(${l})" class="py-1.5 rounded-xl text-[11px] font-extrabold border transition cursor-pointer ${act?'bg-rose-600 text-white border-rose-700':(clr?'bg-emerald-50 text-emerald-700 border-emerald-200':'bg-slate-50 text-slate-600 border-slate-200')}">${clr&&!act?'✓ ':''}${l===5?'👑 Boss':`ด่าน ${l}`}</button>`;
+      }).join('');
+      document.getElementById('quizSubTitle').textContent = q.sub;
+      document.getElementById('quizVisualClue').textContent = q.clue;
+      document.getElementById('quizChoicesGrid').innerHTML = q.choices.map((c, idx) => `
+        <button onclick="answerQuiz(${idx})" class="py-4 rounded-2xl bg-white hover:bg-rose-50 border-2 border-slate-200 hover:border-rose-400 text-lg font-extrabold text-slate-800 shadow-sm active:scale-95 transition cursor-pointer">${c}</button>
+      `).join('');
+      document.getElementById('quizFeedback').textContent = '';
+    }
+    function goQuizStage(l) { curQuizStage = l; renderQuizStage(); speakZh(QUIZ_STAGES[l].speak); }
+    function playQuizAudio() { speakZh(QUIZ_STAGES[curQuizStage].speak); }
+    function answerQuiz(idx) {
+      const q = QUIZ_STAGES[curQuizStage];
+      const fb = document.getElementById('quizFeedback');
+      if (idx === q.ans) {
+        playGreatJob();
+        confetti({ particleCount: curQuizStage===5?80:50, spread: 70, origin: { y: 0.65 } });
+        if (!clearedQuiz.includes(curQuizStage)) {
+          clearedQuiz.push(curQuizStage);
+          localStorage.setItem('kidobits_zh_quiz_cleared', JSON.stringify(clearedQuiz));
+        }
+        const reward = curQuizStage === 5 ? 300 : 150;
+        if (window.KidobitsWallet) {
+          KidobitsWallet.addReward(reward, curQuizStage===5?100:50, {
+            subject: 'Chinese PinYin',
+            subjectIcon: '🏮',
+            lessonId: `ZH_PY_${curQuizStage}`,
+            title: `PinYin Kingdom (ด่าน ${curQuizStage})`,
+            url: 'theme_chinese_pinyin.html',
+            stars: 3, step: curQuizStage, totalSteps: 5
+          });
+          syncWallet();
+        }
+        if (curQuizStage < 5) {
+          fb.textContent = `🎉 ถูกต้อง! รับ +${reward} ⭐ ไปด่าน ${curQuizStage+1}...`;
+          fb.className = "text-center text-xs font-extrabold text-emerald-600";
+          setTimeout(() => { curQuizStage++; renderQuizStage(); playQuizAudio(); }, 1100);
+        } else {
+          fb.textContent = `🏆 พิชิต PinYin Boss สำเร็จ! รับ +${reward} ⭐`;
+          fb.className = "text-center text-xs font-extrabold text-amber-600";
+          renderQuizStage();
+        }
+      } else {
+        fb.textContent = "❌ ลองกดฟังเสียงอีกครั้งนะ!";
+        fb.className = "text-center text-xs font-extrabold text-rose-600";
+      }
+    }
+    renderQuizStage();
+
+    function switchTab(t) {
+      ['board','tones','quiz'].forEach(k => {
+        document.getElementById(`view${k.charAt(0).toUpperCase()+k.slice(1)}`).classList.toggle('hidden', k !== t);
+        document.getElementById(`tab-${k}`).className = k === t
+          ? "py-2.5 px-2 rounded-xl text-xs font-extrabold transition cursor-pointer bg-rose-600 text-white shadow-sm"
+          : "py-2.5 px-2 rounded-xl text-xs font-extrabold transition cursor-pointer text-slate-600 hover:bg-slate-50";
+      });
+      if (t === 'quiz') playQuizAudio();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Kidobits · Science &amp; Space Discovery 🔬🚀</title>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#FFFFFF">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="/js/kidobits_wallet.js"></script>
+  <script src="/js/kidobits_auth.js"></script>
+  <script src="/theme/js/kidobits_student_ssot.js"></script>
+  <script src="/theme/js/kidobits_curriculum_lock.js"></script>
+  <script src="/theme/js/kidobits_dynamic_island.js"></script>
+  <script src="/theme/js/kidobits_device_orientation.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@600;700&family=Prompt:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { -webkit-tap-highlight-color: transparent; user-select: none; box-sizing: border-box; }
+    body {
+      font-family: 'Prompt', 'Plus Jakarta Sans', -apple-system, sans-serif;
+      background: #F0F9FF;
+      color: #0F172A;
+      touch-action: manipulation;
+      overflow-x: hidden;
+    }
+    .font-label { font-family: 'Space Grotesk', sans-serif; }
+    .sentence-active {
+      background-color: #FEF08A;
+      border-radius: 0.5rem;
+      padding: 2px 6px;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    nav.fixed[class*="bottom-"] {
+      bottom: max(12px, calc(10px + env(safe-area-inset-bottom, 0px))) !important;
+    }
+  </style>
+
+  <!-- Open Graph / Social Share Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kidobits.m2igen.com/theme/theme_science_world.html">
+  <meta property="og:title" content="Kidobits · Science &amp; Space Discovery 🔬🚀">
+  <meta property="og:description" content="ตะลุยโลกวิทยาศาสตร์สำหรับเด็ก ทดลองและตอบคำถามสนุกๆ พร้อมเสียงบรรยาย">
+  <meta property="og:image" content="https://kidobits.m2igen.com/assets/og/og_kidobits_main.png">
+  <meta property="og:image:secure_url" content="https://kidobits.m2igen.com/assets/og/og_kidobits_main.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kidobits · Science &amp; Space Discovery 🔬🚀">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://kidobits.m2igen.com/theme/theme_science_world.html">
+  <meta name="twitter:title" content="Kidobits · Science &amp; Space Discovery 🔬🚀">
+  <meta name="twitter:description" content="ตะลุยโลกวิทยาศาสตร์สำหรับเด็ก ทดลองและตอบคำถามสนุกๆ พร้อมเสียงบรรยาย">
+  <meta name="twitter:image" content="https://kidobits.m2igen.com/assets/og/og_kidobits_main.png">
+</head>
+<body class="min-h-screen bg-gradient-to-b from-sky-50 via-white to-indigo-50/40 text-slate-800 pb-28">
+
+  <!-- TOP HEADER (extra top space on mobile for Dynamic Island) -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-sky-100 shadow-sm px-4 sm:px-6 md:px-8 pt-9 sm:pt-3 pb-3">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="/theme/theme_home.html" class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-sky-50 hover:bg-sky-100 flex items-center justify-center text-sky-700 font-bold text-lg transition shadow-sm shrink-0" aria-label="Back Home">
+          ‹
+        </a>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-700 bg-sky-100 px-2 py-0.5 rounded-full">SCIENCE &amp; SPACE LAB</span>
+            <span class="text-[10px] font-bold text-indigo-600 hidden sm:inline">K1 – ป.6</span>
+          </div>
+          <h1 class="text-sm sm:text-lg font-extrabold text-slate-900 tracking-tight truncate">ห้องทดลองวิทยาศาสตร์และอวกาศ 🔬🚀</h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="autoFlowBtn" onclick="toggleAutoFlow()" class="text-[10px] font-extrabold px-2.5 py-1.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200 active:scale-95 transition">
+          ⚡ Auto
+        </button>
+        <div class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-xs font-extrabold flex items-center gap-1 shadow-xs">
+          ⭐ <span id="totalCoins">0</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 md:px-8 pt-3 pb-6">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+
+      <!-- MOBILE COMPACT LESSON PICKER BAR -->
+      <div class="md:hidden flex items-center justify-between gap-2 bg-white rounded-2xl p-2.5 border border-sky-200 shadow-sm">
+        <button onclick="document.getElementById('leftSidebar').classList.toggle('hidden')" class="px-3 py-1.5 rounded-xl bg-sky-50 text-sky-800 font-extrabold text-xs flex items-center gap-1.5 cursor-pointer truncate">
+          <span>🔬</span> <span id="mobileLessonLabel" class="truncate">เลือกบทเรียน (1/24)</span> <span>▾</span>
+        </button>
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="/Kidobits_Science_Curriculum_K_to_P6.pdf" target="_blank" class="text-[10px] font-extrabold text-indigo-700 bg-indigo-50 px-2 py-1 rounded-lg border border-indigo-200">📄 PDF</a>
+          <span class="text-xs font-extrabold text-sky-700" id="mobileProgBadge">0/24</span>
+        </div>
+      </div>
+
+      <!-- LEFT COLUMN: CURRICULUM & 24 LESSONS LIST -->
+      <div id="leftSidebar" class="hidden md:block md:col-span-5 lg:col-span-4 space-y-3.5">
+        <div class="bg-gradient-to-br from-sky-600 via-blue-600 to-indigo-700 rounded-3xl p-5 text-white shadow-lg">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 text-[10px] font-bold mb-1.5">
+                <span>🔭</span> 8 Tiers • 24 Lessons
+              </div>
+              <h2 class="text-lg font-black leading-snug">ฟังเรื่องวิทย์ ➔ ตอบคำถาม</h2>
+              <p class="text-xs text-sky-100 mt-0.5">ร่างกาย พืช สัตว์ แรง ไฟฟ้า และระบบสุริยะ</p>
+            </div>
+            <div class="w-13 h-13 rounded-2xl bg-white/20 border border-white/30 flex items-center justify-center text-3xl shrink-0" style="width:52px;height:52px;">🚀</div>
+          </div>
+
+          <div class="mt-3.5 pt-2.5 border-t border-white/20 flex items-center justify-between text-xs">
+            <span class="text-sky-100 font-semibold" id="overallProgText">ผ่านแล้ว 0/24 บท</span>
+            <span class="font-extrabold text-amber-300" id="overallProgPct">0%</span>
+          </div>
+          <div class="w-full bg-black/20 h-2 rounded-full overflow-hidden mt-1.5">
+            <div id="overallProgBar" class="bg-amber-400 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+
+          <a href="/Kidobits_Science_Curriculum_K_to_P6.pdf" target="_blank" class="mt-3 w-full inline-flex items-center justify-center gap-1.5 bg-white/20 hover:bg-white/30 text-white text-xs font-extrabold py-2 rounded-xl transition">
+            📄 ดาวน์โหลดคู่มือหลักสูตรวิทย์ (PDF)
+          </a>
+        </div>
+
+        <div class="bg-white rounded-3xl p-3.5 border border-sky-100 shadow-sm space-y-2 max-h-[520px] overflow-y-auto no-scrollbar">
+          <div class="flex items-center justify-between px-1">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">บทเรียนทั้งหมด (24 บท)</h3>
+            <span class="text-[10px] font-bold text-sky-600">48 คำถาม</span>
+          </div>
+          <div class="grid grid-cols-1 gap-1.5" id="lessonTabs"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: SCIENCE STORY + INTERACTIVE VISUAL FACT + QUIZ -->
+      <div class="md:col-span-7 lg:col-span-8">
+        <div class="bg-white rounded-3xl p-4 sm:p-6 border border-sky-100 shadow-md space-y-3.5">
+
+          <!-- LESSON HEADER -->
+          <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="text-3xl sm:text-4xl shrink-0" id="lessonEmoji">👀</span>
+              <div class="min-w-0">
+                <span class="text-[10px] font-extrabold uppercase tracking-wide text-sky-700 bg-sky-50 px-2 py-0.5 rounded-full border border-sky-200" id="lessonLevelBadge">Tier 1 · K1</span>
+                <h3 class="text-base sm:text-xl font-black text-slate-900 mt-0.5 truncate" id="lessonTitle">ประสาทสัมผัสทั้ง 5</h3>
+              </div>
+            </div>
+            <button onclick="readWholeLesson()" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs sm:text-sm flex items-center gap-1.5 shadow-sm transition active:scale-95 cursor-pointer shrink-0">
+              <span>🔊</span> เล่าเรื่อง
+            </button>
+          </div>
+
+          <!-- STEP 1: DISCOVERY STORY + KEY CONCEPT -->
+          <div id="stepReadPanel" class="space-y-3">
+            <!-- Key Concept Visual Strip -->
+            <div class="bg-gradient-to-r from-indigo-50 to-sky-50 border border-sky-200/80 rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5">
+              <span class="text-xl shrink-0" id="factIcon">💡</span>
+              <div class="min-w-0">
+                <div class="text-[10px] font-extrabold text-indigo-700 uppercase tracking-wide">KEY SCIENCE FACT</div>
+                <div class="text-xs sm:text-sm font-bold text-slate-800 truncate" id="lessonFact">ตาดู หูฟัง จมูกดม ลิ้นชิม มือสัมผัส</div>
+              </div>
+            </div>
+
+            <!-- Story Sentences -->
+            <div class="bg-sky-50/50 border border-sky-200/70 rounded-2xl p-3.5 sm:p-5">
+              <div id="lessonSentences" class="space-y-2 text-base sm:text-lg leading-relaxed font-medium text-slate-900"></div>
+            </div>
+
+            <!-- Next Step Button -->
+            <button onclick="setLessonStep('quiz', true)" class="w-full py-3 rounded-2xl bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-700 hover:to-indigo-700 text-white font-black text-sm sm:text-base shadow-md transition active:scale-95 cursor-pointer flex items-center justify-center gap-2">
+              <span>🧪</span> ไปตอบคำถามทบทวน ›
+            </button>
+          </div>
+
+          <!-- STEP 2: COMPREHENSION QUIZ (AUTO-PLAY + AUTO-MIC + AUTO-NEXT) -->
+          <div id="stepQuizPanel" class="hidden space-y-3">
+            <div class="flex items-center justify-between text-xs font-extrabold text-slate-500">
+              <button onclick="setLessonStep('read', false)" class="text-sky-600 hover:text-sky-800 cursor-pointer">‹ กลับไปอ่านเรื่อง</button>
+              <span class="bg-indigo-50 text-indigo-700 px-2.5 py-0.5 rounded-full border border-indigo-200" id="quizIndexBadge">ข้อ 1/2</span>
+            </div>
+
+            <div class="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-3.5 flex items-center justify-between gap-2.5">
+              <div class="text-sm sm:text-base font-extrabold text-slate-900" id="quizQuestionText">เราใช้อะไรในการดมกลิ่นดอกไม้?</div>
+              <button onclick="speakQuestion()" class="px-3 py-2 rounded-xl bg-white hover:bg-indigo-100 text-indigo-700 font-extrabold text-xs border border-indigo-200 shrink-0 shadow-xs active:scale-95 cursor-pointer">
+                🔊 ฟังคำถาม
+              </button>
+            </div>
+
+            <div id="quizOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+
+            <div class="flex items-center justify-between gap-2">
+              <div id="quizFeedback" class="flex-1 min-h-[42px] px-3 py-2 rounded-2xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-600 flex items-center justify-center text-center">
+                🔊 แตะเลือกคำตอบหรือพูดตอบผ่านไมค์ได้เลยครับ
+              </div>
+              <button id="quizMicBtn" onclick="toggleQuizMic()" class="px-3 py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold text-xs border border-rose-200 flex items-center gap-1 shrink-0 cursor-pointer">
+                <span id="quizMicIcon">🎤</span><span id="quizMicLabel">ตอบด้วยเสียง</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- STANDARD BOTTOM NAV (Verbatim from theme_home.html, Home Active) -->
+  <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-md md:max-w-lg lg:max-w-xl bg-white/95 backdrop-blur-md shadow-[0_12px_32px_rgba(30,27,75,0.14)] rounded-full px-4 sm:px-5 py-2 flex items-center justify-between border border-slate-100 z-50 transition-all duration-200" aria-label="Main navigation">
+    <button onclick="window.location.href='theme_home.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Home">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-900 text-white shadow-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-black text-slate-900 truncate">Home</span>
+    </button>
+    <button onclick="window.location.href='theme_phonics_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Phonics">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Phonics</span>
+    </button>
+    <button onclick="window.location.href='theme_math_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Math">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><line x1="8" x2="16" y1="12" y2="12"/><line x1="12" x2="12" y1="8" y2="16"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Math</span>
+    </button>
+    <button onclick="window.location.href='theme_chinese_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Chinese">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <span class="text-sm font-bold">中</span>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Chinese</span>
+    </button>
+    <button onclick="window.location.href='theme_games.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Games">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="2"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Games</span>
+    </button>
+    <button onclick="window.location.href='theme_profile.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Profile">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Profile</span>
+    </button>
+  </nav>
+
+<script>
+// ════════════════════════════════════════════════════════
+//  24 PROGRESSIVE SCIENCE & SPACE LESSONS (K1 – ป.6)
+// ════════════════════════════════════════════════════════
+const SCIENCE_LESSONS = [
+  // Tier 1: K1-K2 (ร่างกาย & ธรรมชาติรอบตัว)
+  {
+    id: 1, level: "Tier 1 · K1", title: "ประสาทสัมผัสทั้ง 5", emoji: "👀",
+    factIcon: "💡", fact: "ตาดู หูฟัง จมูกดมกลิ่น ลิ้นรับรส และมือสัมผัส",
+    sentences: [
+      "ร่างกายเรามีประสาทสัมผัสทั้ง 5 อย่างช่วยให้เรียนรู้โลก",
+      "เราใช้ตามองดูสีสัน และใช้หูฟังเสียงเพลงไพเราะ",
+      "จมูกใช้ดมกลิ่นดอกไม้ ลิ้นใช้ชิมรสหวาน ส่วนมือใช้สัมผัสว่าอุ่นหรือเย็น"
+    ],
+    questions: [
+      { q: "เราใช้อวัยวะใดในการดมกลิ่นดอกไม้?", opts: ["หู", "จมูก", "ตา", "ลิ้น"], ans: 1 },
+      { q: "ถ้าอยากรู้ว่าน้ำแข็งเย็นแค่ไหน เราใช้ส่วนใดสัมผัส?", opts: ["มือและผิวหนัง", "เส้นผม", "ฟัน", "เล็บ"], ans: 0 }
+    ]
+  },
+  {
+    id: 2, level: "Tier 1 · K1", title: "ร่างกายแข็งแรง", emoji: "💪",
+    factIcon: "🫀", fact: "หัวใจสูบฉีดเลือด ปอดช่วยหายใจ และสมองช่วยคิด",
+    sentences: [
+      "ในร่างกายเรามีอวัยวะสำคัญที่ทำงานร่วมกันตลอดเวลา",
+      "ปอดช่วยให้เราหายใจรับอากาศบริสุทธิ์เข้าไป",
+      "หัวใจเต้นตึกตักเพื่อสูบฉีดเลือด ส่วนสมองช่วยให้เราคิดและจำเก่ง"
+    ],
+    questions: [
+      { q: "อวัยวะใดช่วยให้เราหายใจรับอากาศ?", opts: ["ปอด", "กระเพาะอาหาร", "ตา", "เข่า"], ans: 0 },
+      { q: "อวัยวะใดทำหน้าที่สูบฉีดเลือดไปทั่วร่างกาย?", opts: ["หู", "หัวใจ", "นิ้วมือ", "จมูก"], ans: 1 }
+    ]
+  },
+  {
+    id: 3, level: "Tier 1 · K2", title: "กลางวันและกลางคืน", emoji: "🌗",
+    factIcon: "☀️", fact: "โลกหมุนรอบตัวเองทำให้เกิดกลางวันและกลางคืน",
+    sentences: [
+      "ในตอนกลางวัน ดวงอาทิตย์ส่องแสงสว่างและให้ความอบอุ่น",
+      "พอตกกลางคืน ท้องฟ้ามืดลง เราจะมองเห็นดวงจันทร์และดวงดาว",
+      "ที่เกิดกลางวันและกลางคืนเพราะโลกของเราหมุนรอบตัวเองอยู่ตลอดเวลา"
+    ],
+    questions: [
+      { q: "สิ่งใดทำให้เกิดกลางวันและกลางคืน?", opts: ["ดวงจันทร์หายไป", "โลกหมุนรอบตัวเอง", "ลมพัดแรง", "ฝนตกหนัก"], ans: 1 },
+      { q: "ในเวลากลางวันเรามักเห็นสิ่งใดให้แสงสว่างบนฟ้า?", opts: ["ดวงอาทิตย์", "หิ่งห้อย", "ดาวตก", "ดาวเสาร์"], ans: 0 }
+    ]
+  },
+
+  // Tier 2: K3 (โลกของสัตว์น่ารัก)
+  {
+    id: 4, level: "Tier 2 · K3", title: "สัตว์เลี้ยงลูกด้วยนมและปลา", emoji: "🐬",
+    factIcon: "🐾", fact: "สัตว์เลี้ยงลูกด้วยนมหายใจด้วยปอด ส่วนปลาหายใจด้วยเหงือก",
+    sentences: [
+      "สัตว์แต่ละชนิดมีวิธีหายใจและที่อยู่อาศัยแตกต่างกัน",
+      "แมว สุนัข และโลมา เป็นสัตว์เลี้ยงลูกด้วยนมที่หายใจด้วยปอด",
+      "ส่วนปลาทองและฉลามอาศัยในน้ำและใช้เหงือกในการหายใจ"
+    ],
+    questions: [
+      { q: "ปลาใช้ส่วนใดในการหายใจใต้น้ำ?", opts: ["จมูก", "เหงือก", "ปีก", "หาง"], ans: 1 },
+      { q: "สัตว์ในข้อใดเป็นสัตว์เลี้ยงลูกด้วยนม?", opts: ["ปลาทอง", "กบ", "โลมา", "ผีเสื้อ"], ans: 2 }
+    ]
+  },
+  {
+    id: 5, level: "Tier 2 · K3", title: "วงจรชีวิตผีเสื้อ", emoji: "🦋",
+    factIcon: "🐛", fact: "ไข่ ➔ หนอน ➔ ดักแด้ ➔ ผีเสื้อแสนสวย",
+    sentences: [
+      "ผีเสื้อไม่ได้เกิดมามีปีกสวยทันที แต่มันเปลี่ยนรูปร่างถึง 4 ระยะ",
+      "เริ่มจากไข่ใบเล็ก ฟักออกมาเป็นหนอนที่กินใบไม้เก่งมาก",
+      "ต่อมาหนอนจะเข้าดักแด้ แล้วจึงกลายเป็นผีเสื้อกางปีกโบยบิน"
+    ],
+    questions: [
+      { q: "ระยะใดที่กินใบไม้เก่งที่สุดในวงจรชีวิตผีเสื้อ?", opts: ["ไข่", "หนอน", "ดักแด้", "รังนก"], ans: 1 },
+      { q: "ก่อนจะกลายเป็นผีเสื้อ หนอนต้องผ่านระยะใด?", opts: ["ลูกอ๊อด", "ดักแด้", "เมล็ด", "ปะการัง"], ans: 1 }
+    ]
+  },
+  {
+    id: 6, level: "Tier 2 · K3", title: "บ้านของสัตว์", emoji: "🐝",
+    factIcon: "🏡", fact: "สัตว์ปรับตัวให้เข้ากับถิ่นที่อยู่ ทั้งป่า ทะเล และขั้วโลก",
+    sentences: [
+      "สัตว์ทุกชนิดเลือกสร้างบ้านในที่ที่ปลอดภัยและมีอาหาร",
+      "หมีขั้วโลกมีขนหนาและไขมันช่วยกันหนาวบนน้ำแข็ง",
+      "ส่วนอูฐอาศัยในทะเลทรายร้อนจัดและเก็บพลังงานไว้ในโหนกได้หลายวัน"
+    ],
+    questions: [
+      { q: "สัตว์ชนิดใดมีขนหนาเพื่อทนอากาศหนาวจัด?", opts: ["อูฐ", "หมีขั้วโลก", "จระเข้", "ลิง"], ans: 1 },
+      { q: "อูฐเหมาะกับการอาศัยอยู่ในสภาพแวดล้อมแบบใด?", opts: ["ทะเลทราย", "ใต้มหาสมุทร", "ขั้วโลกใต้", "บึงน้ำจืด"], ans: 0 }
+    ]
+  },
+
+  // Tier 3: ป.1 (พืชและธรรมชาติ)
+  {
+    id: 7, level: "Tier 3 · ป.1", title: "ส่วนประกอบของพืช", emoji: "🌱",
+    factIcon: "🌿", fact: "รากดูดน้ำ ลำต้นชูกิ่ง ใบสร้างอาหาร ดอกสืบพันธุ์",
+    sentences: [
+      "ต้นไม้หนึ่งต้นมีส่วนประกอบหลักที่ช่วยกันทำงานเหมือนทีม",
+      "รากอยู่ใต้ดินทำหน้าที่ดูดน้ำและแร่ธาตุ ส่วนลำต้นช่วยพยุงและลำเลียงน้ำ",
+      "ใบสีเขียวช่วยสร้างอาหาร และดอกไม้สวยงามช่วยสืบพันธุ์เป็นผลและเมล็ด"
+    ],
+    questions: [
+      { q: "ส่วนใดของพืชที่อยู่ใต้ดินและทำหน้าที่ดูดน้ำ?", opts: ["ดอก", "ใบ", "ราก", "ผล"], ans: 2 },
+      { q: "ส่วนใดของพืชที่มีหน้าที่หลักในการสร้างอาหาร?", opts: ["ใบ", "ราก", "เปลือกไม้", "กลีบดอก"], ans: 0 }
+    ]
+  },
+  {
+    id: 8, level: "Tier 3 · ป.1", title: "พืชปรุงอาหารเองได้", emoji: "🌞",
+    factIcon: "🍃", fact: "การสังเคราะห์ด้วยแสง (Photosynthesis) ใช้น้ำ + แสง + CO₂",
+    sentences: [
+      "พืชสามารถสร้างอาหารเองได้ด้วยกระบวนการสังเคราะห์ด้วยแสง",
+      "ใบพืชที่มีสารสีเขียวชื่อคลอโรฟิลล์ จะรับแสงแดด น้ำ และแก๊สคาร์บอนไดออกไซด์",
+      "ผลลัพธ์ที่ได้คือน้ำตาลสำหรับพืช และแก๊สออกซิเจนให้มนุษย์หายใจ"
+    ],
+    questions: [
+      { q: "สารสีเขียวในใบพืชที่ช่วยรับแสงแดดเรียกว่าอะไร?", opts: ["คลอโรฟิลล์", "ออกซิเจน", "คาร์บอน", "วิตามินซี"], ans: 0 },
+      { q: "พืชปล่อยแก๊สอะไรออกมาให้มนุษย์และสัตว์หายใจ?", opts: ["ฮีเลียม", "ออกซิเจน", "ไนโตรเจน", "ควันไฟ"], ans: 1 }
+    ]
+  },
+  {
+    id: 9, level: "Tier 3 · ป.1", title: "เมล็ดพันธุ์เติบโต", emoji: "🌾",
+    factIcon: "💧", fact: "เมล็ดงอกได้เมื่อมี น้ำ ความชื้น อากาศ และอุณหภูมิเหมาะสม",
+    sentences: [
+      "ภายในเมล็ดพืชเล็กๆ มีต้นอ่อนซ่อนอยู่ข้างใน",
+      "เมื่อเมล็ดได้รับน้ำและอากาศอย่างเพียงพอ เปลือกเมล็ดจะแตกออก",
+      "รากแรกจะงอกลงดินเพื่อหาอาหาร แล้วลำต้นจึงชูยอดขึ้นรับแสงแดด"
+    ],
+    questions: [
+      { q: "สิ่งสำคัญอันดับแรกที่กระตุ้นให้เมล็ดเริ่มงอกคืออะไร?", opts: ["เสียงเพลง", "น้ำและความชื้น", "พลาสติก", "ก้อนหิน"], ans: 1 },
+      { q: "เมื่อเมล็ดงอก ส่วนใดจะยื่นลงไปในดินก่อน?", opts: ["ดอก", "ใบ", "ราก", "ผล"], ans: 2 }
+    ]
+  },
+
+  // Tier 4: ป.2 (สสารและน้ำ)
+  {
+    id: 10, level: "Tier 4 · ป.2", title: "3 สถานะของสสาร", emoji: "🧊",
+    factIcon: "💨", fact: "ของแข็ง (Solid) · ของเหลว (Liquid) · แก๊ส (Gas)",
+    sentences: [
+      "สิ่งของรอบตัวเราแบ่งออกเป็น 3 สถานะ คือ ของแข็ง ของเหลว และแก๊ส",
+      "ก้อนน้ำแข็งเป็นของแข็งที่มีรูปร่างคงที่ ส่วนน้ำเป็นของเหลวที่ไหลเปลี่ยนรูปตามภาชนะ",
+      "เมื่อต้มน้ำจนเดือด น้ำจะกลายเป็นไอน้ำซึ่งอยู่ในสถานะแก๊ส"
+    ],
+    questions: [
+      { q: "ก้อนน้ำแข็งจัดเป็นสสารในสถานะใด?", opts: ["ของแข็ง", "ของเหลว", "แก๊ส", "พลาสมา"], ans: 0 },
+      { q: "ไอน้ำที่ลอยขึ้นจากหม้อต้มน้ำเดือดอยู่ในสถานะใด?", opts: ["ของแข็ง", "ของเหลว", "แก๊ส", "โลหะ"], ans: 2 }
+    ]
+  },
+  {
+    id: 11, level: "Tier 4 · ป.2", title: "วัฏจักรของน้ำ", emoji: "🌧️",
+    factIcon: "☁️", fact: "ระเหย (Evaporation) ➔ ควบแน่นเป็นเมฆ ➔ ตกเป็นฝน",
+    sentences: [
+      "น้ำบนโลกหมุนเวียนเปลี่ยนสถานะเป็นวัฏจักรไม่รู้จบ",
+      "แสงแดดทำให้น้ำในทะเลระเหยกลายเป็นไอน้ำลอยขึ้นสู่ท้องฟ้า",
+      "ไอน้ำจับตัวควบแน่นเป็นก้อนเมฆ แล้วตกลงมาเป็นฝนกลับสู่แม่น้ำและทะเล"
+    ],
+    questions: [
+      { q: "พลังงานจากสิ่งใดทำให้น้ำในทะเลระเหยขึ้นสู่ท้องฟ้า?", opts: ["ดวงจันทร์", "ดวงอาทิตย์", "ภูเขาไฟ", "รถไฟ"], ans: 1 },
+      { q: "ไอน้ำที่เย็นตัวจับกันบนท้องฟ้าจะกลายเป็นอะไร?", opts: ["ทราย", "ก้อนเมฆ", "ก้อนหิน", "เหล็ก"], ans: 1 }
+    ]
+  },
+  {
+    id: 12, level: "Tier 4 · ป.2", title: "จมหรือลอย?", emoji: "⛵",
+    factIcon: "⚖️", fact: "วัตถุที่ความหนาแน่นน้อยกว่าน้ำจะลอย เช่น ไม้ และลูกบอล",
+    sentences: [
+      "ทำไมก้อนหินจึงจมน้ำ แต่เรือไม้ลำใหญ่กลับลอยน้ำได้?",
+      "วัตถุที่มีความหนาแน่นมากกว่าน้ำ เช่น เหรียญหรือก้อนหิน จะจมลงก้นภาชนะ",
+      "ส่วนขวดพลาสติกเปล่าหรือไม้ที่มีอากาศอยู่ภายในจะเบากว่าน้ำจึงลอยขึ้นมา"
+    ],
+    questions: [
+      { q: "สิ่งใดต่อไปนี้มักลอยบนผิวน้ำ?", opts: ["ก้อนหิน", "เหรียญบาท", "ลูกปิงปอง", "ลูกเหล็ก"], ans: 2 },
+      { q: "ทำไมเหรียญโลหะจึงจมน้ำ?", opts: ["เพราะมีความหนาแน่นมากกว่าน้ำ", "เพราะมีสีเงิน", "เพราะกลม", "เพราะเปียกน้ำ"], ans: 0 }
+    ]
+  },
+
+  // Tier 5: ป.3 (แรงและแม่เหล็ก)
+  {
+    id: 13, level: "Tier 5 · ป.3", title: "แรงโน้มถ่วงของโลก", emoji: "🍎",
+    factIcon: "🌍", fact: "แรงโน้มถ่วง (Gravity) ดึงดูดทุกวัตถุเข้าสู่ศูนย์กลางโลก",
+    sentences: [
+      "เมื่อเราโยนลูกบอลขึ้นไปบนฟ้า ลูกบอลจะตกลงมาสู่พื้นเสมอ",
+      "นี่คือการทำงานของแรงโน้มถ่วงที่โลกดึงดูดวัตถุทุกชนิดเอาไว้",
+      "แรงโน้มถ่วงช่วยให้น้ำอยู่ในทะเล และทำให้ตัวเราไม่ลอยเคว้งขึ้นอวกาศ"
+    ],
+    questions: [
+      { q: "แรงใดทำให้ผลแอปเปิ้ลร่วงจากต้นลงสู่พื้นดิน?", opts: ["แรงแม่เหล็ก", "แรงโน้มถ่วง", "แรงลม", "แรงไฟฟ้า"], ans: 1 },
+      { q: "ถ้าไม่มีแรงโน้มถ่วงบนโลก จะเกิดอะไรขึ้น?", opts: ["สิ่งของและคนจะลอยเคว้ง", "ไฟดับ", "ต้นไม้สีฟ้า", "น้ำแข็งละลาย"], ans: 0 }
+    ]
+  },
+  {
+    id: 14, level: "Tier 5 · ป.3", title: "พลังแม่เหล็ก N-S", emoji: "🧲",
+    factIcon: "⚡", fact: "ขั้วต่างกัน (N-S) ดูดกัน · ขั้วเหมือนกัน (N-N) ผลักกัน",
+    sentences: [
+      "แม่เหล็กมี 2 ขั้วเสมอ คือ ขั้วเหนือ (N) และขั้วใต้ (S)",
+      "ถ้าเรานำขั้วต่างกันมาใกล้กัน เช่น เหนือกับใต้ แม่เหล็กจะดูดติดกันแน่น",
+      "แต่ถ้านำขั้วเหมือนกันมาชนกัน แม่เหล็กจะผลักกันออก และดูดได้เฉพาะโลหะกลุ่มเหล็ก"
+    ],
+    questions: [
+      { q: "ถ้านำแม่เหล็กขั้วเหนือ (N) มาใกล้ขั้วเหนือ (N) จะเกิดอะไรขึ้น?", opts: ["ดูดติดกัน", "ผลักกันออก", "ละลาย", "ส่งเสียงดัง"], ans: 1 },
+      { q: "วัตถุใดที่แม่เหล็กสามารถดูดติดได้?", opts: ["ยางลบ", "ไม้บรรทัดพลาสติก", "คลิปหนีบกระดาษเหล็ก", "กระดาษทิชชู่"], ans: 2 }
+    ]
+  },
+  {
+    id: 15, level: "Tier 5 · ป.3", title: "แรงเสียดทาน", emoji: "🛹",
+    factIcon: "🛞", fact: "แรงเสียดทานต้านการเคลื่อนที่ พื้นขรุขระแรงเสียดทานมาก",
+    sentences: [
+      "เวลาเราปั่นจักรยานแล้วหยุดปั่น รถจะค่อยๆ ช้าลงจนหยุดนิ่ง",
+      "สาเหตุมาจากแรงเสียดทานระหว่างยางล้อกับพื้นถนนที่ช่วยต้านการเคลื่อนที่",
+      "พื้นขรุขระมีแรงเสียดทานมากช่วยให้รองเท้าไม่ลื่น ส่วนพื้นน้ำแข็งเรียบมีแรงเสียดทานน้อย"
+    ],
+    questions: [
+      { q: "พื้นแบบใดมีแรงเสียดทานน้อยที่สุดและลื่นง่ายที่สุด?", opts: ["พื้นทราย", "พื้นน้ำแข็งเรียบ", "พื้นหญ้า", "พื้นถนนยางมะตอย"], ans: 1 },
+      { q: "ดอกยางรองเท้าช่วยเพิ่มสิ่งใดเพื่อไม่ให้เราลื่นล้ม?", opts: ["ความร้อน", "แรงเสียดทาน", "แรงแม่เหล็ก", "เสียงสะท้อน"], ans: 1 }
+    ]
+  },
+
+  // Tier 6: ป.4 (แสง เสียง และไฟฟ้า)
+  {
+    id: 16, level: "Tier 6 · ป.4", title: "แสงเดินทางเร็วที่สุด", emoji: "⚡",
+    factIcon: "🌈", fact: "แสงเดินทางเป็นเส้นตรงและเร็วกว่าเสียงมาก (ฟ้าแลบก่อนฟ้าร้อง)",
+    sentences: [
+      "แสงเดินทางเป็นเส้นตรงด้วยความเร็วสูงถึง 300,000 กิโลเมตรต่อวินาที",
+      "เวลาเกิดพายุ เราจึงเห็นแสงฟ้าแลบก่อนที่จะได้ยินเสียงฟ้าร้องเสมอ",
+      "นอกจากนี้แสงสีขาวจากดวงอาทิตย์ยังหักเหผ่านละอองน้ำกลายเป็นสายรุ้ง 7 สีได้ด้วย"
+    ],
+    questions: [
+      { q: "เวลาฝนตกฟ้าร้อง ทำไมเราจึงเห็นฟ้าแลบก่อนได้ยินเสียง?", opts: ["แสงเดินทางเร็วกว่าเสียง", "เสียงเดินทางเร็วกว่าแสง", "ตาอยู่สูงกว่าหู", "เมฆบังเสียง"], ans: 0 },
+      { q: "แสงเดินทางในลักษณะใดในตัวกลางเดียวกัน?", opts: ["เป็นวงกลม", "เป็นเส้นตรง", "ซิกแซก", "ถอยหลัง"], ans: 1 }
+    ]
+  },
+  {
+    id: 17, level: "Tier 6 · ป.4", title: "วงจรไฟฟ้าอย่างง่าย", emoji: "💡",
+    factIcon: "🔋", fact: "วงจรปิดครบสมบูรณ์ = หลอดไฟสว่าง · วงจรเปิด/ขาด = ไฟดับ",
+    sentences: [
+      "วงจรไฟฟ้าอย่างง่ายประกอบด้วย แหล่งกำเนิดไฟฟ้า สายไฟ และเครื่องใช้ไฟฟ้า",
+      "เมื่อสวิตช์ปิดลง กระแสไฟฟ้าจะไหลครบเป็นวงจรปิด ทำให้หลอดไฟสว่าง",
+      "แต่ถ้าสายไฟขาดหรือยกสวิตช์ขึ้น วงจรจะเปิดและกระแสไฟฟ้าจะหยุดไหลทันที"
+    ],
+    questions: [
+      { q: "หลอดไฟจะสว่างเมื่อวงจรไฟฟ้าอยู่ในลักษณะใด?", opts: ["วงจรปิดครบสมบูรณ์", "วงจรเปิด", "ไม่มีถ่านไฟฉาย", "สายไฟขาด"], ans: 0 },
+      { q: "ข้อใดทำหน้าที่เป็นแหล่งกำเนิดไฟฟ้าในไฟฉาย?", opts: ["หลอดไฟ", "สวิตช์", "ถ่านไฟฉาย (แบตเตอรี่)", "พลาสติกหุ้ม"], ans: 2 }
+    ]
+  },
+  {
+    id: 18, level: "Tier 6 · ป.4", title: "ตัวนำและฉนวนไฟฟ้า", emoji: "🔌",
+    factIcon: "🛡️", fact: "ตัวนำ: ทองแดง เหล็ก · ฉนวนป้องกันไฟดูด: ยาง พลาสติก ไม้แห้ง",
+    sentences: [
+      "วัสดุที่ยอมให้กระแสไฟฟ้าไหลผ่านได้เรียกว่า ตัวนำไฟฟ้า เช่น ทองแดงและเงิน",
+      "ส่วนวัสดุที่กั้นไม่ให้ไฟฟ้าไหลผ่านเรียกว่า ฉนวนไฟฟ้า เช่น ยาง พลาสติก และแก้ว",
+      "สายไฟจึงมีไส้ในเป็นทองแดงเพื่อนำไฟ และหุ้มด้วยพลาสติกด้านนอกเพื่อความปลอดภัย"
+    ],
+    questions: [
+      { q: "วัสดุใดเป็นตัวนำไฟฟ้าที่นิยมใช้ทำไส้สายไฟ?", opts: ["ยาง", "ทองแดง", "พลาสติก", "กระดาษ"], ans: 1 },
+      { q: "เหตุใดสายไฟต้องหุ้มด้วยพลาสติกหรือยาง?", opts: ["เพื่อความสวยงามเท่านั้น", "เพราะเป็นฉนวนป้องกันไฟดูด", "ให้สายไฟหนักขึ้น", "เพื่อให้ไฟเดินเร็วขึ้น"], ans: 1 }
+    ]
+  },
+
+  // Tier 7: ป.5 (ระบบนิเวศ & พลังงาน)
+  {
+    id: 19, level: "Tier 7 · ป.5", title: "ห่วงโซ่อาหาร", emoji: "🦁",
+    factIcon: "🌾", fact: "ผู้ผลิต (พืช) ➔ ผู้บริโภคพืช (กระต่าย) ➔ ผู้บริโภคเนื้อ (สิงโต)",
+    sentences: [
+      "ในธรรมชาติ สิ่งมีชีวิตเชื่อมโยงกันด้วยห่วงโซ่อาหารเพื่อส่งต่อพลังงาน",
+      "พืชสีเขียวเป็นผู้ผลิตเพราะสร้างอาหารจากแสงอาทิตย์ได้เอง",
+      "กระต่ายกินหญ้าเป็นผู้บริโภคลำดับที่ 1 และหมาป่าที่กินกระต่ายเป็นผู้บริโภคลำดับถัดไป"
+    ],
+    questions: [
+      { q: "สิ่งมีชีวิตกลุ่มใดทำหน้าที่เป็น 'ผู้ผลิต' ในห่วงโซ่อาหาร?", opts: ["สิงโต", "กระต่าย", "พืชสีเขียว", "นกอินทรี"], ans: 2 },
+      { q: "ในห่วงโซ่ ข้าว ➔ ตั๊กแตน ➔ กบ ➔ งู ใครคือผู้บริโภคพืช?", opts: ["ข้าว", "ตั๊กแตน", "กบ", "งู"], ans: 1 }
+    ]
+  },
+  {
+    id: 20, level: "Tier 7 · ป.5", title: "พลังงานสะอาดหมุนเวียน", emoji: "🌬️",
+    factIcon: "🔋", fact: "แสงอาทิตย์ ลม และน้ำ เป็นพลังงานหมุนเวียนที่ไม่ทำลายโลก",
+    sentences: [
+      "ปัจจุบันโลกกำลังลดการใช้ถ่านหินและน้ำมันที่ทำให้เกิดควันพิษ",
+      "เราหันมาใช้พลังงานหมุนเวียนที่ใช้ไม่หมด เช่น แผงโซลาร์เซลล์รับแสงอาทิตย์",
+      "กังหันลมและเขื่อนผลิตไฟฟ้าพลังน้ำก็ช่วยสร้างไฟฟ้าสะอาดและลดภาวะโลกร้อน"
+    ],
+    questions: [
+      { q: "ข้อใดคือพลังงานหมุนเวียนที่สะอาดและเป็นมิตรต่อสิ่งแวดล้อม?", opts: ["ถ่านหิน", "พลังงานแสงอาทิตย์", "น้ำมันเบนซิน", "ก๊าซพิษ"], ans: 1 },
+      { q: "อุปกรณ์ใดเปลี่ยนแสงแดดให้กลายเป็นพลังงานไฟฟ้า?", opts: ["แผงโซลาร์เซลล์", "แม่เหล็ก", "เข็มทิศ", "เทอร์โมมิเตอร์"], ans: 0 }
+    ]
+  },
+  {
+    id: 21, level: "Tier 7 · ป.5", title: "ภาวะเรือนกระจกและโลกร้อน", emoji: "🌡️",
+    factIcon: "🌳", fact: "ลดขยะ ปลูกต้นไม้ และประหยัดไฟ ช่วยลดแก๊สเรือนกระจก",
+    sentences: [
+      "ชั้นบรรยากาศมีแก๊สเรือนกระจกช่วยเก็บความอบอุ่นให้โลกพอเหมาะ",
+      "แต่ควันรถและโรงงานทำให้แก๊สคาร์บอนไดออกไซด์มากเกินไป โลกจึงร้อนขึ้นเรื่อยๆ",
+      "เราช่วยโลกได้ด้วยการปลูกต้นไม้ ปั่นจักรยาน และคัดแยกขยะรีไซเคิล"
+    ],
+    questions: [
+      { q: "กิจกรรมใดช่วยลดภาวะโลกร้อนได้ดีที่สุด?", opts: ["เผาขยะพลาสติก", "ปลูกต้นไม้และประหยัดไฟ", "เปิดไฟทิ้งไว้ทั้งวัน", "ตัดไม้ทำลายป่า"], ans: 1 },
+      { q: "แก๊สชนิดใดที่เพิ่มขึ้นมากจากควันรถและทำให้โลกร้อนขึ้น?", opts: ["ออกซิเจน", "คาร์บอนไดออกไซด์", "ไอน้ำบริสุทธิ์", "นีออน"], ans: 1 }
+    ]
+  },
+
+  // Tier 8: ป.6 (อวกาศ & ระบบสุริยะ)
+  {
+    id: 22, level: "Tier 8 · ป.6", title: "ระบบสุริยะและดาวเคราะห์ 8 ดวง", emoji: "🪐",
+    factIcon: "☀️", fact: "พุธ ศุกร์ โลก อังคาร พฤหัส เสาร์ ยูเรนัส เนปจูน",
+    sentences: [
+      "ระบบสุริยะมีดวงอาทิตย์เป็นดาวฤกษ์ตรงกลางและมีดาวเคราะห์ 8 ดวงโคจรรอบ",
+      "โลกเป็นดาวเคราะห์ลำดับที่ 3 ที่มีน้ำและอากาศเหมาะสมต่อสิ่งมีชีวิต",
+      "ดาวพฤหัสบดีมีขนาดใหญ่ที่สุด ส่วนดาวเสาร์โดดเด่นด้วยวงแหวนน้ำแข็งสวยงาม"
+    ],
+    questions: [
+      { q: "โลกของเราเป็นดาวเคราะห์ลำดับที่เท่าไรจากดวงอาทิตย์?", opts: ["ลำดับที่ 1", "ลำดับที่ 3", "ลำดับที่ 5", "ลำดับที่ 8"], ans: 1 },
+      { q: "ดาวเคราะห์ดวงใดมีวงแหวนสวยงามชัดเจนและโด่งดังที่สุด?", opts: ["ดาวพุธ", "ดาวอังคาร", "ดาวเสาร์", "โลก"], ans: 2 }
+    ]
+  },
+  {
+    id: 23, level: "Tier 8 · ป.6", title: "ข้างขึ้น-ข้างแรมของดวงจันทร์", emoji: "🌙",
+    factIcon: "🌕", fact: "ดวงจันทร์ไม่มีแสงในตัวเอง แต่สะท้อนแสงจากดวงอาทิตย์",
+    sentences: [
+      "ดวงจันทร์โคจรรอบโลกครบ 1 รอบใช้เวลาประมาณ 29.5 วัน",
+      "ดวงจันทร์ไม่ได้ส่องแสงเอง แต่มันสะท้อนแสงจากดวงอาทิตย์มาสู่สายตาเรา",
+      "เมื่อมุมที่มองเห็นเปลี่ยนไป เราจึงเห็นดวงจันทร์เต็มดวงในวันเพ็ญ และเสี้ยวเล็กๆ ในวันข้างแรม"
+    ],
+    questions: [
+      { q: "เหตุใดเราจึงมองเห็นดวงจันทร์สว่างในตอนกลางคืน?", opts: ["ดวงจันทร์มีไฟในตัว", "สะท้อนแสงจากดวงอาทิตย์", "แสงจากเสาไฟ", "ฟ้าแลบสะท้อน"], ans: 1 },
+      { q: "ดวงจันทร์โคจรรอบโลกใช้เวลาประมาณกี่วัน?", opts: ["1 วัน", "7 วัน", "29.5 วัน", "365 วัน"], ans: 2 }
+    ]
+  },
+  {
+    id: 24, level: "Tier 8 · ป.6", title: "จรวดและสถานีอวกาศ", emoji: "🚀",
+    factIcon: "🛸", fact: "แรงกิริยา-ปฏิกิริยา ดันแก๊สร้อนลงล่างเพื่อให้จรวดพุ่งสู่อวกาศ",
+    sentences: [
+      "นักบินอวกาศเดินทางออกจากโลกด้วยจรวดที่พ่นแก๊สร้อนลงด้านล่างอย่างมหาศาล",
+      "แรงดันนี้ทำให้จรวดทะยานขึ้นด้านบนจนพ้นแรงดึงดูดของโลกตามกฎของนิวตัน",
+      "บนสถานีอวกาศนานาชาติ นักบินต้องอยู่ในสภาพไร้น้ำหนักและทำการทดลองทางวิทยาศาสตร์"
+    ],
+    questions: [
+      { q: "จรวดพุ่งขึ้นสู่ท้องฟ้าได้ด้วยหลักการใด?", opts: ["พ่นแก๊สร้อนลงล่างเพื่อเกิดแรงดันขึ้นบน", "ใช้ใบพัดลมขนาดเล็ก", "ลอยตามก้อนเมฆ", "ใช้แม่เหล็กดูดจากดวงจันทร์"], ans: 0 },
+      { q: "สภาพภายในสถานีอวกาศนานาชาติเป็นอย่างไร?", opts: ["มีแรงโน้มถ่วงหนักกว่าโลก 10 เท่า", "สภาพไร้น้ำหนัก ตัวลอยได้", "มีพายุฝนทุกวัน", "ร้อนเหมือนเตาอบ"], ans: 1 }
+    ]
+  }
+];
+
+// ════════════════════════════════════════════════════════
+//  STATE & PROGRESS
+// ════════════════════════════════════════════════════════
+let currentLessonIdx = 0;
+let currentQuizIdx = 0;
+let currentStep = 'read'; // 'read' | 'quiz'
+let lessonRunId = 0;
+let autoFlowEnabled = true;
+let quizLocked = false;
+let isHandlingSuccess = false;
+let quizRecognition = null;
+let isMicListening = false;
+
+let doneMap = {};
+try {
+  doneMap = JSON.parse(localStorage.getItem('kidobits_science_done_v1') || '{}');
+} catch(e) { doneMap = {}; }
+
+function getWalletStars() {
+  if (window.KidobitsWallet && typeof KidobitsWallet.getUser === 'function') {
+    try { return KidobitsWallet.getUser().stars || 0; } catch(e) {}
+  }
+  return Object.keys(doneMap).length * 2;
+}
+
+function updateOverallProgress() {
+  const doneCount = Object.keys(doneMap).filter(k => doneMap[k]).length;
+  const pct = Math.round((doneCount / SCIENCE_LESSONS.length) * 100);
+  document.getElementById('overallProgText').textContent = `ผ่านแล้ว ${doneCount}/${SCIENCE_LESSONS.length} บท`;
+  document.getElementById('overallProgPct').textContent = `${pct}%`;
+  document.getElementById('overallProgBar').style.width = `${pct}%`;
+  document.getElementById('mobileProgBadge').textContent = `${doneCount}/${SCIENCE_LESSONS.length}`;
+  document.getElementById('totalCoins').textContent = getWalletStars();
+}
+
+// ════════════════════════════════════════════════════════
+//  RENDER TABS & LESSON
+// ════════════════════════════════════════════════════════
+function renderLessonTabs() {
+  const el = document.getElementById('lessonTabs');
+  el.innerHTML = SCIENCE_LESSONS.map((ls, idx) => {
+    const active = idx === currentLessonIdx;
+    const done = !!doneMap[idx];
+    const unlocked = (window.KidobitsLock ? KidobitsLock.isUnlocked('science', idx + 1) : true) || idx === 0 || done || !!doneMap[idx - 1];
+    return `
+      <button onclick="trySelectLesson(${idx}, this)" class="w-full text-left px-3 py-2.5 rounded-2xl border transition flex items-center justify-between gap-2 cursor-pointer ${active ? 'bg-sky-600 text-white border-sky-600 shadow-sm' : unlocked ? 'bg-slate-50 hover:bg-sky-50 text-slate-800 border-slate-200' : 'bg-slate-100/70 text-slate-400 border-slate-200 opacity-70'}">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="text-xl shrink-0">${ls.emoji}</span>
+          <div class="min-w-0">
+            <div class="text-[10px] font-bold ${active ? 'text-sky-100' : 'text-slate-400'}">${ls.level}</div>
+            <div class="text-xs font-extrabold truncate">${ls.id}. ${ls.title}</div>
+          </div>
+        </div>
+        <span class="text-xs shrink-0">${!unlocked ? '🔒' : (done ? '✅' : (active ? '▶' : ''))}</span>
+      </button>
+    `;
+  }).join('');
+}
+
+function trySelectLesson(idx, el) {
+  const unlocked = (window.KidobitsLock ? KidobitsLock.isUnlocked('science', idx + 1) : true) || idx === 0 || !!doneMap[idx] || !!doneMap[idx - 1];
+  if (!unlocked) {
+    if (window.KidobitsLock && KidobitsLock.shakeAndNotify) KidobitsLock.shakeAndNotify(el, SCIENCE_LESSONS[idx].title, false);
+    return;
+  }
+  selectLesson(idx, true);
+}
+
+function selectLesson(idx, autoStartRead = false) {
+  lessonRunId++;
+  stopSpeech();
+  stopQuizMic();
+  currentLessonIdx = idx;
+  currentQuizIdx = 0;
+
+  const sidebar = document.getElementById('leftSidebar');
+  if (sidebar && window.innerWidth < 768) sidebar.classList.add('hidden');
+
+  loadLesson();
+  if (autoStartRead && autoFlowEnabled) {
+    setTimeout(() => readWholeLesson(), 180);
+  }
+}
+
+function loadLesson() {
+  const ls = SCIENCE_LESSONS[currentLessonIdx];
+  document.getElementById('lessonEmoji').textContent = ls.emoji;
+  document.getElementById('lessonLevelBadge').textContent = ls.level;
+  document.getElementById('lessonTitle').textContent = `${ls.id}. ${ls.title}`;
+  document.getElementById('factIcon').textContent = ls.factIcon;
+  document.getElementById('lessonFact').textContent = ls.fact;
+  document.getElementById('mobileLessonLabel').textContent = `${ls.id}/${SCIENCE_LESSONS.length}: ${ls.title}`;
+
+  document.getElementById('lessonSentences').innerHTML = ls.sentences.map((s, i) => `
+    <p onclick="speakSingleSentence(${i}, this)" class="story-line cursor-pointer hover:bg-white/80 rounded-xl px-2 py-1 transition">${s}</p>
+  `).join('');
+
+  setLessonStep('read', false);
+  renderLessonTabs();
+  updateOverallProgress();
+}
+
+function setLessonStep(step, autoSpeak = false) {
+  currentStep = step;
+  stopQuizMic();
+  const readPanel = document.getElementById('stepReadPanel');
+  const quizPanel = document.getElementById('stepQuizPanel');
+  if (step === 'read') {
+    readPanel.classList.remove('hidden');
+    quizPanel.classList.add('hidden');
+  } else {
+    readPanel.classList.add('hidden');
+    quizPanel.classList.remove('hidden');
+    loadQuizQuestion();
+    if (autoSpeak) speakQuestion();
+  }
+}
+
+// ════════════════════════════════════════════════════════
+//  SPEECH SYNTHESIS (th-TH Natural Voice) & AUTO-FLOW
+// ════════════════════════════════════════════════════════
+function speakTh(text, onDone) {
+  if (!window.speechSynthesis) {
+    if (onDone) setTimeout(onDone, 400);
+    return;
+  }
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'th-TH';
+    u.rate = 1.02;
+    const voices = speechSynthesis.getVoices ? speechSynthesis.getVoices() : [];
+    const thVoice = voices.find(v => v.lang.startsWith('th') && (v.name.includes('Natural') || v.name.includes('Online'))) || voices.find(v => v.lang.startsWith('th'));
+    if (thVoice) u.voice = thVoice;
+
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      if (onDone) onDone();
+    };
+    u.onend = finish;
+    u.onerror = finish;
+    speechSynthesis.speak(u);
+    // Fallback guard in case mobile browser misses onend
+    setTimeout(finish, Math.max(2500, text.length * 140));
+  } catch(e) {
+    if (onDone) onDone();
+  }
+}
+
+function stopSpeech() {
+  try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e) {}
+}
+
+function speakSingleSentence(idx, el) {
+  lessonRunId++;
+  document.querySelectorAll('.story-line').forEach(x => x.classList.remove('sentence-active'));
+  if (el) el.classList.add('sentence-active');
+  speakTh(SCIENCE_LESSONS[currentLessonIdx].sentences[idx], () => {
+    if (el) el.classList.remove('sentence-active');
+  });
+}
+
+function readWholeLesson() {
+  const runId = ++lessonRunId;
+  if (currentStep !== 'read') setLessonStep('read', false);
+  const ls = SCIENCE_LESSONS[currentLessonIdx];
+  const lines = document.querySelectorAll('.story-line');
+  let i = 0;
+
+  function nextLine() {
+    if (runId !== lessonRunId) return;
+    lines.forEach(x => x.classList.remove('sentence-active'));
+    if (i >= ls.sentences.length) {
+      if (autoFlowEnabled) {
+        setTimeout(() => {
+          if (runId === lessonRunId) setLessonStep('quiz', true);
+        }, 450);
+      }
+      return;
+    }
+    if (lines[i]) lines[i].classList.add('sentence-active');
+    speakTh(ls.sentences[i], () => {
+      if (runId !== lessonRunId) return;
+      i++;
+      nextLine();
+    });
+  }
+  nextLine();
+}
+
+// ════════════════════════════════════════════════════════
+//  QUIZ & AUTO-MIC
+// ════════════════════════════════════════════════════════
+function loadQuizQuestion() {
+  quizLocked = false;
+  isHandlingSuccess = false;
+  stopQuizMic();
+
+  const ls = SCIENCE_LESSONS[currentLessonIdx];
+  const q = ls.questions[currentQuizIdx];
+  document.getElementById('quizIndexBadge').textContent = `ข้อ ${currentQuizIdx + 1}/${ls.questions.length}`;
+  document.getElementById('quizQuestionText').textContent = q.q;
+
+  document.getElementById('quizOptions').innerHTML = q.opts.map((opt, idx) => `
+    <button onclick="answerQuiz(${idx}, this)" class="p-3 rounded-2xl bg-slate-50 hover:bg-sky-50 border-2 border-slate-200 hover:border-sky-300 text-left font-bold text-sm text-slate-800 transition active:scale-95 cursor-pointer">
+      <span class="inline-block w-5 text-sky-700 font-black">${String.fromCharCode(65 + idx)}.</span> ${opt}
+    </button>
+  `).join('');
+
+  const fb = document.getElementById('quizFeedback');
+  fb.className = "flex-1 min-h-[42px] px-3 py-2 rounded-2xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-600 flex items-center justify-center text-center";
+  fb.textContent = "🔊 แตะเลือกคำตอบหรือพูดตอบผ่านไมค์ได้เลยครับ";
+}
+
+function speakQuestion() {
+  stopQuizMic();
+  const q = SCIENCE_LESSONS[currentLessonIdx].questions[currentQuizIdx];
+  speakTh(q.q, () => {
+    if (autoFlowEnabled && !quizLocked && !isHandlingSuccess && currentStep === 'quiz') {
+      startQuizMic();
+    }
+  });
+}
+
+function updateMicUI(listening) {
+  isMicListening = listening;
+  const btn = document.getElementById('quizMicBtn');
+  const icon = document.getElementById('quizMicIcon');
+  const label = document.getElementById('quizMicLabel');
+  if (!btn) return;
+  if (listening) {
+    btn.className = "px-3 py-2.5 rounded-2xl bg-rose-600 text-white font-extrabold text-xs border border-rose-600 flex items-center gap-1 shrink-0 animate-pulse cursor-pointer";
+    icon.textContent = "🎙️";
+    label.textContent = "กำลังฟัง";
+  } else {
+    btn.className = "px-3 py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold text-xs border border-rose-200 flex items-center gap-1 shrink-0 cursor-pointer";
+    icon.textContent = "🎤";
+    label.textContent = "ตอบด้วยเสียง";
+  }
+}
+
+function stopQuizMic() {
+  if (quizRecognition) {
+    try { quizRecognition.onresult = null; quizRecognition.onerror = null; quizRecognition.onend = null; quizRecognition.abort(); } catch(e) {}
+    quizRecognition = null;
+  }
+  updateMicUI(false);
+}
+
+function toggleQuizMic() {
+  if (isMicListening) stopQuizMic();
+  else startQuizMic();
+}
+
+function matchSpokenChoice(transcript, opts) {
+  const clean = transcript.toLowerCase().trim();
+  if (!clean) return -1;
+  for (let i = 0; i < opts.length; i++) {
+    const o = opts[i].toLowerCase().trim();
+    if (clean.includes(o) || (o.length >= 2 && o.includes(clean))) return i;
+  }
+  const tokens = [
+    ['เอ', 'ข้อเอ', 'ข้อ 1', 'หนึ่ง', 'a', '1'],
+    ['บี', 'ข้อบี', 'ข้อ 2', 'สอง', 'b', '2'],
+    ['ซี', 'ข้อซี', 'ข้อ 3', 'สาม', 'c', '3'],
+    ['ดี', 'ข้อดี', 'ข้อ 4', 'สี่', 'd', '4']
+  ];
+  for (let i = 0; i < Math.min(opts.length, 4); i++) {
+    if (tokens[i].some(t => clean === t || clean.includes(t))) return i;
+  }
+  return -1;
+}
+
+function startQuizMic() {
+  if (quizLocked || isHandlingSuccess || currentStep !== 'quiz') return;
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return;
+  stopQuizMic();
+
+  const rec = new SR();
+  rec.lang = 'th-TH';
+  rec.interimResults = true;
+  rec.maxAlternatives = 3;
+  quizRecognition = rec;
+  updateMicUI(true);
+
+  rec.onresult = (e) => {
+    if (isHandlingSuccess || quizLocked) return;
+    const q = SCIENCE_LESSONS[currentLessonIdx].questions[currentQuizIdx];
+    const res = e.results[e.results.length - 1];
+    for (let a = 0; a < res.length; a++) {
+      const idx = matchSpokenChoice(res[a].transcript || '', q.opts);
+      if (idx !== -1 && (idx === q.ans || res.isFinal)) {
+        stopQuizMic();
+        const btns = document.querySelectorAll('#quizOptions button');
+        answerQuiz(idx, btns[idx]);
+        return;
+      }
+    }
+  };
+  rec.onerror = () => updateMicUI(false);
+  rec.onend = () => { if (quizRecognition === rec) quizRecognition = null; updateMicUI(false); };
+  try { rec.start(); } catch(e) { updateMicUI(false); }
+}
+
+function answerQuiz(idx, btn) {
+  if (quizLocked || isHandlingSuccess) return;
+  const ls = SCIENCE_LESSONS[currentLessonIdx];
+  const q = ls.questions[currentQuizIdx];
+  const fb = document.getElementById('quizFeedback');
+
+  if (idx === q.ans) {
+    isHandlingSuccess = true;
+    quizLocked = true;
+    stopQuizMic();
+
+    if (btn) btn.className = "p-3 rounded-2xl bg-emerald-100 border-2 border-emerald-500 text-left font-black text-sm text-emerald-900 shadow-sm";
+    fb.className = "flex-1 min-h-[42px] px-3 py-2 rounded-2xl bg-emerald-50 border border-emerald-300 text-xs font-black text-emerald-800 flex items-center justify-center text-center";
+    fb.textContent = "🎉 ถูกต้อง! เก่งมากครับ!";
+    if (typeof confetti === 'function') confetti({ particleCount: 45, spread: 60, origin: { y: 0.75 } });
+
+    speakTh("ถูกต้อง เก่งมากครับ", () => {
+      setTimeout(() => {
+        if (currentQuizIdx < ls.questions.length - 1) {
+          currentQuizIdx++;
+          loadQuizQuestion();
+          if (autoFlowEnabled) speakQuestion();
+        } else {
+          const isNew = !doneMap[currentLessonIdx];
+          doneMap[currentLessonIdx] = true;
+          try { localStorage.setItem('kidobits_science_done_v1', JSON.stringify(doneMap)); } catch(e) {}
+          if (window.KidobitsLock && KidobitsLock.markCompleted) {
+            try { KidobitsLock.markCompleted('science', 'S' + (currentLessonIdx + 1), currentLessonIdx + 2); } catch(e) {}
+          }
+          if (isNew && window.KidobitsWallet && typeof KidobitsWallet.addStars === 'function') {
+            try {
+              KidobitsWallet.addStars(3, {
+                subject: 'Science',
+                subjectIcon: '🔬',
+                lessonId: `Science_L${currentLessonIdx + 1}`,
+                title: ls.title,
+                url: 'theme_science_world.html'
+              });
+            } catch(e) {}
+          }
+          updateOverallProgress();
+          renderLessonTabs();
+          fb.textContent = "🏆 จบบทนี้ครบแล้ว (+3 ⭐)! กำลังพาไปบทต่อไป...";
+          speakTh("ยอดเยี่ยม จบบทเรียนนี้แล้ว", () => {
+            if (autoFlowEnabled && currentLessonIdx < SCIENCE_LESSONS.length - 1) {
+              setTimeout(() => selectLesson(currentLessonIdx + 1, true), 900);
+            }
+          });
+        }
+      }, 350);
+    });
+  } else {
+    if (btn) btn.className = "p-3 rounded-2xl bg-rose-100 border-2 border-rose-400 text-left font-bold text-sm text-rose-800 opacity-75";
+    fb.className = "flex-1 min-h-[42px] px-3 py-2 rounded-2xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800 flex items-center justify-center text-center";
+    fb.textContent = "❌ ยังไม่ใช่ครับ ลองเลือกใหม่อีกครั้งนะ";
+  }
+}
+
+function toggleAutoFlow() {
+  autoFlowEnabled = !autoFlowEnabled;
+  const btn = document.getElementById('autoFlowBtn');
+  if (autoFlowEnabled) {
+    btn.textContent = '⚡ Auto';
+    btn.className = 'text-[10px] font-extrabold px-2.5 py-1.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200 active:scale-95 transition';
+  } else {
+    btn.textContent = '⏸ Manual';
+    btn.className = 'text-[10px] font-extrabold px-2.5 py-1.5 rounded-full bg-slate-100 text-slate-500 border border-slate-200 active:scale-95 transition';
+    lessonRunId++;
+    stopSpeech();
+    stopQuizMic();
+  }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  loadLesson();
+});
+</script>
+</body>
+</html>

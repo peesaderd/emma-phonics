@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Kidobits · Daily Quest ภารกิจประจำวัน 🎯</title>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#FFFFFF">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="/js/kidobits_wallet.js"></script>
+  <script src="/js/kidobits_auth.js"></script>
+  <script src="/theme/js/kidobits_student_ssot.js"></script>
+  <script src="/theme/js/kidobits_dynamic_island.js"></script>
+  <script src="/theme/js/kidobits_device_orientation.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@600;700&family=Prompt:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { -webkit-tap-highlight-color: transparent; user-select: none; box-sizing: border-box; }
+    body {
+      font-family: 'Prompt', 'Plus Jakarta Sans', -apple-system, sans-serif;
+      background: #F5F3FF;
+      color: #1E1B4B;
+      touch-action: manipulation;
+      overflow-x: hidden;
+    }
+    .font-label { font-family: 'Space Grotesk', sans-serif; }
+    nav.fixed[class*="bottom-"] {
+      bottom: max(12px, calc(10px + env(safe-area-inset-bottom, 0px))) !important;
+    }
+  </style>
+
+  <!-- Open Graph / Social Share Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kidobits.m2igen.com/theme/theme_daily_quest.html">
+  <meta property="og:title" content="Kidobits · Daily Quest ภารกิจประจำวัน 🎯">
+  <meta property="og:description" content="ภารกิจท้าทายสมองประจำวัน สะสมดาวและเหรียญรางวัลบน Kidobits">
+  <meta property="og:image" content="https://kidobits.m2igen.com/assets/og/og_kidobits_main.png">
+  <meta property="og:image:secure_url" content="https://kidobits.m2igen.com/assets/og/og_kidobits_main.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kidobits · Daily Quest ภารกิจประจำวัน 🎯">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://kidobits.m2igen.com/theme/theme_daily_quest.html">
+  <meta name="twitter:title" content="Kidobits · Daily Quest ภารกิจประจำวัน 🎯">
+  <meta name="twitter:description" content="ภารกิจท้าทายสมองประจำวัน สะสมดาวและเหรียญรางวัลบน Kidobits">
+  <meta name="twitter:image" content="https://kidobits.m2igen.com/assets/og/og_kidobits_main.png">
+</head>
+<body class="min-h-screen bg-gradient-to-b from-indigo-50 via-white to-amber-50/40 text-slate-800 pb-28">
+
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-indigo-100 shadow-sm px-4 sm:px-6 pt-9 sm:pt-3 pb-3">
+    <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="/theme/theme_home.html" class="w-9 h-9 rounded-2xl bg-indigo-50 hover:bg-indigo-100 flex items-center justify-center text-indigo-700 font-bold text-lg transition shadow-sm shrink-0" aria-label="Back Home">‹</a>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded-full">DAILY QUEST</span>
+            <span id="questDateBadge" class="text-[10px] font-bold text-amber-600">วันนี้</span>
+          </div>
+          <h1 class="text-sm sm:text-lg font-extrabold text-slate-900 truncate">ภารกิจประจำวัน 3 ข้อ (+10 ⭐ Bonus)</h1>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="autoFlowBtn" onclick="toggleAutoFlow()" class="text-[10px] font-extrabold px-2.5 py-1.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200 cursor-pointer">⚡ Auto</button>
+        <div class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-xs font-extrabold flex items-center gap-1">
+          ⭐ <span id="headerStars">1,240</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 pt-4 pb-6 space-y-4">
+    <!-- 3-STEP PROGRESS BAR -->
+    <div class="bg-gradient-to-r from-indigo-600 via-purple-600 to-fuchsia-600 rounded-3xl p-4 text-white shadow-lg flex items-center justify-between gap-3">
+      <div>
+        <div class="text-[11px] font-bold text-indigo-100">ความคืบหน้าภารกิจวันนี้</div>
+        <div class="text-lg font-black" id="questProgressTitle">ข้อ 1 / 3 · ลุยเลย!</div>
+      </div>
+      <div class="flex items-center gap-2" id="questStepDots"></div>
+    </div>
+
+    <!-- ACTIVE QUESTION CARD -->
+    <div id="questCard" class="bg-white rounded-3xl p-4 sm:p-6 border border-indigo-100 shadow-md space-y-3.5">
+      <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="qEmoji" class="text-3xl shrink-0">🔬</span>
+          <div class="min-w-0">
+            <span id="qSubjectBadge" class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-sky-100 text-sky-700">SCIENCE</span>
+            <h2 id="qTitle" class="text-base sm:text-lg font-black text-slate-900 mt-0.5 truncate">คำถามที่ 1</h2>
+          </div>
+        </div>
+        <button onclick="speakQuestion()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs flex items-center gap-1.5 shadow-sm cursor-pointer shrink-0">
+          <span>🔊</span> ฟังโจทย์
+        </button>
+      </div>
+
+      <div class="bg-indigo-50/70 border border-indigo-200/80 rounded-2xl p-3.5 sm:p-4">
+        <p id="qText" class="text-sm sm:text-base font-extrabold text-slate-900 leading-relaxed"></p>
+      </div>
+
+      <div id="qOptions" class="space-y-2"></div>
+
+      <div id="qFeedback" class="min-h-[46px] px-3 py-2 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-bold text-slate-600 flex items-center justify-center text-center">
+        🎯 ตอบถูกครบ 3 ข้อรับโบนัส +10 ⭐ และ +20 🪙 ทันที!
+      </div>
+    </div>
+
+    <!-- COMPLETED SUMMARY CARD -->
+    <div id="questDoneCard" class="hidden bg-white rounded-3xl p-6 border-2 border-emerald-300 shadow-lg text-center space-y-3">
+      <div class="text-5xl">🏆</div>
+      <h2 class="text-xl font-black text-slate-900">ภารกิจประจำวันสำเร็จแล้ว!</h2>
+      <p class="text-sm text-slate-600 font-semibold">เก่งมากครับ! วันนี้รับดาวรวมโบนัส <span class="text-amber-600 font-black">+19 ⭐</span> และ <span class="text-indigo-600 font-black">+38 🪙</span> เข้ากระเป๋าเรียบร้อย</p>
+      <div class="grid grid-cols-2 gap-2.5 pt-2">
+        <a href="/theme/theme_shop.html" class="py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-black text-xs sm:text-sm shadow-sm">🎁 ไปแลกรางวัล</a>
+        <a href="/theme/theme_home.html" class="py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs sm:text-sm shadow-sm">🏠 กลับหน้าหลัก</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- STANDARD BOTTOM NAV (Home Active) -->
+  <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-md md:max-w-lg lg:max-w-xl bg-white/95 backdrop-blur-md shadow-[0_12px_32px_rgba(30,27,75,0.14)] rounded-full px-4 sm:px-5 py-2 flex items-center justify-between border border-slate-100 z-50" aria-label="Main navigation">
+    <button onclick="window.location.href='theme_home.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Home">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-900 text-white shadow-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-black text-slate-900 truncate">Home</span>
+    </button>
+    <button onclick="window.location.href='theme_phonics_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Phonics">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Phonics</span>
+    </button>
+    <button onclick="window.location.href='theme_math_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Math">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><line x1="8" x2="16" y1="12" y2="12"/><line x1="12" x2="12" y1="8" y2="16"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Math</span>
+    </button>
+    <button onclick="window.location.href='theme_chinese_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Chinese">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <span class="text-sm font-bold">中</span>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Chinese</span>
+    </button>
+    <button onclick="window.location.href='theme_games.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Games">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="2"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Games</span>
+    </button>
+    <button onclick="window.location.href='theme_profile.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Profile">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Profile</span>
+    </button>
+  </nav>
+
+<script>
+const SCIENCE_POOL = [
+  { subj: "SCIENCE", emoji: "🔬", title: "ประสาทสัมผัส", q: "เราใช้อวัยวะใดในการดมกลิ่นดอกไม้?", opts: ["หู", "จมูก", "ลิ้น"], ans: 1, tip: "จมูกใช้ดมกลิ่น ส่วนลิ้นใช้รับรส" },
+  { subj: "SCIENCE", emoji: "🦋", title: "วงจรชีวิตผีเสื้อ", q: "ก่อนจะกลายเป็นผีเสื้อ หนอนต้องผ่านระยะใด?", opts: ["ลูกอ๊อด", "ดักแด้", "เมล็ด"], ans: 1, tip: "ไข่ ➔ หนอน ➔ ดักแด้ ➔ ผีเสื้อ" },
+  { subj: "SCIENCE", emoji: "🌱", title: "ส่วนประกอบของพืช", q: "ส่วนใดของพืชที่ช่วยสร้างอาหารด้วยแสงแดด?", opts: ["ใบ", "ราก", "กลีบดอก"], ans: 0, tip: "คลอโรฟิลล์ในใบพืชช่วยสังเคราะห์แสง" },
+  { subj: "SCIENCE", emoji: "🪐", title: "ระบบสุริยะ", q: "โลกของเราเป็นดาวเคราะห์ลำดับที่เท่าไรจากดวงอาทิตย์?", opts: ["ลำดับที่ 1", "ลำดับที่ 3", "ลำดับที่ 5"], ans: 1, tip: "พุธ ศุกร์ โลก — โลกอยู่ลำดับที่ 3" },
+  { subj: "SCIENCE", emoji: "🧲", title: "พลังแม่เหล็ก", q: "แม่เหล็กขั้วเหนือ (N) เข้าใกล้ขั้วเหนือ (N) จะเกิดอะไรขึ้น?", opts: ["ดูดติดกัน", "ผลักกันออก", "ไม่เกิดอะไร"], ans: 1, tip: "ขั้วเหมือนกันผลักกัน ขั้วต่างกันดูดกัน" },
+  { subj: "SCIENCE", emoji: "💡", title: "วงจรไฟฟ้า", q: "หลอดไฟจะสว่างเมื่อวงจรไฟฟ้าอยู่ในลักษณะใด?", opts: ["วงจรปิดครบสมบูรณ์", "วงจรเปิด", "สายไฟขาด"], ans: 0, tip: "วงจรปิดครบสมบูรณ์ทำให้กระแสไฟไหลผ่านหลอดไฟได้" }
+];
+
+const LIFE_POOL = [
+  { subj: "LIFE SKILLS", emoji: "🚦", title: "ความปลอดภัย", q: "เมื่อไฟรูปคนข้ามถนนเป็นสีแดง น้องควรทำอย่างไร?", opts: ["วิ่งข้ามทันที", "รอไฟสีเขียวและมองซ้าย-ขวา", "เดินข้ามคนเดียว"], ans: 1, tip: "รอไฟเขียวและจับมือผู้ใหญ่ข้ามทางม้าลายเสมอ" },
+  { subj: "LIFE SKILLS", emoji: "🎒", title: "Need vs Want", q: "ข้อใดคือ 'ของจำเป็น (Need)' สำหรับนักเรียน?", opts: ["หุ่นยนต์ตัวที่ 6", "รองเท้านักเรียนคู่ใหม่ที่ขาด", "สติกเกอร์การ์ตูน"], ans: 1, tip: "Need คือของจำเป็นต่อการเรียนและการใช้ชีวิต" },
+  { subj: "LIFE SKILLS", emoji: "🏺", title: "กระปุก 3 ใบ", q: "ระบบกระปุก 3 ใบช่วยสอนเรื่องใด?", opts: ["ใช้จ่าย - ออม - แบ่งปัน", "ใช้ให้หมดวันเดียว", "ซ่อนเงินใต้เตียง"], ans: 0, tip: "แบ่งเงิน 3 ส่วนช่วยให้มีเงินออมและแบ่งปันผู้อื่น" },
+  { subj: "LIFE SKILLS", emoji: "🎣", title: "Digital Safety", q: "มีลิงก์แจกเพชรฟรีให้กรอกรหัสผ่านผู้ปกครอง ควรทำอย่างไร?", opts: ["รีบกรอกทันที", "ไม่กดและแจ้งผู้ปกครอง", "ส่งต่อให้เพื่อน"], ans: 1, tip: "ลิงก์ขอรหัสผ่านเป็นกลโกงออนไลน์ (Phishing)" },
+  { subj: "LIFE SKILLS", emoji: "😤", title: "จัดการอารมณ์", q: "เมื่อรู้สึกโกรธมาก วิธีแรกที่ช่วยให้ใจเย็นลงคืออะไร?", opts: ["ขว้างของ", "หายใจลึกๆ นับ 1-5", "ตะโกนเสียงดัง"], ans: 1, tip: "หยุดหายใจลึกๆ นับ 1-5 ก่อนพูดหรือทำอะไรเสมอ" },
+  { subj: "LIFE SKILLS", emoji: "🍋", title: "การเงินเบื้องต้น", q: "ต้นทุนน้ำมะนาว 150 บาท ขายได้ 320 บาท ได้กำไรกี่บาท?", opts: ["150 บาท", "170 บาท", "470 บาท"], ans: 1, tip: "กำไร = รายรับ (320) - ต้นทุน (150) = 170 บาท" }
+];
+
+const MIX_POOL = [
+  { subj: "ENGLISH", emoji: "🐱", title: "English Vocab", q: "คำว่า 'Breakfast' หมายถึงมื้ออาหารใด?", opts: ["มื้อเช้า", "มื้อเที่ยง", "มื้อเย็น"], ans: 0, tip: "Breakfast = อาหารเช้า (เบรค-ฟัสท์)" },
+  { subj: "MATH", emoji: "📐", title: "Speed Math", q: "25 + 17 เท่ากับเท่าไร?", opts: ["32", "42", "52"], ans: 1, tip: "25 + 10 = 35, 35 + 7 = 42" },
+  { subj: "ENGLISH", emoji: "🌈", title: "English Vocab", q: "คำว่า 'Rainbow' แปลว่าอะไร?", opts: ["ก้อนเมฆ", "สายรุ้ง", "ดวงอาทิตย์"], ans: 1, tip: "Rainbow = สายรุ้ง (เรน-โบว์)" },
+  { subj: "MATH", emoji: "🧮", title: "Speed Math", q: "ถ้ามีแอปเปิ้ล 36 ผล แบ่งใส่กล่องละ 6 ผล จะได้กี่กล่อง?", opts: ["5 กล่อง", "6 กล่อง", "7 กล่อง"], ans: 1, tip: "36 ÷ 6 = 6 กล่อง" },
+  { subj: "CHINESE", emoji: "🇨🇳", title: "Mandarin Basics", q: "คำว่า '你好 (Nǐ hǎo)' แปลว่าอะไร?", opts: ["ขอบคุณ", "สวัสดี", "ลาก่อน"], ans: 1, tip: "你好 (หนีห่าว) = สวัสดี" },
+  { subj: "MATH", emoji: "⏰", title: "Math Logic", q: "1 ชั่วโมง มีกี่นาที?", opts: ["30 นาที", "60 นาที", "100 นาที"], ans: 1, tip: "1 ชั่วโมง = 60 นาที" }
+];
+
+function getTodayKey() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function getDailyIndices(key) {
+  let hash = 0;
+  for (let i = 0; i < key.length; i++) hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
+  return [hash % SCIENCE_POOL.length, (hash >> 2) % LIFE_POOL.length, (hash >> 4) % MIX_POOL.length];
+}
+
+const TODAY_KEY = getTodayKey();
+const STORAGE_KEY = `kidobits_daily_quest_${TODAY_KEY}`;
+const [i1, i2, i3] = getDailyIndices(TODAY_KEY);
+const QUEST_ITEMS = [SCIENCE_POOL[i1], LIFE_POOL[i2], MIX_POOL[i3]];
+
+let questState = { doneCount: 0, completed: false };
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+  if (saved) questState = saved;
+} catch(e) {}
+
+let currentStep = Math.min(questState.doneCount || 0, 2);
+let autoFlowEnabled = true;
+let locked = false;
+
+function syncStarsBadge() {
+  if (window.KidobitsWallet) {
+    const u = KidobitsWallet.getUser();
+    document.getElementById('headerStars').textContent = (u.stars || 0).toLocaleString();
+  }
+}
+
+function renderDots() {
+  const el = document.getElementById('questStepDots');
+  el.innerHTML = QUEST_ITEMS.map((_, idx) => {
+    const done = questState.completed || idx < questState.doneCount;
+    const active = !questState.completed && idx === currentStep;
+    return `<span class="w-7 h-7 rounded-full grid place-items-center text-xs font-black border ${done ? 'bg-emerald-400 text-slate-900 border-white' : active ? 'bg-white text-indigo-700 border-white' : 'bg-white/20 text-white border-white/30'}">${done ? '✓' : idx + 1}</span>`;
+  }).join('');
+}
+
+function loadQuestStep() {
+  syncStarsBadge();
+  renderDots();
+  document.getElementById('questDateBadge').textContent = TODAY_KEY;
+
+  if (questState.completed) {
+    document.getElementById('questProgressTitle').textContent = "สำเร็จครบ 3 / 3 ข้อแล้ว!";
+    document.getElementById('questCard').classList.add('hidden');
+    document.getElementById('questDoneCard').classList.remove('hidden');
+    return;
+  }
+
+  locked = false;
+  const item = QUEST_ITEMS[currentStep];
+  document.getElementById('questProgressTitle').textContent = `ข้อ ${currentStep + 1} / 3 · ลุยเลย!`;
+  document.getElementById('qEmoji').textContent = item.emoji;
+  document.getElementById('qSubjectBadge').textContent = item.subj;
+  document.getElementById('qTitle').textContent = item.title;
+  document.getElementById('qText').textContent = item.q;
+
+  document.getElementById('qOptions').innerHTML = item.opts.map((opt, idx) => `
+    <button onclick="answerQuest(${idx}, this)" class="w-full p-3.5 rounded-2xl bg-slate-50 hover:bg-indigo-50 border-2 border-slate-200 hover:border-indigo-300 text-left font-bold text-sm text-slate-800 transition active:scale-[0.99] cursor-pointer flex items-center gap-2.5">
+      <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 font-black text-xs grid place-items-center shrink-0">${String.fromCharCode(65 + idx)}</span>
+      <span>${opt}</span>
+    </button>
+  `).join('');
+
+  const fb = document.getElementById('qFeedback');
+  fb.className = "min-h-[46px] px-3 py-2 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-bold text-slate-600 flex items-center justify-center text-center";
+  fb.textContent = "🎯 ตอบถูกข้อนี้รับ +3 ⭐ และ +6 🪙 (ครบ 3 ข้อรับโบนัส +10 ⭐)";
+}
+
+function speakTh(text, onDone) {
+  if (!window.speechSynthesis) { if (onDone) setTimeout(onDone, 300); return; }
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'th-TH'; u.rate = 1.03;
+    let done = false;
+    const fin = () => { if (!done) { done = true; if (onDone) onDone(); } };
+    u.onend = fin; u.onerror = fin;
+    speechSynthesis.speak(u);
+    setTimeout(fin, Math.max(2200, text.length * 130));
+  } catch(e) { if (onDone) onDone(); }
+}
+
+function speakQuestion() {
+  speakTh(QUEST_ITEMS[currentStep].q);
+}
+
+function answerQuest(idx, btn) {
+  if (locked) return;
+  const item = QUEST_ITEMS[currentStep];
+  const fb = document.getElementById('qFeedback');
+  if (idx === item.ans) {
+    locked = true;
+    btn.className = "w-full p-3.5 rounded-2xl bg-emerald-100 border-2 border-emerald-500 text-left font-black text-sm text-emerald-900 flex items-center gap-2.5";
+    fb.className = "min-h-[46px] px-3 py-2 rounded-2xl bg-emerald-50 border border-emerald-300 text-xs sm:text-sm font-black text-emerald-800 flex items-center justify-center text-center";
+    fb.textContent = `🎉 ถูกต้อง (+3 ⭐)! 💡 ${item.tip}`;
+
+    questState.doneCount = Math.max(questState.doneCount || 0, currentStep + 1);
+    const isFinal = currentStep >= 2;
+    if (isFinal) questState.completed = true;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(questState)); } catch(e) {}
+
+    if (window.KidobitsWallet && typeof KidobitsWallet.addReward === 'function') {
+      const stars = isFinal ? 13 : 3;
+      const coins = isFinal ? 26 : 6;
+      KidobitsWallet.addReward(stars, coins, {
+        subject: 'DailyQuest',
+        subjectIcon: '🎯',
+        lessonId: `DQ_${TODAY_KEY}_${currentStep + 1}`,
+        title: `Daily Quest ${currentStep + 1}/3`,
+        url: 'theme_daily_quest.html'
+      });
+    }
+    syncStarsBadge();
+    renderDots();
+    if (typeof confetti === 'function') confetti({ particleCount: isFinal ? 110 : 40, spread: 70, origin: { y: 0.7 } });
+
+    speakTh(`ถูกต้องครับ ${item.tip}`, () => {
+      setTimeout(() => {
+        if (isFinal) loadQuestStep();
+        else {
+          currentStep++;
+          loadQuestStep();
+          if (autoFlowEnabled) speakQuestion();
+        }
+      }, 450);
+    });
+  } else {
+    btn.className = "w-full p-3.5 rounded-2xl bg-rose-100 border-2 border-rose-400 text-left font-bold text-sm text-rose-800 opacity-75 flex items-center gap-2.5";
+    fb.className = "min-h-[46px] px-3 py-2 rounded-2xl bg-amber-50 border border-amber-200 text-xs sm:text-sm font-bold text-amber-800 flex items-center justify-center text-center";
+    fb.textContent = "❌ ยังไม่ใช่ครับ ลองเลือกใหม่อีกทีนะ";
+  }
+}
+
+function toggleAutoFlow() {
+  autoFlowEnabled = !autoFlowEnabled;
+  const btn = document.getElementById('autoFlowBtn');
+  btn.textContent = autoFlowEnabled ? '⚡ Auto' : '⏸ Manual';
+  btn.className = autoFlowEnabled
+    ? 'text-[10px] font-extrabold px-2.5 py-1.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200 cursor-pointer'
+    : 'text-[10px] font-extrabold px-2.5 py-1.5 rounded-full bg-slate-100 text-slate-500 border border-slate-200 cursor-pointer';
+}
+
+window.addEventListener('DOMContentLoaded', loadQuestStep);
+</script>
+</body>
+</html>

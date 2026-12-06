@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Kidobits • English Reading & Comprehension (ฝึกอ่านจับใจความภาษาอังกฤษ)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="/js/kidobits_wallet.js"></script>
+  <script src="/js/kidobits_auth.js"></script>
+  <script src="/theme/js/kidobits_student_ssot.js"></script>
+  <script src="/theme/js/kidobits_dynamic_island.js"></script>
+  <script src="/theme/js/kidobits_device_orientation.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Prompt:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Prompt', -apple-system, sans-serif;
+      background: #F0FDF4;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+    .reading-font { font-family: 'Fredoka', 'Prompt', sans-serif; }
+    .sentence-active {
+      background-color: #FEF08A;
+      border-radius: 0.5rem;
+      padding: 2px 6px;
+    }
+  </style>
+  <script src="/theme/js/kidobits_curriculum_lock.js"></script>
+
+  <!-- Open Graph / Social Share Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kidobits.m2igen.com/theme/theme_english_reading.html">
+  <meta property="og:title" content="Kidobits • English Reading &amp; Comprehension (ฝึกอ่านจับใจความภาษาอังกฤษ)">
+  <meta property="og:description" content="ฝึกอ่านภาษาอังกฤษออกเสียง พร้อมคำแปลและแบบฝึกหัดโต้ตอบสำหรับเด็ก">
+  <meta property="og:image" content="https://kidobits.m2igen.com/assets/og/og_phonics.png">
+  <meta property="og:image:secure_url" content="https://kidobits.m2igen.com/assets/og/og_phonics.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kidobits • English Reading &amp; Comprehension (ฝึกอ่านจับใจความภาษาอังกฤษ)">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://kidobits.m2igen.com/theme/theme_english_reading.html">
+  <meta name="twitter:title" content="Kidobits • English Reading &amp; Comprehension (ฝึกอ่านจับใจความภาษาอังกฤษ)">
+  <meta name="twitter:description" content="ฝึกอ่านภาษาอังกฤษออกเสียง พร้อมคำแปลและแบบฝึกหัดโต้ตอบสำหรับเด็ก">
+  <meta name="twitter:image" content="https://kidobits.m2igen.com/assets/og/og_phonics.png">
+</head>
+<body class="min-h-screen bg-gradient-to-b from-emerald-50 via-white to-teal-50/40 text-slate-800 pb-28">
+
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-emerald-100 shadow-sm px-4 sm:px-6 md:px-8 py-3">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/theme/theme_phonics_map.html" class="w-10 h-10 rounded-2xl bg-emerald-50 hover:bg-emerald-100 flex items-center justify-center text-emerald-700 font-bold text-lg transition shadow-sm">
+          ‹
+        </a>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">ENGLISH READING LAB</span>
+            <span class="text-xs font-bold text-amber-500 flex items-center gap-0.5">🔥 <span id="streakCount">7</span> วัน</span>
+          </div>
+          <h1 class="text-base sm:text-lg md:text-xl font-extrabold text-slate-800 tracking-tight leading-tight">ฝึกอ่านจับใจความภาษาอังกฤษ (Pre-A1 ➔ A2)</h1>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <div class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 text-xs font-extrabold flex items-center gap-1 shadow-sm">
+          ⭐ <span id="totalCoins">1,240</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 md:px-8 pt-4 pb-8">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+
+      <!-- MOBILE COMPACT STORY PICKER BAR -->
+      <div class="md:hidden flex items-center justify-between gap-2 bg-white rounded-2xl p-2.5 border border-emerald-200 shadow-sm">
+        <button onclick="document.getElementById('leftSidebar').classList.toggle('hidden')" class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 font-extrabold text-xs flex items-center gap-1.5 cursor-pointer">
+          <span>📚</span> <span id="mobileStoryLabel">เลือกบทอ่าน (1/12)</span> <span>▾</span>
+        </button>
+        <div class="text-xs font-extrabold text-emerald-700" id="mobileProgBadge">0/12 เรื่อง</div>
+      </div>
+
+      <!-- LEFT COLUMN: CURRICULUM & STORY LIST (hidden by default on mobile, always shown on desktop) -->
+      <div id="leftSidebar" class="hidden md:block md:col-span-5 lg:col-span-4 space-y-4">
+        <div class="bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-600 rounded-3xl p-5 text-white shadow-lg">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-2">
+                <span>📖</span> 4 Levels • 12 Stories
+              </div>
+              <h2 class="text-lg sm:text-xl font-black">อ่านเรื่องสั้น + ตอบคำถาม</h2>
+              <p class="text-xs text-emerald-100 mt-1">ไต่ระดับจาก 2 บรรทัด ➔ อ่านจับใจความ A2</p>
+            </div>
+            <div class="w-14 h-14 rounded-2xl bg-white/20 border border-white/30 flex items-center justify-center text-3xl shrink-0">📚</div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/20 flex items-center justify-between text-xs">
+            <span class="text-emerald-100 font-semibold" id="overallProgText">ผ่านแล้ว 0/12 เรื่อง</span>
+            <span class="font-extrabold text-amber-300" id="overallProgPct">0%</span>
+          </div>
+          <div class="w-full bg-black/20 h-2 rounded-full overflow-hidden mt-1.5">
+            <div id="overallProgBar" class="bg-amber-400 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- STORY LIST -->
+        <div class="bg-white rounded-3xl p-4 border border-emerald-100 shadow-sm space-y-2 max-h-[540px] overflow-y-auto">
+          <div class="flex items-center justify-between mb-1">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">เลือกบทอ่าน (12 เรื่อง)</h3>
+            <span class="text-[10px] font-bold text-emerald-600">36 คำถาม</span>
+          </div>
+          <div class="grid grid-cols-1 gap-2" id="storyTabs"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: READING PASSAGE & COMPREHENSION QUIZ -->
+      <div class="md:col-span-7 lg:col-span-8 space-y-4">
+        <div class="bg-white rounded-3xl p-5 sm:p-6 md:p-8 border border-emerald-100 shadow-md space-y-5">
+
+          <!-- STORY HEADER -->
+          <div class="flex items-center justify-between gap-3 pb-3 border-b border-slate-100">
+            <div class="flex items-center gap-3">
+              <span class="text-3xl sm:text-4xl" id="storyEmoji">🐱</span>
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wide text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200" id="storyLevelBadge">Level 1 · Pre-A1</span>
+                <h3 class="text-lg sm:text-xl font-black text-slate-800 mt-0.5" id="storyTitle">My Red Cat</h3>
+              </div>
+            </div>
+            <button onclick="readWholeStory()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm flex items-center gap-1.5 shadow-sm transition active:scale-95 cursor-pointer shrink-0">
+              <span>🔊</span> อ่านเรื่อง
+            </button>
+          </div>
+
+          <!-- STEP 1: READING PASSAGE BOX -->
+          <div id="stepReadPanel" class="space-y-4">
+            <div class="bg-emerald-50/50 border border-emerald-200/80 rounded-3xl p-4 sm:p-6 space-y-3">
+              <div id="storySentences" class="space-y-2 text-base sm:text-xl leading-relaxed reading-font text-slate-900"></div>
+            </div>
+
+            <button onclick="setReadingStep('quiz', true)" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-black text-sm sm:text-base shadow-md transition active:scale-95 cursor-pointer flex items-center justify-center gap-2">
+              <span>📝</span> ไปตอบคำถาม ›
+            </button>
+          </div>
+
+          <!-- STEP 2: COMPREHENSION QUIZ SECTION (AUTO-PLAY QUESTION + AUTO-MIC + AUTO-NEXT) -->
+          <div id="stepQuizPanel" class="hidden space-y-3">
+            <div class="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3">
+              <div>
+                <div class="reading-font text-base sm:text-lg font-bold text-slate-900" id="quizQuestionEn">What color is the cat?</div>
+                <div class="text-xs text-indigo-700 font-semibold mt-0.5" id="quizQuestionTh">แมวมีสีอะไร?</div>
+              </div>
+              <button onclick="speakQuestion()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-indigo-100 text-indigo-700 font-extrabold text-xs border border-indigo-200 shrink-0 shadow-xs transition active:scale-95 cursor-pointer">
+                🔊 อ่านคำถาม
+              </button>
+            </div>
+
+            <div id="quizOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+
+            <div id="quizFeedback" class="min-h-[44px] p-2.5 sm:p-3 rounded-2xl bg-slate-50 border border-slate-200 text-center text-xs sm:text-sm font-bold text-slate-600 flex items-center justify-center">
+              🔊 AI กำลังอ่านคำถามให้ฟัง... พูดคำตอบหรือแตะเลือกได้เลยครับ
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- STANDARD BOTTOM NAV (FROM theme_home.html WITH PHONICS ACTIVE) -->
+  <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-md md:max-w-lg lg:max-w-xl bg-white/95 backdrop-blur-md shadow-[0_12px_32px_rgba(30,27,75,0.14)] rounded-full px-4 sm:px-5 py-2 flex items-center justify-between border border-slate-100 z-50 transition-all duration-200" aria-label="Main navigation">
+    <button onclick="window.location.href='theme_home.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Home">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Home</span>
+    </button>
+    <button onclick="window.location.href='theme_phonics_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Phonics">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-900 text-white shadow-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-black text-slate-900 truncate">Phonics</span>
+    </button>
+    <button onclick="window.location.href='theme_math_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Math">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><line x1="8" x2="16" y1="12" y2="12"/><line x1="12" x2="12" y1="8" y2="16"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Math</span>
+    </button>
+    <button onclick="window.location.href='theme_chinese_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Chinese">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <span class="text-sm font-bold">中</span>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Chinese</span>
+    </button>
+    <button onclick="window.location.href='theme_games.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Games">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="2"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Games</span>
+    </button>
+    <button onclick="window.location.href='theme_profile.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Profile">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Profile</span>
+    </button>
+  </nav>
+
+  <script>
+    // 12-STORY PROGRESSIVE ENGLISH READING CURRICULUM (CEFR Pre-A1 -> A2)
+    const STORIES = [
+      {
+        id: 1, level: "Level 1 · Pre-A1", title: "My Red Cat", emoji: "🐱",
+        sentences: [
+          "I have a small cat.",
+          "His name is Milo.",
+          "Milo is red and soft.",
+          "He likes to drink milk."
+        ],
+        thai: "ฉันมีแมวตัวเล็กหนึ่งตัว ชื่อของมันคือไมโล ไมโลตัวสีแดงและขนนุ่ม มันชอบดื่มนม",
+        vocab: [
+          { w: "small", th: "เล็ก (สมอลล์)" },
+          { w: "soft", th: "นุ่ม (ซอฟท์)" },
+          { w: "milk", th: "นม (มิลค์)" }
+        ],
+        questions: [
+          { q: "What is the cat's name?", th: "แมวชื่ออะไร?", opts: ["Milo", "Leo", "Max", "Tom"], ans: 0 },
+          { q: "What color is Milo?", th: "ไมโลมีสีอะไร?", opts: ["Blue", "Red", "Black", "Green"], ans: 1 },
+          { q: "What does Milo like to drink?", th: "ไมโลชอบดื่มอะไร?", opts: ["Tea", "Coffee", "Milk", "Juice"], ans: 2 }
+        ]
+      },
+      {
+        id: 2, level: "Level 1 · Pre-A1", title: "A Sunny Day", emoji: "☀️",
+        sentences: [
+          "Today is a sunny day.",
+          "The sky is bright blue.",
+          "Birds sing in the green tree.",
+          "Tom wears his yellow hat."
+        ],
+        thai: "วันนี้เป็นวันแดดจ้า ท้องฟ้าสีฟ้าสดใส นกน้อยร้องเพลงบนต้นไม้สีเขียว ทอมสวมหมวกสีเหลืองของเขา",
+        vocab: [
+          { w: "sunny", th: "แดดจ้า (ซันนี่)" },
+          { w: "sky", th: "ท้องฟ้า (สกาย)" },
+          { w: "hat", th: "หมวก (แฮท)" }
+        ],
+        questions: [
+          { q: "How is the weather today?", th: "วันนี้อากาศเป็นอย่างไร?", opts: ["Rainy", "Snowy", "Sunny", "Windy"], ans: 2 },
+          { q: "Where do the birds sing?", th: "นกร้องเพลงที่ไหน?", opts: ["In the tree", "In the house", "Under a car", "In the sea"], ans: 0 },
+          { q: "What color is Tom's hat?", th: "หมวกของทอมสีอะไร?", opts: ["Red", "Yellow", "Pink", "White"], ans: 1 }
+        ]
+      },
+      {
+        id: 3, level: "Level 1 · Pre-A1", title: "At the Park", emoji: "🏞️",
+        sentences: [
+          "Mia goes to the park.",
+          "She rides her blue bike.",
+          "Her dog runs next to her.",
+          "They are very happy."
+        ],
+        thai: "มีอาไปที่สวนสาธารณะ เธอปั่นจักรยานสีฟ้า สุนัขของเธอวิ่งอยู่ข้างๆ พวกเขามีความสุขมาก",
+        vocab: [
+          { w: "park", th: "สวนสาธารณะ (พาร์ค)" },
+          { w: "bike", th: "จักรยาน (ไบค์)" },
+          { w: "happy", th: "มีความสุข (แฮปปี้)" }
+        ],
+        questions: [
+          { q: "Where does Mia go?", th: "มีอาไปที่ไหน?", opts: ["To school", "To the park", "To the store", "To bed"], ans: 1 },
+          { q: "What does Mia ride?", th: "มีอาปั่นอะไร?", opts: ["A car", "A bus", "A blue bike", "A boat"], ans: 2 },
+          { q: "Who runs next to Mia?", th: "ใครวิ่งอยู่ข้างๆ มีอา?", opts: ["Her cat", "Her dog", "Her mom", "A bird"], ans: 1 }
+        ]
+      },
+      {
+        id: 4, level: "Level 2 · A1", title: "Leo's Breakfast", emoji: "🥞",
+        sentences: [
+          "It is seven o'clock in the morning.",
+          "Leo wakes up and washes his face.",
+          "Mom makes warm pancakes and eggs.",
+          "Leo drinks a glass of orange juice.",
+          "Now he is ready for school."
+        ],
+        thai: "ตอนนี้เจ็ดโมงเช้า ลีโอตื่นนอนและล้างหน้า คุณแม่ทำแพนเค้กอุ่นๆ กับไข่ ลีโอดื่มน้ำส้มหนึ่งแก้ว ตอนนี้เขาพร้อมไปโรงเรียนแล้ว",
+        vocab: [
+          { w: "wakes up", th: "ตื่นนอน (เวคส์ อัพ)" },
+          { w: "pancakes", th: "แพนเค้ก (แพนเค้กส์)" },
+          { w: "ready", th: "พร้อม (เรดี้)" }
+        ],
+        questions: [
+          { q: "What time does Leo wake up?", th: "ลีโอตื่นนอนกี่โมง?", opts: ["Six o'clock", "Seven o'clock", "Nine o'clock", "Ten o'clock"], ans: 1 },
+          { q: "Who makes the pancakes?", th: "ใครทำแพนเค้ก?", opts: ["Dad", "Leo", "Mom", "Sister"], ans: 2 },
+          { q: "What does Leo drink?", th: "ลีโอดื่มอะไร?", opts: ["Orange juice", "Milk", "Tea", "Soda"], ans: 0 }
+        ]
+      },
+      {
+        id: 5, level: "Level 2 · A1", title: "Going to School", emoji: "🚌",
+        sentences: [
+          "Every Monday, Anna takes the yellow school bus.",
+          "She sits near the window with her friend Lily.",
+          "They talk about their favorite story books.",
+          "At eight o'clock, the bus stops at school."
+        ],
+        thai: "ทุกวันจันทร์ แอนนาขึ้นรถโรงเรียนสีเหลือง เธอนั่งริมหน้าต่างกับเพื่อนชื่อลิลลี่ พวกเขาคุยกันเรื่องหนังสือนิทานเล่มโปรด พอแปดโมงรถก็จอดที่โรงเรียน",
+        vocab: [
+          { w: "window", th: "หน้าต่าง (วินโดว์)" },
+          { w: "favorite", th: "ที่ชื่นชอบ (เฟฟเวอริท)" },
+          { w: "stops", th: "จอด/หยุด (สต็อปส์)" }
+        ],
+        questions: [
+          { q: "What color is the school bus?", th: "รถโรงเรียนสีอะไร?", opts: ["Red", "Yellow", "Blue", "Green"], ans: 1 },
+          { q: "Who sits with Anna?", th: "ใครนั่งกับแอนนา?", opts: ["Lily", "Milo", "Mom", "Tom"], ans: 0 },
+          { q: "When does the bus stop at school?", th: "รถจอดที่โรงเรียนกี่โมง?", opts: ["7:00", "8:00", "9:00", "10:00"], ans: 1 }
+        ]
+      },
+      {
+        id: 6, level: "Level 2 · A1", title: "The Toy Shop", emoji: "🧸",
+        sentences: [
+          "Ben and his dad visit a big toy shop.",
+          "Ben sees a robot, a train, and a teddy bear.",
+          "The robot costs ten dollars, and the bear costs five dollars.",
+          "Ben chooses the cute teddy bear for his little sister."
+        ],
+        thai: "เบนกับคุณพ่อไปร้านขายของเล่นขนาดใหญ่ เบนเห็นหุ่นยนต์ รถไฟ และตุ๊กตาหมี หุ่นยนต์ราคา 10 ดอลลาร์ ส่วนตุ๊กตาหมีราคา 5 ดอลลาร์ เบนเลือกตุ๊กตาหมีน่ารักให้น้องสาว",
+        vocab: [
+          { w: "costs", th: "มีราคา (คอสท์ส)" },
+          { w: "chooses", th: "เลือก (ชูสเซส)" },
+          { w: "sister", th: "น้องสาว/พี่สาว (ซิสเทอร์)" }
+        ],
+        questions: [
+          { q: "How much is the teddy bear?", th: "ตุ๊กตาหมีราคาเท่าไหร่?", opts: ["5 dollars", "10 dollars", "15 dollars", "20 dollars"], ans: 0 },
+          { q: "What does Ben choose?", th: "เบนเลือกซื้ออะไร?", opts: ["A robot", "A train", "A teddy bear", "A ball"], ans: 2 },
+          { q: "Who is the gift for?", th: "ของขวัญนี้ซื้อให้ใคร?", opts: ["His dad", "His friend", "His little sister", "His teacher"], ans: 2 }
+        ]
+      },
+      {
+        id: 7, level: "Level 3 · A1+", title: "A Trip to the Zoo", emoji: "🦒",
+        sentences: [
+          "Last Sunday, our family visited the city zoo.",
+          "First, we saw tall giraffes eating green leaves.",
+          "Next, we watched funny monkeys jumping on branches.",
+          "Before going home, we took a photo near the elephant."
+        ],
+        thai: "วันอาทิตย์ที่ผ่านมา ครอบครัวเราไปเที่ยวสวนสัตว์ในเมือง อย่างแรกเราเห็นยีราฟตัวสูงกินใบไม้สีเขียว ต่อมาเราดูลิงแสนซนกระโดดบนกิ่งไม้ ก่อนกลับบ้านเราถ่ายรูปข้างช้าง",
+        vocab: [
+          { w: "visited", th: "ไปเยี่ยมชม (วิซิทเทด)" },
+          { w: "branches", th: "กิ่งไม้ (บรานเชส)" },
+          { w: "photo", th: "รูปถ่าย (โฟโต้)" }
+        ],
+        questions: [
+          { q: "When did the family visit the zoo?", th: "ครอบครัวไปสวนสัตว์เมื่อไหร่?", opts: ["Last Monday", "Last Sunday", "Today", "Tomorrow"], ans: 1 },
+          { q: "What were the giraffes eating?", th: "ยีราฟกำลังกินอะไร?", opts: ["Bananas", "Apples", "Green leaves", "Bread"], ans: 2 },
+          { q: "Where did they take a photo?", th: "พวกเขาถ่ายรูปที่ไหน?", opts: ["Near the lion", "Near the elephant", "At the gate", "On the bus"], ans: 1 }
+        ]
+      },
+      {
+        id: 8, level: "Level 3 · A1+", title: "Rainy Afternoon", emoji: "🌧️",
+        sentences: [
+          "Dark clouds covered the sky after lunch.",
+          "Soon, heavy rain started falling on the roof.",
+          "Sara could not play outside, so she stayed indoors.",
+          "She painted a rainbow and drank hot cocoa."
+        ],
+        thai: "เมฆครึ้มปกคลุมท้องฟ้าหลังมื้อเที่ยง ไม่นานฝนก็ตกหนักลงบนหลังคา ซาร่าออกไปเล่นข้างนอกไม่ได้ เธอจึงอยู่ในบ้าน เธอวาดรูปสายรุ้งและดื่มโกโก้ร้อน",
+        vocab: [
+          { w: "clouds", th: "ก้อนเมฆ (คลาวด์ส)" },
+          { w: "indoors", th: "ในร่ม/ในบ้าน (อินดอร์ส)" },
+          { w: "rainbow", th: "สายรุ้ง (เรนโบว์)" }
+        ],
+        questions: [
+          { q: "Why couldn't Sara play outside?", th: "ทำไมซาร่าออกไปเล่นข้างนอกไม่ได้?", opts: ["It was too hot", "It was raining heavily", "She was sick", "It was night"], ans: 1 },
+          { q: "What did Sara paint?", th: "ซาร่าวาดรูปอะไร?", opts: ["A rainbow", "A cat", "A house", "A flower"], ans: 0 },
+          { q: "What did she drink?", th: "เธอดื่มอะไร?", opts: ["Cold water", "Orange juice", "Hot cocoa", "Milk"], ans: 2 }
+        ]
+      },
+      {
+        id: 9, level: "Level 3 · A1+", title: "Grandma's Garden", emoji: "🌻",
+        sentences: [
+          "Grandma has a wonderful garden behind her house.",
+          "She grows sweet strawberries, tomatoes, and yellow sunflowers.",
+          "Every morning, she waters the plants carefully.",
+          "Butterflies love to fly around the colorful flowers."
+        ],
+        thai: "คุณยายมีสวนแสนวิเศษอยู่หลังบ้าน ท่านปลูกสตรอว์เบอร์รีหวานๆ มะเขือเทศ และดอกทานตะวันสีเหลือง ทุกเช้าท่านรดน้ำต้นไม้อย่างตั้งใจ ผีเสื้อชอบบินรอบดอกไม้หลากสี",
+        vocab: [
+          { w: "behind", th: "ข้างหลัง (บีไฮนด์)" },
+          { w: "grows", th: "ปลูก (โกรวส์)" },
+          { w: "carefully", th: "อย่างระมัดระวัง/ตั้งใจ (แคร์ฟูลลี่)" }
+        ],
+        questions: [
+          { q: "Where is Grandma's garden?", th: "สวนของคุณยายอยู่ที่ไหน?", opts: ["In front of the school", "Behind her house", "Inside the room", "Near the river"], ans: 1 },
+          { q: "Which flower does Grandma grow?", th: "คุณยายปลูกดอกไม้อะไร?", opts: ["Roses", "Sunflowers", "Lotus", "Tulips"], ans: 1 },
+          { q: "What flies around the flowers?", th: "อะไรบินรอบดอกไม้?", opts: ["Butterflies", "Dogs", "Cats", "Fish"], ans: 0 }
+        ]
+      },
+      {
+        id: 10, level: "Level 4 · A2", title: "The Lost Puppy", emoji: "🐕",
+        sentences: [
+          "On his way home, Max heard a soft sound near a bench.",
+          "He found a tiny brown puppy shivering in the cool wind.",
+          "The puppy had a silver collar with a phone number on it.",
+          "Max called the owner, and a kind lady came to pick up her pet.",
+          "She thanked Max warmly for helping."
+        ],
+        thai: "ระหว่างทางกลับบ้าน แม็กซ์ได้ยินเสียงเบาๆ ข้างม้านั่ง เขาเจอลูกหมาสีน้ำตาลตัวจิ๋วกำลังสั่นท่ามกลางลมเย็น ลูกหมามีปลอกคอสีเงินที่มีเบอร์โทรติดอยู่ แม็กซ์โทรหาเจ้าของ แล้วคุณป้าใจดีก็มารับสัตว์เลี้ยงของเธอ เธอขอบคุณแม็กซ์อย่างอบอุ่น",
+        vocab: [
+          { w: "shivering", th: "ตัวสั่น (ชิฟเวอริ่ง)" },
+          { w: "collar", th: "ปลอกคอ (คอลลาร์)" },
+          { w: "owner", th: "เจ้าของ (โอนเนอร์)" }
+        ],
+        questions: [
+          { q: "Where did Max find the puppy?", th: "แม็กซ์เจอลูกหมาที่ไหน?", opts: ["Near a bench", "Inside a car", "At school", "In a shop"], ans: 0 },
+          { q: "How did Max find the owner?", th: "แม็กซ์หาเจ้าของเจอได้อย่างไร?", opts: ["Asked the police", "Called the number on the collar", "Followed the puppy", "Posted online"], ans: 1 },
+          { q: "How did the owner feel?", th: "เจ้าของรู้สึกอย่างไร?", opts: ["Angry", "Sad", "Thankful", "Sleepy"], ans: 2 }
+        ]
+      },
+      {
+        id: 11, level: "Level 4 · A2", title: "Healthy Habits", emoji: "🥗",
+        sentences: [
+          "Staying healthy helps us feel strong and energetic every day.",
+          "First, we should eat fresh vegetables and fruit instead of too much candy.",
+          "Second, playing sports or walking for thirty minutes keeps our heart fit.",
+          "Finally, sleeping eight hours at night helps our brain rest and grow."
+        ],
+        thai: "การดูแลสุขภาพช่วยให้เรารู้สึกแข็งแรงและมีพลังทุกวัน อย่างแรกเราควรกินผักผลไม้สดแทนขนมหวานมากเกินไป อย่างที่สองเล่นกีฬาหรือเดิน 30 นาทีช่วยให้หัวใจแข็งแรง สุดท้ายการนอน 8 ชั่วโมงตอนกลางคืนช่วยให้สมองพักผ่อนและเติบโต",
+        vocab: [
+          { w: "energetic", th: "มีพลัง (เอเนอร์เจทิค)" },
+          { w: "instead of", th: "แทนที่จะ (อินสเตด ออฟ)" },
+          { w: "brain", th: "สมอง (เบรน)" }
+        ],
+        questions: [
+          { q: "What should we eat instead of too much candy?", th: "เราควรกินอะไรแทนขนมหวาน?", opts: ["Ice cream", "Fresh vegetables and fruit", "Chips", "Soda"], ans: 1 },
+          { q: "How many minutes should we walk or play sports?", th: "ควรเดินหรือเล่นกีฬากี่นาที?", opts: ["5 minutes", "10 minutes", "30 minutes", "2 hours"], ans: 2 },
+          { q: "Why is sleeping 8 hours important?", th: "ทำไมการนอน 8 ชั่วโมงจึงสำคัญ?", opts: ["Helps our brain rest and grow", "Makes us hungry", "Makes us late", "Saves electricity"], ans: 0 }
+        ]
+      },
+      {
+        id: 12, level: "Level 4 · A2", title: "The Space Dream", emoji: "🚀",
+        sentences: [
+          "Every night, Maya looks at the shining stars through her telescope.",
+          "She loves reading science books about planets and astronauts.",
+          "Her biggest dream is to travel to Mars in a silver rocket.",
+          "To reach her goal, she studies math and English very hard every day."
+        ],
+        thai: "ทุกคืนมายามองดูดวงดาวส่องแสงผ่านกล้องโทรทรรศน์ของเธอ เธอชอบอ่านหนังสือวิทยาศาสตร์เกี่ยวกับดาวเคราะห์และนักบินอวกาศ ความฝันที่ยิ่งใหญ่ที่สุดคือเดินทางไปดาวอังคารด้วยจรวดสีเงิน เพื่อไปให้ถึงเป้าหมาย เธอจึงตั้งใจเรียนคณิตศาสตร์และภาษาอังกฤษอย่างหนักทุกวัน",
+        vocab: [
+          { w: "telescope", th: "กล้องโทรทรรศน์ (เทเลสโคป)" },
+          { w: "astronauts", th: "นักบินอวกาศ (แอสโทรนอทส์)" },
+          { w: "goal", th: "เป้าหมาย (โกล)" }
+        ],
+        questions: [
+          { q: "What does Maya use to look at the stars?", th: "มายาใช้อะไรมองดูดาว?", opts: ["Glasses", "A telescope", "A camera", "A mirror"], ans: 1 },
+          { q: "Where does Maya dream of traveling?", th: "มายาฝันอยากเดินทางไปที่ไหน?", opts: ["To the ocean", "To Mars", "To London", "To a mountain"], ans: 1 },
+          { q: "What subjects does she study hard?", th: "เธอตั้งใจเรียนวิชาอะไร?", opts: ["Art and music", "Math and English", "History and PE", "Cooking"], ans: 1 }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = 'kidobits_english_reading_progress_v1';
+    let currentStoryIdx = 0;
+    let currentQuizIdx = 0;
+    let currentStep = 'read';
+    let quizLocked = false;
+    let isHandlingSuccess = false;
+    let autoFlowEnabled = true;
+    let hasUserInteracted = false;
+    let hasStartedFirstAutoPlay = false;
+    let readingRunId = 0;
+    let quizRecognition = null;
+    let isMicListening = false;
+
+    document.addEventListener('pointerdown', () => {
+      hasUserInteracted = true;
+      if (!hasStartedFirstAutoPlay && currentStep === 'read') {
+        hasStartedFirstAutoPlay = true;
+        readWholeStory();
+      }
+    }, { once: true });
+
+    function getDoneMap() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) { return {}; } }
+
+    function markStoryDone(storyIdx) {
+      const map = getDoneMap();
+      if (!map[storyIdx]) {
+        map[storyIdx] = true;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+        if (window.KidobitsLock && KidobitsLock.markCompleted) {
+          try { KidobitsLock.markCompleted('englishExtra', 'ER_' + (storyIdx + 1), storyIdx + 2); } catch(e) {}
+        }
+        if (window.KidobitsStudentSSOT && typeof window.KidobitsStudentSSOT.addStars === 'function') window.KidobitsStudentSSOT.addStars(2);
+        else if (window.KidobitsWallet && typeof window.KidobitsWallet.addCoins === 'function') window.KidobitsWallet.addCoins(2, { subject: 'EnglishReading', subjectIcon: '📖', lessonId: 'ER_' + (storyIdx + 1), title: STORIES[storyIdx]?.title || '', url: 'theme_english_reading.html' });
+      }
+      updateOverallProgress();
+      renderStoryTabs();
+    }
+
+    function updateOverallProgress() {
+      const map = getDoneMap();
+      const count = Object.keys(map).length;
+      const total = STORIES.length;
+      const pct = Math.round((count / total) * 100);
+      document.getElementById('overallProgText').textContent = `ผ่านแล้ว ${count}/${total} เรื่อง`;
+      document.getElementById('overallProgPct').textContent = `${pct}%`;
+      document.getElementById('overallProgBar').style.width = `${pct}%`;
+      const mp = document.getElementById('mobileProgBadge'); if (mp) mp.textContent = `${count}/${total} เรื่อง`;
+      if (window.KidobitsStudentSSOT) {
+        const st = window.KidobitsStudentSSOT.getStudentData();
+        if (st.stars !== undefined) document.getElementById('totalCoins').textContent = st.stars.toLocaleString();
+        if (st.streak !== undefined) document.getElementById('streakCount').textContent = st.streak;
+      }
+    }
+
+    function renderStoryTabs() {
+      const map = getDoneMap();
+      document.getElementById('storyTabs').innerHTML = STORIES.map((st, idx) => {
+        const active = idx === currentStoryIdx;
+        const done = !!map[idx];
+        const unlocked = (window.KidobitsLock ? KidobitsLock.isUnlocked('englishExtra', idx + 1) : true) || idx === 0 || done || !!map[idx - 1];
+        return `
+          <button onclick="trySelectStory(${idx}, this)" class="p-3 rounded-2xl flex items-center gap-3 transition cursor-pointer border text-left ${
+            active ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
+            : done ? 'bg-emerald-50/70 text-emerald-900 border-emerald-200 hover:bg-emerald-100/70'
+            : unlocked ? 'bg-white hover:bg-emerald-50/50 text-slate-700 border-slate-200'
+            : 'bg-slate-100/70 text-slate-400 border-slate-200 opacity-70'
+          }">
+            <span class="text-2xl shrink-0">${st.emoji}</span>
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-extrabold truncate">${st.id}. ${st.title} ${!unlocked ? '🔒' : (done ? '✅' : '')}</div>
+              <div class="text-[10px] ${active ? 'text-emerald-100' : 'text-slate-400'}">${st.level}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function trySelectStory(idx, el) {
+      const map = getDoneMap();
+      const unlocked = (window.KidobitsLock ? KidobitsLock.isUnlocked('englishExtra', idx + 1) : true) || idx === 0 || !!map[idx] || !!map[idx - 1];
+      if (!unlocked) {
+        if (window.KidobitsLock && KidobitsLock.shakeAndNotify) KidobitsLock.shakeAndNotify(el, STORIES[idx].title, false);
+        return;
+      }
+      selectStory(idx);
+    }
+
+    function selectStory(idx, shouldAutoPlay = true) {
+      hasUserInteracted = true;
+      document.getElementById('leftSidebar')?.classList.add('hidden');
+      currentStoryIdx = idx;
+      currentQuizIdx = 0;
+      renderStoryTabs();
+      loadStory(shouldAutoPlay && autoFlowEnabled);
+    }
+
+
+    function setReadingStep(step, autoSpeak = false) {
+      currentStep = step;
+      const readPanel = document.getElementById('stepReadPanel');
+      const quizPanel = document.getElementById('stepQuizPanel');
+
+      if (step === 'quiz') {
+        readingRunId++;
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        readPanel.classList.add('hidden');
+        quizPanel.classList.remove('hidden');
+        if (autoSpeak) speakQuestion();
+      } else {
+        stopQuizMic();
+        quizPanel.classList.add('hidden');
+        readPanel.classList.remove('hidden');
+      }
+    }
+
+    function loadStory(autoPlayStory = false) {
+      readingRunId++;
+      stopQuizMic();
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      const st = STORIES[currentStoryIdx];
+      document.getElementById('storyEmoji').textContent = st.emoji;
+      document.getElementById('storyLevelBadge').textContent = st.level;
+      document.getElementById('storyTitle').textContent = `${st.id}. ${st.title}`;
+      const ml = document.getElementById('mobileStoryLabel'); if (ml) ml.textContent = `เลือกบทอ่าน (${st.id}/${STORIES.length})`;
+      setReadingStep('read', false);
+
+      document.getElementById('storySentences').innerHTML = st.sentences.map((s, i) => `
+        <div onclick="speakSentence(${i}, this)" class="story-line cursor-pointer hover:bg-emerald-100/60 rounded-xl px-2 py-1 transition">
+          ${s}
+        </div>
+      `).join('');
+
+      loadQuizQuestion();
+      if (autoPlayStory && hasUserInteracted && autoFlowEnabled) {
+        hasStartedFirstAutoPlay = true;
+        setTimeout(() => readWholeStory(), 300);
+      }
+    }
+
+    function speakEn(text, onEnd) {
+      if (!('speechSynthesis' in window)) { if (onEnd) onEnd(); return; }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = 0.88;
+      const voices = window.speechSynthesis.getVoices();
+      const v = voices.find(x => /natural|google.*us|en-us/i.test(x.name + x.lang)) || voices.find(x => x.lang.startsWith('en'));
+      if (v) u.voice = v;
+      u.onend = () => { if (onEnd) onEnd(); };
+      u.onerror = () => { if (onEnd) onEnd(); };
+      window.speechSynthesis.speak(u);
+    }
+
+    function speakSentence(idx, el) {
+      hasUserInteracted = true;
+      readingRunId++;
+      document.querySelectorAll('.story-line').forEach(x => x.classList.remove('sentence-active'));
+      if (el) el.classList.add('sentence-active');
+      speakEn(STORIES[currentStoryIdx].sentences[idx], () => {
+        if (el) el.classList.remove('sentence-active');
+      });
+    }
+
+    function readWholeStory() {
+      hasUserInteracted = true;
+      const runId = ++readingRunId;
+      if (currentStep !== 'read') setReadingStep('read', false);
+      const st = STORIES[currentStoryIdx];
+      const lines = document.querySelectorAll('.story-line');
+      let idx = 0;
+      function nextLine() {
+        if (runId !== readingRunId) return;
+        lines.forEach(x => x.classList.remove('sentence-active'));
+        if (idx >= st.sentences.length) {
+          setTimeout(() => {
+            if (runId === readingRunId) setReadingStep('quiz', true);
+          }, 450);
+          return;
+        }
+        if (lines[idx]) lines[idx].classList.add('sentence-active');
+        speakEn(st.sentences[idx], () => {
+          if (runId !== readingRunId) return;
+          idx++;
+          nextLine();
+        });
+      }
+      nextLine();
+    }
+
+    function updateMicUI(listening) {
+      isMicListening = listening;
+      const btn = document.getElementById('quizMicBtn');
+      const icon = document.getElementById('quizMicIcon');
+      const label = document.getElementById('quizMicLabel');
+      if (!btn || !icon || !label) return;
+      if (listening) {
+        btn.className = "px-3 py-1.5 rounded-xl bg-rose-600 text-white font-extrabold text-xs border border-rose-600 flex items-center gap-1.5 shadow-sm animate-pulse cursor-pointer";
+        icon.textContent = "🎙️";
+        label.textContent = "กำลังฟัง...";
+      } else {
+        btn.className = "px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold text-xs border border-rose-200 flex items-center gap-1.5 transition cursor-pointer";
+        icon.textContent = "🎤";
+        label.textContent = "กดพูดตอบ";
+      }
+    }
+
+    function stopQuizMic() {
+      if (quizRecognition) {
+        try { quizRecognition.onresult = null; quizRecognition.onerror = null; quizRecognition.onend = null; quizRecognition.abort(); } catch (e) {}
+        quizRecognition = null;
+      }
+      updateMicUI(false);
+    }
+
+    function toggleQuizMic() {
+      hasUserInteracted = true;
+      if (isMicListening) stopQuizMic();
+      else startQuizMic();
+    }
+
+    const READING_CONTRACTIONS = [
+      [/\bi'm\b/g, 'i am'], [/\bit's\b/g, 'it is'], [/\bhe's\b/g, 'he is'], [/\bshe's\b/g, 'she is'],
+      [/\bdon't\b/g, 'do not'], [/\bdoesn't\b/g, 'does not'], [/\bcan't\b/g, 'can not']
+    ];
+    const READING_NUMS = {
+      '0':'zero','1':'one','2':'two','3':'three','4':'four','5':'five','6':'six','7':'seven','8':'eight','9':'nine','10':'ten',
+      '11':'eleven','12':'twelve','15':'fifteen','20':'twenty'
+    };
+    const READING_HOMOPHONES = [
+      ['one','won'], ['two','to','too'], ['four','for'], ['eight','ate'], ['red','read'], ['sea','see']
+    ];
+    let quizMicRestarts = 0;
+
+    function normReadEn(t) {
+      let s = (t || '').toLowerCase().replace(/[\u2018\u2019]/g, "'");
+      READING_CONTRACTIONS.forEach(([re, rep]) => { s = s.replace(re, rep); });
+      // Normalize clock times like "8:00" or "8 00" -> "8"
+      s = s.replace(/\b(\d{1,2}):00\b/g, '$1').replace(/\bo\s*clock\b/g, ' ');
+      s = s.replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+      return s.split(' ').filter(Boolean).map(w => READING_NUMS[w] || w).join(' ');
+    }
+
+    function readEditDist(a, b) {
+      if (a === b) return 0;
+      const m = a.length, n = b.length;
+      if (!m) return n; if (!n) return m;
+      const dp = Array.from({ length: m + 1 }, (_, i) => i);
+      for (let j = 1; j <= n; j++) {
+        let prev = dp[0]; dp[0] = j;
+        for (let i = 1; i <= m; i++) {
+          const tmp = dp[i];
+          dp[i] = a[i - 1] === b[j - 1] ? prev : 1 + Math.min(prev, dp[i], dp[i - 1]);
+          prev = tmp;
+        }
+      }
+      return dp[m];
+    }
+
+    function readWordMatch(a, b) {
+      if (a === b) return true;
+      if (READING_HOMOPHONES.some(g => g.includes(a) && g.includes(b))) return true;
+      const maxLen = Math.max(a.length, b.length);
+      if (maxLen >= 4 && readEditDist(a, b) <= 1) return true;
+      return false;
+    }
+
+    function matchSpokenOption(transcript, opts) {
+      const clean = normReadEn(transcript);
+      if (!clean) return -1;
+
+      for (let i = 0; i < opts.length; i++) {
+        const optClean = normReadEn(opts[i]);
+        if (clean === optClean || clean.includes(optClean) || (optClean.length >= 3 && optClean.includes(clean))) {
+          return i;
+        }
+      }
+
+      const letterMap = [
+        ['option a', 'choice a', 'letter a', 'number one', 'first', 'a', 'one'],
+        ['option b', 'choice b', 'letter b', 'number two', 'second', 'b', 'two'],
+        ['option c', 'choice c', 'letter c', 'number three', 'third', 'c', 'three'],
+        ['option d', 'choice d', 'letter d', 'number four', 'fourth', 'd', 'four']
+      ];
+      for (let i = 0; i < Math.min(opts.length, 4); i++) {
+        if (letterMap[i].includes(clean)) return i;
+      }
+
+      const stopWords = ['the', 'and', 'are', 'was', 'his', 'her', 'its', 'that'];
+      const rawWords = clean.split(' ').filter(w => w.length >= 2);
+      const words = rawWords.length > 1 ? rawWords.filter(w => !stopWords.includes(w)) : rawWords;
+      if (words.length > 0) {
+        let bestIdx = -1;
+        let bestScore = 0;
+        for (let i = 0; i < opts.length; i++) {
+          const optRaw = normReadEn(opts[i]).split(' ').filter(Boolean);
+          const optWords = optRaw.length > 1 ? optRaw.filter(w => !stopWords.includes(w)) : optRaw;
+          const hits = words.filter(w => optWords.some(ow => readWordMatch(w, ow))).length;
+          if (hits > bestScore) { bestScore = hits; bestIdx = i; }
+        }
+        if (bestScore > 0) return bestIdx;
+      }
+      return -1;
+    }
+
+    function startQuizMic() {
+      if (quizLocked || isHandlingSuccess || currentStep !== 'quiz') return;
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) return;
+      stopQuizMic();
+
+      const rec = new SR();
+      rec.lang = 'en-US';
+      rec.interimResults = true;
+      rec.maxAlternatives = 3;
+      quizRecognition = rec;
+      updateMicUI(true);
+
+      const fb = document.getElementById('quizFeedback');
+      if (fb && !quizLocked) {
+        fb.className = "min-h-[44px] p-2.5 sm:p-3 rounded-2xl bg-rose-50 border border-rose-200 text-center text-xs sm:text-sm font-bold text-rose-700 flex items-center justify-center";
+        fb.textContent = "🎙️ กำลังฟัง... พูดคำตอบเป็นภาษาอังกฤษ (หรือ A / B / C / D) ได้เลยครับ";
+      }
+
+      rec.onresult = (e) => {
+        if (isHandlingSuccess || quizLocked) return;
+        const q = STORIES[currentStoryIdx].questions[currentQuizIdx];
+        const res = e.results[e.results.length - 1];
+        for (let a = 0; a < res.length; a++) {
+          const text = res[a].transcript || '';
+          const matchedIdx = matchSpokenOption(text, q.opts);
+          if (matchedIdx !== -1) {
+            if (matchedIdx === q.ans || res.isFinal) {
+              stopQuizMic();
+              const btns = document.querySelectorAll('#quizOptions button');
+              answerQuiz(matchedIdx, btns[matchedIdx]);
+              return;
+            }
+          }
+        }
+        if (res.isFinal && fb && !quizLocked) {
+          const heard = res[0]?.transcript || '';
+          fb.className = "min-h-[44px] p-2.5 sm:p-3 rounded-2xl bg-amber-50 border border-amber-200 text-center text-xs sm:text-sm font-bold text-amber-800 flex items-center justify-center";
+          fb.textContent = `🗣️ ได้ยินว่า "${heard}" — ลองพูดคำตอบอีกครั้ง หรือแตะเลือกข้อด้านบนได้เลยครับ`;
+        }
+      };
+
+      rec.onerror = () => {
+        updateMicUI(false);
+      };
+
+      rec.onend = () => {
+        if (quizRecognition === rec) quizRecognition = null;
+        updateMicUI(false);
+        if (autoFlowEnabled && !quizLocked && !isHandlingSuccess && currentStep === 'quiz' && quizMicRestarts < 2) {
+          quizMicRestarts++;
+          setTimeout(() => {
+            if (!quizLocked && !isHandlingSuccess && currentStep === 'quiz') startQuizMic();
+          }, 250);
+        }
+      };
+
+      try {
+        rec.start();
+      } catch (err) {
+        updateMicUI(false);
+      }
+    }
+
+    function loadQuizQuestion() {
+      quizLocked = false;
+      isHandlingSuccess = false;
+      quizMicRestarts = 0;
+      stopQuizMic();
+      const st = STORIES[currentStoryIdx];
+      const q = st.questions[currentQuizIdx];
+      const badge = document.getElementById('quizIndexBadge');
+      if (badge) badge.textContent = `ข้อ ${currentQuizIdx + 1}/${st.questions.length}`;
+      document.getElementById('quizQuestionEn').textContent = q.q;
+      document.getElementById('quizQuestionTh').textContent = q.th;
+
+      document.getElementById('quizOptions').innerHTML = q.opts.map((opt, idx) => `
+        <button onclick="answerQuiz(${idx}, this)" class="p-3 rounded-2xl bg-slate-50 hover:bg-emerald-50 border-2 border-slate-200 hover:border-emerald-300 text-left font-bold text-sm sm:text-base text-slate-800 transition active:scale-95 cursor-pointer">
+          ${String.fromCharCode(65 + idx)}. ${opt}
+        </button>
+      `).join('');
+
+      const fb = document.getElementById('quizFeedback');
+      fb.className = "min-h-[44px] p-2.5 sm:p-3 rounded-2xl bg-slate-50 border border-slate-200 text-center text-xs sm:text-sm font-bold text-slate-600 flex items-center justify-center";
+      fb.textContent = "🔊 AI กำลังอ่านคำถามให้ฟัง... พูดคำตอบหรือแตะเลือกได้เลยครับ";
+    }
+
+    function speakQuestion() {
+      hasUserInteracted = true;
+      stopQuizMic();
+      speakEn(STORIES[currentStoryIdx].questions[currentQuizIdx].q, () => {
+        if (autoFlowEnabled && !quizLocked && !isHandlingSuccess && currentStep === 'quiz') {
+          startQuizMic();
+        }
+      });
+    }
+
+    function answerQuiz(idx, btn) {
+      hasUserInteracted = true;
+      if (quizLocked || isHandlingSuccess) return;
+      const st = STORIES[currentStoryIdx];
+      const q = st.questions[currentQuizIdx];
+      const fb = document.getElementById('quizFeedback');
+      if (idx === q.ans) {
+        isHandlingSuccess = true;
+        quizLocked = true;
+        stopQuizMic();
+        if (btn) btn.className = "p-3 rounded-2xl bg-emerald-100 border-2 border-emerald-500 text-left font-black text-sm sm:text-base text-emerald-900 shadow-sm";
+        fb.className = "min-h-[44px] p-2.5 sm:p-3 rounded-2xl bg-emerald-50 border border-emerald-300 text-center text-xs sm:text-sm font-black text-emerald-800 flex items-center justify-center";
+        fb.textContent = "🎉 ถูกต้อง! เก่งมากครับ!";
+        if (typeof confetti === 'function') confetti({ particleCount: 35, spread: 60, origin: { y: 0.8 } });
+        speakEn("Correct! Great job!", () => {
+          setTimeout(() => {
+            if (currentQuizIdx < st.questions.length - 1) {
+              currentQuizIdx++;
+              loadQuizQuestion();
+              if (autoFlowEnabled) speakQuestion();
+            } else {
+              markStoryDone(currentStoryIdx);
+              fb.textContent = "🏆 จบเรื่องนี้ครบ 3 ข้อแล้ว (+2 ⭐)! กำลังพาไปเรื่องถัดไป...";
+              speakEn("Awesome! Story complete!", () => {
+                if (autoFlowEnabled) {
+                  setTimeout(() => nextStory(), 900);
+                }
+              });
+            }
+          }, 450);
+        });
+      } else {
+        if (btn) btn.className = "p-3 rounded-2xl bg-rose-100 border-2 border-rose-400 text-left font-bold text-sm sm:text-base text-rose-800 opacity-70";
+        fb.className = "min-h-[44px] p-2.5 sm:p-3 rounded-2xl bg-amber-50 border border-amber-200 text-center text-xs sm:text-sm font-bold text-amber-800 flex items-center justify-center";
+        fb.textContent = "❌ ยังไม่ใช่ครับ ลองตอบใหม่อีกทีนะ";
+        if (autoFlowEnabled && currentStep === 'quiz') {
+          setTimeout(() => {
+            if (!quizLocked && !isHandlingSuccess && currentStep === 'quiz') startQuizMic();
+          }, 900);
+        }
+      }
+    }
+
+    function prevStory() {
+      if (currentStoryIdx > 0) selectStory(currentStoryIdx - 1, autoFlowEnabled);
+    }
+    function nextStory() {
+      if (currentStoryIdx < STORIES.length - 1) selectStory(currentStoryIdx + 1, autoFlowEnabled);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderStoryTabs();
+      loadStory();
+      updateOverallProgress();
+    });
+  </script>
+</body>
+</html>

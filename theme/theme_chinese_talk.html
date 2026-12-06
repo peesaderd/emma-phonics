@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kidobits.m2igen.com/theme/theme_chinese_talk.html">
+  <meta property="og:title" content="Kidobits · Daily Spoken Chinese (บทสนทนาโต้ตอบ AI สองฝ่าย)">
+  <meta property="og:description" content="ฝึกสนทนาภาษาจีนแบบ A-B โต้ตอบจริง 6 สถานการณ์จำลอง 30 บทสนทนาทอง มีคู่สนทนาถาม-เราฝึกตอบ พร้อม AI จับเสียงไมค์">
+  <meta property="og:image" content="https://kidobits.m2igen.com/assets/og/og_chinese.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <title>Kidobits • Interactive Chinese Dialogues (บทสนทนาภาษาจีนโต้ตอบจริง)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="/js/kidobits_wallet.js"></script>
+  <script src="/js/kidobits_auth.js"></script>
+  <script src="/theme/js/kidobits_student_ssot.js"></script>
+  <script src="/theme/js/kidobits_dynamic_island.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Noto+Sans+SC:wght@500;700;900&family=Prompt:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Prompt', -apple-system, sans-serif;
+      background: #FFF1F2;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      -webkit-font-smoothing: antialiased;
+    }
+    .hanzi { font-family: 'Noto Sans SC', sans-serif; }
+    .fredoka { font-family: 'Fredoka', cursive; }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+      70% { transform: scale(1.04); box-shadow: 0 0 0 16px rgba(239, 68, 68, 0); }
+      100% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+    .mic-recording {
+      animation: pulse-ring 1.4s infinite;
+      background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%) !important;
+      color: white !important;
+      border-color: #F87171 !important;
+    }
+    @keyframes wave-bar {
+      0%, 100% { height: 6px; }
+      50% { height: 20px; }
+    }
+    .sound-wave-bar {
+      animation: wave-bar 0.9s ease-in-out infinite;
+    }
+    .sound-wave-bar:nth-child(2) { animation-delay: 0.15s; }
+    .sound-wave-bar:nth-child(3) { animation-delay: 0.3s; }
+    .sound-wave-bar:nth-child(4) { animation-delay: 0.45s; }
+  </style>
+  <script src="/theme/js/kidobits_device_orientation.js"></script>
+  <script src="/theme/js/kidobits_curriculum_lock.js"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-rose-50 via-white to-amber-50/40 text-slate-800 pb-28">
+
+  <!-- TOP APP BAR (RESPONSIVE) -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-rose-100 shadow-sm px-4 sm:px-6 md:px-8 py-3">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/theme/theme_chinese_map.html" class="w-10 h-10 rounded-2xl bg-rose-50 hover:bg-rose-100 flex items-center justify-center text-rose-600 font-bold text-lg transition shadow-sm">
+          ‹
+        </a>
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="headerLabBadge" class="text-[11px] font-extrabold uppercase tracking-wider text-rose-600 bg-rose-100 px-2 py-0.5 rounded-full">SPOKEN LAB</span>
+            <span class="text-xs font-bold text-amber-500 flex items-center gap-0.5">🔥 <span id="streakCount">7</span> วัน</span>
+          </div>
+          <h1 id="headerLabTitle" class="text-base sm:text-lg md:text-xl font-extrabold text-slate-800 tracking-tight leading-tight">ฝึกพูดจีนในชีวิตประจำวัน</h1>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- WRITING LAB BUTTON -->
+        <a href="/theme/theme_chinese_writing.html" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold flex items-center gap-1 transition shadow-sm border border-amber-200" title="ฝึกเขียนภาษาจีน">
+          ✍️ <span class="hidden sm:inline">ฝึกเขียน</span>
+        </a>
+        <!-- CURRICULUM PDF BUTTON -->
+        <a href="/docs/kidobits_chinese_spoken_curriculum.pdf" target="_blank" class="px-3 py-1.5 rounded-xl bg-red-100 hover:bg-red-200 text-red-800 text-xs font-bold flex items-center gap-1 transition shadow-sm border border-red-200" title="ดูแผนการเรียนการสอน PDF">
+          📄 <span class="hidden sm:inline">แผนการสอน</span> PDF
+        </a>
+        <div class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 text-xs font-extrabold flex items-center gap-1 shadow-sm">
+          ⭐ <span id="totalCoins">1,240</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER (RESPONSIVE 2-COLUMN GRID ON TABLET & DESKTOP) -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 md:px-8 pt-4 pb-8">
+    <!-- MODE SWITCHER: SPOKEN LAB vs LISTENING QUIZ vs A-B DIALOGUE LAB -->
+    <div class="bg-white rounded-2xl p-1.5 border border-rose-200 shadow-sm grid grid-cols-3 gap-1.5 mb-4 max-w-3xl mx-auto">
+      <button id="modeBtnSolo" onclick="switchLabMode('solo')" class="py-2.5 px-2 sm:px-3 rounded-xl font-extrabold text-[11px] sm:text-sm flex items-center justify-center gap-1.5 transition cursor-pointer bg-red-600 text-white shadow-sm">
+        <span>🗣️</span>
+        <span class="truncate">ฝึกพูดสั้น (Spoken)</span>
+      </button>
+      <button id="modeBtnQuiz" onclick="switchLabMode('quiz')" class="py-2.5 px-2 sm:px-3 rounded-xl font-extrabold text-[11px] sm:text-sm flex items-center justify-center gap-1.5 transition cursor-pointer text-slate-600 hover:bg-rose-50">
+        <span>🎧</span>
+        <span class="truncate">ฟังทายคำ (Quiz)</span>
+      </button>
+      <button id="modeBtnAB" onclick="switchLabMode('ab')" class="py-2.5 px-2 sm:px-3 rounded-xl font-extrabold text-[11px] sm:text-sm flex items-center justify-center gap-1.5 transition cursor-pointer text-slate-600 hover:bg-rose-50">
+        <span>💬</span>
+        <span class="truncate">สนทนา A-B</span>
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+
+      <!-- LEFT COLUMN: OVERVIEW, MODULE SELECTION & CONTROLS -->
+      <div class="md:col-span-5 lg:col-span-4 space-y-4">
+
+        <!-- HERO BANNER -->
+        <div class="bg-gradient-to-br from-red-600 via-rose-600 to-amber-600 rounded-3xl p-5 text-white shadow-lg relative overflow-hidden">
+          <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-white/10 blur-xl pointer-events-none"></div>
+          <div class="relative z-10 flex items-center justify-between gap-3">
+            <div>
+              <div id="heroPill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-2">
+                <span>🗣️</span> Solo Spoken Practice
+              </div>
+              <h2 id="heroTitle" class="text-lg sm:text-xl font-black">ฝึกพูดประโยคสั้น • พูดตาม AI</h2>
+              <p id="heroSubtitle" class="text-xs text-rose-100 mt-1">6 ฐานสถานการณ์ 30 ประโยคง่ายๆ ใช้ได้จริง</p>
+            </div>
+            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/20 border border-white/30 flex items-center justify-center text-3xl sm:text-4xl shadow-inner shrink-0">
+              🥟
+            </div>
+          </div>
+
+          <!-- PROGRESS BAR IN HERO -->
+          <div class="mt-4 pt-3 border-t border-white/20 flex items-center justify-between text-xs">
+            <span class="text-rose-100 font-semibold" id="overallProgressText">ผ่านแล้ว 0/30 บทสนทนา</span>
+            <span class="font-extrabold text-amber-300" id="overallPercentText">0%</span>
+          </div>
+          <div class="w-full bg-black/20 h-2 rounded-full overflow-hidden mt-1.5">
+            <div id="overallProgressBar" class="bg-amber-400 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- AUTO-FLOW CONTROL BAR -->
+        <div class="bg-white rounded-2xl p-3 border border-rose-200/80 shadow-sm flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-xl bg-red-100 text-red-600 flex items-center justify-center text-lg font-bold shrink-0">
+              🔄
+            </div>
+            <div>
+              <div class="text-xs font-black text-slate-800 flex items-center gap-1">
+                <span>โหมดอัตโนมัติ (Auto-Flow):</span>
+                <span class="text-[10px] px-1.5 py-0.2 rounded-full bg-emerald-100 text-emerald-700 font-extrabold" id="autoModeBadge">เปิดอยู่</span>
+              </div>
+              <p class="text-[11px] text-slate-500">คู่สนทนาพูด ➔ ไมค์ต่อให้อัตโนมัติ ➔ ผ่านแล้วไปต่อ</p>
+            </div>
+          </div>
+          <button onclick="toggleAutoMode()" id="autoModeBtn" class="px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs transition active:scale-95 shadow-sm shrink-0">
+            สลับโหมด
+          </button>
+        </div>
+
+        <!-- FIRST INTERACTION UNLOCK CTA BANNER -->
+        <div id="startBanner" class="bg-gradient-to-r from-amber-500 to-red-500 rounded-2xl p-4 text-white shadow-md flex items-center justify-between gap-3 cursor-pointer hover:shadow-lg transition active:scale-98" onclick="userGestureStart()">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center text-2xl shrink-0 font-bold">
+              ▶️
+            </div>
+            <div>
+              <h4 class="font-black text-sm">แตะตรงนี้เพื่อเริ่มบทสนทนา & ปลดล็อกเสียงไมค์</h4>
+              <p class="text-[11px] text-amber-100">เปิดระบบเสียงคู่สนทนาและไมโครโฟนอัตโนมัติ</p>
+            </div>
+          </div>
+          <button class="px-4 py-2 rounded-xl bg-white text-red-600 font-black text-xs shrink-0 shadow-sm">
+            เริ่มเลย ›
+          </button>
+        </div>
+
+        <!-- MODULE SELECTOR (6 SITUATIONS) -->
+        <div class="bg-white rounded-3xl p-4 border border-rose-100 shadow-sm space-y-2">
+          <div class="flex items-center justify-between mb-1">
+            <h3 id="moduleListHeading" class="text-xs font-bold uppercase tracking-wider text-slate-500">เลือกสถานการณ์ (12 ฐานหลัก)</h3>
+            <span id="moduleListCount" class="text-[10px] font-bold text-rose-600">60 ประโยค</span>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-1 gap-2" id="moduleTabs">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- SUMMARY / CURRICULUM DOWNLOAD WIDGET -->
+        <div class="bg-white rounded-3xl p-4 border border-slate-200 shadow-sm flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="text-2xl">📖</span>
+            <div>
+              <h4 class="text-xs font-black text-slate-800">หลักสูตร A-B สนทนา (PDF)</h4>
+              <p class="text-[11px] text-slate-500">ดาวน์โหลดเอกสารประกอบการเรียน A4</p>
+            </div>
+          </div>
+          <a href="/docs/kidobits_chinese_spoken_curriculum.pdf" target="_blank" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 font-bold text-xs border border-red-200 transition shrink-0">
+            ดู PDF ›
+          </a>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN: ACTIVE 2-WAY DIALOGUE STAGE -->
+      <div class="md:col-span-7 lg:col-span-8 space-y-4">
+
+        <!-- ACTIVE CARD / 2-WAY DIALOGUE STUDIO -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 md:p-8 border border-rose-100 shadow-md relative overflow-hidden" id="practiceCard">
+          
+          <!-- Top module info -->
+          <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+            <div class="flex items-center gap-3">
+              <span class="text-3xl sm:text-4xl" id="currentModuleEmoji">👋</span>
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wide text-rose-600 bg-rose-50 px-2.5 py-0.5 rounded-full" id="currentModuleCategory">ฐานที่ 1</span>
+                <h3 class="text-base sm:text-lg md:text-xl font-extrabold text-slate-800 mt-0.5" id="currentModuleTitle">ทักทาย & ผูกมิตร</h3>
+              </div>
+            </div>
+            <span class="text-xs sm:text-sm font-bold text-slate-400 bg-slate-50 px-3 py-1 rounded-full border border-slate-100" id="sentenceIndexBadge">ฉากที่ 1/5</span>
+          </div>
+
+          <!-- ================= SOLO SPOKEN LAB CARD (EASY SHORT PHRASES) ================= -->
+          <div id="soloStage" class="py-6 text-center space-y-4">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-3xl bg-amber-50 border border-amber-200 flex items-center justify-center text-4xl sm:text-5xl shadow-sm" id="soloEmoji">
+              👋
+            </div>
+            <div>
+              <div class="text-base sm:text-lg font-extrabold text-rose-600 mb-1" id="soloPinyin">Nǐ hǎo!</div>
+              <div class="inline-block px-3.5 py-1 rounded-full bg-red-100 border border-red-200 text-red-700 font-black text-sm sm:text-base mb-2" id="soloThaiRead">🗣️ คำอ่าน: หนี ห่าว</div>
+              <div class="hanzi text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 leading-tight" id="soloHanzi">你好！</div>
+              <div class="text-sm sm:text-base font-semibold text-slate-600 mt-2" id="soloThai">สวัสดี!</div>
+            </div>
+            <div class="inline-block max-w-md mx-auto text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-2xl px-4 py-2 font-medium" id="soloTip">
+              💡 ใช้ทักทายได้กับทุกคน ออกเสียงสั้นๆ ชัดเจน
+            </div>
+          </div>
+
+          <!-- ================= LISTENING QUIZ STAGE (LISTEN & PICK THAI) ================= -->
+          <div id="quizStage" class="hidden py-6 space-y-5">
+            <div class="text-center space-y-3">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">
+                <span>🎧</span> ฟังเสียงจีนแล้วทายความหมายภาษาไทย
+              </div>
+              <div class="flex justify-center">
+                <button onclick="playQuizAudio()" class="px-6 py-4 rounded-3xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white font-black text-base sm:text-lg shadow-lg shadow-red-500/25 flex items-center gap-2.5 transition active:scale-95 cursor-pointer">
+                  <span class="text-2xl">🔊</span>
+                  <span>กดฟังเสียงคำถาม</span>
+                </button>
+              </div>
+              <div id="quizRevealBox" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-3 max-w-md mx-auto">
+                <div class="hanzi text-2xl font-black text-slate-900" id="quizRevealHanzi"></div>
+                <div class="text-xs font-bold text-rose-600" id="quizRevealRead"></div>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-w-xl mx-auto" id="quizOptions"></div>
+          </div>
+
+          <!-- ================= 2-WAY CHAT BUBBLES ================= -->
+          <div id="abStage" class="hidden py-6 space-y-5">
+
+            <!-- 1. PARTNER BUBBLE (A: คู่สนทนาเปิดประโยค) -->
+            <div class="flex items-start gap-3 sm:gap-4">
+              <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-amber-100 border border-amber-200 flex items-center justify-center text-2xl sm:text-3xl shrink-0 shadow-sm" id="partnerAvatar">
+                👦
+              </div>
+              <div class="flex-1 bg-amber-50/80 border border-amber-200/90 rounded-3xl rounded-tl-none p-4 sm:p-5 shadow-sm relative">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-xs font-black uppercase text-amber-800 tracking-wide" id="partnerRole">เสี่ยวหมิง (เพื่อนใหม่)</span>
+                  <button onclick="playPartnerAudio()" class="text-xs font-bold text-amber-800 bg-amber-200 hover:bg-amber-300 px-2.5 py-1 rounded-xl flex items-center gap-1 transition shadow-xs">
+                    <span>🔊 ฟังอีกครั้ง</span>
+                  </button>
+                </div>
+                <!-- Partner Speech -->
+                <div class="text-xs sm:text-sm font-bold text-amber-700 mb-1" id="partnerPinyin">Nǐ hǎo! Hěn gāoxìng rènshi nǐ.</div>
+                <div class="hanzi text-xl sm:text-2xl md:text-3xl font-black text-slate-900 leading-snug" id="partnerHanzi">你好！很高兴认识你。</div>
+                <div class="text-xs sm:text-sm text-slate-600 mt-1.5 font-medium" id="partnerThai">สวัสดี! ยินดีที่ได้รู้จักนะ</div>
+              </div>
+            </div>
+
+            <!-- 2. MY TURN BUBBLE (B: ถึงตาเราตอบ) -->
+            <div class="flex items-start gap-3 sm:gap-4 flex-row-reverse">
+              <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-red-100 border border-red-200 flex items-center justify-center text-2xl sm:text-3xl shrink-0 shadow-sm" id="myAvatar">
+                🧒
+              </div>
+              <div class="flex-1 bg-rose-50/90 border-2 border-red-300 rounded-3xl rounded-tr-none p-4 sm:p-5 shadow-md relative" id="myBubbleWrap">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-xs font-black uppercase text-red-600 flex items-center gap-1.5 tracking-wide">
+                    <span>🎯 ถึงตาน้องฝึกตอบ</span>
+                  </span>
+                  <button onclick="playMyTargetAudio()" class="text-xs font-bold text-rose-800 bg-rose-200 hover:bg-rose-300 px-2.5 py-1 rounded-xl flex items-center gap-1 transition shadow-xs">
+                    <span>🎧 ฟังตัวอย่าง</span>
+                  </button>
+                </div>
+                <!-- My Speech -->
+                <div class="text-sm sm:text-base font-bold text-rose-600 mb-1" id="myPinyin">Nǐ hǎo! Wǒ yě hěn gāoxìng.</div>
+                <div class="hanzi text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 leading-tight" id="myHanzi">你好！我也很高兴。</div>
+                <div class="text-xs sm:text-sm font-semibold text-slate-700 mt-1.5" id="myThai">สวัสดี! ฉันก็ยินดีเช่นกัน</div>
+                <div class="mt-2.5 text-xs text-amber-900 bg-amber-100/70 border border-amber-200 rounded-xl px-3 py-1.5 font-medium" id="myTip">
+                  💡 เคล็ดลับ: คำว่า "yě" แปลว่า ก็...เช่นกัน
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- SPEECH RECOGNITION STATUS & FEEDBACK -->
+          <div class="min-h-[60px] p-4 rounded-2xl bg-slate-50 border border-slate-200 text-center flex flex-col items-center justify-center transition-all" id="feedbackBox">
+            <div class="text-xs sm:text-sm text-slate-600 font-medium" id="feedbackPrompt">
+              ฟังคู่สนทนาพูดจบแล้ว กด 🎙️ ตอบโต้ได้เลย (ไมค์ต่อให้อัตโนมัติ)
+            </div>
+            <div class="text-xs sm:text-sm font-bold text-red-600 hidden mt-1" id="feedbackTranscript"></div>
+          </div>
+
+          <!-- ACTION BUTTONS: LISTEN & SPEAK -->
+          <div class="grid grid-cols-2 gap-3 sm:gap-4 mt-5">
+            <!-- Listen Full Dialogue Button -->
+            <button onclick="playFullDialogue()" id="listenBtn" class="py-3.5 px-4 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 border border-rose-200 transition active:scale-95 cursor-pointer shadow-sm">
+              <span class="text-xl sm:text-2xl">🎧</span>
+              <span id="listenLabel">ฟังทั้งบทสนทนา</span>
+            </button>
+
+            <!-- Record / Speak Button -->
+            <button id="micBtn" onclick="toggleSpeechRecognition()" class="py-3.5 px-4 rounded-2xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 shadow-md shadow-red-500/25 transition active:scale-95 cursor-pointer border border-red-400">
+              <span class="text-xl sm:text-2xl" id="micIcon">🎙️</span>
+              <span id="micLabel">กดไมค์ตอบโต้</span>
+            </button>
+          </div>
+
+          <!-- PERMISSION NOTICE (SHOWN IF BLOCKED) -->
+          <div id="micHelpBox" class="hidden mt-4 p-4 rounded-2xl bg-amber-50 border border-amber-300 text-xs text-amber-900 leading-relaxed">
+            <div class="font-black flex items-center gap-1.5 mb-1 text-sm">
+              <span>⚠️</span> เบราว์เซอร์แจ้งเตือนเรื่องไมโครโฟน
+            </div>
+            <p>หากมีหน้าต่างถาม ให้กด <b>"อนุญาต (Allow)"</b> หรือหากต้องการฝึกแบบไม่ต้องใช้ไมค์ ให้แตะปุ่มด้านล่างนี้ได้เลยครับ:</p>
+            <button onclick="handleFallbackSpeaking()" class="mt-2.5 px-4 py-2 rounded-xl bg-amber-200 hover:bg-amber-300 font-bold text-amber-900 transition">
+              ✅ ยืนยันว่าได้ฝึกพูดตอบแล้ว (+1 ดาว ⭐)
+            </button>
+          </div>
+
+          <!-- SHUFFLE & REVIEW WEAK CONTROLS -->
+          <div class="flex flex-wrap items-center justify-end gap-2 mt-4 pt-3 border-t border-slate-100 text-xs">
+            <button onclick="jumpNextWeakScene()" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold transition cursor-pointer flex items-center gap-1">
+              <span>🔁</span> ทวนข้อที่ยังไม่ผ่าน
+            </button>
+            <button onclick="jumpRandomScene()" class="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold transition cursor-pointer flex items-center gap-1">
+              <span>🎲</span> สุ่มประโยคฝึก
+            </button>
+          </div>
+
+          <!-- PREV / NEXT NAV -->
+          <div class="flex items-center justify-between mt-6 pt-4 border-t border-slate-100">
+            <button onclick="prevSentence()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition active:scale-95">
+              ‹ ฉากก่อนหน้า
+            </button>
+            <div class="flex items-center gap-2" id="sentenceDots">
+              <!-- Dots rendered by JS -->
+            </div>
+            <button onclick="nextSentence()" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm transition active:scale-95 shadow-sm">
+              ฉากถัดไป ›
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ================= VICTORY STAGE CLEAR MODAL ================= -->
+  <div id="victoryModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-sm sm:max-w-md w-full text-center shadow-2xl border-4 border-amber-300 relative animate-in fade-in zoom-in duration-300">
+      
+      <!-- Top Trophy Icon -->
+      <div class="w-20 h-20 sm:w-24 sm:h-24 mx-auto rounded-3xl bg-gradient-to-tr from-amber-400 to-yellow-300 flex items-center justify-center text-4xl sm:text-5xl shadow-lg border-2 border-white -mt-12 sm:-mt-14 mb-3">
+        🏆
+      </div>
+
+      <div class="inline-block px-3 py-0.5 rounded-full bg-red-100 text-red-700 text-xs font-black uppercase mb-1" id="victoryBadge">
+        STAGE CLEAR!
+      </div>
+      <h3 class="text-xl sm:text-2xl font-black text-slate-800" id="victoryTitle">ผ่านบทสนทนาสำเร็จ!</h3>
+      <p class="text-xs sm:text-sm text-slate-500 mt-1" id="victoryDesc">คุณสนทนาโต้ตอบครบทั้ง 5 ฉากในสถานการณ์นี้อย่างยอดเยี่ยม</p>
+
+      <!-- Rewards summary -->
+      <div class="grid grid-cols-2 gap-3 my-4 bg-amber-50/80 p-3 sm:p-4 rounded-2xl border border-amber-200">
+        <div class="text-center">
+          <div class="text-2xl font-black text-amber-600">⭐ +5</div>
+          <div class="text-xs text-amber-800 font-bold">ดาวสะสมเพิ่ม</div>
+        </div>
+        <div class="text-center">
+          <div class="text-2xl font-black text-rose-600">🔥 7 วัน</div>
+          <div class="text-xs text-rose-800 font-bold">Speaking Streak</div>
+        </div>
+      </div>
+
+      <!-- Next Action Navigation Buttons -->
+      <div class="space-y-2.5">
+        <button onclick="goToNextStageFromModal()" id="btnNextStage" class="w-full py-3 sm:py-3.5 px-4 rounded-2xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 text-white font-extrabold text-sm sm:text-base shadow-md transition active:scale-95 flex items-center justify-center gap-2">
+          <span>🚀 ไปบทสนทนาสถานการณ์ถัดไป</span> ›
+        </button>
+
+        <a href="/theme/theme_chinese_map.html" class="block w-full py-2.5 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition active:scale-95">
+          🗺️ กลับแผนที่โลกภาษาจีน (Chinese Map)
+        </a>
+
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <a href="/chinese_match.html" class="py-2.5 px-3 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-700 font-bold text-xs border border-pink-200 transition text-center">
+            🥟 เล่นเกมติ่มซำ
+          </a>
+          <a href="/chinese_writing.html" class="py-2.5 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold text-xs border border-amber-200 transition text-center">
+            🖌️ ฝึกคัดอักษรจีน
+          </a>
+        </div>
+
+        <button onclick="closeVictoryModal()" class="text-xs sm:text-sm text-slate-400 hover:text-slate-600 font-semibold pt-1">
+          ฝึกซ้ำด่านนี้อีกรอบ
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= FLOATING BOTTOM NAV (STANDARD 6 TABS) ================= -->
+  <nav id="chineseTalkBottomNav" class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-md md:max-w-xl lg:max-w-2xl bg-white/95 backdrop-blur-md shadow-[0_10px_30px_rgba(60,30,90,.18)] rounded-full px-4 sm:px-5 py-2 flex items-center justify-between border border-[#F3EDF8] z-50 transition-all duration-200" aria-label="Main navigation">
+    <!-- 1. Home -->
+    <button onclick="window.location.href='theme_home.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5" aria-label="Home">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:bg-slate-50 hover:text-black transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+      </span>
+      <span class="text-[10px] font-extrabold text-[#9A8FA8] truncate max-w-full text-center">Home</span>
+    </button>
+
+    <!-- 2. Phonics -->
+    <button onclick="window.location.href='theme_phonics_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5" aria-label="Phonics">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:bg-slate-50 hover:text-[#8B7CFF] transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/>
+          <path d="M6 6h10"/>
+          <path d="M6 10h10"/>
+        </svg>
+      </span>
+      <span class="text-[10px] font-extrabold text-[#9A8FA8] truncate max-w-full text-center">Phonics</span>
+    </button>
+
+    <!-- 3. Math -->
+    <button onclick="window.location.href='theme_math_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5" aria-label="Math">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:bg-slate-50 hover:text-[#FF7A00] transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="16" height="20" x="4" y="2" rx="2"/>
+          <line x1="8" x2="16" y1="6" y2="6"/>
+          <line x1="16" x2="16" y1="14" y2="18"/>
+          <path d="M16 10h.01"/>
+          <path d="M12 10h.01"/>
+          <path d="M8 10h.01"/>
+          <path d="M12 14h.01"/>
+          <path d="M8 14h.01"/>
+        </svg>
+      </span>
+      <span class="text-[10px] font-extrabold text-[#9A8FA8] truncate max-w-full text-center">Math</span>
+    </button>
+
+    <!-- 4. Chinese (ACTIVE) -->
+    <button onclick="window.location.href='theme_chinese_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5" aria-label="Chinese">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-[#EF4444] text-white shadow-sm">
+        <span class="text-sm font-bold font-hanzi">中</span>
+      </span>
+      <span class="text-[10px] font-black text-[#EF4444] truncate max-w-full text-center">Chinese</span>
+    </button>
+
+    <!-- 5. Games -->
+    <button onclick="window.location.href='theme_games.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5" aria-label="Games">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:bg-slate-50 hover:text-black transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="6" x2="10" y1="11" y2="11"/>
+          <line x1="8" x2="8" y1="9" y2="13"/>
+          <line x1="15" x2="15.01" y1="12" y2="12"/>
+          <line x1="18" x2="18.01" y1="10" y2="10"/>
+          <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/>
+        </svg>
+      </span>
+      <span class="text-[10px] font-extrabold text-[#9A8FA8] truncate max-w-full text-center">Games</span>
+    </button>
+
+    <!-- 6. Profile -->
+    <button onclick="window.location.href='theme_profile.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5" aria-label="Profile">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:bg-slate-50 hover:text-black transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+      </span>
+      <span class="text-[10px] font-extrabold text-[#9A8FA8] truncate max-w-full text-center">Profile</span>
+    </button>
+  </nav>
+
+  <script>
+    // 6 Modules Interactive 2-Way Roleplay Dialogue Data
+    const DIALOGUES = [
+      {
+        id: 1,
+        title: "ทักทาย & ผูกมิตร",
+        titleEn: "Greeting & Friends",
+        emoji: "👋",
+        color: "from-red-500 to-rose-600",
+        scenes: [
+          {
+            partner: { role: "เสี่ยวหมิง (เพื่อนใหม่)", avatar: "👦", hanzi: "你好！很高兴认识你。", pinyin: "Nǐ hǎo! Hěn gāoxìng rènshi nǐ.", thai: "สวัสดี! ยินดีที่ได้รู้จักนะ" },
+            me: { role: "ตัวเราฝึกตอบ", avatar: "🧒", hanzi: "你好！我也很高兴。", pinyin: "Nǐ hǎo! Wǒ yě hěn gāoxìng.", thai: "สวัสดี! ฉันก็ยินดีเช่นกัน", tip: "yě แปลว่า 'ก็...เช่นกัน' ออกเสียง 3 นุ่มนวล" }
+          },
+          {
+            partner: { role: "เสี่ยวหมิง (เพื่อนใหม่)", avatar: "👦", hanzi: "你叫什么名字？", pinyin: "Nǐ jiào shénme míngzi?", thai: "เธอชื่ออะไรเหรอ?" },
+            me: { role: "ตัวเราฝึกตอบ", avatar: "🧒", hanzi: "我叫小明。你呢？", pinyin: "Wǒ jiào Xiǎomíng. Nǐ ne?", thai: "ฉันชื่อเสี่ยวหมิง แล้วเธอล่ะ?", tip: "Nǐ ne? เป็นคำถามย้อนว่า 'แล้วเธอล่ะ?'" }
+          },
+          {
+            partner: { role: "เสี่ยวหมิง (เพื่อนใหม่)", avatar: "👦", hanzi: "这是送给你的礼物！", pinyin: "Zhè shì sòng gěi nǐ de lǐwù!", thai: "นี่คือของขวัญสำหรับเธอนะ!" },
+            me: { role: "ตัวเราฝึกตอบ", avatar: "🧒", hanzi: "谢谢你！太棒了！", pinyin: "Xièxie nǐ! Tài bàng le!", thai: "ขอบคุณเธอนะ! สุดยอดไปเลย!", tip: "Xièxie nǐ พูดด้วยความจริงใจ รอยยิ้มสดใส" }
+          },
+          {
+            partner: { role: "เสี่ยวหมิง (เพื่อนใหม่)", avatar: "👦", hanzi: "不客气，我们是好朋友。", pinyin: "Bú kèqi, wǒmen shì hǎo péngyou.", thai: "ไม่เป็นไรเลย พวกเราคือเพื่อนที่ดีต่อกัน" },
+            me: { role: "ตัวเราฝึกตอบ", avatar: "🧒", hanzi: "好朋友，太好了！", pinyin: "Hǎo péngyou, tài hǎo le!", thai: "เป็นเพื่อนกัน ดีจังเลย!", tip: "péngyou แปลว่าเพื่อน ออกเสียงเบาพยางค์หลัง" }
+          },
+          {
+            partner: { role: "เสี่ยวหมิง (เพื่อนใหม่)", avatar: "👦", hanzi: "今天玩得很开心，再见！", pinyin: "Jīntiān wán de hěn kāixīn, zàijiàn!", thai: "วันนี้เล่นสนุกมากเลย ลาก่อนนะ!" },
+            me: { role: "ตัวเราฝึกตอบ", avatar: "🧒", hanzi: "明天见，再见！", pinyin: "Míngtiān jiàn, zàijiàn!", thai: "เจอกันพรุ่งนี้นะ ลาก่อน!", tip: "Míngtiān jiàn แปลว่าเจอกันวันพรุ่งนี้" }
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: "โรงเตี๊ยมติ่มซำ",
+        titleEn: "Dim Sum Café",
+        emoji: "🥟",
+        color: "from-amber-500 to-orange-600",
+        scenes: [
+          {
+            partner: { role: "เถ้าแก่ติ่มซำ", avatar: "👨‍🍳", hanzi: "欢迎光临！你要吃什么？", pinyin: "Huānyíng guānglín! Nǐ yào chī shénme?", thai: "ยินดีต้อนรับครับ! คุณหนูอยากทานอะไรดีครับ?" },
+            me: { role: "ตัวเราฝึกตอบ", avatar: "🧒", hanzi: "我要吃包子。", pinyin: "Wǒ yào chī bāozi.", thai: "ฉันอยากกินซาลาเปาครับ/ค่ะ", tip: "Wǒ yào chī... แปลว่า ฉันอยากกิน..." }
+          },
+          {
+            partner: { role: "เถ้าแก่ติ่มซำ", avatar: "👨‍🍳", hanzi: "还要别的吗？这里有饺子。", pinyin: "Hái yào bié de ma? Zhèlǐ yǒu jiǎozi.", thai: "รับอย่างอื่นเพิ่มไหมครับ? ที่นี่มีเกี๊ยวด้วยนะ" },
+            me: { role: "ตัวเราฝึกตอบ", avatar: "🧒", hanzi: "我也要吃饺子！", pinyin: "Wǒ yě yào chī jiǎozi!", thai: "ฉันอยากกินเกี๊ยวด้วยครับ!", tip: "jiǎozi ออกเสียงเสียง 3 หน่วงต่ำแล้วกระดกขึ้น" }
+          },
+          {
+            partner: { role: "เถ้าแก่ติ่มซำ", avatar: "👨‍🍳", hanzi: "包子和饺子来了，请慢用！", pinyin: "Bāozi hé jiǎozi lái le, qǐng màn yòng!", thai: "ซาลาเปากับเกี๊ยวมาเสิร์ฟแล้ว ทานให้อร่อยนะ!" },
+            me: { role: "ตัวเราฝึกตอบ", avatar: "🧒", hanzi: "哇，太好吃了！", pinyin: "Wā, tài hǎochī le!", thai: "ว้าว อร่อยสุดๆ ไปเลย!", tip: "tài...le ใช้ชมเวลาอร่อยมากๆ" }
+          },
+          {
+            partner: { role: "เถ้าแก่ติ่มซำ", avatar: "👨‍🍳", hanzi: "口渴了吗？想喝什么？", pinyin: "Kǒukě le ma? Xiǎng hē shénme?", thai: "หิวน้ำไหมครับ? อยากดื่มอะไรดี?" },
+            me: { role: "ตัวเราฝึกตอบ", avatar: "🧒", hanzi: "我想喝水，谢谢！", pinyin: "Wǒ xiǎng hē shuǐ, xièxie!", thai: "ฉันอยากดื่มน้ำเปล่า ขอบคุณครับ!", tip: "hē แปลว่าดื่ม shuǐ คือน้ำเปล่า" }
+          },
+          {
+            partner: { role: "เถ้าแก่ติ่มซำ", avatar: "👨‍🍳", hanzi: "一共十块钱。", pinyin: "Yígòng shí kuài qián.", thai: "รวมทั้งหมดสิบบาทครับ" },
+            me: { role: "ตัวเราฝึกตอบ", avatar: "🧒", hanzi: "给你钱，多少钱？", pinyin: "Gěi nǐ qián, duōshao qián?", thai: "นี่เงินครับ ทั้งหมดเท่าไหร่ครับ?", tip: "gěi nǐ แปลว่าส่งให้คุณ/นี่ครับ" }
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: "นับเลข & บอกอายุ",
+        titleEn: "Numbers & Age",
+        emoji: "🔢",
+        color: "from-emerald-500 to-teal-600",
+        scenes: [
+          {
+            partner: { role: "แพนด้าเป่าเปา", avatar: "🐼", hanzi: "一二三四五，你会数数吗？", pinyin: "Yī èr sān sì wǔ, nǐ huì shǔshù ma?", thai: "1 2 3 4 5 เธอนับเลขต่อได้ไหม?" },
+            me: { role: "ตัวเราฝึกตอบ", avatar: "🧒", hanzi: "六 七 八 九 十！", pinyin: "Liù qī bā jiǔ shí!", thai: "หก เจ็ด แปด เก้า สิบ!", tip: "ออกเสียง 6 ถึง 10 ให้ชัดเจนและกระชับ" }
+          },
+          {
+            partner: { role: "แพนด้าเป่าเปา", avatar: "🐼", hanzi: "你真棒！请问你几岁了？", pinyin: "Nǐ zhēn bàng! Qǐngwèn nǐ jǐ suì le?", thai: "เก่งจังเลย! ขอถามหน่อยเธออายุเท่าไหร่แล้ว?" },
+            me: { role: "ตัวเราฝึกตอบ", avatar: "🧒", hanzi: "我七岁了。", pinyin: "Wǒ qī suì le.", thai: "ฉันอายุเจ็ดขวบแล้วครับ", tip: "เปลี่ยนตัวเลขตามอายุจริงของตนเองได้" }
+          },
+          {
+            partner: { role: "แพนด้าเป่าเปา", avatar: "🐼", hanzi: "你看，桌上有几个苹果？", pinyin: "Nǐ kàn, zhuō shàng yǒu jǐ gè píngguǒ?", thai: "เธอดูสิ บนโต๊ะมีแอปเปิ้ลกี่ลูก?" },
+            me: { role: "ตัวเราฝึกตอบ", avatar: "🧒", hanzi: "我有两个苹果。", pinyin: "Wǒ yǒu liǎng gè píngguǒ.", thai: "ฉันมีแอปเปิ้ลสองลูก", tip: "บอกจำนวน 2 ชิ้น ใช้ liǎng แทน èr" }
+          },
+          {
+            partner: { role: "แพนด้าเป่าเปา", avatar: "🐼", hanzi: "一人一个好不好？", pinyin: "Yì rén yí gè hǎo bù hǎo?", thai: "แบ่งกันคนละลูกดีไหม?" },
+            me: { role: "ตัวเราฝึกตอบ", avatar: "🧒", hanzi: "好，一人一个！", pinyin: "Hǎo, yì rén yí gè!", thai: "ดีเลย คนละหนึ่งลูก!", tip: "Hǎo แปลว่า ตกลง/ดีเลย" }
+          },
+          {
+            partner: { role: "แพนด้าเป่าเปา", avatar: "🐼", hanzi: "我们都有好吃的了！", pinyin: "Wǒmen dōu yǒu hǎochī de le!", thai: "พวกเรามีของอร่อยกินกันแล้ว!" },
+            me: { role: "ตัวเราฝึกตอบ", avatar: "🧒", hanzi: "真开心，太好了！", pinyin: "Zhēn kāixīn, tài hǎo le!", thai: "มีความสุขจัง ดีมากเลย!", tip: "zhēn kāixīn แปลว่า มีความสุขจริงๆ" }
+          }
+        ]
+      },
+      {
+        id: 4,
+        title: "ครอบครัว & สัตว์เลี้ยง",
+        titleEn: "Family & Pets",
+        emoji: "🐱",
+        color: "from-indigo-500 to-purple-600",
+        scenes: [
+          {
+            partner: { role: "เสี่ยวฮวา (เพื่อนบ้าน)", avatar: "👧", hanzi: "照片里的人是谁呀？", pinyin: "Zhàopiàn lǐ de rén shì shéi ya?", thai: "คนในรูปถ่ายนี้คือใครเหรอ?" },
+            me: { role: "ตัวเราฝึกตอบ", avatar: "🧒", hanzi: "这是我爸爸和我妈妈。", pinyin: "Zhè shì wǒ bàba hé wǒ māma.", thai: "นี่คือคุณพ่อและคุณแม่ของฉัน", tip: "hé แปลว่า 'และ/กับ'" }
+          },
+          {
+            partner: { role: "เสี่ยวฮวา (เพื่อนบ้าน)", avatar: "👧", hanzi: "你的家真温暖！", pinyin: "Nǐ de jiā zhēn wēnnuǎn!", thai: "ครอบครัวของเธอดูอบอุ่นจัง!" },
+            me: { role: "ตัวเราฝึกตอบ", avatar: "🧒", hanzi: "是的，我爱我家！", pinyin: "Shì de, wǒ ài wǒ jiā!", thai: "ใช่แล้ว ฉันรักบ้านของฉัน!", tip: "wǒ ài wǒ jiā ประโยคบอกรักครอบครัว" }
+          },
+          {
+            partner: { role: "เสี่ยวฮวา (เพื่อนบ้าน)", avatar: "👧", hanzi: "听，喵喵叫的是什么？", pinyin: "Tīng, miāomiāo jiào de shì shénme?", thai: "ฟังเสียงสิ ที่ร้องเหมียวๆ คือตัวอะไร?" },
+            me: { role: "ตัวเราฝึกตอบ", avatar: "🧒", hanzi: "这是可爱的小猫。", pinyin: "Zhè shì kě'ài de xiǎomāo.", thai: "นี่คือลูกแมวน่ารัก", tip: "kě'ài แปลว่าน่ารัก" }
+          },
+          {
+            partner: { role: "เสี่ยวฮวา (เพื่อนบ้าน)", avatar: "👧", hanzi: "汪汪叫的又是谁呢？", pinyin: "Wāngwāng jiào de yòu shì shéi ne?", thai: "แล้วที่เห่าโฮ่งๆ คือใครกันนะ?" },
+            me: { role: "ตัวเราฝึกตอบ", avatar: "🧒", hanzi: "那是活泼的小狗。", pinyin: "Nà shì huópo de xiǎogǒu.", thai: "นั่นคือลูกสุนัขที่ร่าเริง", tip: "xiǎogǒu คือลูกสุนัข" }
+          },
+          {
+            partner: { role: "เสี่ยวฮวา (เพื่อนบ้าน)", avatar: "👧", hanzi: "你喜欢小动物吗？", pinyin: "Nǐ xǐhuan xiǎo dòngwù ma?", thai: "เธอชอบสัตว์เลี้ยงไหม?" },
+            me: { role: "ตัวเราฝึกตอบ", avatar: "🧒", hanzi: "我非常喜欢小动物！", pinyin: "Wǒ fēicháng xǐhuan xiǎo dòngwù!", thai: "ฉันชอบสัตว์เลี้ยงมากๆ เลย!", tip: "fēicháng แปลว่า อย่างยิ่ง/มากๆ" }
+          }
+        ]
+      },
+      {
+        id: 5,
+        title: "ความรู้สึก & ต้องการ",
+        titleEn: "Feelings & Needs",
+        emoji: "😃",
+        color: "from-rose-500 to-pink-600",
+        scenes: [
+          {
+            partner: { role: "คุณครูหลิน", avatar: "👩‍🏫", hanzi: "今天在学校过得怎么样？", pinyin: "Jīntiān zài xuéxiào guò de zěnmeyàng?", thai: "วันนี้อยู่ที่โรงเรียนเป็นอย่างไรบ้างจ๊ะ?" },
+            me: { role: "ตัวเราฝึกตอบ", avatar: "🧒", hanzi: "我很开心，非常好！", pinyin: "Wǒ hěn kāixīn, fēicháng hǎo!", thai: "ฉันมีความสุขมาก ดีมากๆ เลยครับ", tip: "kāixīn แปลว่ามีความสุข ร่าเริง" }
+          },
+          {
+            partner: { role: "คุณครูหลิน", avatar: "👩‍🏫", hanzi: "到了午餐时间，肚子叫了吗？", pinyin: "Dào le wǔcān shíjiān, dùzi jiào le ma?", thai: "ถึงเวลาอาหารกลางวันแล้ว ท้องร้องหรือยัง?" },
+            me: { role: "ตัวเราฝึกตอบ", avatar: "🧒", hanzi: "我饿了，想吃午饭。", pinyin: "Wǒ è le, xiǎng chī wǔfàn.", thai: "ฉันหิวแล้ว อยากกินข้าวเที่ยงครับ", tip: "è แปลว่าหิวข้าว" }
+          },
+          {
+            partner: { role: "คุณครูหลิน", avatar: "👩‍🏫", hanzi: "刚跑完步，口渴了吗？", pinyin: "Gāng pǎo wán bù, kǒukě le ma?", thai: "เพิ่งวิ่งเสร็จ หิวน้ำไหมจ๊ะ?" },
+            me: { role: "ตัวเราฝึกตอบ", avatar: "🧒", hanzi: "我渴了，我想喝水。", pinyin: "Wǒ kě le, wǒ xiǎng hē shuǐ.", thai: "ฉันหิวน้ำแล้ว อยากดื่มน้ำครับ", tip: "kě แปลว่ากระหายน้ำ" }
+          },
+          {
+            partner: { role: "คุณครูหลิน", avatar: "👩‍🏫", hanzi: "这个红色的小书包你喜欢吗？", pinyin: "Zhège hóngsè de xiǎo shūbāo nǐ xǐhuan ma?", thai: "กระเป๋าหนังสือใบสีแดงใบนี้เธอชอบไหม?" },
+            me: { role: "ตัวเราฝึกตอบ", avatar: "🧒", hanzi: "我很喜欢这个！", pinyin: "Wǒ hěn xǐhuan zhège!", thai: "ฉันชอบอันนี้มากๆ เลยครับ", tip: "xǐhuan zhège แปลว่าชอบอันนี้" }
+          },
+          {
+            partner: { role: "คุณครูหลิน", avatar: "👩‍🏫", hanzi: "还要吃辣椒酱吗？", pinyin: "Hái yào chī làjiāojiàng ma?", thai: "ยังจะรับน้ำพริกเผาเพิ่มอีกไหมจ๊ะ?" },
+            me: { role: "ตัวเราฝึกตอบ", avatar: "🧒", hanzi: "我不要，谢谢老师！", pinyin: "Wǒ bú yào, xièxie lǎoshī!", thai: "ฉันไม่เอาครับ ขอบคุณคุณครูครับ", tip: "bú yào ปฏิเสธอย่างสุภาพ" }
+          }
+        ]
+      },
+      {
+        id: 6,
+        title: "เอาตัวรอด & มารยาท",
+        titleEn: "Daily Action",
+        emoji: "🚶",
+        color: "from-cyan-500 to-blue-600",
+        scenes: [
+          {
+            partner: { role: "เพื่อนนักเรียน", avatar: "👦", hanzi: "哎呀，我不小心碰到了你！", pinyin: "Āiyā, wǒ bù xiǎoxīn pèng dào le nǐ!", thai: "อุ๊ย ฉันไม่ได้ตั้งใจเดินชนเธอเลย!" },
+            me: { role: "ตัวเราฝึกตอบ", avatar: "🧒", hanzi: "没关系，我不疼！", pinyin: "Méi guānxi, wǒ bù téng!", thai: "ไม่เป็นไรเลย ฉันไม่เจ็บ!", tip: "méi guānxi คำตอบรับที่ใจดี" }
+          },
+          {
+            partner: { role: "เพื่อนนักเรียน", avatar: "👦", hanzi: "我踩到你的鞋子了，真对不起！", pinyin: "Wǒ cǎi dào nǐ de xiézi le, zhēn duìbuqǐ!", thai: "ฉันเหยียบโดนรองเท้าเธอ ขอโทษจริงๆ นะ!" },
+            me: { role: "ตัวเราฝึกตอบ", avatar: "🧒", hanzi: "没关系，真的没关系。", pinyin: "Méi guānxi, zhēn de méi guānxi.", thai: "ไม่เป็นไร สบายมากจริงๆ", tip: "zhēn de แปลว่า จริงๆ" }
+          },
+          {
+            partner: { role: "เพื่อนนักเรียน", avatar: "👦", hanzi: "请问，这是什么东西？", pinyin: "Qǐngwèn, zhè shì shénme dōngxi?", thai: "ขอถามหน่อย สิ่งนี้คืออะไรเหรอ?" },
+            me: { role: "ตัวเราฝึกตอบ", avatar: "🧒", hanzi: "这是一本中文书。", pinyin: "Zhè shì yì běn zhōngwén shū.", thai: "นี่คือหนังสือภาษาจีนหนึ่งเล่ม", tip: "zhōngwén shū แปลว่าหนังสือจีน" }
+          },
+          {
+            partner: { role: "เพื่อนนักเรียน", avatar: "👦", hanzi: "放学了，我们一起走吧！", pinyin: "Fàngxué le, wǒmen yìqǐ zǒu ba!", thai: "เลิกเรียนแล้ว พวกเรากลับพร้อมกันเถอะ!" },
+            me: { role: "ตัวเราฝึกตอบ", avatar: "🧒", hanzi: "好啊，我们走吧！", pinyin: "Hǎo a, wǒmen zǒu ba!", thai: "ดีเลย พวกเราออกเดินทางกัน!", tip: "wǒmen zǒu ba พวกเราไปกันเถอะ" }
+          },
+          {
+            partner: { role: "เพื่อนนักเรียน", avatar: "👦", hanzi: "你的东西掉了，我来帮你！", pinyin: "Nǐ de dōngxi diào le, wǒ lái bāng nǐ!", thai: "ของของเธอหล่น เดี๋ยวฉันช่วยเก็บนะ!" },
+            me: { role: "ตัวเราฝึกตอบ", avatar: "🧒", hanzi: "太感谢你了，好朋友！", pinyin: "Tài gǎnxiè nǐ le, hǎo péngyou!", thai: "ขอบคุณเธอมากๆ เลยนะ เพื่อนรัก!", tip: "gǎnxiè nǐ ซาบซึ้งขอบคุณมาก" }
+          }
+        ]
+      }
+    ];
+
+
+    // 6 Modules Solo Short Spoken Phrases (SPOKEN LAB - Easy Mode)
+    const SOLO_MODULES = [
+      {
+        id: 1,
+        title: "ทักทาย & ผูกมิตร",
+        titleEn: "Greeting & Friends",
+        emoji: "👋",
+        scenes: [
+          { emoji: "👋", hanzi: "你好！", thRead: "หนี ห่าว", pinyin: "Nǐ hǎo!", thai: "สวัสดี!", tip: "ใช้ทักทายทั่วไป ออกเสียง หนี ห่าว" },
+          { emoji: "❓", hanzi: "你叫什么名字？", thRead: "หนี่ เจี้ยว เสินเมอ หมิงจึ", pinyin: "Nǐ jiào shénme míngzi?", thai: "เธอชื่ออะไรเหรอ?", tip: "ใช้ถามชื่อเพื่อนใหม่ ออกเสียง shénme เบาๆ เป็นธรรมชาติ" },
+          { emoji: "😊", hanzi: "我叫小明。", thRead: "หว่อ เจี้ยว เสี่ยวหมิง", pinyin: "Wǒ jiào Xiǎomíng.", thai: "ฉันชื่อเสี่ยวหมิง", tip: "ใช้แนะนำชื่อตัวเอง เปลี่ยนเป็นชื่อเราได้เลย" },
+          { emoji: "🙏", hanzi: "谢谢你！", thRead: "เซี่ยเซี่ย หนี่", pinyin: "Xièxie nǐ!", thai: "ขอบคุณนะ!", tip: "พูดขอบคุณสั้นๆ ใช้ได้ทุกโอกาส" },
+          { emoji: "👋", hanzi: "再见！", thRead: "ไจ้เจี้ยน", pinyin: "Zàijiàn!", thai: "ลาก่อนนะ!", tip: "ใช้บอกลาเพื่อนหรือคุณครู" }
+        ]
+      },
+      {
+        id: 2,
+        title: "อาหาร & น้ำดื่ม",
+        titleEn: "Food & Drinks",
+        emoji: "🥟",
+        scenes: [
+          { emoji: "🍽️", hanzi: "我饿了。", thRead: "หว่อ เอ้อ เลอ", pinyin: "Wǒ è le.", thai: "ฉันหิวแล้ว", tip: "บอกความรู้สึกหิวสั้นๆ จำง่าย" },
+          { emoji: "💧", hanzi: "我渴了。", thRead: "หว่อ เข่อ เลอ", pinyin: "Wǒ kě le.", thai: "ฉันหิวน้ำแล้ว", tip: "คำว่า kě แปลว่า กระหายน้ำ / หิวน้ำ" },
+          { emoji: "🥤", hanzi: "我想喝水。", thRead: "หว่อ เสี่ยง เฮอ สุ่ย", pinyin: "Wǒ xiǎng hē shuǐ.", thai: "ฉันอยากดื่มน้ำ", tip: "hē shuǐ แปลว่า ดื่มน้ำ" },
+          { emoji: "😋", hanzi: "很好吃！", thRead: "เหิ่น ห่าวชือ", pinyin: "Hěn hǎochī!", thai: "อร่อยมาก!", tip: "ใช้ชมอาหารที่กินว่าอร่อย" },
+          { emoji: "💰", hanzi: "多少钱？", thRead: "ตัวเส่า เฉียน", pinyin: "Duōshao qián?", thai: "ราคาเท่าไหร่?", tip: "ใช้ถามราคาเวลาซื้อของ" }
+        ]
+      },
+      {
+        id: 3,
+        title: "นับเลข & อายุ",
+        titleEn: "Numbers & Age",
+        emoji: "🔢",
+        scenes: [
+          { emoji: "1️⃣", hanzi: "一二三四五。", thRead: "อี เอ้อร์ ซาน ซื่อ อู่", pinyin: "Yī èr sān sì wǔ.", thai: "หนึ่ง สอง สาม สี่ ห้า", tip: "นับเลข 1 ถึง 5 จังหวะชัดๆ" },
+          { emoji: "🔟", hanzi: "六七八九十。", thRead: "ลิ่ว ชี ปา จิ่ว สือ", pinyin: "Liù qī bā jiǔ shí.", thai: "หก เจ็ด แปด เก้า สิบ", tip: "นับเลข 6 ถึง 10" },
+          { emoji: "🎂", hanzi: "我七岁了。", thRead: "หว่อ ชี ซุ่ย เลอ", pinyin: "Wǒ qī suì le.", thai: "ฉันอายุ 7 ขวบแล้ว", tip: "suì แปลว่า ขวบ / ปี" },
+          { emoji: "🍎", hanzi: "两个苹果。", thRead: "เหลี่ยง เก้อ ผิงกั่ว", pinyin: "Liǎng gè píngguǒ.", thai: "แอปเปิ้ล 2 ลูก", tip: "ใช้ liǎng เมื่อนับจำนวนสิ่งของ 2 ชิ้น" },
+          { emoji: "🎉", hanzi: "太好了！", thRead: "ไท่ ห่าว เลอ", pinyin: "Tài hǎo le!", thai: "ดีจังเลย / เยี่ยมมาก!", tip: "ใช้แสดงความดีใจ" }
+        ]
+      },
+      {
+        id: 4,
+        title: "ครอบครัว & สัตว์",
+        titleEn: "Family & Pets",
+        emoji: "🐱",
+        scenes: [
+          { emoji: "👨", hanzi: "这是爸爸。", thRead: "เจ้อ ซื่อ ป้าปะ", pinyin: "Zhè shì bàba.", thai: "นี่คือคุณพ่อ", tip: "bàba ออกเสียง ป้าปะ" },
+          { emoji: "👩", hanzi: "这是妈妈。", thRead: "เจ้อ ซื่อ มามะ", pinyin: "Zhè shì māma.", thai: "นี่คือคุณแม่", tip: "māma ออกเสียง มามะ" },
+          { emoji: "🏡", hanzi: "我爱我家！", thRead: "หว่อ อ้าย หว่อ เจีย", pinyin: "Wǒ ài wǒ jiā!", thai: "ฉันรักครอบครัวของฉัน!", tip: "ài แปลว่า รัก, jiā แปลว่า บ้าน/ครอบครัว" },
+          { emoji: "🐱", hanzi: "可爱的小猫。", thRead: "เข่ออ้าย เตอ เสี่ยวเมา", pinyin: "Kě'ài de xiǎomāo.", thai: "ลูกแมวน่ารัก", tip: "xiǎomāo แปลว่า แมวน้อย" },
+          { emoji: "🐶", hanzi: "活泼的小狗。", thRead: "หัวพัว เตอ เสี่ยวโก่ว", pinyin: "Huópo de xiǎogǒu.", thai: "ลูกสุนัขร่าเริง", tip: "xiǎogǒu แปลว่า หมาน้อย" }
+        ]
+      },
+      {
+        id: 5,
+        title: "ความรู้สึก & ต้องการ",
+        titleEn: "Feelings & Needs",
+        emoji: "😊",
+        scenes: [
+          { emoji: "😄", hanzi: "我很开心！", thRead: "หว่อ เหิ่น ไคซิน", pinyin: "Wǒ hěn kāixīn!", thai: "ฉันมีความสุขมาก!", tip: "kāixīn แปลว่า ดีใจ / มีความสุข" },
+          { emoji: "😴", hanzi: "我累了。", thRead: "หว่อ เล่ย เลอ", pinyin: "Wǒ lèi le.", thai: "ฉันเหนื่อยแล้ว", tip: "ใช้บอกเวลาเหนื่อย" },
+          { emoji: "🚻", hanzi: "我想去厕所。", thRead: "หว่อ เสี่ยง ชวี่ เช่อสั่ว", pinyin: "Wǒ xiǎng qù cèsuǒ.", thai: "ฉันอยากไปห้องน้ำ", tip: "cèsuǒ แปลว่า ห้องน้ำ ประโยคสำคัญใช้ได้จริง" },
+          { emoji: "❤️", hanzi: "我很喜欢！", thRead: "หว่อ เหิ่น สี่ฮวน", pinyin: "Wǒ hěn xǐhuan!", thai: "ฉันชอบมาก!", tip: "xǐhuan แปลว่า ชอบ" },
+          { emoji: "🙅", hanzi: "我不要。", thRead: "หว่อ ปู๋ เย่า", pinyin: "Wǒ bú yào.", thai: "ฉันไม่เอา / ไม่ต้องการ", tip: "ใช้ปฏิเสธอย่างสุภาพ" }
+        ]
+      },
+      {
+        id: 6,
+        title: "เอาตัวรอด & มารยาท",
+        titleEn: "Daily Action",
+        emoji: "🏃",
+        scenes: [
+          { emoji: "🙇", hanzi: "对不起。", thRead: "ตุ้ยปู้ฉี่", pinyin: "Duìbuqǐ.", thai: "ขอโทษนะ", tip: "ใช้พูดขอโทษเมื่อทำผิดหรือเดินชน" },
+          { emoji: "🤝", hanzi: "没关系！", thRead: "เหมย กวานซิ", pinyin: "Méi guānxi!", thai: "ไม่เป็นไร!", tip: "ใช้ตอบรับคำขอโทษ" },
+          { emoji: "🧐", hanzi: "这是什么？", thRead: "เจ้อ ซื่อ เสินเมอ", pinyin: "Zhè shì shénme?", thai: "นี่คืออะไร?", tip: "ใช้ถามเมื่ออยากรู้ชื่อสิ่งของ" },
+          { emoji: "🚶", hanzi: "我们走吧！", thRead: "หว่อเมิน โจ่ว ปะ", pinyin: "Wǒmen zǒu ba!", thai: "พวกเราไปกันเถอะ!", tip: "ใช้ชวนเพื่อนออกเดิน" },
+          { emoji: "☀️", hanzi: "天气很好。", thRead: "เทียนชี่ เหิ่น ห่าว", pinyin: "Tiānqì hěn hǎo.", thai: "อากาศดีมาก", tip: "tiānqì แปลว่า อากาศ" }
+        ]
+      },
+      {
+        id: 7,
+        title: "ซื้อของ & ต่อราคา",
+        titleEn: "Shopping",
+        emoji: "🛒",
+        scenes: [
+          { emoji: "🛍️", hanzi: "我要这个。", thRead: "หว่อ เย่า เจ้อเก้อ", pinyin: "Wǒ yào zhège.", thai: "ฉันเอาอันนี้", tip: "ใช้ชี้ของที่ต้องการซื้อ" },
+          { emoji: "💸", hanzi: "太贵了！", thRead: "ไท่ กุ้ย เลอ", pinyin: "Tài guì le!", thai: "แพงเกินไปแล้ว!", tip: "guì แปลว่า แพง" },
+          { emoji: "🪙", hanzi: "便宜一点。", thRead: "เผียนอี๋ อี้เตี่ยน", pinyin: "Piányi yìdiǎn.", thai: "ลดราคาหน่อยได้ไหม", tip: "piányi แปลว่า ถูก / ลดราคา" },
+          { emoji: "🙏", hanzi: "可以吗？", thRead: "เขออี่ มะ", pinyin: "Kěyǐ ma?", thai: "ได้ไหมครับ/คะ?", tip: "ใช้ถามขออนุญาตหรือตกลง" },
+          { emoji: "😄", hanzi: "谢谢老板！", thRead: "เซี่ยเซี่ย เหลาป่าน", pinyin: "Xièxie lǎobǎn!", thai: "ขอบคุณเถ้าแก่/เจ้าของร้าน!", tip: "lǎobǎn ใช้เรียกเจ้าของร้านหรือคนขาย" }
+        ]
+      },
+      {
+        id: 8,
+        title: "เดินทาง & ถามทาง",
+        titleEn: "Travel & Directions",
+        emoji: "🚗",
+        scenes: [
+          { emoji: "🚻", hanzi: "洗手间在哪？", thRead: "สีโส่วเจียน ไจ้ หน่า", pinyin: "Xǐshǒujiān zài nǎ?", thai: "ห้องน้ำอยู่ที่ไหน?", tip: "xǐshǒujiān สุภาพกว่า cèsuǒ ใช้ตามห้าง/ร้านอาหาร" },
+          { emoji: "🏠", hanzi: "我想回家。", thRead: "หว่อ เสี่ยง หุย เจีย", pinyin: "Wǒ xiǎng huí jiā.", thai: "ฉันอยากกลับบ้าน", tip: "huí jiā แปลว่า กลับบ้าน" },
+          { emoji: "⬅️", hanzi: "往左走。", thRead: "หวั่ง จั่ว โจ่ว", pinyin: "Wǎng zuǒ zǒu.", thai: "เดินไปทางซ้าย", tip: "zuǒ แปลว่า ซ้าย" },
+          { emoji: "➡️", hanzi: "往右走。", thRead: "หวั่ง โย่ว โจ่ว", pinyin: "Wǎng yòu zǒu.", thai: "เดินไปทางขวา", tip: "yòu แปลว่า ขวา" },
+          { emoji: "📍", hanzi: "到了吗？", thRead: "เต้า เลอ มะ", pinyin: "Dào le ma?", thai: "ถึงแล้วหรือยัง?", tip: "ใช้ถามเวลานั่งรถเดินทาง" }
+        ]
+      },
+      {
+        id: 9,
+        title: "เวลา & กิจวัตร",
+        titleEn: "Time & Routine",
+        emoji: "⏰",
+        scenes: [
+          { emoji: "🕒", hanzi: "几点了？", thRead: "จี๋ เตี่ยน เลอ", pinyin: "Jǐ diǎn le?", thai: "กี่โมงแล้ว?", tip: "jǐ diǎn ใช้ถามเวลา" },
+          { emoji: "🍚", hanzi: "现在吃饭。", thRead: "เซี่ยนไจ้ ชือ ฟ่าน", pinyin: "Xiànzài chī fàn.", thai: "ตอนนี้กินข้าว", tip: "xiànzài แปลว่า ตอนนี้" },
+          { emoji: "🌅", hanzi: "早上好！", thRead: "จ่าวซ่าง ห่าว", pinyin: "Zǎoshang hǎo!", thai: "สวัสดีตอนเช้า!", tip: "ใช้ทักทายตอนเช้า" },
+          { emoji: "🌙", hanzi: "晚安！", thRead: "หว่านอัน", pinyin: "Wǎn'ān!", thai: "ราตรีสวัสดิ์!", tip: "ใช้บอกฝันดีก่อนนอน" },
+          { emoji: "👋", hanzi: "明天见！", thRead: "หมิงเทียน เจี้ยน", pinyin: "Míngtiān jiàn!", thai: "พรุ่งนี้เจอกัน!", tip: "míngtiān แปลว่า พรุ่งนี้" }
+        ]
+      },
+      {
+        id: 10,
+        title: "อากาศ & ธรรมชาติ",
+        titleEn: "Weather & Nature",
+        emoji: "🌦️",
+        scenes: [
+          { emoji: "🥵", hanzi: "今天很热。", thRead: "จินเทียน เหิ่น เย่อ", pinyin: "Jīntiān hěn rè.", thai: "วันนี้ร้อนมาก", tip: "rè แปลว่า ร้อน" },
+          { emoji: "🥶", hanzi: "今天很冷。", thRead: "จินเทียน เหิ่น เหลิ่ง", pinyin: "Jīntiān hěn lěng.", thai: "วันนี้หนาวมาก", tip: "lěng แปลว่า หนาว" },
+          { emoji: "🌧️", hanzi: "下雨了。", thRead: "เซี่ย อวี่ เลอ", pinyin: "Xià yǔ le.", thai: "ฝนตกแล้ว", tip: "xià yǔ แปลว่า ฝนตก" },
+          { emoji: "🌕", hanzi: "月亮很美。", thRead: "เยวี่ยเลี่ยง เหิ่น เหม่ย", pinyin: "Yuèliang hěn měi.", thai: "พระจันทร์สวยมาก", tip: "měi แปลว่า สวย" },
+          { emoji: "💨", hanzi: "风很大。", thRead: "เฟิง เหิ่น ต้า", pinyin: "Fēng hěn dà.", thai: "ลมแรงมาก", tip: "fēng แปลว่า ลม" }
+        ]
+      },
+      {
+        id: 11,
+        title: "สี & สิ่งของรอบตัว",
+        titleEn: "Colors & Things",
+        emoji: "🎨",
+        scenes: [
+          { emoji: "🔴", hanzi: "我喜欢红色。", thRead: "หว่อ สี่ฮวน หงเซ่อ", pinyin: "Wǒ xǐhuan hóngsè.", thai: "ฉันชอบสีแดง", tip: "hóngsè แปลว่า สีแดง" },
+          { emoji: "📘", hanzi: "这是我的书。", thRead: "เจ้อ ซื่อ หว่อ เตอ ซู", pinyin: "Zhè shì wǒ de shū.", thai: "นี่คือหนังสือของฉัน", tip: "shū แปลว่า หนังสือ" },
+          { emoji: "✨", hanzi: "好漂亮啊！", thRead: "ห่าว เพี่ยวเลี่ยง อา", pinyin: "Hǎo piàoliang a!", thai: "สวยจังเลย!", tip: "piàoliang ใช้ชมของหรือคนว่าสวย/น่ารัก" },
+          { emoji: "🐘", hanzi: "很大！", thRead: "เหิ่น ต้า", pinyin: "Hěn dà!", thai: "ใหญ่มาก!", tip: "dà แปลว่า ใหญ่" },
+          { emoji: "🐭", hanzi: "很小！", thRead: "เหิ่น เสี่ยว", pinyin: "Hěn xiǎo!", thai: "เล็กมาก!", tip: "xiǎo แปลว่า เล็ก" }
+        ]
+      },
+      {
+        id: 12,
+        title: "คุยโทรศัพท์ & ตอบรับ",
+        titleEn: "Phone & Replies",
+        emoji: "📞",
+        scenes: [
+          { emoji: "📱", hanzi: "喂，你好！", thRead: "เหวย, หนี ห่าว", pinyin: "Wéi, nǐ hǎo!", thai: "ฮัลโหล สวัสดี!", tip: "คำว่า 喂 (wéi) ใช้เวลาเปิดสายโทรศัพท์" },
+          { emoji: "👂", hanzi: "听得见吗？", thRead: "ทิง เต๋อ เจี้ยน มะ", pinyin: "Tīng de jiàn ma?", thai: "ได้ยินไหม?", tip: "ใช้ถามเวลาคุยสายว่าได้ยินเสียงชัดไหม" },
+          { emoji: "⏳", hanzi: "等一下。", thRead: "เติ่ง อี๋เซี่ย", pinyin: "Děng yíxià.", thai: "รอสักครู่นะ", tip: "ใช้บอกให้รอแป๊บเดียว" },
+          { emoji: "👌", hanzi: "知道了！", thRead: "จือเต้า เลอ", pinyin: "Zhīdào le!", thai: "เข้าใจแล้ว / รับทราบ!", tip: "ใช้ตอบรับเมื่อเข้าใจแล้ว" },
+          { emoji: "👍", hanzi: "没问题！", thRead: "เหมย เวิ่นถี", pinyin: "Méi wèntí!", thai: "ไม่มีปัญหาเลย!", tip: "wèntí แปลว่า ปัญหา" }
+        ]
+      },
+      {
+        id: 13,
+        title: "สั่งอาหารร้านดัง",
+        titleEn: "Ordering Food",
+        emoji: "🍜",
+        scenes: [
+          { emoji: "🧋", hanzi: "我想喝奶茶。", thRead: "หว่อ เสี่ยง เฮอ ไหน่ฉา", pinyin: "Wǒ xiǎng hē nǎichá.", thai: "ฉันอยากดื่มชานม", tip: "nǎichá แปลว่า ชานม" },
+          { emoji: "🌶️", hanzi: "不要辣。", thRead: "ปู๋ เย่า ล่า", pinyin: "Bú yào là.", thai: "ไม่เอาเผ็ด", tip: "là แปลว่า เผ็ด ใช้สั่งอาหารได้บ่อยมาก" },
+          { emoji: "🧊", hanzi: "加冰。", thRead: "เจีย ปิง", pinyin: "Jiā bīng.", thai: "ใส่น้ำแข็ง", tip: "jiā แปลว่า เพิ่ม, bīng แปลว่า น้ำแข็ง" },
+          { emoji: "🧾", hanzi: "买单！", thRead: "หม่ายตาน", pinyin: "Mǎidān!", thai: "เช็กบิล / เก็บเงิน!", tip: "ใช้เรียกพนักงานมาคิดเงิน" },
+          { emoji: "🛍️", hanzi: "打包。", thRead: "ต่าเปา", pinyin: "Dǎbāo.", thai: "ห่อกลับบ้าน", tip: "dǎbāo แปลว่า ห่อกลับ" }
+        ]
+      },
+      {
+        id: 14,
+        title: "รถไฟฟ้า & แท็กซี่",
+        titleEn: "Subway & Taxi",
+        emoji: "🚇",
+        scenes: [
+          { emoji: "🚇", hanzi: "坐地铁。", thRead: "จั้ว ตี้เถี่ย", pinyin: "Zuò dìtiě.", thai: "นั่งรถไฟฟ้าใต้ดิน", tip: "dìtiě แปลว่า รถไฟฟ้าใต้ดิน" },
+          { emoji: "✈️", hanzi: "去机场。", thRead: "ชวี่ จีฉ่าง", pinyin: "Qù jīchǎng.", thai: "ไปสนามบิน", tip: "jīchǎng แปลว่า สนามบิน" },
+          { emoji: "🛑", hanzi: "在这里停。", thRead: "ไจ้ เจ้อหลี่ ถิง", pinyin: "Zài zhèlǐ tíng.", thai: "จอดตรงนี้เลยครับ", tip: "tíng แปลว่า จอด / หยุด" },
+          { emoji: "📏", hanzi: "远不远？", thRead: "หย่วน ปู้ หย่วน", pinyin: "Yuǎn bù yuǎn?", thai: "ไกลไหม?", tip: "yuǎn แปลว่า ไกล" },
+          { emoji: "⏱️", hanzi: "马上到！", thRead: "หม่าซ่าง เต้า", pinyin: "Mǎshàng dào!", thai: "ใกล้จะถึงแล้ว!", tip: "mǎshàng แปลว่า ทันที / เดี๋ยวนี้" }
+        ]
+      },
+      {
+        id: 15,
+        title: "หาหมอ & ร้านยา",
+        titleEn: "Health & Doctor",
+        emoji: "🏥",
+        scenes: [
+          { emoji: "🤒", hanzi: "我不舒服。", thRead: "หว่อ ปู้ ซูฝุ", pinyin: "Wǒ bù shūfu.", thai: "ฉันไม่สบาย", tip: "shūfu แปลว่า สบายตัว" },
+          { emoji: "🤕", hanzi: "头疼。", thRead: "โถว เถิง", pinyin: "Tóu téng.", thai: "ปวดหัว", tip: "tóu แปลว่า หัว, téng แปลว่า ปวด" },
+          { emoji: "🌡️", hanzi: "发烧了。", thRead: "ฟาเซา เลอ", pinyin: "Fāshāo le.", thai: "เป็นไข้แล้ว", tip: "fāshāo แปลว่า มีไข้" },
+          { emoji: "💊", hanzi: "要吃药。", thRead: "เย่า ชือ เย่า", pinyin: "Yào chī yào.", thai: "ต้องกินยา", tip: "chī yào แปลว่า กินยา" },
+          { emoji: "💧", hanzi: "多喝水。", thRead: "ตัว เฮอ สุ่ย", pinyin: "Duō hē shuǐ.", thai: "ดื่มน้ำเยอะๆ", tip: "คำแนะนำยอดฮิตเวลาไม่สบาย" }
+        ]
+      },
+      {
+        id: 16,
+        title: "กีฬา & งานอดิเรก",
+        titleEn: "Sports & Hobbies",
+        emoji: "⚽",
+        scenes: [
+          { emoji: "⚽", hanzi: "我喜欢踢球。", thRead: "หว่อ สี่ฮวน ที ฉิว", pinyin: "Wǒ xǐhuan tī qiú.", thai: "ฉันชอบเตะบอล", tip: "tī qiú แปลว่า เตะฟุตบอล" },
+          { emoji: "🏊", hanzi: "一起去游泳。", thRead: "อี้ฉี่ ชวี่ โหยวหย่ง", pinyin: "Yìqǐ qù yóuyǒng.", thai: "ไปว่ายน้ำด้วยกัน", tip: "yóuyǒng แปลว่า ว่ายน้ำ" },
+          { emoji: "🎬", hanzi: "我爱看电影。", thRead: "หว่อ อ้าย คั่น เตี้ยนอิ่ง", pinyin: "Wǒ ài kàn diànyǐng.", thai: "ฉันชอบดูหนัง", tip: "diànyǐng แปลว่า ภาพยนตร์" },
+          { emoji: "🥳", hanzi: "好好玩！", thRead: "ห่าว ห่าวหวัน", pinyin: "Hǎo hǎowán!", thai: "สนุกมาก!", tip: "hǎowán แปลว่า สนุก" },
+          { emoji: "🏆", hanzi: "好厉害！", thRead: "ห่าว ลี่ไฮ่", pinyin: "Hǎo lìhai!", thai: "เก่งมาก / สุดยอด!", tip: "lìhai ใช้ชมคนที่ทำอะไรเก่งมากๆ" }
+        ]
+      },
+      {
+        id: 17,
+        title: "ชมเชย & ให้กำลังใจ",
+        titleEn: "Praise & Cheer",
+        emoji: "🌟",
+        scenes: [
+          { emoji: "👏", hanzi: "你真棒！", thRead: "หนี่ เจิน ปั้ง", pinyin: "Nǐ zhēn bàng!", thai: "เธอเก่งจริงๆ!", tip: "zhēn bàng แปลว่า เยี่ยมจริงๆ" },
+          { emoji: "💪", hanzi: "加油！", thRead: "เจียโหยว", pinyin: "Jiāyóu!", thai: "สู้ๆ นะ!", tip: "jiāyóu ใช้เชียร์และให้กำลังใจ" },
+          { emoji: "🤗", hanzi: "别担心。", thRead: "เปี๋ย ตันซิน", pinyin: "Bié dānxīn.", thai: "ไม่ต้องกังวลนะ", tip: "dānxīn แปลว่า กังวล" },
+          { emoji: "👌", hanzi: "没问题的！", thRead: "เหมย เวิ่นถี เตอ", pinyin: "Méi wèntí de!", thai: "ไม่มีปัญหาแน่นอน!", tip: "ใช้ปลอบใจและให้ความมั่นใจ" },
+          { emoji: "😎", hanzi: "太酷了！", thRead: "ไท่ คู่ เลอ", pinyin: "Tài kù le!", thai: "เท่สุดๆ เลย!", tip: "kù ทับศัพท์คำว่า cool" }
+        ]
+      },
+      {
+        id: 18,
+        title: "วันหยุด & ท่องเที่ยว",
+        titleEn: "Holiday & Travel",
+        emoji: "✈️",
+        scenes: [
+          { emoji: "🧳", hanzi: "去旅游！", thRead: "ชวี่ ลวี่โหยว", pinyin: "Qù lǚyóu!", thai: "ไปเที่ยวกัน!", tip: "lǚyóu แปลว่า ท่องเที่ยว" },
+          { emoji: "📸", hanzi: "拍张照片。", thRead: "ไพ จาง เจ้าเพี่ยน", pinyin: "Pāi zhāng zhàopiàn.", thai: "ถ่ายรูปสักใบ", tip: "zhàopiàn แปลว่า รูปถ่าย" },
+          { emoji: "😍", hanzi: "真好看！", thRead: "เจิน ห่าวคั่น", pinyin: "Zhēn hǎokàn!", thai: "สวย/ดูดีจริงๆ!", tip: "hǎokàn แปลว่า ดูดี / สวย" },
+          { emoji: "🗺️", hanzi: "我迷路了。", thRead: "หว่อ หมีลู่ เลอ", pinyin: "Wǒ mílù le.", thai: "ฉันหลงทางแล้ว", tip: "mílù แปลว่า หลงทาง" },
+          { emoji: "🎉", hanzi: "祝你快乐！", thRead: "จู้ หนี่ ไคว่เล่อ", pinyin: "Zhù nǐ kuàilè!", thai: "ขอให้เธอมีความสุข!", tip: "kuàilè แปลว่า มีความสุข" }
+        ]
+      }
+    ];
+
+    let currentLabMode = 'solo'; // 'solo' = Spoken Lab (ประโยคสั้น), 'ab' = A-B Dialogue Lab
+    function getActiveModules() {
+      return currentLabMode === 'ab' ? DIALOGUES : SOLO_MODULES;
+    }
+
+    function switchLabMode(mode) {
+      currentLabMode = mode;
+      currentModuleIdx = 0;
+      currentSentenceIdx = 0;
+      stopRecording();
+
+      const btnSolo = document.getElementById('modeBtnSolo');
+      const btnQuiz = document.getElementById('modeBtnQuiz');
+      const btnAB = document.getElementById('modeBtnAB');
+      const soloStage = document.getElementById('soloStage');
+      const quizStage = document.getElementById('quizStage');
+      const abStage = document.getElementById('abStage');
+      const badge = document.getElementById('headerLabBadge');
+      const title = document.getElementById('headerLabTitle');
+      const heroPill = document.getElementById('heroPill');
+      const heroTitle = document.getElementById('heroTitle');
+      const heroSubtitle = document.getElementById('heroSubtitle');
+
+      const activeCls = "py-2.5 px-2 sm:px-3 rounded-xl font-extrabold text-[11px] sm:text-sm flex items-center justify-center gap-1.5 transition cursor-pointer bg-red-600 text-white shadow-sm";
+      const idleCls = "py-2.5 px-2 sm:px-3 rounded-xl font-extrabold text-[11px] sm:text-sm flex items-center justify-center gap-1.5 transition cursor-pointer text-slate-600 hover:bg-rose-50";
+
+      btnSolo.className = mode === 'solo' ? activeCls : idleCls;
+      btnQuiz.className = mode === 'quiz' ? activeCls : idleCls;
+      btnAB.className = mode === 'ab' ? activeCls : idleCls;
+
+      soloStage.classList.toggle('hidden', mode !== 'solo');
+      quizStage.classList.toggle('hidden', mode !== 'quiz');
+      abStage.classList.toggle('hidden', mode !== 'ab');
+
+      if (mode === 'solo') {
+        if (badge) badge.textContent = "SPOKEN LAB";
+        if (title) title.textContent = "ฝึกพูดจีนในชีวิตประจำวัน";
+        if (heroPill) heroPill.innerHTML = '<span>🗣️</span> Solo Spoken Practice';
+        if (heroTitle) heroTitle.textContent = "ฝึกพูดประโยคสั้น • พูดตาม AI";
+        if (heroSubtitle) heroSubtitle.textContent = `${SOLO_MODULES.length} ฐานสถานการณ์ ${SOLO_MODULES.reduce((s,m)=>s+m.scenes.length,0)} ประโยคง่ายๆ ใช้ได้จริง`;
+        document.getElementById('listenLabel').textContent = "ฟังเสียง";
+        const mh = document.getElementById('moduleListHeading'); if (mh) mh.textContent = `เลือกสถานการณ์ (${SOLO_MODULES.length} ฐานหลัก)`;
+        const mc = document.getElementById('moduleListCount'); if (mc) mc.textContent = `${SOLO_MODULES.reduce((s,m)=>s+m.scenes.length,0)} ประโยค`;
+      } else if (mode === 'quiz') {
+        if (badge) badge.textContent = "LISTENING QUIZ";
+        if (title) title.textContent = "เกมฟังเสียงจีนทายความหมาย";
+        if (heroPill) heroPill.innerHTML = '<span>🎧</span> Listening Challenge';
+        if (heroTitle) heroTitle.textContent = "ฟังเสียงแล้วทายความหมายไทย";
+        if (heroSubtitle) heroSubtitle.textContent = `ทดสอบหูจาก ${SOLO_MODULES.length} ฐาน (${SOLO_MODULES.reduce((s,m)=>s+m.scenes.length,0)} คำ)`;
+        document.getElementById('listenLabel').textContent = "ฟังคำถามอีกครั้ง";
+        const mh = document.getElementById('moduleListHeading'); if (mh) mh.textContent = `เลือกหมวดทายคำ (${SOLO_MODULES.length} ฐาน)`;
+        const mc = document.getElementById('moduleListCount'); if (mc) mc.textContent = `${SOLO_MODULES.reduce((s,m)=>s+m.scenes.length,0)} ข้อ`;
+      } else {
+        if (badge) badge.textContent = "A-B DIALOGUE LAB";
+        if (title) title.textContent = "บทสนทนาภาษาจีนโต้ตอบจริง";
+        if (heroPill) heroPill.innerHTML = '<span>💬</span> 2-Way Roleplay Dialogue';
+        if (heroTitle) heroTitle.textContent = "คู่สนทนาเปิด • เราฝึกตอบโต้";
+        if (heroSubtitle) heroSubtitle.textContent = "6 ฐานสถานการณ์ 30 บทสนทนาในชีวิตจริง";
+        document.getElementById('listenLabel').textContent = "ฟังทั้งบทสนทนา";
+        const mh = document.getElementById('moduleListHeading'); if (mh) mh.textContent = `เลือกสถานการณ์ (${DIALOGUES.length} ฐานหลัก)`;
+        const mc = document.getElementById('moduleListCount'); if (mc) mc.textContent = `${DIALOGUES.reduce((s,m)=>s+m.scenes.length,0)} ฉาก`;
+      }
+      renderModuleTabs();
+      loadCurrentScene(false);
+      updateOverallProgress();
+    }
+
+    let currentModuleIdx = 0;
+    let currentSentenceIdx = 0;
+    let recognition = null;
+    let isRecording = false;
+    let isPlayingAudio = false;
+    let isHandlingSuccess = false;
+    let autoFlowEnabled = true;
+    let hasUserInteracted = false;
+    let autoMicTimer = null;
+    let autoAdvanceTimer = null;
+
+    const STORAGE_KEY = 'kidobits_chinese_spoken_progress_v2';
+    function getCompletedMap() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function markCompleted(moduleIdx, sentIdx) {
+      const map = getCompletedMap();
+      const key = `${currentLabMode}_${moduleIdx}_${sentIdx}`;
+      if (!map[key]) {
+        map[key] = true;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+        // Add Star to SSOT Wallet
+        if (window.KidobitsStudentSSOT && typeof window.KidobitsStudentSSOT.addStars === 'function') {
+          window.KidobitsStudentSSOT.addStars(1);
+        } else if (window.KidobitsWallet && typeof window.KidobitsWallet.addCoins === 'function') {
+          window.KidobitsWallet.addCoins(1);
+        }
+      }
+      updateOverallProgress();
+      renderSentenceDots();
+    }
+
+    function updateOverallProgress() {
+      const map = getCompletedMap();
+      const mods = getActiveModules();
+      const total = mods.reduce((s, m) => s + m.scenes.length, 0);
+      const prefix = currentLabMode + '_';
+      const count = Object.keys(map).filter(k => k.startsWith(prefix) || (currentLabMode === 'ab' && !k.startsWith('solo_') && !k.startsWith('ab_'))).length;
+      const percent = Math.min(100, Math.round((count / total) * 100));
+
+      const progText = document.getElementById('overallProgressText');
+      const percText = document.getElementById('overallPercentText');
+      const progBar = document.getElementById('overallProgressBar');
+
+      if (progText) progText.textContent = `ผ่านแล้ว ${count}/${total} บทสนทนา`;
+      if (percText) percText.textContent = `${percent}%`;
+      if (progBar) progBar.style.width = `${percent}%`;
+
+      // Update total coins from SSOT if available
+      if (window.KidobitsStudentSSOT) {
+        const student = window.KidobitsStudentSSOT.getStudentData();
+        const coinEl = document.getElementById('totalCoins');
+        const streakEl = document.getElementById('streakCount');
+        if (coinEl && student.stars !== undefined) coinEl.textContent = student.stars.toLocaleString();
+        if (streakEl && student.streak !== undefined) streakEl.textContent = student.streak;
+      }
+    }
+
+    function toggleAutoMode() {
+      autoFlowEnabled = !autoFlowEnabled;
+      const badge = document.getElementById('autoModeBadge');
+      if (autoFlowEnabled) {
+        badge.textContent = "เปิดอยู่";
+        badge.className = "text-[10px] px-1.5 py-0.2 rounded-full bg-emerald-100 text-emerald-700 font-extrabold";
+      } else {
+        badge.textContent = "ปิดอยู่ (ฝึกทีละขั้น)";
+        badge.className = "text-[10px] px-1.5 py-0.2 rounded-full bg-slate-200 text-slate-700 font-extrabold";
+      }
+    }
+
+    function userGestureStart() {
+      hasUserInteracted = true;
+      document.getElementById('startBanner')?.classList.add('hidden');
+      playFullDialogue();
+    }
+
+    function renderModuleTabs() {
+      const container = document.getElementById('moduleTabs');
+      container.innerHTML = getActiveModules().map((mod, idx) => {
+        const active = idx === currentModuleIdx;
+        return `
+          <button onclick="selectModule(${idx})" class="p-2 sm:p-2.5 rounded-2xl flex items-center gap-2.5 transition active:scale-95 cursor-pointer border ${
+            active 
+              ? 'bg-red-600 text-white border-red-600 shadow-md shadow-red-500/20' 
+              : 'bg-white hover:bg-rose-50/60 text-slate-700 border-slate-200'
+          }">
+            <span class="text-xl sm:text-2xl">${mod.emoji}</span>
+            <div class="text-left min-w-0">
+              <div class="text-[11px] font-extrabold leading-tight truncate">${mod.id}. ${mod.title}</div>
+              <div class="text-[9px] ${active ? 'text-red-100' : 'text-slate-400'} leading-none mt-0.5 truncate">${mod.titleEn}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectModule(idx) {
+      currentModuleIdx = idx;
+      currentSentenceIdx = 0;
+      renderModuleTabs();
+      loadCurrentScene(hasUserInteracted);
+    }
+
+    function renderSentenceDots() {
+      const container = document.getElementById('sentenceDots');
+      const mod = getActiveModules()[currentModuleIdx]
+      const map = getCompletedMap();
+      container.innerHTML = mod.scenes.map((_, idx) => {
+        const isCurrent = idx === currentSentenceIdx;
+        const isDone = !!map[`${currentLabMode}_${currentModuleIdx}_${idx}`]
+        let colorClass = 'bg-slate-200';
+        if (isCurrent) colorClass = 'bg-red-600 ring-2 ring-red-300';
+        else if (isDone) colorClass = 'bg-amber-400';
+
+        return `<div class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full transition-all ${colorClass}"></div>`;
+      }).join('');
+    }
+
+    function loadCurrentScene(autoPlay = false) {
+      isHandlingSuccess = false;
+      clearTimeout(autoMicTimer);
+      clearTimeout(autoAdvanceTimer);
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      stopRecording();
+
+      const mod = getActiveModules()[currentModuleIdx]
+      const scene = mod.scenes[currentSentenceIdx]
+
+      document.getElementById('currentModuleEmoji').textContent = mod.emoji;
+      document.getElementById('currentModuleCategory').textContent = `ฐานที่ ${mod.id}`;
+      document.getElementById('currentModuleTitle').textContent = mod.title;
+      document.getElementById('sentenceIndexBadge').textContent = `ฉากที่ ${currentSentenceIdx + 1}/${mod.scenes.length}`;
+
+      if (currentLabMode === 'solo') {
+        document.getElementById('sentenceIndexBadge').textContent = `ข้อ ${currentSentenceIdx + 1}/${mod.scenes.length}`;
+        document.getElementById('soloEmoji').textContent = scene.emoji || mod.emoji;
+        document.getElementById('soloPinyin').textContent = scene.pinyin;
+        document.getElementById('soloThaiRead').textContent = `🗣️ คำอ่าน: ${scene.thRead || scene.pinyin}`;
+        document.getElementById('soloHanzi').textContent = scene.hanzi;
+        document.getElementById('soloThai').textContent = scene.thai;
+        document.getElementById('soloTip').textContent = `💡 ${scene.tip}`;
+      } else if (currentLabMode === 'quiz') {
+        document.getElementById('sentenceIndexBadge').textContent = `ข้อ ${currentSentenceIdx + 1}/${mod.scenes.length}`;
+        renderQuizOptions(scene);
+      } else {
+        // Partner
+        document.getElementById('partnerAvatar').textContent = scene.partner.avatar;
+        document.getElementById('partnerRole').textContent = scene.partner.role;
+        document.getElementById('partnerPinyin').textContent = scene.partner.pinyin;
+        document.getElementById('partnerHanzi').textContent = scene.partner.hanzi;
+        document.getElementById('partnerThai').textContent = scene.partner.thai;
+
+        // Me
+        document.getElementById('myAvatar').textContent = scene.me.avatar;
+        document.getElementById('myPinyin').textContent = scene.me.pinyin;
+        document.getElementById('myHanzi').textContent = scene.me.hanzi;
+        document.getElementById('myThai').textContent = scene.me.thai;
+        document.getElementById('myTip').textContent = `💡 เคล็ดลับ: ${scene.me.tip}`;
+      }
+
+      // Feedback
+      const fbBox = document.getElementById('feedbackBox');
+      fbBox.className = "min-h-[60px] p-4 rounded-2xl bg-slate-50 border border-slate-200 text-center flex flex-col items-center justify-center transition-all";
+      document.getElementById('feedbackPrompt').textContent = currentLabMode === 'solo'
+        ? "🎙️ พูดออกมาเลยครับ AI กำลังตั้งใจฟัง... (กด 🎧 ฟังเสียงก่อนได้)"
+        : "ฟังคู่สนทนาพูดจบแล้ว กด 🎙️ ตอบโต้ได้เลย (ไมค์ต่อให้อัตโนมัติ)";
+      document.getElementById('feedbackPrompt').className = "text-xs sm:text-sm text-slate-600 font-medium";
+      document.getElementById('feedbackTranscript').classList.add('hidden');
+
+      renderSentenceDots();
+
+      if (autoPlay && autoFlowEnabled) {
+        setTimeout(() => {
+          playFullDialogue();
+        }, 300);
+      }
+    }
+
+    function prevSentence() {
+      hasUserInteracted = true;
+      document.getElementById('startBanner')?.classList.add('hidden');
+      if (currentSentenceIdx > 0) {
+        currentSentenceIdx--;
+        loadCurrentScene(true);
+      } else if (currentModuleIdx > 0) {
+        currentModuleIdx--;
+        currentSentenceIdx = getActiveModules()[currentModuleIdx].scenes.length - 1;
+        renderModuleTabs();
+        loadCurrentScene(true);
+      }
+    }
+
+    function nextSentence() {
+      hasUserInteracted = true;
+      document.getElementById('startBanner')?.classList.add('hidden');
+      const mod = getActiveModules()[currentModuleIdx]
+      if (currentSentenceIdx < mod.scenes.length - 1) {
+        currentSentenceIdx++;
+        loadCurrentScene(true);
+      } else {
+        // FINISHED CURRENT MODULE! SHOW VICTORY MODAL!
+        showVictoryModal();
+      }
+    }
+
+
+    function jumpRandomScene() {
+      hasUserInteracted = true;
+      document.getElementById('startBanner')?.classList.add('hidden');
+      const mods = getActiveModules();
+      currentModuleIdx = Math.floor(Math.random() * mods.length);
+      currentSentenceIdx = Math.floor(Math.random() * mods[currentModuleIdx].scenes.length);
+      renderModuleTabs();
+      loadCurrentScene(true);
+    }
+
+
+    function jumpNextWeakScene() {
+      hasUserInteracted = true;
+      document.getElementById('startBanner')?.classList.add('hidden');
+      const mods = getActiveModules();
+      const map = getCompletedMap();
+      for (let m = 0; m < mods.length; m++) {
+        for (let s = 0; s < mods[m].scenes.length; s++) {
+          if (!map[`${currentLabMode}_${m}_${s}`]) {
+            currentModuleIdx = m;
+            currentSentenceIdx = s;
+            renderModuleTabs();
+            loadCurrentScene(true);
+            return;
+          }
+        }
+      }
+      alert("🎉 ยอดเยี่ยมมาก! คุณฝึกผ่านครบทุกข้อในโหมดนี้แล้วครับ!");
+    }
+
+    // SPEECH AUDIO PLAYBACK
+    function speakText(text, onEnd) {
+      if (!('speechSynthesis' in window)) {
+        if (onEnd) onEnd();
+        return;
+      }
+      window.speechSynthesis.cancel();
+      isPlayingAudio = true;
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'zh-CN';
+      utterance.rate = 0.85;
+
+      const voices = window.speechSynthesis.getVoices();
+      const zhVoice = voices.find(v => v.lang.startsWith('zh') || v.lang.includes('CN') || v.name.includes('Chinese'));
+      if (zhVoice) utterance.voice = zhVoice;
+
+      utterance.onend = () => {
+        isPlayingAudio = false;
+        if (onEnd) onEnd();
+      };
+      utterance.onerror = () => {
+        isPlayingAudio = false;
+        if (onEnd) onEnd();
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function playPartnerAudio(onEnd) {
+      const scene = getActiveModules()[currentModuleIdx].scenes[currentSentenceIdx]
+      document.getElementById('feedbackPrompt').textContent = `🎧 ${scene.partner.role} กำลังพูด: "${scene.partner.hanzi}"...`;
+      document.getElementById('feedbackPrompt').className = "text-xs sm:text-sm text-amber-700 font-bold";
+      speakText(scene.partner.hanzi, onEnd);
+    }
+
+    function playMyTargetAudio(onEnd) {
+      const scene = getActiveModules()[currentModuleIdx].scenes[currentSentenceIdx]
+      document.getElementById('feedbackPrompt').textContent = `🎧 ตัวอย่างเสียงประโยคตอบ: "${scene.me.hanzi}"...`;
+      document.getElementById('feedbackPrompt').className = "text-xs sm:text-sm text-rose-600 font-bold";
+      speakText(scene.me.hanzi, onEnd);
+    }
+
+
+    let quizLocked = false;
+    function renderQuizOptions(targetScene) {
+      quizLocked = false;
+      document.getElementById('quizRevealBox')?.classList.add('hidden');
+      const allScenes = SOLO_MODULES.flatMap(m => m.scenes);
+      const distractors = allScenes.filter(s => s.thai !== targetScene.thai)
+        .sort(() => Math.random() - 0.5).slice(0, 3);
+      const options = [targetScene, ...distractors].sort(() => Math.random() - 0.5);
+
+      const container = document.getElementById('quizOptions');
+      container.innerHTML = options.map(opt => {
+        const isCorrect = opt.thai === targetScene.thai;
+        return `
+          <button onclick="answerQuiz(this, ${isCorrect})" class="p-4 rounded-2xl bg-slate-50 hover:bg-rose-50 border-2 border-slate-200 hover:border-rose-300 text-left font-bold text-sm sm:text-base text-slate-800 transition active:scale-95 cursor-pointer flex items-center gap-2.5">
+            <span class="text-2xl shrink-0">${opt.emoji || '💬'}</span>
+            <span>${opt.thai}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function playQuizAudio() {
+      hasUserInteracted = true;
+      document.getElementById('startBanner')?.classList.add('hidden');
+      const scene = getActiveModules()[currentModuleIdx].scenes[currentSentenceIdx];
+      document.getElementById('feedbackPrompt').textContent = "🎧 ตั้งใจฟังเสียงจีน แล้วเลือกคำแปลภาษาไทยด้านบนครับ";
+      speakText(scene.hanzi, null);
+    }
+
+    function answerQuiz(btn, isCorrect) {
+      if (quizLocked) return;
+      hasUserInteracted = true;
+      const scene = getActiveModules()[currentModuleIdx].scenes[currentSentenceIdx];
+      const fbBox = document.getElementById('feedbackBox');
+      const fbPrompt = document.getElementById('feedbackPrompt');
+
+      if (isCorrect) {
+        quizLocked = true;
+        btn.className = "p-4 rounded-2xl bg-emerald-100 border-2 border-emerald-500 text-left font-black text-sm sm:text-base text-emerald-900 flex items-center gap-2.5 shadow-sm";
+        document.getElementById('quizRevealHanzi').textContent = scene.hanzi;
+        document.getElementById('quizRevealRead').textContent = `${scene.pinyin} • คำอ่าน: ${scene.thRead || ''}`;
+        document.getElementById('quizRevealBox').classList.remove('hidden');
+
+        markCompleted(currentModuleIdx, currentSentenceIdx);
+        fbBox.className = "min-h-[60px] p-4 rounded-2xl bg-emerald-50 border border-emerald-300 text-center flex flex-col items-center justify-center transition-all";
+        fbPrompt.textContent = `🎉 ถูกต้อง! "${scene.hanzi}" แปลว่า "${scene.thai}" +1 ดาว ⭐`;
+        fbPrompt.className = "text-xs sm:text-sm text-emerald-800 font-black";
+        if (typeof confetti === 'function') confetti({ particleCount: 35, spread: 60, origin: { y: 0.8 } });
+        speakText("很好！", null);
+        autoAdvanceTimer = setTimeout(() => { nextSentence(); }, 1800);
+      } else {
+        btn.className = "p-4 rounded-2xl bg-rose-100 border-2 border-rose-400 text-left font-bold text-sm sm:text-base text-rose-800 flex items-center gap-2.5 opacity-70";
+        fbBox.className = "min-h-[60px] p-4 rounded-2xl bg-amber-50 border border-amber-200 text-center flex flex-col items-center justify-center transition-all";
+        fbPrompt.textContent = "❌ ยังไม่ใช่ครับ ลองฟังเสียงอีกทีแล้วเลือกใหม่นะ";
+        fbPrompt.className = "text-xs sm:text-sm text-amber-800 font-bold";
+        speakText(scene.hanzi, null);
+      }
+    }
+
+    function playFullDialogue() {
+      hasUserInteracted = true;
+      document.getElementById('startBanner')?.classList.add('hidden');
+      clearTimeout(autoMicTimer);
+      stopRecording();
+
+      if (currentLabMode === 'quiz') { playQuizAudio(); return; }
+      if (currentLabMode === 'solo') {
+        const scene = getActiveModules()[currentModuleIdx].scenes[currentSentenceIdx];
+        document.getElementById('feedbackPrompt').textContent = `🎧 กำลังเล่นเสียง: "${scene.hanzi}"...`;
+        document.getElementById('feedbackPrompt').className = "text-xs sm:text-sm text-rose-600 font-bold";
+        speakText(scene.hanzi, () => {
+          if (autoFlowEnabled) {
+            document.getElementById('feedbackPrompt').textContent = "🎙️ พูดออกมาเลยครับ AI กำลังตั้งใจฟัง...";
+            document.getElementById('feedbackPrompt').className = "text-xs sm:text-sm text-red-600 font-bold";
+            autoMicTimer = setTimeout(() => { startRecording(); }, 400);
+          } else {
+            document.getElementById('feedbackPrompt').textContent = "กดปุ่ม 🎙️ ด้านล่างเพื่อพูดตาม";
+          }
+        });
+        return;
+      }
+
+      // First speak Partner
+      playPartnerAudio(() => {
+        if (autoFlowEnabled) {
+          document.getElementById('feedbackPrompt').textContent = "คู่สนทนาพูดจบแล้ว! 🎙️ กำลังเปิดไมค์... ถึงตาน้องฝึกตอบตามบทสนทนา!";
+          document.getElementById('feedbackPrompt').className = "text-xs sm:text-sm text-red-600 font-bold";
+          autoMicTimer = setTimeout(() => {
+            startRecording();
+          }, 450);
+        } else {
+          document.getElementById('feedbackPrompt').textContent = "คู่สนทนาพูดจบแล้ว! กดปุ่ม 🎙️ ด้านล่างเพื่อฝึกตอบโต้";
+          document.getElementById('feedbackPrompt').className = "text-xs sm:text-sm text-slate-700 font-medium";
+        }
+      });
+    }
+
+    // Enhanced Normalizer for Chinese Spoken AI
+    function normalizeChineseText(text) {
+      if (!text) return '';
+      let str = text.toLowerCase();
+      str = str.replace(/[！。？，,!? \-_:;'"’‘“”\(\)\[\]·]/g, '');
+      const digitMap = {
+        '10': '十', '0': '零', '1': '一', '2': '二', '3': '三', '4': '四',
+        '5': '五', '6': '六', '7': '七', '8': '八', '9': '九'
+      };
+      str = str.replace(/10/g, '十');
+      for (const [d, hz] of Object.entries(digitMap)) {
+        str = str.replaceAll(d, hz);
+      }
+      str = str.replaceAll('两', '二');
+      return str;
+    }
+
+    let keepMicAlive = false;
+    let recognitionActive = false;
+
+    // Helper: update mic button visual state
+    function setMicActiveUI(active) {
+      const btn = document.getElementById('micBtn');
+      if (!btn) return;
+      if (active) {
+        btn.classList.add('mic-recording');
+        document.getElementById('micLabel').textContent = "ไมค์เปิดอัตโนมัติ (พูดได้ตลอด)";
+      } else {
+        btn.classList.remove('mic-recording');
+        document.getElementById('micLabel').textContent = "กดไมค์ตอบโต้";
+      }
+    }
+
+    // SPEECH RECOGNITION (CONTINUOUS & AUTO-RECONNECTING LOOP)
+    function initSpeechRecognition() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) return null;
+
+      const rec = new SpeechRecognition();
+      rec.lang = 'zh-CN';
+      rec.continuous = true;       // Continuous listening
+      rec.interimResults = true;   // Live real-time speech feedback
+      rec.maxAlternatives = 3;
+
+      rec.onstart = () => {
+        isRecording = true;
+        recognitionActive = true;
+        setMicActiveUI(true);
+        document.getElementById('feedbackPrompt').textContent = "🎙️ ไมค์เปิดรอฟังตลอดเวลา พูดตอบได้เรื่อยๆ เลยครับ (ระบบต่อไมค์ให้อัตโนมัติ)";
+        document.getElementById('feedbackPrompt').className = "text-xs sm:text-sm text-red-600 font-black animate-pulse";
+      };
+
+      rec.onresult = (event) => {
+        let interimTranscript = '';
+        let finalTranscript = '';
+
+        for (let i = event.resultIndex; i < event.results.length; ++i) {
+          const res = event.results[i]
+          const text = res[0].transcript;
+          if (res.isFinal) {
+            finalTranscript += text;
+          } else {
+            interimTranscript += text;
+          }
+        }
+
+        const currentSpeech = (finalTranscript || interimTranscript).trim();
+        if (currentSpeech) {
+          const fbTranscript = document.getElementById('feedbackTranscript');
+          fbTranscript.textContent = `🎙️ ได้ยินเสียง: "${currentSpeech}"`;
+          fbTranscript.classList.remove('hidden');
+
+          // Check if match
+          if (evaluateMatch(currentSpeech)) {
+            handleSpeechSuccess(currentSpeech);
+          }
+        }
+      };
+
+      rec.onerror = (event) => {
+        console.warn("Speech error:", event.error);
+        if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+          keepMicAlive = false;
+          stopRecording();
+          document.getElementById('micHelpBox')?.classList.remove('hidden');
+          document.getElementById('feedbackPrompt').textContent = "⚠️ ไม่สามารถเข้าถึงไมค์ได้ กรุณากดอนุญาตสิทธิ์ไมโครโฟน";
+          document.getElementById('feedbackPrompt').className = "text-xs text-rose-600 font-bold";
+        }
+      };
+
+      rec.onend = () => {
+        recognitionActive = false;
+        // AUTO-RECONNECT: If still in practice mode and not playing audio, seamlessly reconnect!
+        if (keepMicAlive && !isPlayingAudio) {
+          // Keep mic button lit while reconnecting (don't flash off)
+          setMicActiveUI(true);
+          const tryRestart = (attempt) => {
+            if (!keepMicAlive || isPlayingAudio || recognitionActive) return;
+            try {
+              rec.start();
+            } catch(e) {
+              if (attempt < 4) {
+                setTimeout(() => tryRestart(attempt + 1), 200 * (attempt + 1));
+              } else {
+                // Give up gracefully after 4 retries
+                keepMicAlive = false;
+                isRecording = false;
+                setMicActiveUI(false);
+              }
+            }
+          };
+          setTimeout(() => tryRestart(0), 150);
+        } else {
+          isRecording = false;
+          setMicActiveUI(false);
+        }
+      };
+
+      return rec;
+    }
+
+    function evaluateMatch(spokenText) {
+      const scene = getActiveModules()[currentModuleIdx].scenes[currentSentenceIdx];
+      const targetRaw = currentLabMode === 'solo' ? scene.hanzi : scene.me.hanzi;
+      const targetNorm = normalizeChineseText(targetRaw);
+      const spokenNorm = normalizeChineseText(spokenText);
+
+      // 1. Direct substring in either direction
+      if (spokenNorm.includes(targetNorm) || targetNorm.includes(spokenNorm)) {
+        return true;
+      }
+
+      // 2. Character overlap (forgiving tolerance >= 35%)
+      let overlap = 0;
+      for (const ch of spokenNorm) {
+        if (targetNorm.includes(ch)) overlap++;
+      }
+      const ratio = overlap / Math.max(targetNorm.length, 1);
+      if (ratio >= 0.35 && spokenNorm.length >= 2) {
+        return true;
+      }
+
+      // 3. Fallback: keywords from target
+      const words = targetNorm.match(/.{1,2}/g) || []
+      for (const w of words) {
+        if (w.length >= 2 && spokenNorm.includes(w)) {
+          return true;
+        }
+      }
+
+      return false;
+    }
+
+    function startRecording() {
+      if (isPlayingAudio) return;
+      keepMicAlive = true;
+      isRecording = true;
+      if (!recognition) recognition = initSpeechRecognition();
+      if (!recognition) {
+        handleFallbackSpeaking();
+        return;
+      }
+      try {
+        recognition.start();
+      } catch (e) {
+        setTimeout(() => {
+          if (keepMicAlive && !isPlayingAudio) {
+            try { recognition.start(); } catch(err){}
+          }
+        }, 200);
+      }
+    }
+
+    function toggleSpeechRecognition() {
+      hasUserInteracted = true;
+      document.getElementById('startBanner')?.classList.add('hidden');
+      if (isRecording || keepMicAlive) {
+        stopRecording();
+      } else {
+        startRecording();
+      }
+    }
+
+    function stopRecording() {
+      keepMicAlive = false;
+      isRecording = false;
+      setMicActiveUI(false);
+      if (recognition) {
+        try { recognition.stop(); } catch(e){}
+      }
+    }
+
+    function handleSpeechSuccess(spokenText) {
+      if (isHandlingSuccess) return;
+      isHandlingSuccess = true;
+      clearTimeout(autoMicTimer);
+      clearTimeout(autoAdvanceTimer);
+      stopRecording();
+      const scene = getActiveModules()[currentModuleIdx].scenes[currentSentenceIdx]
+      const fbBox = document.getElementById('feedbackBox');
+      const fbPrompt = document.getElementById('feedbackPrompt');
+      const fbTranscript = document.getElementById('feedbackTranscript');
+
+      fbTranscript.textContent = `เสียงที่คุณตอบ: "${spokenText}"`;
+      fbTranscript.classList.remove('hidden');
+
+      markCompleted(currentModuleIdx, currentSentenceIdx);
+      fbBox.className = "min-h-[60px] p-4 rounded-2xl bg-emerald-50 border border-emerald-300 text-center flex flex-col items-center justify-center transition-all";
+      fbPrompt.textContent = "🎉 太棒了! (ตอบโต้ได้ยอดเยี่ยมมาก!) สำเนียงเป๊ะ +1 ดาว ⭐";
+      fbPrompt.className = "text-xs sm:text-sm text-emerald-800 font-black";
+
+      if (typeof confetti === 'function') {
+        confetti({ particleCount: 45, spread: 70, origin: { y: 0.8 } });
+      }
+
+      speakText("很好！太棒了！", null);
+
+      if (autoFlowEnabled) {
+        autoAdvanceTimer = setTimeout(() => {
+          nextSentence();
+        }, 1900);
+      }
+    }
+
+    function handleFallbackSpeaking() {
+      const scene = getActiveModules()[currentModuleIdx].scenes[currentSentenceIdx]
+      const fbBox = document.getElementById('feedbackBox');
+      const fbPrompt = document.getElementById('feedbackPrompt');
+
+      markCompleted(currentModuleIdx, currentSentenceIdx);
+      fbBox.className = "min-h-[60px] p-4 rounded-2xl bg-emerald-50 border border-emerald-300 text-center flex flex-col items-center justify-center transition-all";
+      const targetHanzi = currentLabMode === 'solo' ? scene.hanzi : scene.me.hanzi;
+      fbPrompt.textContent = `🎉 ยอดเยี่ยม! คุณได้ฝึกพูด "${targetHanzi}" สำเร็จ +1 ดาว ⭐`;
+      fbPrompt.className = "text-xs sm:text-sm text-emerald-800 font-black";
+
+      if (typeof confetti === 'function') {
+        confetti({ particleCount: 30, spread: 55, origin: { y: 0.8 } });
+      }
+
+      if (autoFlowEnabled) {
+        autoAdvanceTimer = setTimeout(() => {
+          nextSentence();
+        }, 1900);
+      }
+    }
+
+    // VICTORY MODAL CONTROLS
+    function showVictoryModal() {
+      const mod = getActiveModules()[currentModuleIdx]
+      const modal = document.getElementById('victoryModal');
+      document.getElementById('victoryTitle').textContent = `ผ่าน ${mod.title} สำเร็จ!`;
+      document.getElementById('victoryDesc').textContent = `คุณสนทนาโต้ตอบครบทั้ง 5 ฉากในสถานการณ์ ${mod.titleEn} อย่างยอดเยี่ยม`;
+
+      // Next stage button logic
+      const btnNext = document.getElementById('btnNextStage');
+      if (currentModuleIdx < getActiveModules().length - 1) {
+        const nextMod = getActiveModules()[currentModuleIdx + 1]
+        btnNext.innerHTML = `<span>🚀 ไปสถานการณ์ที่ ${nextMod.id}: ${nextMod.title}</span> ›`;
+        btnNext.classList.remove('hidden');
+      } else {
+        btnNext.innerHTML = `<span>🎓 ยินดีด้วย! จบครบทั้ง ${getActiveModules().length} ฐานแล้ว!</span>`;
+        btnNext.classList.remove('hidden');
+      }
+
+      modal.classList.remove('hidden');
+
+      if (typeof confetti === 'function') {
+        confetti({ particleCount: 80, spread: 90, origin: { y: 0.6 } });
+      }
+
+      if (autoFlowEnabled && currentModuleIdx < getActiveModules().length - 1) {
+        const nextMod = getActiveModules()[currentModuleIdx + 1];
+        document.getElementById('victoryDesc').textContent = `เก่งมาก! กำลังพาไปต่อที่ฐาน ${nextMod.id}: ${nextMod.title} อัตโนมัติใน 2 วินาที...`;
+        clearTimeout(autoAdvanceTimer);
+        autoAdvanceTimer = setTimeout(() => {
+          goToNextStageFromModal();
+        }, 2200);
+      }
+    }
+
+    function closeVictoryModal() {
+      clearTimeout(autoAdvanceTimer);
+      document.getElementById('victoryModal').classList.add('hidden');
+      currentSentenceIdx = 0;
+      loadCurrentScene(true);
+    }
+
+    function goToNextStageFromModal() {
+      clearTimeout(autoAdvanceTimer);
+      document.getElementById('victoryModal').classList.add('hidden');
+      if (currentModuleIdx < getActiveModules().length - 1) {
+        currentModuleIdx++;
+        currentSentenceIdx = 0;
+        renderModuleTabs();
+        loadCurrentScene(true);
+      } else {
+        window.location.href = '/theme/theme_chinese_map.html';
+      }
+    }
+
+    // Ensure voices are loaded
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => {
+        window.speechSynthesis.getVoices();
+      };
+    }
+
+    // INIT
+    window.addEventListener('DOMContentLoaded', () => {
+      switchLabMode('solo');
+      updateOverallProgress();
+    });
+  </script>
+</body>
+</html>

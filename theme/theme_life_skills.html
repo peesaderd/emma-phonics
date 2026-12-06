@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Kidobits · Life Skills, Money &amp; EQ 🛡️💰💖</title>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#FFFFFF">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="/js/kidobits_wallet.js"></script>
+  <script src="/js/kidobits_auth.js"></script>
+  <script src="/theme/js/kidobits_student_ssot.js"></script>
+  <script src="/theme/js/kidobits_curriculum_lock.js"></script>
+  <script src="/theme/js/kidobits_dynamic_island.js"></script>
+  <script src="/theme/js/kidobits_device_orientation.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@600;700&family=Prompt:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { -webkit-tap-highlight-color: transparent; user-select: none; box-sizing: border-box; }
+    body {
+      font-family: 'Prompt', 'Plus Jakarta Sans', -apple-system, sans-serif;
+      background: #FFFBEB;
+      color: #1E1B4B;
+      touch-action: manipulation;
+      overflow-x: hidden;
+    }
+    .font-label { font-family: 'Space Grotesk', sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    nav.fixed[class*="bottom-"] {
+      bottom: max(12px, calc(10px + env(safe-area-inset-bottom, 0px))) !important;
+    }
+  </style>
+
+  <!-- Open Graph / Social Share Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kidobits.m2igen.com/theme/theme_life_skills.html">
+  <meta property="og:title" content="Kidobits · Life Skills, Money &amp; EQ 🛡️💰💖">
+  <meta property="og:description" content="บทเรียนทักษะชีวิต การเงินเบื้องต้น ความปลอดภัย และการจัดการอารมณ์">
+  <meta property="og:image" content="https://kidobits.m2igen.com/assets/og/og_kidobits_main.png">
+  <meta property="og:image:secure_url" content="https://kidobits.m2igen.com/assets/og/og_kidobits_main.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kidobits · Life Skills, Money &amp; EQ 🛡️💰💖">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://kidobits.m2igen.com/theme/theme_life_skills.html">
+  <meta name="twitter:title" content="Kidobits · Life Skills, Money &amp; EQ 🛡️💰💖">
+  <meta name="twitter:description" content="บทเรียนทักษะชีวิต การเงินเบื้องต้น ความปลอดภัย และการจัดการอารมณ์">
+  <meta name="twitter:image" content="https://kidobits.m2igen.com/assets/og/og_kidobits_main.png">
+</head>
+<body class="min-h-screen bg-gradient-to-b from-amber-50 via-white to-rose-50/40 text-slate-800 pb-28">
+
+  <!-- TOP HEADER (Dynamic Island clearance) -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-amber-100 shadow-sm px-4 sm:px-6 md:px-8 pt-9 sm:pt-3 pb-3">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="/theme/theme_home.html" class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-amber-50 hover:bg-amber-100 flex items-center justify-center text-amber-700 font-bold text-lg transition shadow-sm shrink-0" aria-label="Back Home">
+          ‹
+        </a>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full">LIFE SKILLS · MONEY · EQ</span>
+            <span class="text-[10px] font-bold text-rose-600 hidden sm:inline">K1 – ป.6</span>
+          </div>
+          <h1 class="text-sm sm:text-lg font-extrabold text-slate-900 tracking-tight truncate">ทักษะชีวิต การเงิน และ EQ 🛡️💰💖</h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="autoFlowBtn" onclick="toggleAutoFlow()" class="text-[10px] font-extrabold px-2.5 py-1.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200 active:scale-95 transition">
+          ⚡ Auto
+        </button>
+        <div class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-xs font-extrabold flex items-center gap-1 shadow-xs">
+          ⭐ <span id="totalCoins">0</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 md:px-8 pt-3 pb-6">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+
+      <!-- MOBILE COMPACT SCENARIO PICKER -->
+      <div class="md:hidden flex items-center justify-between gap-2 bg-white rounded-2xl p-2.5 border border-amber-200 shadow-sm">
+        <button onclick="document.getElementById('leftSidebar').classList.toggle('hidden')" class="px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 font-extrabold text-xs flex items-center gap-1.5 cursor-pointer truncate">
+          <span>🎒</span> <span id="mobileScenarioLabel" class="truncate">เลือกสถานการณ์ (1/24)</span> <span>▾</span>
+        </button>
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="/Kidobits_Life_Skills_Curriculum_K_to_P6.pdf" target="_blank" class="text-[10px] font-extrabold text-amber-700 bg-amber-50 px-2 py-1 rounded-lg border border-amber-200">📄 PDF</a>
+          <span class="text-xs font-extrabold text-amber-700" id="mobileProgBadge">0/24</span>
+        </div>
+      </div>
+
+      <!-- LEFT COLUMN: LIFE STATS + 24 SCENARIOS -->
+      <div id="leftSidebar" class="hidden md:block md:col-span-5 lg:col-span-4 space-y-3.5">
+        <div class="bg-gradient-to-br from-amber-500 via-orange-500 to-rose-500 rounded-3xl p-5 text-white shadow-lg">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 text-[10px] font-bold mb-1.5">
+                <span>🎒</span> 8 Tiers • 24 Scenarios
+              </div>
+              <h2 class="text-lg font-black leading-snug">คิดก่อนทำ ตัดสินใจอย่างฉลาด</h2>
+              <p class="text-xs text-amber-50 mt-0.5">ความปลอดภัย · อารมณ์ · การเงิน · โลกดิจิทัล</p>
+            </div>
+            <div class="w-13 h-13 rounded-2xl bg-white/20 border border-white/30 flex items-center justify-center text-3xl shrink-0" style="width:52px;height:52px;">🌟</div>
+          </div>
+
+          <!-- 3 Life Skills Meters -->
+          <div class="grid grid-cols-3 gap-2 mt-3 text-center">
+            <div class="bg-white/15 rounded-xl p-1.5">
+              <div class="text-xs font-black">🛡️ <span id="statSafety">0</span></div>
+              <div class="text-[9px] text-amber-100 font-bold">Safety</div>
+            </div>
+            <div class="bg-white/15 rounded-xl p-1.5">
+              <div class="text-xs font-black">💖 <span id="statEq">0</span></div>
+              <div class="text-[9px] text-amber-100 font-bold">EQ</div>
+            </div>
+            <div class="bg-white/15 rounded-xl p-1.5">
+              <div class="text-xs font-black">💰 <span id="statMoney">0</span></div>
+              <div class="text-[9px] text-amber-100 font-bold">Money</div>
+            </div>
+          </div>
+
+          <div class="mt-3 pt-2.5 border-t border-white/20 flex items-center justify-between text-xs">
+            <span class="text-amber-50 font-semibold" id="overallProgText">ผ่านแล้ว 0/24 ด่าน</span>
+            <span class="font-extrabold text-yellow-200" id="overallProgPct">0%</span>
+          </div>
+          <div class="w-full bg-black/20 h-2 rounded-full overflow-hidden mt-1.5">
+            <div id="overallProgBar" class="bg-white h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+
+          <a href="/Kidobits_Life_Skills_Curriculum_K_to_P6.pdf" target="_blank" class="mt-3 w-full inline-flex items-center justify-center gap-1.5 bg-white/20 hover:bg-white/30 text-white text-xs font-extrabold py-2 rounded-xl transition">
+            📄 ดาวน์โหลดคู่มือ Life Skills (PDF)
+          </a>
+        </div>
+
+        <div class="bg-white rounded-3xl p-3.5 border border-amber-100 shadow-sm space-y-2 max-h-[500px] overflow-y-auto no-scrollbar">
+          <div class="flex items-center justify-between px-1">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">24 สถานการณ์จำลอง</h3>
+            <span class="text-[10px] font-bold text-amber-600">K1 – ป.6</span>
+          </div>
+          <div class="grid grid-cols-1 gap-1.5" id="scenarioTabs"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: INTERACTIVE SCENARIO DECISION CARD -->
+      <div class="md:col-span-7 lg:col-span-8">
+        <div class="bg-white rounded-3xl p-4 sm:p-6 border border-amber-100 shadow-md space-y-3.5">
+
+          <!-- SCENARIO HEADER -->
+          <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="text-3xl sm:text-4xl shrink-0" id="scEmoji">🚦</span>
+              <div class="min-w-0">
+                <span class="text-[10px] font-extrabold uppercase tracking-wide text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200" id="scLevelBadge">Tier 1 · K1 · Safety</span>
+                <h2 class="text-base sm:text-xl font-black text-slate-900 mt-0.5 truncate" id="scTitle">1. ข้ามทางม้าลายปลอดภัย</h2>
+              </div>
+            </div>
+            <button onclick="speakScenario()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-xs sm:text-sm flex items-center gap-1.5 shadow-sm transition active:scale-95 cursor-pointer shrink-0">
+              <span>🔊</span> ฟังโจทย์
+            </button>
+          </div>
+
+          <!-- SCENARIO STORY BOX -->
+          <div class="bg-gradient-to-br from-amber-50/80 to-orange-50/50 border border-amber-200/80 rounded-2xl p-3.5 sm:p-4">
+            <p class="text-sm sm:text-base font-bold text-slate-800 leading-relaxed" id="scStory">
+              น้องเห็นร้านไอศกรีมอยู่ฝั่งตรงข้ามถนน และไฟรูปคนกำลังเป็นสีแดง น้องควรทำอย่างไรดี?
+            </p>
+          </div>
+
+          <!-- DECISION OPTIONS (3 Choices) -->
+          <div id="scOptions" class="space-y-2"></div>
+
+          <!-- FEEDBACK + LESSON TAKEAWAY + MIC -->
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <div id="scFeedback" class="flex-1 min-h-[46px] px-3 py-2 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-bold text-slate-600 flex items-center justify-center text-center">
+              🤔 เลือกคำตอบที่ปลอดภัยและฉลาดที่สุด หรือพูดตอบผ่านไมค์
+            </div>
+            <button id="scMicBtn" onclick="toggleMic()" class="px-3 py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold text-xs border border-rose-200 flex items-center gap-1 shrink-0 cursor-pointer">
+              <span id="scMicIcon">🎤</span><span id="scMicLabel">พูดตอบ</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- STANDARD BOTTOM NAV (Verbatim from theme_home.html, Home Active) -->
+  <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-md md:max-w-lg lg:max-w-xl bg-white/95 backdrop-blur-md shadow-[0_12px_32px_rgba(30,27,75,0.14)] rounded-full px-4 sm:px-5 py-2 flex items-center justify-between border border-slate-100 z-50 transition-all duration-200" aria-label="Main navigation">
+    <button onclick="window.location.href='theme_home.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Home">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-900 text-white shadow-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-black text-slate-900 truncate">Home</span>
+    </button>
+    <button onclick="window.location.href='theme_phonics_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Phonics">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Phonics</span>
+    </button>
+    <button onclick="window.location.href='theme_math_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Math">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><line x1="8" x2="16" y1="12" y2="12"/><line x1="12" x2="12" y1="8" y2="16"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Math</span>
+    </button>
+    <button onclick="window.location.href='theme_chinese_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Chinese">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <span class="text-sm font-bold">中</span>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Chinese</span>
+    </button>
+    <button onclick="window.location.href='theme_games.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Games">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="2"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Games</span>
+    </button>
+    <button onclick="window.location.href='theme_profile.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Profile">
+      <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </span>
+      <span class="text-[10px] font-label font-bold text-slate-400 truncate">Profile</span>
+    </button>
+  </nav>
+
+<script>
+// ════════════════════════════════════════════════════════
+//  24 SCENARIO-BASED LIFE SKILLS, MONEY & EQ MODULES (K1–ป.6)
+// ════════════════════════════════════════════════════════
+const SCENARIOS = [
+  // Tier 1: K1-K2 Safety First
+  {
+    id: 1, tier: "Tier 1 · K1", pillar: "safety", emoji: "🚦",
+    title: "ข้ามทางม้าลายปลอดภัย",
+    story: "น้องเห็นร้านไอศกรีมอยู่ฝั่งตรงข้ามถนน และไฟรูปคนกำลังเป็นสีแดง น้องควรทำอย่างไรดี?",
+    opts: [
+      "รอให้เป็นไฟสีเขียว แล้วจับมือผู้ใหญ่มองซ้าย-ขวาก่อนข้าม",
+      "วิ่งข้ามทันทีเพราะร้านไอศกรีมใกล้จะปิด",
+      "เดินข้ามคนเดียวโดยไม่มองรถ"
+    ],
+    ans: 0,
+    lesson: "รอไฟคนข้ามสีเขียว จับมือผู้ใหญ่ และมองซ้าย-ขวาทุกครั้งก่อนข้ามถนน"
+  },
+  {
+    id: 2, tier: "Tier 1 · K2", pillar: "safety", emoji: "🔌",
+    title: "มือเปียกกับปลั๊กไฟ",
+    story: "น้องเพิ่งล้างมือเสร็จ มือยังเปียกอยู่ แล้วอยากเสียบปลั๊กพัดลม ต้องทำอย่างไร?",
+    opts: [
+      "รีบเสียบปลั๊กเลยจะได้เย็นเร็วๆ",
+      "เช็ดมือให้แห้งสนิทก่อน หรือขอให้ผู้ใหญ่ช่วยเสียบให้",
+      "เอานิ้วแหย่รูปลั๊กเพื่อเช็กว่ามีไฟไหม"
+    ],
+    ans: 1,
+    lesson: "น้ำเป็นตัวนำไฟฟ้า ห้ามจับปลั๊กหรือสวิตช์ไฟตอนมือเปียกเด็ดขาด"
+  },
+  {
+    id: 3, tier: "Tier 1 · K2", pillar: "safety", emoji: "🍬",
+    title: "ขนมจากคนแปลกหน้า",
+    story: "มีคนที่ไม่รู้จักยื่นลูกอมให้หน้าโรงเรียนแล้วชวนขึ้นรถไปเล่นของเล่นด้วย น้องควรทำอย่างไร?",
+    opts: [
+      "รับขนมและเดินตามไปดูของเล่น",
+      "ปฏิเสธเสียงดัง เดินถอยห่าง และรีบไปบอกคุณครูหรือผู้ปกครอง",
+      "แอบเดินตามไปเงียบๆ"
+    ],
+    ans: 1,
+    lesson: "ไม่รับของและไม่เดินตามคนแปลกหน้า ให้รีบไปหาคุณครูหรือผู้ปกครองทันที"
+  },
+
+  // Tier 2: K3 EQ & Sharing
+  {
+    id: 4, tier: "Tier 2 · K3", pillar: "eq", emoji: "😤",
+    title: "จัดการความโกรธ",
+    story: "น้องต่อตัวต่อกำลังจะเสร็จ แต่น้องเล็กเดินชนล้มพังหมดเลย น้องรู้สึกโกรธมาก ควรทำอย่างไร?",
+    opts: [
+      "ตะโกนเสียงดังและขว้างตัวต่อใส่น้อง",
+      "สูดลมหายใจลึกๆ นับ 1-5 ให้ใจเย็น แล้วบอกน้องดีๆ ว่าค่อยๆ เดินนะ",
+      "ร้องไห้กลิ้งไปกับพื้นทั้งวัน"
+    ],
+    ans: 1,
+    lesson: "เมื่อโกรธให้หยุดหายใจลึกๆ นับ 1-5 ก่อนพูดหรือทำอะไรเสมอ"
+  },
+  {
+    id: 5, tier: "Tier 2 · K3", pillar: "eq", emoji: "🧸",
+    title: "แบ่งปันกับเพื่อน",
+    story: "เพื่อนมานั่งข้างๆ แต่ลืมเอาสีเทียนมาโรงเรียน น้องมีสีเทียนอยู่เต็มกล่อง ควรทำอย่างไร?",
+    opts: [
+      "ซ่อนกล่องสีไว้ใต้โต๊ะไม่ให้เพื่อนเห็น",
+      "ยิ้มและแบ่งสีเทียนให้เพื่อนใช้ด้วยกัน",
+      "หัวเราะเยาะที่เพื่อนลืมเอามา"
+    ],
+    ans: 1,
+    lesson: "การแบ่งปันทำให้เราและเพื่อนมีความสุขและมีเพื่อนรักเพิ่มขึ้น"
+  },
+  {
+    id: 6, tier: "Tier 2 · K3", pillar: "eq", emoji: "🙏",
+    title: "คำวิเศษ 3 คำ",
+    story: "น้องเดินชนเพื่อนโดยไม่ได้ตั้งใจจนหนังสือเพื่อนตกพื้น คำแรกที่ควรพูดคือคำใด?",
+    opts: [
+      "พูดว่า 'ขอโทษนะ' แล้วช่วยเพื่อนเก็บหนังสือ",
+      "เดินหนีทำเป็นไม่เห็น",
+      "โทษว่าเพื่อนเดินช้าเอง"
+    ],
+    ans: 0,
+    lesson: "คำว่า 'สวัสดี ขอบคุณ และขอโทษ' เป็นคำวิเศษที่แสดงถึงความมีน้ำใจ"
+  },
+
+  // Tier 3: ป.1 Money Basics (Need vs Want)
+  {
+    id: 7, tier: "Tier 3 · ป.1", pillar: "money", emoji: "🪙",
+    title: "รู้จักค่าของเงิน",
+    story: "น้องมีเหรียญ 10 บาท 1 เหรียญ และเหรียญ 5 บาท 2 เหรียญ รวมทั้งหมดน้องมีเงินกี่บาท?",
+    opts: ["15 บาท", "20 บาท", "25 บาท"],
+    ans: 1,
+    lesson: "10 + 5 + 5 = 20 บาท การนับเงินแม่นยำช่วยให้ใช้จ่ายไม่ผิดพลาด"
+  },
+  {
+    id: 8, tier: "Tier 3 · ป.1", pillar: "money", emoji: "🎒",
+    title: "Need (จำเป็น) vs Want (อยากได้)",
+    story: "รองเท้านักเรียนขาดจนใส่วิ่งไม่ได้ กับของเล่นหุ่นยนต์ตัวใหม่ที่มีอยู่แล้ว 5 ตัว ข้อใดคือ 'ของจำเป็น (Need)'?",
+    opts: [
+      "หุ่นยนต์ตัวที่ 6",
+      "รองเท้านักเรียนคู่ใหม่",
+      "สติกเกอร์การ์ตูน 10 แผ่น"
+    ],
+    ans: 1,
+    lesson: "Need คือสิ่งที่ต้องใช้ดำรงชีวิตและการเรียน ส่วน Want คือสิ่งที่อยากได้เพิ่ม"
+  },
+  {
+    id: 9, tier: "Tier 3 · ป.1", pillar: "money", emoji: "🧾",
+    title: "ตรวจเงินทอนทุกครั้ง",
+    story: "น้องซื้อนมราคา 12 บาท โดยจ่ายด้วยธนบัตร 20 บาท แม่ค้าควรทอนเงินให้กี่บาท?",
+    opts: ["6 บาท", "8 บาท", "10 บาท"],
+    ans: 1,
+    lesson: "20 - 12 = 8 บาท ควรนับเงินทอนให้เรียบร้อยก่อนออกจากร้านทุกครั้ง"
+  },
+
+  // Tier 4: ป.2 Smart Spending
+  {
+    id: 10, tier: "Tier 4 · ป.2", pillar: "money", emoji: "🍨",
+    title: "ตั้งงบประมาณประจำวัน",
+    story: "คุณแม่ให้เงินค่าขนมวันละ 40 บาท ถ้าน้องอยากออมเงินวันละ 10 บาท น้องจะเหลือเงินซื้อของกินได้ไม่เกินกี่บาท?",
+    opts: ["20 บาท", "30 บาท", "50 บาท"],
+    ans: 1,
+    lesson: "หลักการออมที่ดีคือ 'หักออมก่อนใช้' เหลือ 30 บาทค่อยวางแผนซื้อขนม"
+  },
+  {
+    id: 11, tier: "Tier 4 · ป.2", pillar: "money", emoji: "⚖️",
+    title: "เปรียบเทียบความคุ้มค่า",
+    story: "น้ำดื่มขวดเล็ก 500 มล. ราคา 10 บาท กับน้ำดื่มขวดใหญ่ 1,000 มล. ราคา 14 บาท แบบใดคุ้มค่าต่อปริมาณมากกว่า?",
+    opts: [
+      "ขวดใหญ่ 1,000 มล. ราคา 14 บาท",
+      "ขวดเล็ก 500 มล. สองขวด (20 บาท)",
+      "ราคาเท่ากัน"
+    ],
+    ans: 0,
+    lesson: "เทียบราคาต่อปริมาณช่วยประหยัดเงินได้ 6 บาทสำหรับปริมาณ 1,000 มล. เท่ากัน"
+  },
+  {
+    id: 12, tier: "Tier 4 · ป.2", pillar: "money", emoji: "🚲",
+    title: "อดใจรอเพื่อเป้าหมายใหญ่",
+    story: "น้องอยากได้จักรยานราคา 1,200 บาท แต่ตอนนี้มีเงิน 200 บาท ถ้านำไปซื้อขนมหวานราคาแพงทุกวัน จะเป็นอย่างไร?",
+    opts: [
+      "จะเก็บเงินซื้อจักรยานได้ช้าลงหรือไม่ได้เลย",
+      "เงินจะเพิ่มขึ้นมาเอง",
+      "ได้จักรยานฟรีทันที"
+    ],
+    ans: 0,
+    lesson: "การอดเปรี้ยวไว้กินหวาน (Delayed Gratification) ช่วยให้เราทำเป้าหมายใหญ่สำเร็จ"
+  },
+
+  // Tier 5: ป.3-ป.4 3 Jars & Time Management
+  {
+    id: 13, tier: "Tier 5 · ป.3", pillar: "money", emoji: "🏺",
+    title: "เทคนิคกระปุก 3 ใบ",
+    story: "ในระบบกระปุก 3 ใบ (ใช้จ่าย · ออม · แบ่งปัน) เมื่อได้รับเงินอั่งเปา 300 บาท การแบ่งข้อใดสมดุลที่สุด?",
+    opts: [
+      "เอาทั้งหมด 300 บาทไปเติมเกมทันที",
+      "ใช้จ่าย 150 · ออม 120 · แบ่งปันช่วยเหลือผู้อื่น 30 บาท",
+      "ทิ้งไว้ในกระเป๋าโดยไม่นับ"
+    ],
+    ans: 1,
+    lesson: "กระปุก 3 ใบช่วยให้มีเงินใช้ ไม่ขัดสนอนาคต และรู้จักช่วยเหลือสังคม"
+  },
+  {
+    id: 14, tier: "Tier 5 · ป.3", pillar: "eq", emoji: "⏰",
+    title: "จัดการเวลาหลังเลิกเรียน",
+    story: "กลับถึงบ้านมีเวลา 2 ชั่วโมงก่อนนอน แต่มีการบ้านคณิตศาสตร์ 1 หน้า ควรจัดลำดับอย่างไร?",
+    opts: [
+      "เล่นเกมก่อนจนดึก แล้วค่อยปั่นการบ้านตอนเช้า",
+      "ทำการบ้านให้เสร็จเรียบร้อยก่อน แล้วค่อยพักเล่นเกมตามเวลา",
+      "ไม่ต้องทำการบ้านเลย"
+    ],
+    ans: 1,
+    lesson: "ทำงานสำคัญก่อน (First Things First) ทำให้เล่นพักผ่อนได้อย่างสบายใจ"
+  },
+  {
+    id: 15, tier: "Tier 5 · ป.4", pillar: "money", emoji: "🎁",
+    title: "วางแผนออมซื้อของขวัญ",
+    story: "อีก 6 สัปดาห์จะถึงวันเกิดคุณแม่ น้องอยากซื้อต้นไม้เล็กๆ ราคา 180 บาท ต้องเก็บเงินอย่างน้อยสัปดาห์ละกี่บาท?",
+    opts: ["20 บาท", "30 บาท", "60 บาท"],
+    ans: 1,
+    lesson: "180 ÷ 6 = 30 บาท/สัปดาห์ การวางแผนล่วงหน้าทำให้เป้าหมายเป็นจริงได้ง่าย"
+  },
+
+  // Tier 6: ป.4-ป.5 Healthy Habits & Problem Solving
+  {
+    id: 16, tier: "Tier 6 · ป.4", pillar: "eq", emoji: "🤝",
+    title: "รับมือการล้อเลียน (Anti-Bullying)",
+    story: "เห็นเพื่อนกลุ่มหนึ่งกำลังล้อเลียนชื่อพ่อแม่ของเพื่อนอีกคนจนเขาร้องไห้ น้องควรทำอย่างไร?",
+    opts: [
+      "หัวเราะตามเพื่อนกลุ่มใหญ่",
+      "เข้าไปปลอบเพื่อน บอกให้หยุดล้อ และชวนไปหาคุณครูหากยังไม่หยุด",
+      "ถ่ายคลิปไปลงโซเชียล"
+    ],
+    ans: 1,
+    lesson: "ไม่เป็นส่วนหนึ่งของการแกล้ง ยืนหยัดข้างความถูกต้องและแจ้งผู้ใหญ่ที่ไว้ใจ"
+  },
+  {
+    id: 17, tier: "Tier 6 · ป.4", pillar: "safety", emoji: "📱",
+    title: "สมดุลหน้าจอ (Screen Time)",
+    story: "น้องจ้องหน้าจอแท็บเล็ตเล่นเกมติดต่อกัน 2 ชั่วโมงจนเริ่มปวดตา สิ่งที่ควรทำตามกฎ 20-20-20 คืออะไร?",
+    opts: [
+      "เร่งความสว่างหน้าจอให้สุดแล้วเล่นต่อ",
+      "พักสายตามองไกลออกไป 20 ฟุต ลุกยืดเส้นยืดสายและดื่มน้ำ",
+      "ปิดไฟห้องให้มืดแล้วเล่นต่อ"
+    ],
+    ans: 1,
+    lesson: "พักสายตาทุก 20 นาที ช่วยถนอมดวงตาและทำให้สมองสดชื่น"
+  },
+  {
+    id: 18, tier: "Tier 6 · ป.5", pillar: "eq", emoji: "🏺",
+    title: "กล้ารับผิดชอบเมื่อทำพลาด",
+    story: "น้องเตะลูกฟุตบอลในบ้านโดนแจกันคุณพ่อแตกโดยไม่ได้ตั้งใจ ไม่มีใครเห็น น้องควรทำอย่างไร?",
+    opts: [
+      "รีบบอกคุณพ่อตามความจริง ขอโทษ และช่วยเก็บกวาดอย่างระมัดระวัง",
+      "แอบกวาดไปทิ้งแล้วบอกว่าแมวทำ",
+      "โทษน้องสาวแทน"
+    ],
+    ans: 0,
+    lesson: "ความซื่อสัตย์และความกล้ารับผิดชอบสร้างความไว้วางใจที่ยั่งยืน"
+  },
+
+  // Tier 7: ป.5-ป.6 Digital Citizenship & Scam Safety
+  {
+    id: 19, tier: "Tier 7 · ป.5", pillar: "safety", emoji: "🔐",
+    title: "รหัสผ่านสุดแกร่ง",
+    story: "ข้อใดคือรหัสผ่านที่ปลอดภัยที่สุดสำหรับบัญชีเกมหรือการเรียนของน้อง?",
+    opts: [
+      "123456",
+      "Kido@Sky2026!",
+      "วันเดือนปีเกิดและเบอร์โทรของตัวเอง"
+    ],
+    ans: 1,
+    lesson: "รหัสผ่านที่ดีควรยาว มีตัวอักษรใหญ่-เล็ก ตัวเลข และสัญลักษณ์ และไม่บอกใคร"
+  },
+  {
+    id: 20, tier: "Tier 7 · ป.6", pillar: "safety", emoji: "🎣",
+    title: "รู้ทันลิงก์หลอกแจกของฟรี",
+    story: "มีข้อความแปลกหน้าส่งมาในแชตว่า 'คุณได้รับเพชรฟรี 10,000 เม็ด กดลิงก์แล้วกรอกรหัสผ่านผู้ปกครอง' น้องควรทำอย่างไร?",
+    opts: [
+      "รีบกดลิงก์และกรอกข้อมูลทันที",
+      "สงสัยไว้ก่อนว่าเป็นมิจฉาชีพ (Phishing) ไม่กดลิงก์ และแจ้งผู้ปกครอง",
+      "ส่งต่อลิงก์ให้เพื่อนทุกคนในห้อง"
+    ],
+    ans: 1,
+    lesson: "ของฟรีที่ขอรหัสผ่าน ข้อมูลส่วนตัว หรือเลขบัญชี มักเป็นกลโกงออนไลน์เสมอ"
+  },
+  {
+    id: 21, tier: "Tier 7 · ป.6", pillar: "eq", emoji: "💬",
+    title: "คิดก่อนแชร์ (Digital Footprint)",
+    story: "ก่อนจะโพสต์รูปหรือพิมพ์ข้อความลงในกลุ่มแชตออนไลน์ สิ่งใดควรคิดเป็นอันดับแรก?",
+    opts: [
+      "สิ่งที่โพสต์นี้จริงหรือไม่ ทำร้ายความรู้สึกใครไหม และเหมาะสมไหมถ้าคนทั้งโรงเรียนเห็น",
+      "โพสต์ไปก่อนค่อยลบทีหลัง",
+      "ยิ่งด่าแรงยิ่งเท่"
+    ],
+    ans: 0,
+    lesson: "ข้อมูลบนอินเทอร์เน็ตจะทิ้งร่องรอยดิจิทัลไว้ตลอด จึงต้องคิดก่อนโพสต์ทุกครั้ง"
+  },
+
+  // Tier 8: ป.6 Teen Budget & Mini Entrepreneur
+  {
+    id: 22, tier: "Tier 8 · ป.6", pillar: "money", emoji: "📊",
+    title: "วางแผนงบปาร์ตี้ห้องเรียน",
+    story: "ห้องเรียนมีงบจัดงานวันเด็ก 500 บาท ค่าอุปกรณ์ตกแต่ง 200 บาท ค่าขนม 250 บาท จะเหลืองบสำรองไว้เผื่อฉุกเฉินกี่บาท?",
+    opts: ["50 บาท", "100 บาท", "150 บาท"],
+    ans: 0,
+    lesson: "500 - (200 + 250) = 50 บาท การมีงบสำรองช่วยรองรับค่าใช้จ่ายไม่คาดคิด"
+  },
+  {
+    id: 23, tier: "Tier 8 · ป.6", pillar: "money", emoji: "🍋",
+    title: "คำนวณกำไรร้านน้ำมะนาว",
+    story: "น้องขายน้ำมะนาววันตลาดนัด ต้นทุนวัตถุดิบและแก้ว 150 บาท ขายได้เงินรวม 320 บาท น้องได้กำไรสุทธิกี่บาท?",
+    opts: ["150 บาท", "170 บาท", "470 บาท"],
+    ans: 1,
+    lesson: "กำไร = รายรับ (320) - ต้นทุน (150) = 170 บาท นี่คือพื้นฐานธุรกิจเบื้องต้น"
+  },
+  {
+    id: 24, tier: "Tier 8 · ป.6", pillar: "money", emoji: "🏆",
+    title: "สมดุลชีวิตการเงิน (Grand Finale)",
+    story: "เมื่อได้เงินรางวัลจากการแข่งหุ่นยนต์ 1,000 บาท แนวทางใดแสดงถึงทักษะชีวิตและการเงินที่ดีที่สุด?",
+    opts: [
+      "แบ่งออม 50% ซื้อหนังสือเสริมทักษะ 30% และแบ่งใช้ฉลองกับครอบครัว 20%",
+      "ใช้ซื้อสกินเกมหมดภายใน 5 นาที",
+      "ไม่กล้าใช้เลยแม้แต่บาทเดียวแม้รองเท้าขาด"
+    ],
+    ans: 0,
+    lesson: "การใช้เงินอย่างฉลาดคือสมดุลระหว่าง การออม การพัฒนาตัวเอง และความสุขพอดี"
+  }
+];
+
+// ════════════════════════════════════════════════════════
+//  STATE
+// ════════════════════════════════════════════════════════
+let currentIdx = 0;
+let locked = false;
+let isHandlingSuccess = false;
+let autoFlowEnabled = true;
+let recognition = null;
+let isMicListening = false;
+
+let doneMap = {};
+try {
+  doneMap = JSON.parse(localStorage.getItem('kidobits_life_done_v1') || '{}');
+} catch(e) { doneMap = {}; }
+
+function getWalletStars() {
+  if (window.KidobitsWallet && typeof KidobitsWallet.getUser === 'function') {
+    try { return KidobitsWallet.getUser().stars || 0; } catch(e) {}
+  }
+  return Object.keys(doneMap).length * 3;
+}
+
+function updateStats() {
+  let safety = 0, eq = 0, money = 0;
+  let totalDone = 0;
+  SCENARIOS.forEach((sc, i) => {
+    if (doneMap[i]) {
+      totalDone++;
+      if (sc.pillar === 'safety') safety++;
+      else if (sc.pillar === 'eq') eq++;
+      else if (sc.pillar === 'money') money++;
+    }
+  });
+  const pct = Math.round((totalDone / SCENARIOS.length) * 100);
+  document.getElementById('statSafety').textContent = safety;
+  document.getElementById('statEq').textContent = eq;
+  document.getElementById('statMoney').textContent = money;
+  document.getElementById('overallProgText').textContent = `ผ่านแล้ว ${totalDone}/${SCENARIOS.length} ด่าน`;
+  document.getElementById('overallProgPct').textContent = `${pct}%`;
+  document.getElementById('overallProgBar').style.width = `${pct}%`;
+  document.getElementById('mobileProgBadge').textContent = `${totalDone}/${SCENARIOS.length}`;
+  document.getElementById('totalCoins').textContent = getWalletStars();
+}
+
+function renderTabs() {
+  const el = document.getElementById('scenarioTabs');
+  el.innerHTML = SCENARIOS.map((sc, i) => {
+    const active = i === currentIdx;
+    const done = !!doneMap[i];
+    const unlocked = (window.KidobitsLock ? KidobitsLock.isUnlocked('lifeSkills', i + 1) : true) || i === 0 || done || !!doneMap[i - 1];
+    return `
+      <button onclick="trySelectScenario(${i}, this)" class="w-full text-left px-3 py-2.5 rounded-2xl border transition flex items-center justify-between gap-2 cursor-pointer ${active ? 'bg-amber-500 text-white border-amber-500 shadow-sm' : unlocked ? 'bg-slate-50 hover:bg-amber-50 text-slate-800 border-slate-200' : 'bg-slate-100/70 text-slate-400 border-slate-200 opacity-70'}">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="text-xl shrink-0">${sc.emoji}</span>
+          <div class="min-w-0">
+            <div class="text-[10px] font-bold ${active ? 'text-amber-100' : 'text-slate-400'}">${sc.tier} · ${sc.pillar.toUpperCase()}</div>
+            <div class="text-xs font-extrabold truncate">${sc.id}. ${sc.title}</div>
+          </div>
+        </div>
+        <span class="text-xs shrink-0">${!unlocked ? '🔒' : (done ? '✅' : (active ? '▶' : ''))}</span>
+      </button>
+    `;
+  }).join('');
+}
+
+function trySelectScenario(idx, el) {
+  const unlocked = (window.KidobitsLock ? KidobitsLock.isUnlocked('lifeSkills', idx + 1) : true) || idx === 0 || !!doneMap[idx] || !!doneMap[idx - 1];
+  if (!unlocked) {
+    if (window.KidobitsLock && KidobitsLock.shakeAndNotify) KidobitsLock.shakeAndNotify(el, SCENARIOS[idx].title, false);
+    return;
+  }
+  selectScenario(idx, true);
+}
+
+function selectScenario(idx, autoSpeak = false) {
+  stopSpeech();
+  stopMic();
+  currentIdx = idx;
+  const sidebar = document.getElementById('leftSidebar');
+  if (sidebar && window.innerWidth < 768) sidebar.classList.add('hidden');
+  loadScenario();
+  if (autoSpeak && autoFlowEnabled) setTimeout(() => speakScenario(), 180);
+}
+
+function loadScenario() {
+  locked = false;
+  isHandlingSuccess = false;
+  const sc = SCENARIOS[currentIdx];
+
+  document.getElementById('scEmoji').textContent = sc.emoji;
+  document.getElementById('scLevelBadge').textContent = `${sc.tier} · ${sc.pillar.toUpperCase()}`;
+  document.getElementById('scTitle').textContent = `${sc.id}. ${sc.title}`;
+  document.getElementById('scStory').textContent = sc.story;
+  document.getElementById('mobileScenarioLabel').textContent = `${sc.id}/${SCENARIOS.length}: ${sc.title}`;
+
+  document.getElementById('scOptions').innerHTML = sc.opts.map((opt, idx) => `
+    <button onclick="chooseOption(${idx}, this)" class="w-full p-3 rounded-2xl bg-slate-50 hover:bg-amber-50 border-2 border-slate-200 hover:border-amber-300 text-left font-bold text-xs sm:text-sm text-slate-800 transition active:scale-[0.99] cursor-pointer flex items-start gap-2">
+      <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-black text-xs grid place-items-center shrink-0 mt-0.5">${String.fromCharCode(65 + idx)}</span>
+      <span class="leading-snug">${opt}</span>
+    </button>
+  `).join('');
+
+  const fb = document.getElementById('scFeedback');
+  fb.className = "flex-1 min-h-[46px] px-3 py-2 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-bold text-slate-600 flex items-center justify-center text-center";
+  fb.textContent = "🤔 เลือกทางออกที่ดีที่สุด หรือกด 🎤 พูดตอบได้เลยครับ";
+
+  renderTabs();
+  updateStats();
+}
+
+// ════════════════════════════════════════════════════════
+//  SPEECH & AUTO-MIC
+// ════════════════════════════════════════════════════════
+function speakTh(text, onDone) {
+  if (!window.speechSynthesis) {
+    if (onDone) setTimeout(onDone, 350);
+    return;
+  }
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'th-TH';
+    u.rate = 1.03;
+    const voices = speechSynthesis.getVoices ? speechSynthesis.getVoices() : [];
+    const thVoice = voices.find(v => v.lang.startsWith('th') && (v.name.includes('Natural') || v.name.includes('Online'))) || voices.find(v => v.lang.startsWith('th'));
+    if (thVoice) u.voice = thVoice;
+
+    let done = false;
+    const finish = () => { if (!done) { done = true; if (onDone) onDone(); } };
+    u.onend = finish;
+    u.onerror = finish;
+    speechSynthesis.speak(u);
+    setTimeout(finish, Math.max(2400, text.length * 140));
+  } catch(e) {
+    if (onDone) onDone();
+  }
+}
+
+function stopSpeech() {
+  try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e) {}
+}
+
+function speakScenario() {
+  stopMic();
+  const sc = SCENARIOS[currentIdx];
+  speakTh(sc.story, () => {
+    if (autoFlowEnabled && !locked && !isHandlingSuccess) startMic();
+  });
+}
+
+function updateMicUI(listening) {
+  isMicListening = listening;
+  const btn = document.getElementById('scMicBtn');
+  const icon = document.getElementById('scMicIcon');
+  const label = document.getElementById('scMicLabel');
+  if (!btn) return;
+  if (listening) {
+    btn.className = "px-3 py-2.5 rounded-2xl bg-rose-600 text-white font-extrabold text-xs border border-rose-600 flex items-center gap-1 shrink-0 animate-pulse cursor-pointer";
+    icon.textContent = "🎙️";
+    label.textContent = "กำลังฟัง";
+  } else {
+    btn.className = "px-3 py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-extrabold text-xs border border-rose-200 flex items-center gap-1 shrink-0 cursor-pointer";
+    icon.textContent = "🎤";
+    label.textContent = "พูดตอบ";
+  }
+}
+
+function stopMic() {
+  if (recognition) {
+    try { recognition.onresult = null; recognition.onerror = null; recognition.onend = null; recognition.abort(); } catch(e) {}
+    recognition = null;
+  }
+  updateMicUI(false);
+}
+
+function toggleMic() {
+  if (isMicListening) stopMic();
+  else startMic();
+}
+
+function matchSpokenOption(transcript, opts) {
+  const clean = transcript.toLowerCase().trim();
+  if (!clean) return -1;
+  for (let i = 0; i < opts.length; i++) {
+    const o = opts[i].toLowerCase();
+    if (clean.includes(o) || (clean.length >= 4 && o.includes(clean))) return i;
+  }
+  const map = [
+    ['เอ', 'ข้อเอ', 'ข้อ 1', 'หนึ่ง', 'a', '1'],
+    ['บี', 'ข้อบี', 'ข้อ 2', 'สอง', 'b', '2'],
+    ['ซี', 'ข้อซี', 'ข้อ 3', 'สาม', 'c', '3']
+  ];
+  for (let i = 0; i < Math.min(opts.length, 3); i++) {
+    if (map[i].some(t => clean === t || clean.includes(t))) return i;
+  }
+  return -1;
+}
+
+function startMic() {
+  if (locked || isHandlingSuccess) return;
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return;
+  stopMic();
+
+  const rec = new SR();
+  rec.lang = 'th-TH';
+  rec.interimResults = true;
+  rec.maxAlternatives = 3;
+  recognition = rec;
+  updateMicUI(true);
+
+  rec.onresult = (e) => {
+    if (isHandlingSuccess || locked) return;
+    const sc = SCENARIOS[currentIdx];
+    const res = e.results[e.results.length - 1];
+    for (let a = 0; a < res.length; a++) {
+      const idx = matchSpokenOption(res[a].transcript || '', sc.opts);
+      if (idx !== -1 && (idx === sc.ans || res.isFinal)) {
+        stopMic();
+        const btns = document.querySelectorAll('#scOptions button');
+        chooseOption(idx, btns[idx]);
+        return;
+      }
+    }
+  };
+  rec.onerror = () => updateMicUI(false);
+  rec.onend = () => { if (recognition === rec) recognition = null; updateMicUI(false); };
+  try { rec.start(); } catch(e) { updateMicUI(false); }
+}
+
+function chooseOption(idx, btn) {
+  if (locked || isHandlingSuccess) return;
+  const sc = SCENARIOS[currentIdx];
+  const fb = document.getElementById('scFeedback');
+
+  if (idx === sc.ans) {
+    isHandlingSuccess = true;
+    locked = true;
+    stopMic();
+
+    if (btn) btn.className = "w-full p-3 rounded-2xl bg-emerald-100 border-2 border-emerald-500 text-left font-black text-xs sm:text-sm text-emerald-900 shadow-sm flex items-start gap-2";
+    fb.className = "flex-1 min-h-[46px] px-3 py-2 rounded-2xl bg-emerald-50 border border-emerald-300 text-xs sm:text-sm font-black text-emerald-800 flex items-center justify-center text-center";
+    fb.textContent = `🎉 ถูกต้อง (+3 ⭐)! 💡 ${sc.lesson}`;
+
+    const isNew = !doneMap[currentIdx];
+    doneMap[currentIdx] = true;
+    try { localStorage.setItem('kidobits_life_done_v1', JSON.stringify(doneMap)); } catch(e) {}
+    if (window.KidobitsLock && KidobitsLock.markCompleted) {
+      try { KidobitsLock.markCompleted('lifeSkills', 'LS' + (currentIdx + 1), currentIdx + 2); } catch(e) {}
+    }
+    if (isNew && window.KidobitsWallet && typeof KidobitsWallet.addStars === 'function') {
+      try {
+        KidobitsWallet.addStars(3, {
+          subject: 'LifeSkills',
+          subjectIcon: '🛡️',
+          lessonId: `Life_L${currentIdx + 1}`,
+          title: sc.title,
+          url: 'theme_life_skills.html'
+        });
+      } catch(e) {}
+    }
+
+    updateStats();
+    renderTabs();
+    if (typeof confetti === 'function') confetti({ particleCount: 50, spread: 60, origin: { y: 0.75 } });
+
+    speakTh(`เก่งมากครับ ${sc.lesson}`, () => {
+      if (autoFlowEnabled && currentIdx < SCENARIOS.length - 1) {
+        setTimeout(() => selectScenario(currentIdx + 1, true), 900);
+      }
+    });
+  } else {
+    if (btn) btn.className = "w-full p-3 rounded-2xl bg-rose-100 border-2 border-rose-400 text-left font-bold text-xs sm:text-sm text-rose-800 opacity-75 flex items-start gap-2";
+    fb.className = "flex-1 min-h-[46px] px-3 py-2 rounded-2xl bg-amber-50 border border-amber-200 text-xs sm:text-sm font-bold text-amber-800 flex items-center justify-center text-center";
+    fb.textContent = "❌ ลองคิดดูใหม่นะ อันตรายหรือไม่ดีต่อใจแน่เลย";
+  }
+}
+
+function toggleAutoFlow() {
+  autoFlowEnabled = !autoFlowEnabled;
+  const btn = document.getElementById('autoFlowBtn');
+  if (autoFlowEnabled) {
+    btn.textContent = '⚡ Auto';
+    btn.className = 'text-[10px] font-extrabold px-2.5 py-1.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200 active:scale-95 transition';
+  } else {
+    btn.textContent = '⏸ Manual';
+    btn.className = 'text-[10px] font-extrabold px-2.5 py-1.5 rounded-full bg-slate-100 text-slate-500 border border-slate-200 active:scale-95 transition';
+    stopSpeech();
+    stopMic();
+  }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  loadScenario();
+});
+</script>
+</body>
+</html>

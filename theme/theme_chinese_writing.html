@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Kidobits • Hanzi Writing Studio (ฝึกเขียนภาษาจีนตั้งแต่เริ่มต้น)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="/js/kidobits_wallet.js"></script>
+  <script src="/js/kidobits_auth.js"></script>
+  <script src="/theme/js/kidobits_student_ssot.js"></script>
+  <script src="/theme/js/kidobits_dynamic_island.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Noto+Sans+SC:wght@500;700;900&family=Prompt:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Prompt', -apple-system, sans-serif;
+      background: #FFF1F2;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+    .hanzi { font-family: 'Noto Sans SC', sans-serif; }
+    .grid-mizige {
+      background-color: #FFFDF9;
+      background-image:
+        linear-gradient(to right, transparent 49.5%, rgba(244, 63, 94, 0.25) 49.5%, rgba(244, 63, 94, 0.25) 50.5%, transparent 50.5%),
+        linear-gradient(to bottom, transparent 49.5%, rgba(244, 63, 94, 0.25) 49.5%, rgba(244, 63, 94, 0.25) 50.5%, transparent 50.5%),
+        linear-gradient(to bottom right, transparent 49.6%, rgba(244, 63, 94, 0.14) 49.6%, rgba(244, 63, 94, 0.14) 50.4%, transparent 50.4%),
+        linear-gradient(to top right, transparent 49.6%, rgba(244, 63, 94, 0.14) 49.6%, rgba(244, 63, 94, 0.14) 50.4%, transparent 50.4%);
+    }
+    #freeCanvas, #hanziWriterTarget, #hanziWriterTarget svg, .grid-mizige { touch-action: none; }
+    @keyframes startPulse { 0%,100% { r: 10; opacity: 1; } 50% { r: 15; opacity: 0.55; } }
+    .start-dot-pulse { animation: startPulse 1.3s ease-in-out infinite; }
+  </style>
+  <script src="/theme/js/kidobits_device_orientation.js"></script>
+  <script src="/theme/js/kidobits_curriculum_lock.js"></script>
+
+  <!-- Open Graph / Social Share Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kidobits.m2igen.com/theme/theme_chinese_writing.html">
+  <meta property="og:title" content="Kidobits • Hanzi Writing Studio (ฝึกเขียนภาษาจีนตั้งแต่เริ่มต้น)">
+  <meta property="og:description" content="ฝึกเขียนอักษรจีนตามลำดับขีดที่ถูกต้อง พร้อมเสียงอ่านพินอินและคำแปลไทย">
+  <meta property="og:image" content="https://kidobits.m2igen.com/assets/og/og_chinese.png">
+  <meta property="og:image:secure_url" content="https://kidobits.m2igen.com/assets/og/og_chinese.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kidobits • Hanzi Writing Studio (ฝึกเขียนภาษาจีนตั้งแต่เริ่มต้น)">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://kidobits.m2igen.com/theme/theme_chinese_writing.html">
+  <meta name="twitter:title" content="Kidobits • Hanzi Writing Studio (ฝึกเขียนภาษาจีนตั้งแต่เริ่มต้น)">
+  <meta name="twitter:description" content="ฝึกเขียนอักษรจีนตามลำดับขีดที่ถูกต้อง พร้อมเสียงอ่านพินอินและคำแปลไทย">
+  <meta name="twitter:image" content="https://kidobits.m2igen.com/assets/og/og_chinese.png">
+</head>
+<body class="min-h-screen bg-gradient-to-b from-rose-50 via-white to-amber-50/40 text-slate-800 pb-28">
+
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-rose-100 shadow-sm px-4 sm:px-6 md:px-8 py-3">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/theme/theme_chinese_map.html" class="w-10 h-10 rounded-2xl bg-rose-50 hover:bg-rose-100 flex items-center justify-center text-rose-600 font-bold text-lg transition shadow-sm">
+          ‹
+        </a>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-rose-600 bg-rose-100 px-2 py-0.5 rounded-full">Hanzi Writing Lab</span>
+            <span class="text-xs font-bold text-amber-500 flex items-center gap-0.5">🔥 <span id="streakCount">7</span> วัน</span>
+          </div>
+          <h1 class="text-base sm:text-lg md:text-xl font-extrabold text-slate-800 tracking-tight leading-tight">ฝึกเขียนภาษาจีนตั้งแต่เริ่มต้น</h1>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="/docs/Kidobits_Chinese_100_Basic_Hanzi_Writing_Book.pdf" target="_blank" class="px-3 py-1.5 rounded-xl bg-red-100 hover:bg-red-200 text-red-800 text-xs font-bold flex items-center gap-1 transition shadow-sm border border-red-200">
+          📄 <span class="hidden sm:inline">สมุดคัดจีน</span> PDF
+        </a>
+        <div class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 text-xs font-extrabold flex items-center gap-1 shadow-sm">
+          ⭐ <span id="totalCoins">1,240</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 md:px-8 pt-4 pb-8">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+
+      <!-- LEFT COLUMN: PROGRESS & LESSON LEVELS -->
+      <div class="md:col-span-5 lg:col-span-4 space-y-4">
+        <div class="bg-gradient-to-br from-red-600 via-rose-600 to-amber-600 rounded-3xl p-5 text-white shadow-lg relative overflow-hidden">
+          <div class="relative z-10 flex items-center justify-between gap-3">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-2">
+                <span>✍️</span> Step-by-Step Hanzi
+              </div>
+              <h2 class="text-lg sm:text-xl font-black">คัดอักษรจีนตามลำดับขีด</h2>
+              <p class="text-xs text-rose-100 mt-1" id="heroSub">เริ่มจาก 8 ขีดพื้นฐาน (จุดเริ่ม+ทิศทาง) จนถึงคำที่ใช้ทุกวัน</p>
+            </div>
+            <div class="w-14 h-14 rounded-2xl bg-white/20 border border-white/30 flex items-center justify-center text-3xl shrink-0">
+              🖌️
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/20 flex items-center justify-between text-xs">
+            <span class="text-rose-100 font-semibold" id="progressText">เขียนผ่านแล้ว 0/32 ตัว</span>
+            <span class="font-extrabold text-amber-300" id="progressPercent">0%</span>
+          </div>
+          <div class="w-full bg-black/20 h-2 rounded-full overflow-hidden mt-1.5">
+            <div id="progressBar" class="bg-amber-400 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- LEVEL SELECTOR -->
+        <div class="bg-white rounded-3xl p-4 border border-rose-100 shadow-sm space-y-2">
+          <div class="flex items-center justify-between mb-1">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">เลือกบทเรียน (เริ่มจากด่าน 1)</h3>
+            <span class="text-[10px] font-bold text-rose-600" id="totalCharsCount">32 ตัว</span>
+          </div>
+          <div class="grid grid-cols-1 gap-2" id="levelTabs"></div>
+        </div>
+
+        <!-- BASIC STROKE ORDER RULES (CURRICULUM) -->
+        <div class="bg-amber-50/90 rounded-3xl p-4 border border-amber-200 shadow-sm space-y-2">
+          <h3 class="text-xs font-black text-amber-900 flex items-center gap-1.5">
+            <span>📐</span> หลักสูตรพื้นฐาน: กฎลำดับขีด (笔顺规则)
+          </h3>
+          <ul class="text-[11px] text-amber-900/90 space-y-1 font-medium leading-relaxed">
+            <li>1. <b>บน ➔ ล่าง</b> (เช่น 三, 二)</li>
+            <li>2. <b>ซ้าย ➔ ขวา</b> (เช่น 好, 你)</li>
+            <li>3. <b>ขีดขวางก่อน ➔ ขีดตั้งทีหลัง</b> (เช่น 十)</li>
+            <li>4. <b>ลากซ้าย (丿) ก่อน ➔ ลากขวา (捺)</b> (เช่น 人, 大)</li>
+            <li>5. <b>นอกก่อน ➔ ในทีหลัง ➔ ปิดฐานล่างสุด</b> (เช่น 四, 日)</li>
+            <li>6. <b>แกนกลางก่อน ➔ ซ้าย-ขวาทีหลัง</b> (เช่น 山, 水, 小)</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: INTERACTIVE WRITING PAD -->
+      <div class="md:col-span-7 lg:col-span-8">
+        <div class="bg-white rounded-3xl p-5 sm:p-6 md:p-8 border border-rose-100 shadow-md space-y-5">
+
+          <!-- TOP CHARACTER HEADER -->
+          <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+            <div class="flex items-center gap-3">
+              <span class="text-3xl sm:text-4xl" id="levelEmoji">✏️</span>
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wide text-rose-600 bg-rose-50 px-2.5 py-0.5 rounded-full" id="levelBadge">ด่านที่ 1</span>
+                <h3 class="text-base sm:text-lg md:text-xl font-extrabold text-slate-800 mt-0.5" id="levelTitle">เส้นขีดพื้นฐาน</h3>
+              </div>
+            </div>
+            <span class="text-xs sm:text-sm font-bold text-slate-500 bg-slate-50 px-3 py-1 rounded-full border border-slate-100" id="charIndexBadge">ตัวที่ 1/8</span>
+          </div>
+
+          <!-- CHARACTER INFO + AUDIO (CHINESE + THAI READING & MEANING) -->
+          <div class="bg-rose-50/70 border border-rose-100 rounded-2xl p-4 space-y-3">
+            <div class="flex items-start gap-3.5">
+              <div class="w-16 h-16 rounded-2xl bg-white border-2 border-rose-200 flex items-center justify-center hanzi text-4xl font-black text-slate-900 shadow-sm shrink-0" id="charPreview">丶</div>
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-base sm:text-lg font-extrabold text-rose-600" id="charPinyin">diǎn</span>
+                  <span class="text-xs sm:text-sm font-extrabold text-red-700 bg-red-100 px-2.5 py-0.5 rounded-full border border-red-200 whitespace-nowrap" id="charThaiRead">คำอ่าน: เตี่ยน</span>
+                </div>
+                <div class="text-sm sm:text-base font-bold text-slate-800 mt-1" id="charMeaning">1. จุด — แตะบนแล้วกดลงขวา</div>
+                <div class="text-xs text-amber-800 mt-0.5 leading-relaxed" id="charTip">💡 เริ่มที่จุดเขียว (บน) ➔ กดลากสั้นๆ ลงทางขวา</div>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-rose-200/60">
+              <button onclick="speakCurrentChar()" class="px-4 py-2 rounded-xl bg-white hover:bg-rose-100 text-rose-700 font-extrabold text-xs sm:text-sm border border-rose-200 shadow-xs flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer">
+                <span>🔊</span> ฟังเสียงจีน + คำแปลไทย
+              </button>
+              <span id="voiceStatusPill" class="text-[11px] font-bold text-slate-500">🔄 Auto-Play: จีน+ไทย ➔ เขียนเสร็จ: จีน ➔ ถัดไป</span>
+            </div>
+          </div>
+
+          <!-- WRITING MODE TABS -->
+          <div class="flex items-center justify-center gap-2">
+            <button id="tabGuided" onclick="setWriteMode('guided')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-red-600 text-white shadow-sm transition cursor-pointer">
+              🎯 ฝึกเขียนตามลำดับขีด
+            </button>
+            <button id="tabFree" onclick="setWriteMode('free')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-600 hover:bg-rose-50 transition cursor-pointer">
+              🖌️ คัดลายมืออิสระ
+            </button>
+          </div>
+
+          <!-- CANVAS / HANZI WRITER STAGE -->
+          <div class="flex flex-col items-center">
+            <div class="relative w-[280px] h-[280px] sm:w-[320px] sm:h-[320px] rounded-3xl border-4 border-rose-200 shadow-inner grid-mizige overflow-hidden flex items-center justify-center touch-none">
+              <!-- Guided HanziWriter target -->
+              <div id="hanziWriterTarget" class="w-full h-full flex items-center justify-center"></div>
+              <!-- Start-point & Direction SVG Guide for 8 Basic Strokes -->
+              <svg id="strokeGuideSvg" viewBox="0 0 320 320" class="hidden pointer-events-none absolute inset-0 w-full h-full z-10"></svg>
+              <!-- Fallback / Freehand Canvas -->
+              <canvas id="freeCanvas" width="320" height="320" class="hidden absolute inset-0 w-full h-full cursor-crosshair z-20"></canvas>
+              <div id="freeGhostChar" class="hidden pointer-events-none absolute inset-0 flex items-center justify-center hanzi text-[190px] sm:text-[220px] font-black text-rose-200/40 select-none">一</div>
+            </div>
+
+            <!-- STATUS FEEDBACK -->
+            <div id="writeStatus" class="mt-3 w-full max-w-md p-3 rounded-2xl bg-slate-50 border border-slate-200 text-center text-xs sm:text-sm font-bold text-slate-600">
+              ✏️ ลากเส้นในกรอบตามลำดับขีดได้เลย (กด "ดูตัวอย่างขีด" ก่อนได้)
+            </div>
+          </div>
+
+          <!-- ACTION BUTTONS -->
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+            <button onclick="animateStrokeOrder()" class="py-3 px-3 rounded-2xl bg-amber-50 hover:bg-amber-100 text-amber-800 font-extrabold text-xs sm:text-sm border border-amber-200 transition active:scale-95 cursor-pointer flex items-center justify-center gap-1.5">
+              <span>👀</span> ดูตัวอย่างขีด
+            </button>
+            <button onclick="resetCanvasPad()" class="py-3 px-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs sm:text-sm transition active:scale-95 cursor-pointer flex items-center justify-center gap-1.5">
+              <span>🧹</span> ล้างกระดาน
+            </button>
+            <button onclick="completeCurrentChar()" class="py-3 px-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow-sm transition active:scale-95 cursor-pointer flex items-center justify-center gap-1.5">
+              <span>✅</span> เขียนเสร็จ (+1⭐)
+            </button>
+          </div>
+
+          <!-- CHARACTER PILLS + PREV/NEXT -->
+          <div class="pt-4 border-t border-slate-100 space-y-3">
+            <div class="flex flex-wrap items-center justify-center gap-1.5" id="charPills"></div>
+            <div class="flex items-center justify-between">
+              <button onclick="prevChar()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition active:scale-95 cursor-pointer">
+                ‹ ตัวก่อนหน้า
+              </button>
+              <button onclick="nextChar()" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm transition active:scale-95 shadow-sm cursor-pointer">
+                ตัวถัดไป ›
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-md md:max-w-lg lg:max-w-xl bg-white/95 backdrop-blur-md shadow-[0_12px_32px_rgba(30,27,75,0.14)] rounded-full px-4 sm:px-5 py-2 flex items-center justify-between border border-slate-100 z-50 transition-all duration-200" aria-label="Main navigation">
+      <!-- 1. Home -->
+      <button onclick="window.location.href='theme_home.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Home">
+        <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </span>
+        <span class="text-[10px] font-label font-bold text-slate-400 truncate">Home</span>
+      </button>
+
+      <!-- 2. Phonics -->
+      <button onclick="window.location.href='theme_phonics_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Phonics">
+        <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/>
+            <path d="M6 6h10"/>
+            <path d="M6 10h10"/>
+          </svg>
+        </span>
+        <span class="text-[10px] font-label font-bold text-slate-400 truncate">Phonics</span>
+      </button>
+
+      <!-- 3. Math -->
+      <button onclick="window.location.href='theme_math_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Math">
+        <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="18" height="18" x="3" y="3" rx="2"/>
+            <line x1="8" x2="16" y1="12" y2="12"/>
+            <line x1="12" x2="12" y1="8" y2="16"/>
+          </svg>
+        </span>
+        <span class="text-[10px] font-label font-bold text-slate-400 truncate">Math</span>
+      </button>
+
+      <!-- 4. Chinese -->
+      <button onclick="window.location.href='theme_chinese_map.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Chinese">
+        <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-900 text-white shadow-sm">
+          <span class="text-sm font-bold">中</span>
+        </span>
+        <span class="text-[10px] font-label font-black text-slate-900 truncate">Chinese</span>
+      </button>
+
+      <!-- 5. Games -->
+      <button onclick="window.location.href='theme_games.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Games">
+        <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="6" x2="10" y1="12" y2="12"/>
+            <line x1="8" x2="8" y1="10" y2="14"/>
+            <line x1="15" x2="15.01" y1="13" y2="13"/>
+            <line x1="18" x2="18.01" y1="11" y2="11"/>
+            <rect width="20" height="12" x="2" y="6" rx="2"/>
+          </svg>
+        </span>
+        <span class="text-[10px] font-label font-bold text-slate-400 truncate">Games</span>
+      </button>
+
+      <!-- 6. Profile -->
+      <button onclick="window.location.href='theme_profile.html'" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 active:scale-95 transition cursor-pointer" aria-label="Profile">
+        <span class="w-9 h-9 sm:w-10 sm:h-10 grid place-items-center rounded-full bg-slate-100/80 text-slate-500 hover:text-slate-900 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </span>
+        <span class="text-[10px] font-label font-bold text-slate-400 truncate">Profile</span>
+      </button>
+    </nav>
+
+  <script>
+    const WRITING_LEVELS = [
+      {
+        id: 1,
+        title: "ด่าน 1: 8 ขีดพื้นฐาน (基本笔画)",
+        titleEn: "8 Basic Strokes",
+        emoji: "✏️",
+        chars: [
+          { ch: "丶", thRead: "เตี่ยน", thSpeak: "จุด", pinyin: "diǎn (เตี่ยน / จุด)", meaning: "1. จุด — แตะบนแล้วกดลงขวา", tip: "เริ่มที่จุดเขียว (บน) ➔ กดลากสั้นๆ ลงทางขวา", say: "点", freeOnly: true, guidePath: "M 135 120 Q 160 150 185 195", startX: 135, startY: 120, endX: 185, endY: 195 },
+          { ch: "一", thRead: "เหิง / อี", thSpeak: "ขีดขวาง หรือ เลข 1", pinyin: "héng (เหิง / ขีดขวาง)", meaning: "2. ขีดขวาง — ซ้ายไปขวา", tip: "เริ่มที่จุดเขียว (ซ้าย) ➔ ลากตรงไปทางขวา", say: "横", freeOnly: true, guidePath: "M 65 160 L 255 155", startX: 65, startY: 160, endX: 255, endY: 155 },
+          { ch: "丨", thRead: "ซู่", thSpeak: "ขีดตั้งตรง", pinyin: "shù (ซู่ / ขีดตั้ง)", meaning: "3. ขีดตั้ง — บนลงล่าง", tip: "เริ่มที่จุดเขียว (บน) ➔ ลากตรงลงล่าง", say: "竖", freeOnly: true, guidePath: "M 160 65 L 160 255", startX: 160, startY: 65, endX: 160, endY: 255 },
+          { ch: "丿", thRead: "เผี่ย", thSpeak: "ลากเฉียงซ้าย", pinyin: "piě (เผี่ย / ลากซ้าย)", meaning: "4. ลากเฉียงซ้าย — บนขวาลงซ้าย", tip: "เริ่มที่จุดเขียว (บนขวา) ➔ ตวัดโค้งลงซ้าย", say: "撇", freeOnly: true, guidePath: "M 210 75 Q 185 170 95 245", startX: 210, startY: 75, endX: 95, endY: 245 },
+          { ch: "㇏", thRead: "น่า", thSpeak: "ลากเฉียงขวา", pinyin: "nà (น่า / ลากขวา)", meaning: "5. ลากเฉียงขวา — บนซ้ายลงขวา", tip: "เริ่มที่จุดเขียว (บนซ้าย) ➔ กดลากเฉียงลงขวา", say: "捺", freeOnly: true, guidePath: "M 100 85 Q 155 175 245 240", startX: 100, startY: 85, endX: 245, endY: 240 },
+          { ch: "㇀", thRead: "ถี", thSpeak: "ตวัดขึ้นขวา", pinyin: "tí (ถี / ตวัดขึ้น)", meaning: "6. ตวัดขึ้น — ซ้ายล่างขึ้นขวาบน", tip: "เริ่มที่จุดเขียว (ซ้ายล่าง) ➔ ตวัดเฉียงขึ้นขวา", say: "提", freeOnly: true, guidePath: "M 85 220 L 235 120", startX: 85, startY: 220, endX: 235, endY: 120 },
+          { ch: "𠃍", thRead: "เจ๋อ", thSpeak: "หักมุม", pinyin: "zhé (เจ๋อ / หักมุม)", meaning: "7. หักมุม — ขวาแล้วหักลง", tip: "เริ่มที่จุดเขียว (ซ้ายบน) ➔ ลากไปขวา ➔ หักลงล่างโดยไม่ยกปากกา", say: "折", freeOnly: true, guidePath: "M 85 95 L 225 95 L 225 235", startX: 85, startY: 95, endX: 225, endY: 235 },
+          { ch: "亅", thRead: "โกว", thSpeak: "ตะขอ", pinyin: "gōu (โกว / ตะขอ)", meaning: "8. ตะขอ — ลงล่างแล้วเกี่ยวขึ้น", tip: "เริ่มที่จุดเขียว (บน) ➔ ลากตรงลงล่าง ➔ ตวัดปลายขึ้นซ้าย", say: "钩", freeOnly: true, guidePath: "M 165 65 L 165 245 L 120 215", startX: 165, startY: 65, endX: 120, endY: 215 }
+        ]
+      },
+      {
+        id: 2,
+        title: "ด่าน 2: ตัวเลข 1–10",
+        titleEn: "Numbers 1-10",
+        emoji: "🔢",
+        chars: [
+          { ch: "三", thRead: "ซาน", thSpeak: "เลข 3", pinyin: "sān", meaning: "เลข 3", tip: "3 ขีดขวาง เรียงจากบนลงล่าง", say: "三" },
+          { ch: "四", thRead: "ซื่อ", thSpeak: "เลข 4", pinyin: "sì", meaning: "เลข 4", tip: "วาดกรอบนอกก่อน ใส่ไส้ใน แล้วค่อยปิดฐานล่าง", say: "四" },
+          { ch: "五", thRead: "อู่", thSpeak: "เลข 5", pinyin: "wǔ", meaning: "เลข 5", tip: "ขีดบน -> ตั้งเอียง -> หักมุม -> ปิดล่าง", say: "五" },
+          { ch: "六", thRead: "ลิ่ว", thSpeak: "เลข 6", pinyin: "liù", meaning: "เลข 6", tip: "จุดบน -> ขีดขวาง -> ขาซ้าย -> จุดขวา", say: "六" },
+          { ch: "七", thRead: "ชี", thSpeak: "เลข 7", pinyin: "qī", meaning: "เลข 7", tip: "ขีดขวางเฉียงขึ้นเล็กน้อย แล้วลากตั้งโค้งตวัดขึ้น", say: "七" },
+          { ch: "八", thRead: "ปา", thSpeak: "เลข 8", pinyin: "bā", meaning: "เลข 8", tip: "ขีดซ้ายก่อน ขีดขวาทีหลัง ไม่ติดกัน", say: "八" },
+          { ch: "九", thRead: "จิ่ว", thSpeak: "เลข 9", pinyin: "jiǔ", meaning: "เลข 9", tip: "ลากซ้ายก่อน แล้วตามด้วยขีดโค้งตวัดขึ้น", say: "九" },
+          { ch: "百", thRead: "ไป่", thSpeak: "หนึ่งร้อย", pinyin: "bǎi", meaning: "หลักร้อย (100)", tip: "ขีดบนสุดก่อน แล้วค่อยวาดตัว 白 ด้านล่าง", say: "百" }
+        ]
+      },
+      {
+        id: 3,
+        title: "ด่าน 3: ธรรมชาติ & รอบตัว",
+        titleEn: "Nature & Elements",
+        emoji: "⛰️",
+        chars: [
+          { ch: "山", thRead: "ซาน", thSpeak: "ภูเขา", pinyin: "shān", meaning: "ภูเขา", tip: "ขีดตั้งตรงกลางก่อน! แล้วค่อยซ้ายกับขวา", say: "山" },
+          { ch: "水", thRead: "สุ่ย", thSpeak: "น้ำ", pinyin: "shuǐ", meaning: "น้ำ", tip: "ขีดตั้งตรงกลางก่อน แล้วค่อยซ้ายและขวา", say: "水" },
+          { ch: "火", thRead: "หั่ว", thSpeak: "ไฟ", pinyin: "huǒ", meaning: "ไฟ", tip: "จุดซ้าย-ขวาบนก่อน แล้วค่อยเขียนตัว 人 ตรงกลาง", say: "火" },
+          { ch: "木", thRead: "มู่", thSpeak: "ต้นไม้", pinyin: "mù", meaning: "ต้นไม้ / ไม้", tip: "ขีดขวาง -> ขีดตั้ง -> ลากซ้าย -> ลากขวา", say: "木" },
+          { ch: "日", thRead: "รื่อ", thSpeak: "พระอาทิตย์ หรือ วัน", pinyin: "rì", meaning: "พระอาทิตย์ / วัน", tip: "กรอบนอก -> ขีดกลาง -> ปิดฐานล่างสุด", say: "日" },
+          { ch: "月", thRead: "เยวี่ย", thSpeak: "พระจันทร์ หรือ เดือน", pinyin: "yuè", meaning: "พระจันทร์ / เดือน", tip: "ซ้าย -> ขวาหักมีตะขอ -> ขีดขวางใน 2 เส้น", say: "月" },
+          { ch: "大", thRead: "ต้า", thSpeak: "ใหญ่", pinyin: "dà", meaning: "ใหญ่", tip: "ขีดขวางก่อน แล้วเขียนตัว 人 ทับ", say: "大" },
+          { ch: "小", thRead: "เสี่ยว", thSpeak: "เล็ก", pinyin: "xiǎo", meaning: "เล็ก", tip: "ขีดตั้งมีตะขอตรงกลางก่อน แล้วค่อยจุดซ้าย-ขวา", say: "小" }
+        ]
+      },
+      {
+        id: 4,
+        title: "ด่าน 4: คำศัพท์ใช้ทุกวัน",
+        titleEn: "Daily Words",
+        emoji: "💬",
+        chars: [
+          { ch: "好", thRead: "ห่าว", thSpeak: "ดี หรือ สบายดี", pinyin: "hǎo", meaning: "ดี / สบายดี", tip: "ซ้าย 女 (ผู้หญิง) + ขวา 子 (ลูก)", say: "好" },
+          { ch: "你", thRead: "หนี่", thSpeak: "เธอ หรือ คุณ", pinyin: "nǐ", meaning: "เธอ / คุณ", tip: "เขียนฝั่งซ้าย 亻 ก่อน แล้วค่อยเขียนฝั่งขวา", say: "你" },
+          { ch: "我", thRead: "หว่อ", thSpeak: "ฉัน หรือ ผม", pinyin: "wǒ", meaning: "ฉัน / ผม", tip: "เริ่มจากด้านซ้ายบนลงล่าง ค่อยตวัดขวาและจุด", say: "我" },
+          { ch: "天", thRead: "เทียน", thSpeak: "ท้องฟ้า หรือ วัน", pinyin: "tiān", meaning: "ท้องฟ้า / วัน", tip: "2 ขีดขวางบนก่อน แล้วค่อยลากซ้าย-ขวา", say: "天" },
+          { ch: "上", thRead: "ซ่าง", thSpeak: "ข้างบน", pinyin: "shàng", meaning: "ข้างบน / ขึ้น", tip: "ขีดตั้ง -> ขีดขวางสั้น -> ขีดขวางยาวฐาน", say: "上" },
+          { ch: "下", thRead: "เซี่ย", thSpeak: "ข้างล่าง", pinyin: "xià", meaning: "ข้างล่าง / ลง", tip: "ขีดขวางบน -> ขีดตั้ง -> จุดขวา", say: "下" },
+          { ch: "中", thRead: "จง", thSpeak: "ตรงกลาง หรือ ประเทศจีน", pinyin: "zhōng", meaning: "ตรงกลาง / ประเทศจีน", tip: "เขียนกรอบ 口 ให้เสร็จก่อน แล้วค่อยขีดตั้งผ่ากลาง", say: "中" },
+          { ch: "心", thRead: "ซิน", thSpeak: "หัวใจ", pinyin: "xīn", meaning: "หัวใจ", tip: "จุดซ้าย -> โค้งนอนมีตะขอ -> จุดกลาง -> จุดขวา", say: "心" }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = 'kidobits_chinese_writing_progress_v1';
+    let currentLevelIdx = 0;
+    let currentCharIdx = 0;
+    let writeMode = 'guided'; // 'guided' or 'free'
+    let writer = null;
+    let isDrawing = false;
+    let lastX = 0, lastY = 0;
+    let strokeLength = 0;
+    let isCompletingChar = false;
+    let hasUserInteracted = false;
+
+    function getDoneMap() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) { return {}; }
+    }
+
+    function markCharDone(lvlIdx, chIdx) {
+      const map = getDoneMap();
+      const key = `${lvlIdx}_${chIdx}`;
+      if (!map[key]) {
+        map[key] = true;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+        if (window.KidobitsStudentSSOT && typeof window.KidobitsStudentSSOT.addStars === 'function') {
+          window.KidobitsStudentSSOT.addStars(1);
+        } else if (window.KidobitsWallet && typeof window.KidobitsWallet.addCoins === 'function') {
+          window.KidobitsWallet.addCoins(1);
+        }
+      }
+      updateProgress();
+      renderCharPills();
+    }
+
+    function updateProgress() {
+      const map = getDoneMap();
+      const total = WRITING_LEVELS.reduce((s, l) => s + l.chars.length, 0);
+      const count = Object.keys(map).length;
+      const pct = Math.min(100, Math.round((count / total) * 100));
+      document.getElementById('progressText').textContent = `เขียนผ่านแล้ว ${count}/${total} ตัว`;
+      document.getElementById('progressPercent').textContent = `${pct}%`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+
+      if (window.KidobitsStudentSSOT) {
+        const st = window.KidobitsStudentSSOT.getStudentData();
+        if (st.stars !== undefined) document.getElementById('totalCoins').textContent = st.stars.toLocaleString();
+        if (st.streak !== undefined) document.getElementById('streakCount').textContent = st.streak;
+      }
+    }
+
+    function renderLevels() {
+      const container = document.getElementById('levelTabs');
+      container.innerHTML = WRITING_LEVELS.map((lvl, idx) => {
+        const active = idx === currentLevelIdx;
+        return `
+          <button onclick="selectLevel(${idx})" class="p-3 rounded-2xl flex items-center gap-3 transition active:scale-95 cursor-pointer border text-left ${
+            active ? 'bg-red-600 text-white border-red-600 shadow-md' : 'bg-white hover:bg-rose-50 text-slate-700 border-slate-200'
+          }">
+            <span class="text-2xl">${lvl.emoji}</span>
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-extrabold truncate">${lvl.title}</div>
+              <div class="text-[10px] ${active ? 'text-red-100' : 'text-slate-400'}">${lvl.chars.length} ตัวอักษร • ${lvl.titleEn}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectLevel(idx) {
+      hasUserInteracted = true;
+      currentLevelIdx = idx;
+      currentCharIdx = 0;
+      renderLevels();
+      loadChar();
+    }
+
+    function renderCharPills() {
+      const lvl = WRITING_LEVELS[currentLevelIdx];
+      const map = getDoneMap();
+      const el = document.getElementById('charPills');
+      el.innerHTML = lvl.chars.map((item, idx) => {
+        const active = idx === currentCharIdx;
+        const done = !!map[`${currentLevelIdx}_${idx}`];
+        return `
+          <button onclick="jumpChar(${idx})" class="w-10 h-10 rounded-xl hanzi font-black text-lg flex items-center justify-center border transition cursor-pointer ${
+            active ? 'bg-red-600 text-white border-red-600 scale-105 shadow-sm'
+            : done ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+            : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-rose-50'
+          }">${item.ch}</button>
+        `;
+      }).join('');
+    }
+
+    function jumpChar(idx) {
+      hasUserInteracted = true;
+      currentCharIdx = idx;
+      loadChar();
+    }
+
+    function setWriteMode(mode) {
+      writeMode = mode;
+      const tabG = document.getElementById('tabGuided');
+      const tabF = document.getElementById('tabFree');
+      if (mode === 'guided') {
+        tabG.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-red-600 text-white shadow-sm transition cursor-pointer";
+        tabF.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-600 hover:bg-rose-50 transition cursor-pointer";
+      } else {
+        tabF.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-red-600 text-white shadow-sm transition cursor-pointer";
+        tabG.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-600 hover:bg-rose-50 transition cursor-pointer";
+      }
+      loadChar();
+    }
+
+    function loadChar() {
+      isCompletingChar = false;
+      const lvl = WRITING_LEVELS[currentLevelIdx];
+      const item = lvl.chars[currentCharIdx];
+
+      document.getElementById('levelEmoji').textContent = lvl.emoji;
+      document.getElementById('levelBadge').textContent = `ด่านที่ ${lvl.id}`;
+      document.getElementById('levelTitle').textContent = lvl.title;
+      document.getElementById('charIndexBadge').textContent = `ตัวที่ ${currentCharIdx + 1}/${lvl.chars.length}`;
+      document.getElementById('charPreview').textContent = item.ch;
+      document.getElementById('charPinyin').textContent = item.pinyin;
+      document.getElementById('charThaiRead').textContent = `คำอ่าน: ${item.thRead || item.pinyin}`;
+      document.getElementById('charMeaning').textContent = item.meaning;
+      document.getElementById('charTip').textContent = `💡 ${item.tip}`;
+
+      renderCharPills();
+      initPadForChar(item);
+      if (hasUserInteracted) speakCurrentChar();
+    }
+
+    function renderStrokeGuide(item) {
+      const svg = document.getElementById('strokeGuideSvg');
+      if (!item.guidePath) {
+        svg.classList.add('hidden');
+        svg.innerHTML = '';
+        return;
+      }
+      svg.classList.remove('hidden');
+      svg.innerHTML = `
+        <defs>
+          <marker id="arrowHead" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#EF4444" />
+          </marker>
+        </defs>
+        <path id="guidePathLine" d="${item.guidePath}" fill="none" stroke="#EF4444" stroke-width="4" stroke-dasharray="8,6" marker-end="url(#arrowHead)" opacity="0.85" />
+        <circle cx="${item.startX}" cy="${item.startY}" r="11" fill="#10B981" class="start-dot-pulse" />
+        <circle cx="${item.startX}" cy="${item.startY}" r="7" fill="#059669" stroke="white" stroke-width="2" />
+        <text x="${item.startX}" y="${item.startY - 16}" text-anchor="middle" fill="#047857" font-size="13" font-weight="900">เริ่มตรงนี้</text>
+      `;
+    }
+
+    function initPadForChar(item) {
+      const targetEl = document.getElementById('hanziWriterTarget');
+      const canvasEl = document.getElementById('freeCanvas');
+      const ghostEl = document.getElementById('freeGhostChar');
+      const statusEl = document.getElementById('writeStatus');
+      const svg = document.getElementById('strokeGuideSvg');
+
+      targetEl.innerHTML = '';
+      writer = null;
+      clearFreeCanvas();
+      svg.classList.add('hidden');
+      svg.innerHTML = '';
+
+      const useFree = writeMode === 'free' || item.freeOnly || typeof HanziWriter === 'undefined';
+      if (useFree) {
+        targetEl.classList.add('hidden');
+        canvasEl.classList.remove('hidden');
+        ghostEl.classList.remove('hidden');
+        ghostEl.textContent = item.ch;
+        renderStrokeGuide(item);
+        statusEl.className = "mt-3 w-full max-w-md p-3 rounded-2xl bg-slate-50 border border-slate-200 text-center text-xs sm:text-sm font-bold text-slate-600";
+        statusEl.textContent = item.freeOnly
+          ? `🟢 เริ่มที่จุดสีเขียว แล้วลากตามลูกศร (ลากเสร็จปล่อยมือ ➔ ไปตัวถัดไปอัตโนมัติ!)`
+          : `🖌️ โหมดคัดอิสระ: เขียนทับตัว "${item.ch}" แล้วกด "✅ เขียนเสร็จ"`;
+      } else {
+        targetEl.classList.remove('hidden');
+        canvasEl.classList.add('hidden');
+        ghostEl.classList.add('hidden');
+        statusEl.className = "mt-3 w-full max-w-md p-3 rounded-2xl bg-slate-50 border border-slate-200 text-center text-xs sm:text-sm font-bold text-slate-600";
+        statusEl.textContent = `🎯 ลากเส้น "${item.ch}" ตามลำดับขีดได้เลย (กด "👀 ดูตัวอย่างขีด" ก่อนได้)`;
+
+        const size = window.innerWidth < 640 ? 270 : 300;
+        writer = HanziWriter.create('hanziWriterTarget', item.ch, {
+          width: size,
+          height: size,
+          padding: 16,
+          showOutline: true,
+          strokeColor: '#1E293B',
+          outlineColor: '#FECDD3',
+          highlightColor: '#DC2626',
+          drawingColor: '#DC2626',
+          drawingWidth: 18,
+          showHintAfterMisses: 1,
+          onLoadCharDataError: () => {
+            // Fallback to freehand canvas if character data fails to load
+            targetEl.classList.add('hidden');
+            canvasEl.classList.remove('hidden');
+            ghostEl.classList.remove('hidden');
+            ghostEl.textContent = item.ch;
+          }
+        });
+        writer.quiz({
+          onMistake: () => {
+            statusEl.className = "mt-3 w-full max-w-md p-3 rounded-2xl bg-amber-50 border border-amber-200 text-center text-xs sm:text-sm font-bold text-amber-800";
+            statusEl.textContent = "⚠️ ลองดูทิศทางขีดสีแดงที่กะพริบ แล้วลากตามนะครับ";
+          },
+          onCorrectStroke: (data) => {
+            statusEl.className = "mt-3 w-full max-w-md p-3 rounded-2xl bg-sky-50 border border-sky-200 text-center text-xs sm:text-sm font-bold text-sky-800";
+            statusEl.textContent = `👍 เยี่ยม! ถูกขีดที่ ${data.strokeNum + 1} เหลืออีก ${data.strokesRemaining} ขีด`;
+          },
+          onComplete: () => {
+            completeCurrentChar();
+          }
+        });
+      }
+    }
+
+    function animateStrokeOrder() {
+      if (writer) {
+        writer.animateCharacter({
+          onComplete: () => {
+            writer.quiz({
+              onComplete: () => completeCurrentChar()
+            });
+          }
+        });
+      } else {
+        speakCurrentChar();
+      }
+    }
+
+    function resetCanvasPad() {
+      const item = WRITING_LEVELS[currentLevelIdx].chars[currentCharIdx];
+      initPadForChar(item);
+    }
+
+    function completeCurrentChar() {
+      if (isCompletingChar) return;
+      isCompletingChar = true;
+      const item = WRITING_LEVELS[currentLevelIdx].chars[currentCharIdx];
+      markCharDone(currentLevelIdx, currentCharIdx);
+      const statusEl = document.getElementById('writeStatus');
+      statusEl.className = "mt-3 w-full max-w-md p-3 rounded-2xl bg-emerald-50 border border-emerald-300 text-center text-xs sm:text-sm font-black text-emerald-800";
+      statusEl.textContent = `🎉 ยอดเยี่ยม! เขียน "${item.ch}" ถูกต้องแล้ว +1 ดาว ⭐`;
+
+      if (typeof confetti === 'function') {
+        confetti({ particleCount: 40, spread: 65, origin: { y: 0.75 } });
+      }
+      let advanced = false;
+      const doAdvance = () => {
+        if (advanced) return;
+        advanced = true;
+        nextChar();
+      };
+
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const voices = window.speechSynthesis.getVoices();
+        const zhVoice = pickBestVoice(voices, 'zh');
+        const uDone = new SpeechSynthesisUtterance(item.say || item.ch);
+        uDone.lang = 'zh-CN';
+        uDone.rate = 0.85;
+        if (zhVoice) uDone.voice = zhVoice;
+        uDone.onend = () => setTimeout(doAdvance, 450);
+        uDone.onerror = () => setTimeout(doAdvance, 900);
+        window.speechSynthesis.speak(uDone);
+        setTimeout(doAdvance, 2000);
+      } else {
+        setTimeout(doAdvance, 1200);
+      }
+    }
+
+    function prevChar() {
+      hasUserInteracted = true;
+      if (currentCharIdx > 0) {
+        currentCharIdx--;
+        loadChar();
+      } else if (currentLevelIdx > 0) {
+        currentLevelIdx--;
+        currentCharIdx = WRITING_LEVELS[currentLevelIdx].chars.length - 1;
+        renderLevels();
+        loadChar();
+      }
+    }
+
+    function nextChar() {
+      hasUserInteracted = true;
+      const lvl = WRITING_LEVELS[currentLevelIdx];
+      if (currentCharIdx < lvl.chars.length - 1) {
+        currentCharIdx++;
+        loadChar();
+      } else if (currentLevelIdx < WRITING_LEVELS.length - 1) {
+        currentLevelIdx++;
+        currentCharIdx = 0;
+        renderLevels();
+        loadChar();
+      }
+    }
+
+    function pickBestVoice(voices, langPrefix) {
+      const matches = voices.filter(v => v.lang.toLowerCase().startsWith(langPrefix));
+      return matches.find(v => /natural|online|xiaoxiao|premwadee|google/i.test(v.name)) || matches[0] || null;
+    }
+
+    function updateVoiceStatus() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return;
+      const hasTh = !!pickBestVoice(voices, 'th');
+      const pill = document.getElementById('voiceStatusPill');
+      if (pill && !hasTh) {
+        pill.textContent = "⚠️ เบราว์เซอร์นี้ไม่มีเสียงไทย (แนะนำใช้ Microsoft Edge เพื่อฟังเสียงไทย)";
+        pill.className = "text-[11px] font-bold text-amber-700";
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => {
+        window.speechSynthesis.getVoices();
+        updateVoiceStatus();
+      };
+    }
+
+    function speakCurrentChar(fromUserGesture = true) {
+      if (fromUserGesture) hasUserInteracted = true;
+      if (!('speechSynthesis' in window)) return;
+      const item = WRITING_LEVELS[currentLevelIdx].chars[currentCharIdx];
+      window.speechSynthesis.cancel();
+
+      const voices = window.speechSynthesis.getVoices();
+      const zhVoice = pickBestVoice(voices, 'zh');
+      const thVoice = pickBestVoice(voices, 'th');
+
+      const uZh = new SpeechSynthesisUtterance(item.say || item.ch);
+      uZh.lang = 'zh-CN';
+      uZh.rate = 0.82;
+      if (zhVoice) uZh.voice = zhVoice;
+      window.speechSynthesis.speak(uZh);
+
+      if (item.thSpeak) {
+        const thText = `อ่านว่า ${(item.thRead || '').split('/')[0].trim()} แปลว่า ${item.thSpeak}`;
+        const uTh = new SpeechSynthesisUtterance(thText);
+        uTh.lang = 'th-TH';
+        uTh.rate = 0.95;
+        if (thVoice) uTh.voice = thVoice;
+        window.speechSynthesis.speak(uTh);
+      }
+    }
+
+    // Freehand canvas drawing handlers
+    const freeCanvas = document.getElementById('freeCanvas');
+    const ctx = freeCanvas.getContext('2d');
+    function clearFreeCanvas() {
+      ctx.clearRect(0, 0, freeCanvas.width, freeCanvas.height);
+    }
+    function getPos(e) {
+      const rect = freeCanvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) * (freeCanvas.width / rect.width),
+        y: (clientY - rect.top) * (freeCanvas.height / rect.height)
+      };
+    }
+    function startDraw(e) {
+      e.preventDefault();
+      isDrawing = true;
+      strokeLength = 0;
+      const p = getPos(e);
+      lastX = p.x; lastY = p.y;
+    }
+    function moveDraw(e) {
+      if (!isDrawing) return;
+      e.preventDefault();
+      const p = getPos(e);
+      strokeLength += Math.hypot(p.x - lastX, p.y - lastY);
+      ctx.strokeStyle = '#DC2626';
+      ctx.lineWidth = 14;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(lastX, lastY);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+      lastX = p.x; lastY = p.y;
+    }
+    function endDraw() {
+      if (!isDrawing) return;
+      isDrawing = false;
+      const item = WRITING_LEVELS[currentLevelIdx].chars[currentCharIdx];
+      // Auto-complete & Auto-Next for Level 1 single-stroke basics when user finishes drawing the stroke
+      const minLen = item.ch === '丶' ? 10 : 30;
+      if (item.freeOnly && strokeLength >= minLen && !isCompletingChar) {
+        completeCurrentChar();
+      }
+    }
+
+    freeCanvas.addEventListener('mousedown', startDraw);
+    freeCanvas.addEventListener('mousemove', moveDraw);
+    window.addEventListener('mouseup', endDraw);
+    freeCanvas.addEventListener('touchstart', startDraw, { passive: false });
+    freeCanvas.addEventListener('touchmove', moveDraw, { passive: false });
+    freeCanvas.addEventListener('touchend', endDraw);
+
+    document.addEventListener('pointerdown', () => {
+      if (!hasUserInteracted) {
+        hasUserInteracted = true;
+        speakCurrentChar();
+      }
+    }, { once: true });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderLevels();
+      loadChar();
+      updateProgress();
+      updateVoiceStatus();
+      // Attempt immediate auto-play (if browser blocks before gesture, pointerdown unlocks it)
+      speakCurrentChar(false);
+    });
+  </script>
+</body>
+</html>
