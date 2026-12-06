@@ -168,15 +168,56 @@
     return JSON.stringify(a) === JSON.stringify(b);
   }
 
+  // Merge instead of overwrite: progress only ever moves forward. Taking the
+  // max of unlocks and the union of completed lessons means a newer local copy
+  // is never clobbered by stale server data (and vice versa).
+  function mergeStates(a, b) {
+    const out = JSON.parse(JSON.stringify(defaultState));
+    Object.keys(defaultState).forEach(sub => {
+      // `version` is a number, not a subject bucket — skip it.
+      if (sub === 'version') return;
+      const sa = (a && a[sub]) || {};
+      const sb = (b && b[sub]) || {};
+      out[sub].unlockedLevel = Math.max(
+        1, parseInt(sa.unlockedLevel, 10) || 1, parseInt(sb.unlockedLevel, 10) || 1
+      );
+      const keys = new Set([...Object.keys(sa.levels || {}), ...Object.keys(sb.levels || {})]);
+      keys.forEach(l => {
+        const la = (sa.levels || {})[l] || {};
+        const lb = (sb.levels || {})[l] || {};
+        out[sub].levels[l] = {
+          unlockedMax: Math.max(1, parseInt(la.unlockedMax, 10) || 1, parseInt(lb.unlockedMax, 10) || 1),
+          completed: Array.from(new Set([
+            ...(Array.isArray(la.completed) ? la.completed : []),
+            ...(Array.isArray(lb.completed) ? lb.completed : [])
+          ]))
+        };
+      });
+    });
+    out.version = 2;
+    return out;
+  }
+
+  function pushStateToCloud(userId, st) {
+    return fetch(`${API_BASE}/curriculum/save`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ user_id: userId, state: st })
+    }).catch(() => {});
+  }
+
   function saveToCloud() {
     if (!cloudReady) return;
     clearTimeout(cloudSaveTimer);
-    cloudSaveTimer = setTimeout(() => {
-      fetch(`${API_BASE}/curriculum/save`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ user_id: cloudUser, state: state })
-      }).catch(() => {});
+    cloudSaveTimer = setTimeout(async () => {
+      // Re-resolve identity at write time: the user may have logged in after
+      // this page loaded (auth profile arrives asynchronously).
+      const uid = currentUserId();
+      if (uid !== cloudUser) {
+        await loadFromCloud();
+        return; // loadFromCloud adopts/merges and pushes the merged state
+      }
+      pushStateToCloud(cloudUser, state);
     }, 300);
   }
 
@@ -186,22 +227,18 @@
       const res = await fetch(`${API_BASE}/curriculum/get?user_id=${encodeURIComponent(cloudUser)}`);
       const data = await res.json();
       if (data && data.ok && data.has_state && data.state && typeof data.state === 'object') {
-        // Server is authoritative only when it is ahead of the local copy.
-        // A fresh device has no local progress, so it adopts the server state.
-        const localRaw = localStorage.getItem(STORAGE_KEY);
-        const localIsDefault = !localRaw || stateEqual(JSON.parse(localRaw), defaultState);
-        if (localIsDefault || data.updated_at) {
-          state = migrateLegacyState(data.state);
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          window.dispatchEvent(new CustomEvent('kidobits_progression_changed', { detail: state }));
+        const serverState = migrateLegacyState(data.state);
+        const merged = mergeStates(state, serverState);
+        state = merged;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        window.dispatchEvent(new CustomEvent('kidobits_progression_changed', { detail: state }));
+        // If this device was ahead, teach the server the merged progress.
+        if (!stateEqual(merged, serverState)) {
+          pushStateToCloud(cloudUser, merged);
         }
       } else if (data && data.ok && !data.has_state) {
         // First run on this account: seed the server with local state.
-        fetch(`${API_BASE}/curriculum/save`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ user_id: cloudUser, state: state })
-        }).catch(() => {});
+        pushStateToCloud(cloudUser, state);
       }
     } catch (e) {
       // Offline: localStorage continues to work as before.
