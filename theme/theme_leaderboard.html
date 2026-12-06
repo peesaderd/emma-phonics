@@ -2581,12 +2581,22 @@ Error generating stack: `+u.message+`
 
 <script>
 (function() {
+  function avatarHTML(r, size) {
+    const url = (r && r.avatarUrl) ? String(r.avatarUrl) : '';
+    const emoji = (r && r.avatar) ? r.avatar : '👧';
+    if (/^https?:\/\//i.test(url)) {
+      return `<img src="${url}" alt="" class="w-${size} h-${size} rounded-full object-cover border border-[#F3EDF8]" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="w-${size} h-${size} rounded-full bg-[#FFF0F5] items-center justify-center text-lg border border-[#F3EDF8]" style="display:none">${emoji}</span>`;
+    }
+    return `<span class="w-${size} h-${size} rounded-full bg-[#FFF0F5] flex items-center justify-center text-lg border border-[#F3EDF8]">${emoji}</span>`;
+  }
+
   function renderLiveLeaderboard() {
     if (!window.KidobitsWallet) return;
     const lead = KidobitsWallet.getLeaderboard();
 
-    // Check if container already injected
-    if (document.getElementById('live-leaderboard-container')) return;
+    // Remove stale render so live data can replace it
+    const old = document.getElementById('live-leaderboard-container');
+    if (old) old.remove();
 
     // Find main content container
     const root = document.getElementById('root');
@@ -2608,9 +2618,7 @@ Error generating stack: `+u.message+`
         <div class="flex items-center justify-between p-3 rounded-2xl ${rowBg} mb-2 transition active:scale-[0.99]">
           <div class="flex items-center gap-3">
             <span class="w-6 font-black text-center text-sm ${isMe ? 'text-[#6C5CE7]' : 'text-gray-500'}">${rankBadge}</span>
-            <span class="w-9 h-9 rounded-full bg-[#FFF0F5] flex items-center justify-center text-lg border border-[#F3EDF8]">
-              ${r.avatar || '👧'}
-            </span>
+            ${avatarHTML(r, 9)}
             <div>
               <b class="text-xs sm:text-sm font-extrabold ${isMe ? 'text-[#6C5CE7]' : 'text-gray-800'}">${r.name}</b>
               ${isMe ? '<span class="block text-[10px] text-[#8075FF] font-black">อันดับของคุณ</span>' : ''}
@@ -2641,7 +2649,7 @@ Error generating stack: `+u.message+`
           <div class="flex flex-col items-center">
             <span class="text-xl">🥈</span>
             <div class="w-11 h-11 rounded-full bg-white shadow-sm flex items-center justify-center text-xl border-2 border-slate-300">
-              ${lead.top3[1]?.avatar || '🐱'}
+              ${avatarHTML(lead.top3[1], 11)}
             </div>
             <span class="text-[11px] font-bold mt-1 text-gray-700">${lead.top3[1]?.name || 'Emma'}</span>
             <span class="text-[10px] font-black text-[#FF8F00]">⭐ ${lead.top3[1]?.stars || 1150}</span>
@@ -2651,7 +2659,7 @@ Error generating stack: `+u.message+`
           <div class="flex flex-col items-center">
             <span class="text-2xl animate-bounce">👑</span>
             <div class="w-14 h-14 rounded-full bg-white shadow-md flex items-center justify-center text-2xl border-4 border-[#FFD32A]">
-              ${lead.top3[0]?.avatar || '🦁'}
+              ${avatarHTML(lead.top3[0], 14)}
             </div>
             <span class="text-xs font-black mt-1 text-[#D35400]">${lead.top3[0]?.name || 'Leo'}</span>
             <span class="text-[11px] font-black text-[#FF8F00]">⭐ ${lead.top3[0]?.stars || 1280}</span>
@@ -2661,7 +2669,7 @@ Error generating stack: `+u.message+`
           <div class="flex flex-col items-center">
             <span class="text-xl">🥉</span>
             <div class="w-11 h-11 rounded-full bg-white shadow-sm flex items-center justify-center text-xl border-2 border-amber-600/40">
-              ${lead.top3[2]?.avatar || '🐶'}
+              ${avatarHTML(lead.top3[2], 11)}
             </div>
             <span class="text-[11px] font-bold mt-1 text-gray-700">${lead.top3[2]?.name || 'Noah'}</span>
             <span class="text-[10px] font-black text-[#FF8F00]">⭐ ${lead.top3[2]?.stars || 980}</span>
@@ -2681,7 +2689,7 @@ Error generating stack: `+u.message+`
           <span class="text-lg">⭐</span>
           <div>
             <span class="text-[10px] text-gray-300 font-bold block leading-none">อันดับของคุณในสัปดาห์นี้</span>
-            <b class="text-sm font-black text-[#55EFC4]">อันดับที่ ${lead.userRank} (คุณ)</b>
+            <b class="text-sm font-black text-[#55EFC4]">${lead.authed ? `อันดับที่ ${lead.userRank} (คุณ)` : 'เข้าสู่ระบบเพื่อดูอันดับของคุณ'}</b>
           </div>
         </div>
         <button onclick="location.href='theme_phonicsHome.html'" class="bg-[#6C5CE7] hover:bg-[#5b4cc4] text-white px-4 py-2 rounded-full font-black text-xs active:scale-95 transition">
@@ -2696,10 +2704,14 @@ Error generating stack: `+u.message+`
     console.log('Dynamic Leaderboard rendered!');
   }
 
+  function boot() {
+    KidobitsWallet.refreshLeaderboard().finally(renderLiveLeaderboard);
+    window.addEventListener('kidobits_leaderboard_updated', renderLiveLeaderboard);
+  }
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => setTimeout(renderLiveLeaderboard, 400));
+    document.addEventListener('DOMContentLoaded', boot);
   } else {
-    setTimeout(renderLiveLeaderboard, 400);
+    boot();
   }
 })();
 </script>
