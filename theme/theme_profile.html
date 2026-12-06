@@ -161,7 +161,7 @@
             <div id="profileAvatarBox" class="w-20 h-20 rounded-3xl overflow-hidden border-2 border-white/40 shadow-lg bg-white/10 backdrop-blur-md grid place-items-center text-4xl">
               🦁
             </div>
-            <button onclick="window.location.href='theme_avatar.html'" class="absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-full bg-white text-indigo-700 shadow-md grid place-items-center active:scale-90 transition border border-indigo-100" title="เปลี่ยนอวตาร">
+            <button onclick="document.getElementById('avatarPicker').classList.toggle('hidden')" class="absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-full bg-white text-indigo-700 shadow-md grid place-items-center active:scale-90 transition border border-indigo-100" title="เลือกภาพ Avatar">
               <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 20h9"/>
                 <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
@@ -188,6 +188,18 @@
               <span class="text-emerald-400 font-bold">● Active</span>
             </p>
           </div>
+        </div>
+
+        <!-- Avatar source picker: LINE (default) / upload / cartoon -->
+        <div id="avatarPicker" class="hidden mt-3 p-3 rounded-2xl bg-white/15 relative z-10">
+          <p class="text-[11px] font-bold text-indigo-100 mb-2">🖼️ เลือกรูป Avatar</p>
+          <div class="grid grid-cols-3 gap-2 text-[11px] font-black">
+            <button type="button" onclick="setAvatarMode('social')" id="avatarModeSocial" class="p-2 rounded-xl border-2 bg-emerald-500 text-white border-emerald-500">🟢 รูป LINE</button>
+            <button type="button" onclick="setAvatarMode('upload')" id="avatarModeUpload" class="p-2 rounded-xl border-2 border-white/30 text-indigo-100 bg-white/10">📸 อัปโหลด</button>
+            <button type="button" onclick="setAvatarMode('cartoon')" id="avatarModeCartoon" class="p-2 rounded-xl border-2 border-white/30 text-indigo-100 bg-white/10">🎨 การ์ตูน</button>
+          </div>
+          <input id="avatarFileInput" type="file" accept="image/*" class="hidden" />
+          <p class="text-[10px] text-indigo-200 mt-2" id="avatarPickerHint">ค่าเริ่มต้น: รูปโปรไฟล์ LINE</p>
         </div>
 
         <!-- Parent Report & Certificate Quick Button -->
@@ -684,6 +696,81 @@
 
   <!-- ================= JAVASCRIPT LOGIC ================= -->
   <script>
+    function lineAvatarUrl() {
+      let u = null;
+      try { if (window.KidobitsAuth && window.KidobitsAuth.getUser) u = window.KidobitsAuth.getUser(); } catch (e) {}
+      if (!u) { try { u = JSON.parse(localStorage.getItem('kidobits_auth_user') || 'null'); } catch (e) {} }
+      u = u || {};
+      return u.social_avatar_url || (u.avatar_url && String(u.avatar_url).startsWith('http') ? u.avatar_url : '');
+    }
+
+    function renderProfileAvatar() {
+      const box = document.getElementById('profileAvatarBox');
+      if (!box) return;
+      let conf = {};
+      try { conf = JSON.parse(localStorage.getItem('kidobits_avatar_config') || '{}') || {}; } catch (e) {}
+      // Default to the real LINE picture unless the user explicitly chose another source.
+      const mode = conf.avatar_type || (conf.mode === undefined ? 'social' : conf.mode);
+      let src = '';
+      if (mode === 'social') src = lineAvatarUrl();
+      else if (mode === 'upload') src = conf.avatar_url || conf.url || '';
+      else if (conf.face) { box.innerHTML = `<span class="text-4xl">${conf.face}</span>`; return; }
+
+      if (src) box.innerHTML = `<img src="${src}" alt="Avatar" class="w-full h-full object-cover">`;
+      else box.innerHTML = '<span class="text-4xl">👦</span>';
+
+      ['social','upload','cartoon'].forEach(m => {
+        const b = document.getElementById('avatarMode' + m.charAt(0).toUpperCase() + m.slice(1));
+        if (!b) return;
+        const active = m === mode;
+        b.className = 'p-2 rounded-xl border-2 text-[11px] font-black ' + (active ? 'bg-emerald-500 text-white border-emerald-500' : 'border-white/30 text-indigo-100 bg-white/10');
+      });
+    }
+
+    function setAvatarMode(mode) {
+      if (mode === 'upload') {
+        document.getElementById('avatarFileInput').click();
+        return;
+      }
+      let conf = {};
+      try { conf = JSON.parse(localStorage.getItem('kidobits_avatar_config') || '{}') || {}; } catch (e) {}
+      conf.avatar_type = mode;
+      conf.updatedAt = new Date().toISOString();
+      if (mode === 'social') conf.avatar_url = lineAvatarUrl();
+      localStorage.setItem('kidobits_avatar_config', JSON.stringify(conf));
+      renderProfileAvatar();
+      const hint = document.getElementById('avatarPickerHint');
+      if (hint) hint.textContent = mode === 'social' ? 'ใช้รูปโปรไฟล์ LINE แล้ว ✓' : 'ใช้ตัวการ์ตูนแล้ว ✓';
+    }
+
+    function handleProfileAvatarFile(e) {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const MAX = 320;
+          let w = img.width, h = img.height;
+          if (w > MAX || h > MAX) { const k = MAX / Math.max(w, h); w = Math.round(w * k); h = Math.round(h * k); }
+          const c = document.createElement('canvas'); c.width = w; c.height = h;
+          c.getContext('2d').drawImage(img, 0, 0, w, h);
+          const conf = { avatar_type: 'upload', avatar_url: c.toDataURL('image/jpeg', 0.85), updatedAt: new Date().toISOString() };
+          localStorage.setItem('kidobits_avatar_config', JSON.stringify(conf));
+          renderProfileAvatar();
+          const hint = document.getElementById('avatarPickerHint');
+          if (hint) hint.textContent = 'อัปโหลดรูปแล้ว ✓';
+        };
+        img.src = ev.target.result;
+      };
+      r.readAsDataURL(f);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const fi = document.getElementById('avatarFileInput');
+      if (fi) fi.addEventListener('change', handleProfileAvatarFile);
+    });
+
     function syncDashboard() {
       // 1. Sync Student Name
       let displayName = 'นักเรียน';
@@ -692,35 +779,8 @@
       }
       document.getElementById('profileDisplayName').textContent = displayName;
 
-      // 2. Sync Avatar — prefer the real photo from the signed-in LINE/ERP
-      // profile, then any user-chosen upload, then a cartoon fallback.
-      let avatarUrl = '';
-      const box = document.getElementById('profileAvatarBox');
-      let authUser = null;
-      try {
-        if (window.KidobitsAuth && window.KidobitsAuth.getUser) authUser = window.KidobitsAuth.getUser();
-      } catch (e) {}
-      if (!authUser) {
-        try { authUser = JSON.parse(localStorage.getItem('kidobits_auth_user') || 'null'); } catch (e) {}
-      }
-      try {
-        authUser = authUser || {};
-        if (authUser.social_avatar_url || (authUser.avatar_url && String(authUser.avatar_url).startsWith('http'))) {
-          avatarUrl = authUser.social_avatar_url || authUser.avatar_url;
-        }
-      } catch (e) {}
-      try {
-        const conf = JSON.parse(localStorage.getItem('kidobits_avatar_config') || '{}');
-        if (!avatarUrl && conf && conf.url) avatarUrl = conf.url;
-        else if (!avatarUrl && conf && conf.emoji && conf.mode === 'cartoon') {
-          avatarUrl = null;
-          box.innerHTML = `<span class="text-4xl">${conf.emoji}</span>`;
-        }
-      } catch(e) {}
-
-      if (avatarUrl && box) {
-        box.innerHTML = `<img src="${avatarUrl}" alt="Avatar" class="w-full h-full object-cover">`;
-      }
+      // 2. Sync Avatar — LINE photo by default; user can choose upload or cartoon.
+      renderProfileAvatar();
 
       // 3. Sync Wallet Stars & Streak
       if (window.KidobitsWallet) {
