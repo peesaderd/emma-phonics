@@ -73,13 +73,8 @@ function render(){
   micBtn.id='azMicBtn';
   // Master template: auto play -> auto mic -> auto next (autoFlowEnabled always true)
   micBtn.onclick=function(){
-    // Mic button is listen-only — never replay the teacher's voice here.
-    var m=getMic();
-    if(m && m.isListening && m.isListening()){ m.stop(); }
-    if (window.KidobitsEngine && KidobitsEngine.unlockMobileSpeech) KidobitsEngine.unlockMobileSpeech();
-    setStatus('🎤 กำลังฟัง...');
-    startMeter();
-    if(m) m.start();
+    flowArmed=false;
+    runMicSTT();
   };
   tb.appendChild(micBtn);
   var status = txt('p','text-xs font-black text-slate-600 mt-2','🎤 กดไมค์แล้วพูดตัวอักษรให้ครูฟัง');
@@ -221,15 +216,54 @@ function speak(onDone){
 
 // Auto flow: speak -> wait 350ms -> open mic (per master template)
 var flowArmed=false;
+var sttBusy=false;
 function runAutoFlow(){
   if (!window.KidobitsEngine) return;
   if(flowArmed) return;
   flowArmed=true;
   if (KidobitsEngine.unlockMobileSpeech) KidobitsEngine.unlockMobileSpeech();
-  speak(function(){
-    var m=getMic();
-    if(m) { setStatus('🎤 กำลังฟัง...'); startMeter(); m.startAfterSpeech(350); }
-  });
+  speak(runMicSTT);
+}
+function runMicSTT(){
+  if(sttBusy) return;
+  sttBusy=true;
+  setStatus('🎤 กำลังฟัง...');
+  startMeter();
+  navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:true}})
+  .then(function(stream){
+    var mr = new MediaRecorder(stream);
+    var chunks=[];
+    mr.ondataavailable=function(e){ if(e.data&&e.data.size>0) chunks.push(e.data); };
+    mr.onstop=function(){
+      try{stream.getTracks().forEach(function(t){t.stop();});}catch(e){}
+      var blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'});
+      if(blob.size<600){ setDebug('stt: audio too short'); sttBusy=false; setStatus('กด 🎤 แล้วพูดอีกครั้ง'); return; }
+      var fd=new FormData(); fd.append('audio',blob,'child.webm');
+      fetch('/kidobits/stt',{method:'POST',body:fd})
+      .then(function(r){return r.json();})
+      .then(function(d){
+        var heard=String((d&&(d.text||d.transcript))||'').trim().toLowerCase();
+        setDebug(heard||'(empty stt)');
+        sttBusy=false; stopMeter();
+        var norm=function(x){return String(x||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/ +/g,' ').trim();};
+        var t=norm(AZ[idx].letter), w=norm(AZ[idx].word);
+        var ok=heard&&(heard===t||heard===w||heard.indexOf(t)>-1||heard.indexOf(w)>-1||t.indexOf(heard)>-1||w.indexOf(heard)>-1);
+        setHeard(heard||'(ไม่ได้ยิน)');
+        if(ok){
+          setStatus('✅ Great job! Correct 🎉 '+AZ[idx].letter+' '+AZ[idx].emoji);
+          try { KidobitsWallet.addReward(1,2,{lessonId:'AZ_'+AZ[idx].letter,subject:'Phonics',title:'Letter '+AZ[idx].letter}); } catch(e){}
+          if (window.KidobitsEngine && KidobitsEngine.speakEn) KidobitsEngine.speakEn('Great job!', 0.95);
+          setTimeout(function(){ if(idx<25){ idx++; render(); } }, 2200);
+        } else {
+          setStatus('❌ ฟังได้ยิน: '+heard+' — กด 🎤 ลองใหม่');
+        }
+      })
+      .catch(function(){ setDebug('stt error'); sttBusy=false; stopMeter(); setStatus('❌ ส่งเสียงไม่ได้ — กด 🎤 ลองใหม่'); });
+    };
+    mr.start();
+    setTimeout(function(){ if(mr.state==='recording') mr.stop(); }, 2500);
+  })
+  .catch(function(){ sttBusy=false; stopMeter(); setStatus('⚠️ ไมค์ไม่ได้รับอนุญาต'); setDebug('getUserMedia denied'); });
 }
 function next(){ if(idx<25){ idx++; render(); } }
 render();
