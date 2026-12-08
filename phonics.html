@@ -121,6 +121,7 @@ function getMic(){
     getTargetWords: function(){ return [AZ[idx].letter.toLowerCase(), AZ[idx].word.toLowerCase()]; },
     noRetry: true, // this page wants one listen per press, no silent auto-reopen
     onMatch: function(heard, matched){
+      console.log('[AZ mic] MATCH heard=',JSON.stringify(heard),'matched=',matched);
       answered = true;
       clearTimeout(reopenTimer);
       stopMeter();
@@ -133,6 +134,7 @@ function getMic(){
       setTimeout(function(){ if(idx<25){ idx++; render(); } }, 2200);
     },
     onNoMatch: function(heard){
+      console.log('[AZ mic] NOMATCH heard=',JSON.stringify(heard),'target=',AZ[idx].letter,AZ[idx].word);
       // Let the engine close the mic; the child presses 🎤 to try again.
       stopMeter(); setHeard(heard); setStatus('❌ ฟังได้ยิน: '+heard+' — กด 🎤 ลองใหม่');
     },
