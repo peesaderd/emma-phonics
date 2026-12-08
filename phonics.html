@@ -66,7 +66,11 @@ function render(){
   var micBtn = txt('button','mt-2 w-14 h-14 rounded-full bg-[#FF5B6A] text-white grid place-items-center mx-auto text-2xl','🎤');
   micBtn.id='azMicBtn';
   // Master template: auto play -> auto mic -> auto next (autoFlowEnabled always true)
-  micBtn.onclick=function(){ runAutoFlow(); };
+  micBtn.onclick=function(){
+    var m=getMic();
+    if(m && m.isListening && m.isListening()){ m.stop(); }
+    runAutoFlow();
+  };
   tb.appendChild(micBtn);
   var status = txt('p','text-xs font-black text-slate-600 mt-2','🎤 กดไมค์แล้วพูดตัวอักษรให้ครูฟัง');
   status.id='azStatus'; tb.appendChild(status);
@@ -122,14 +126,8 @@ function getMic(){
       setTimeout(function(){ if(idx<25){ idx++; render(); runAutoFlow(); } }, 2200);
     },
     onNoMatch: function(heard){
-      setHeard(heard); setStatus('❌ ฟังได้ยิน: '+heard+' — กำลังฟังใหม่...');
-      // Engine closes the recognizer on final result; reopen right here so
-      // the child can try again without pressing anything.
-      setTimeout(function(){
-        if(answered) return;
-        var m=getMic();
-        if(m && m.isListening && !m.isListening()) { m.start(); setStatus('🎤 ฟังอยู่ — พูดอีกครั้งได้เลย'); }
-      }, 150);
+      // Let the engine close the mic; the child presses 🎤 to try again.
+      stopMeter(); setHeard(heard); setStatus('❌ ฟังได้ยิน: '+heard+' — กด 🎤 ลองใหม่');
     },
     onStatus: function(state,detail){
       var b=document.getElementById('azMicBtn');
