@@ -140,7 +140,10 @@ function getMic(){
   mic = KidobitsEngine.createMicController({
     lang: 'en-US',
     interimResults: true,
-    getTargetWords: function(){ return [AZ[idx].letter.toLowerCase(), AZ[idx].word.toLowerCase()]; },
+    getTargetWords: function(){
+      var PH={'A':['apple','apples','แอปเปิ้ล','แอะ','a','เอ'],'B':['ball','balls','บอล','เบอะ','b','บี'],'C':['cat','cats','แคท','เคอะ','c','ซี'],'D':['dog','dogs','ด็อก','เดอะ','d','ดี'],'E':['egg','eggs','เอ้ก','เอะ','e','อี'],'F':['fish','fishes','ฟิช','เฟอะ','f','เอฟ'],'G':['goat','goats','โกท','เกอะ','g','จี'],'H':['hat','hats','แฮท','เฮอะ','h','เอช'],'I':['insect','insects','อินเซก','อิ','i','ไอ'],'J':['jam','jams','แยม','เจอะ','j','เจ'],'K':['kite','kites','ไคท์','เคอะ','k','เค'],'L':['log','logs','ล็อก','เลอะ','l','แอล'],'M':['moon','moons','มูน','เมอะ','m','เอ็ม'],'N':['net','nets','เน็ต','เนอะ','n','เอ็น'],'O':['octopus','อ็อกโทพุส','เอาะ','o','โอ'],'P':['pig','pigs','พิก','เพอะ','p','พี'],'Q':['queen','queens','ควีน','ควะ','q','คิว'],'R':['robot','robots','โรบอท','เรอะ','r','อาร์'],'S':['sun','suns','ซัน','ซือ','s','เอส'],'T':['tin','tins','ทิน','เทอะ','t','ที'],'U':['umbrella','umbrellas','อัมเบรลล่า','อะ','u','ยู'],'V':['van','vans','แวน','เวอะ','v','วี'],'W':['web','webs','เว็บ','เวอะ','w','ดับเบิลยู'],'X':['fox','foxes','box','ฟ็อกซ์','คส์','x','เอ็กซ์'],'Y':['yo-yo','yoyo','โยโย่','เยอะ','y','วาย'],'Z':['zebra','zebras','ม้าลาย','ซีบรา','ซึ','z','แซด','ซี']};
+      return (PH[AZ[idx].letter]||[AZ[idx].letter.toLowerCase(),AZ[idx].word.toLowerCase()]);
+    },
     noRetry: true, // this page wants one listen per press, no silent auto-reopen
     onMatch: function(heard, matched){
       console.log('[AZ mic] MATCH heard=',JSON.stringify(heard),'matched=',matched);
