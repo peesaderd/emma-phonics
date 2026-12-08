@@ -67,10 +67,13 @@ function render(){
   micBtn.id='azMicBtn';
   // Master template: auto play -> auto mic -> auto next (autoFlowEnabled always true)
   micBtn.onclick=function(){
+    // Mic button is listen-only — never replay the teacher's voice here.
     var m=getMic();
     if(m && m.isListening && m.isListening()){ m.stop(); }
-    flowArmed=false;
-    runAutoFlow();
+    if (window.KidobitsEngine && KidobitsEngine.unlockMobileSpeech) KidobitsEngine.unlockMobileSpeech();
+    setStatus('🎤 กำลังฟัง...');
+    startMeter();
+    if(m) m.start();
   };
   tb.appendChild(micBtn);
   var status = txt('p','text-xs font-black text-slate-600 mt-2','🎤 กดไมค์แล้วพูดตัวอักษรให้ครูฟัง');
