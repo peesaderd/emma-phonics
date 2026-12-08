@@ -43,7 +43,7 @@ var NAV_HTML = "<nav class=\"fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(10
 
 function render(){
   var cur = AZ[idx];
-  answered = false;
+  answered = false; flowArmed = false;
   var root = document.getElementById('root'); root.innerHTML='';
   var wrap = el('div','min-h-screen pb-28');
   wrap.insertAdjacentHTML('afterbegin', HEADER_HTML);
@@ -69,6 +69,7 @@ function render(){
   micBtn.onclick=function(){
     var m=getMic();
     if(m && m.isListening && m.isListening()){ m.stop(); }
+    flowArmed=false;
     runAutoFlow();
   };
   tb.appendChild(micBtn);
@@ -123,7 +124,7 @@ function getMic(){
       // Praise spoken after the target word (canonical lesson pattern)
       if (window.KidobitsEngine && KidobitsEngine.speakEn) KidobitsEngine.speakEn('Great job!', 0.95);
       // Auto next — praise stays visible for the child to read first
-      setTimeout(function(){ if(idx<25){ idx++; render(); runAutoFlow(); } }, 2200);
+      setTimeout(function(){ if(idx<25){ idx++; render(); } }, 2200);
     },
     onNoMatch: function(heard){
       // Let the engine close the mic; the child presses 🎤 to try again.
@@ -184,15 +185,18 @@ function speak(onDone){
 }
 
 // Auto flow: speak -> wait 350ms -> open mic (per master template)
+var flowArmed=false;
 function runAutoFlow(){
   if (!window.KidobitsEngine) return;
+  if(flowArmed) return;
+  flowArmed=true;
   if (KidobitsEngine.unlockMobileSpeech) KidobitsEngine.unlockMobileSpeech();
   speak(function(){
     var m=getMic();
     if(m) { setStatus('🎤 กำลังฟัง...'); startMeter(); m.startAfterSpeech(350); }
   });
 }
-function next(){ if(idx<25){ idx++; render(); runAutoFlow(); } }
+function next(){ if(idx<25){ idx++; render(); } }
 render();
 runAutoFlow();
 </script>
