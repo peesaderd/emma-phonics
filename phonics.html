@@ -64,28 +64,8 @@ function render(){
   tb.appendChild(txt('b','block text-sm', cur.letter+' … '+cur.thai+' … '+cur.word));
   var micBtn = txt('button','mt-2 w-14 h-14 rounded-full bg-[#FF5B6A] text-white grid place-items-center mx-auto text-2xl','🎤');
   micBtn.id='azMicBtn';
-  micBtn.onclick=function(){
-    if (!window.KidobitsEngine) { setStatus('⚠️ Engine ไม่โหลด'); return; }
-    if (!mic) {
-      mic = KidobitsEngine.createMicController({
-        getTargetWords: function(){ return [AZ[idx].letter.toLowerCase(), AZ[idx].word.toLowerCase()]; },
-        onMatch: function(heard, matched){
-          setStatus('✅ ถูกต้อง! '+AZ[idx].letter+' '+AZ[idx].emoji);
-          try { KidobitsWallet.addReward(1,2,{lessonId:'AZ_'+AZ[idx].letter,subject:'Phonics',title:'Letter '+AZ[idx].letter}); } catch(e){}
-          next();
-        },
-        onNoMatch: function(heard){ setStatus('❌ ฟังได้ยิน: '+heard+' — ลองใหม่'); },
-        onStatus: function(state,detail){
-          var b=document.getElementById('azMicBtn');
-          if(b) b.textContent = state==='listening'?'👂':'🎤';
-          if(state==='unsupported') setStatus('⚠️ เครื่องนี้ไม่รองรับไมค์');
-          if(state==='error') setStatus('⚠️ ไมค์ผิดพลาด ('+(detail||'')+') — อนุญาตไมค์ใน browser แล้วลองใหม่');
-        }
-      });
-    }
-    setStatus('🎤 กำลังฟัง...');
-    mic.start();
-  };
+  // Master template: auto play -> auto mic -> auto next (autoFlowEnabled always true)
+  micBtn.onclick=function(){ runAutoFlow(); };
   tb.appendChild(micBtn);
   var status = txt('p','text-xs font-black text-slate-600 mt-2','🎤 กดไมค์แล้วพูดตัวอักษรให้ครูฟัง');
   status.id='azStatus'; tb.appendChild(status);
@@ -98,7 +78,7 @@ function render(){
   prev.disabled = idx===0; if(idx===0)prev.classList.add('opacity-40');
   prev.onclick=function(){ if(idx>0){idx--;render();speak();} };
   var play = txt('button','flex-1 bg-[#FFC93C] py-3 rounded-full font-extrabold','ฟังเสียง');
-  play.onclick=speak;
+  play.onclick=runAutoFlow;
   var nextBtn = txt('button','flex-1 bg-black text-white py-3 rounded-full font-extrabold','Next →');
   nextBtn.disabled=idx===25; if(idx===25)nextBtn.classList.add('opacity-40');
   nextBtn.onclick=function(){ if(idx<25){idx++;render();speak();} };
@@ -118,16 +98,52 @@ function render(){
 }
 function setStatus(t){ var e=document.getElementById('azStatus'); if(e)e.textContent=t; }
 function setHeard(t){ var e=document.getElementById('azHeard'); if(e)e.textContent='ฟังได้ยิน: '+t; }
-function speak(){
+
+function getMic(){
+  if (mic) return mic;
+  if (!window.KidobitsEngine) return null;
+  mic = KidobitsEngine.createMicController({
+    getTargetWords: function(){ return [AZ[idx].letter.toLowerCase(), AZ[idx].word.toLowerCase()]; },
+    onMatch: function(heard, matched){
+      setHeard(heard);
+      setStatus('✅ ถูกต้อง! '+AZ[idx].letter+' '+AZ[idx].emoji);
+      try { KidobitsWallet.addReward(1,2,{lessonId:'AZ_'+AZ[idx].letter,subject:'Phonics',title:'Letter '+AZ[idx].letter}); } catch(e){}
+      // Auto next
+      setTimeout(function(){ if(idx<25){ idx++; render(); runAutoFlow(); } }, 900);
+    },
+    onNoMatch: function(heard){ setHeard(heard); setStatus('❌ ฟังได้ยิน: '+heard+' — ลองใหม่'); },
+    onStatus: function(state,detail){
+      var b=document.getElementById('azMicBtn');
+      if(b) b.textContent = state==='listening'?'👂':'🎤';
+      if(state==='unsupported') setStatus('⚠️ เครื่องนี้ไม่รองรับไมค์');
+      if(state==='error') setStatus('⚠️ ไมค์ผิดพลาด ('+(detail||'')+') — อนุญาตไมค์ใน browser แล้วลองใหม่');
+    }
+  });
+  return mic;
+}
+
+function speak(onDone){
   if (window.KidobitsEngine && KidobitsEngine.speakEn) {
-    KidobitsEngine.speakEn(AZ[idx].letter+'. '+AZ[idx].word, 0.8);
+    KidobitsEngine.speakEn(AZ[idx].letter+'. '+AZ[idx].word, 0.8, onDone);
     return;
   }
-  var a=new Audio('/kidobits/audio/'+AZ[idx].letter+'.mp3?v=6'); a.play().catch(function(){});
+  var a=new Audio('/kidobits/audio/'+AZ[idx].letter+'.mp3?v=6');
+  a.onended=function(){ if(onDone)onDone(); };
+  a.play().catch(function(){ if(onDone)onDone(); });
 }
-function next(){ if(idx<25){ idx++; render(); speak(); } }
+
+// Auto flow: speak -> wait 350ms -> open mic (per master template)
+function runAutoFlow(){
+  if (!window.KidobitsEngine) return;
+  if (KidobitsEngine.unlockMobileSpeech) KidobitsEngine.unlockMobileSpeech();
+  speak(function(){
+    var m=getMic();
+    if(m) { setStatus('🎤 กำลังฟัง...'); m.startAfterSpeech(350); }
+  });
+}
+function next(){ if(idx<25){ idx++; render(); runAutoFlow(); } }
 render();
-setTimeout(speak,300);
+runAutoFlow();
 </script>
 </body>
 </html>
