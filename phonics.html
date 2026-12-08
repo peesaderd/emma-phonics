@@ -237,14 +237,14 @@ function runMicSTT(){
     mr.onstop=function(){
       try{stream.getTracks().forEach(function(t){t.stop();});}catch(e){}
       var blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'});
-      if(blob.size<600){ setDebug('stt: audio too short'); sttBusy=false; setStatus('กด 🎤 แล้วพูดอีกครั้ง'); return; }
+      if(blob.size<600){ setDebug('stt: audio too short'); sttBusy=false; flowArmed=false; setStatus('กด 🎤 แล้วพูดอีกครั้ง'); return; }
       var fd=new FormData(); fd.append('audio',blob,'child.webm');
       fetch('/kidobits/stt',{method:'POST',body:fd})
       .then(function(r){return r.json();})
       .then(function(d){
         var heard=String((d&&(d.text||d.transcript))||'').trim().toLowerCase();
         setDebug(heard||'(empty stt)');
-        sttBusy=false; stopMeter();
+        sttBusy=false; flowArmed=false; stopMeter();
         var norm=function(x){return String(x||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/ +/g,' ').trim();};
         var t=norm(AZ[idx].letter), w=norm(AZ[idx].word);
         var ok=heard&&(heard===t||heard===w||heard.indexOf(t)>-1||heard.indexOf(w)>-1||t.indexOf(heard)>-1||w.indexOf(heard)>-1);
@@ -258,7 +258,7 @@ function runMicSTT(){
           setStatus('❌ ฟังได้ยิน: '+heard+' — กด 🎤 ลองใหม่');
         }
       })
-      .catch(function(){ setDebug('stt error'); sttBusy=false; stopMeter(); setStatus('❌ ส่งเสียงไม่ได้ — กด 🎤 ลองใหม่'); });
+      .catch(function(){ setDebug('stt error'); sttBusy=false; flowArmed=false; stopMeter(); setStatus('❌ ส่งเสียงไม่ได้ — กด 🎤 ลองใหม่'); });
     };
     mr.start();
     setTimeout(function(){ if(mr.state==='recording') mr.stop(); }, 2500);
