@@ -116,6 +116,8 @@ function getMic(){
   if (mic) return mic;
   if (!window.KidobitsEngine) return null;
   mic = KidobitsEngine.createMicController({
+    lang: 'en-US',
+    interimResults: true,
     getTargetWords: function(){ return [AZ[idx].letter.toLowerCase(), AZ[idx].word.toLowerCase()]; },
     noRetry: true, // this page wants one listen per press, no silent auto-reopen
     onMatch: function(heard, matched){
