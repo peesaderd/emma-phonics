@@ -9,7 +9,7 @@
 <style id="kb-critical">
   a{text-decoration:none!important;color:inherit}
   header{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid #f3e8ff;padding:48px 16px 12px}
-  nav[aria-label="Main navigation"]{position:fixed;bottom:12px;left:12px;right:12px;z-index:50;background:#fff;border-radius:999px;padding:8px 14px;display:flex;justify-content:space-between;max-width:440px;margin:0 auto}
+  nav[aria-label="Main navigation"]{position:fixed;bottom:12px;left:12px;right:12px;z-index:50;background:#fff;border-radius:999px;padding:8px 14px;display:flex;justify-content:space-between;max-width:440px;margin:0 auto;transform:none!important}
 </style>
 <!-- Master template: Tailwind CDN first, shared engines in required order -->
 <script src="https://cdn.tailwindcss.com"></script>
@@ -106,15 +106,19 @@ function getMic(){
     getTargetWords: function(){ return [AZ[idx].letter.toLowerCase(), AZ[idx].word.toLowerCase()]; },
     onMatch: function(heard, matched){
       setHeard(heard);
-      setStatus('✅ ถูกต้อง! '+AZ[idx].letter+' '+AZ[idx].emoji);
+      setStatus('✅ ถูกต้อง! '+AZ[idx].letter+' '+AZ[idx].emoji+' ยอดเยี่ยมมาก!');
       try { KidobitsWallet.addReward(1,2,{lessonId:'AZ_'+AZ[idx].letter,subject:'Phonics',title:'Letter '+AZ[idx].letter}); } catch(e){}
-      // Auto next
-      setTimeout(function(){ if(idx<25){ idx++; render(); runAutoFlow(); } }, 900);
+      // Auto next — praise stays visible for the child to read first
+      setTimeout(function(){ if(idx<25){ idx++; render(); runAutoFlow(); } }, 2200);
     },
     onNoMatch: function(heard){ setHeard(heard); setStatus('❌ ฟังได้ยิน: '+heard+' — ลองใหม่'); },
     onStatus: function(state,detail){
       var b=document.getElementById('azMicBtn');
-      if(b) b.textContent = state==='listening'?'👂':'🎤';
+      // No ear icon: green ring around the circle while listening.
+      if(b) {
+        b.textContent='🎤';
+        b.style.boxShadow = state==='listening' ? '0 0 0 5px rgba(16,185,129,.45)' : '';
+      }
       if(state==='unsupported') setStatus('⚠️ เครื่องนี้ไม่รองรับไมค์');
       if(state==='error') setStatus('⚠️ ไมค์ผิดพลาด ('+(detail||'')+') — อนุญาตไมค์ใน browser แล้วลองใหม่');
     }
