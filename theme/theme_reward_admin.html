@@ -135,6 +135,40 @@
         <button id="adminTabStudents" onclick="switchAdminTab('students')" class="flex-1 py-2 rounded-xl text-xs font-extrabold text-[#9A8FA8] hover:text-[#6C5CE7] transition">
           👥 ปรับคะแนน
         </button>
+        <button id="adminTabLock" onclick="switchAdminTab('lock')" class="flex-1 py-2 rounded-xl text-xs font-extrabold text-[#9A8FA8] hover:text-[#6C5CE7] transition">
+          🔒 ล็อก/ปลดล็อก
+        </button>
+      </div>
+
+      <!-- ================= TAB 5: ADMIN LOCK / UNLOCK ================= -->
+      <div id="tabContentLock" class="mt-4 space-y-3 hidden">
+        <div class="bg-white rounded-2xl border border-[#E9E0FF] p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-black text-[#7B7488] uppercase tracking-wider">🔐 ระบบล็อกบทเรียน</h2>
+            <span id="lockStatus" class="text-[10px] font-bold text-slate-400">ยังไม่ได้ตรวจสอบสิทธิ์</span>
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-600 block mb-1">Admin Token (X-Admin-Token):</label>
+            <input id="adminTokenInput" type="password" placeholder="ใส่ Admin Token" class="w-full px-3 py-2 border-2 border-slate-200 rounded-xl text-xs font-bold focus:border-purple-500 outline-none" />
+            <p class="text-[10px] text-slate-400 mt-1">_token ถูกเก็บเฉพาะใน browser นี้ ไม่ได้ฝังในโค้ด_</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label class="text-[11px] font-bold text-slate-600 block mb-1">User ID ที่จะปลดล็อก:</label>
+              <input id="lockUserId" type="text" placeholder="เช่น line_xxxx" class="w-full px-3 py-2 border-2 border-slate-200 rounded-xl text-xs font-bold focus:border-purple-500 outline-none" />
+            </div>
+            <div class="flex items-end gap-2">
+              <button onclick="adminBypassUser(true)" class="flex-1 py-2 rounded-xl bg-emerald-500 text-white text-xs font-black active:scale-95">🔓 ปลดล็อก</button>
+              <button onclick="adminBypassUser(false)" class="flex-1 py-2 rounded-xl bg-slate-200 text-slate-700 text-xs font-black active:scale-95">🔒 ล็อกกลับ</button>
+            </div>
+          </div>
+          <div>
+            <p class="text-[11px] font-bold text-slate-600 mb-2">เปิด/ปิดการล็อกตามวิชา:</p>
+            <div id="adminLockRulesList" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+            <button onclick="adminSaveRules()" class="mt-2 w-full py-2 rounded-xl bg-[#6C5CE7] text-white text-xs font-black active:scale-95">💾 บันทึกกฎล็อก</button>
+          </div>
+          <button onclick="adminLoadLock()" class="w-full py-2 rounded-xl border-2 border-[#6C5CE7] text-[#6C5CE7] text-xs font-black active:scale-95">🔄 โหลดสถานะล็อก</button>
+        </div>
       </div>
 
       <!-- ================= TAB 1: EARNING RULES ================= -->
@@ -325,7 +359,7 @@
 
     // Switch Tab
     function switchAdminTab(tab) {
-      const tabs = ['Rules', 'Badges', 'Shop', 'Students'];
+      const tabs = ['Rules', 'Badges', 'Shop', 'Students', 'Lock'];
       tabs.forEach(t => {
         const btn = document.getElementById(`adminTab${t}`);
         const content = document.getElementById(`tabContent${t}`);
@@ -340,6 +374,7 @@
       if (tab === 'badges') loadBadges();
       if (tab === 'shop') loadShop();
       if (tab === 'students') loadStudents();
+      if (tab === 'lock') adminLoadLock();
     }
 
     // Toast Notification Helper
@@ -624,6 +659,72 @@
     window.addEventListener('DOMContentLoaded', () => {
       loadRules();
     });
+
+    // ===== ADMIN LOCK / UNLOCK =====
+    let adminLockData = { rules: {}, bypass: {} };
+    function getAdminToken() { return (document.getElementById('adminTokenInput') || {}).value || ''; }
+
+    async function adminLoadLock() {
+      const status = document.getElementById('lockStatus');
+      try {
+        const uid = (document.getElementById('lockUserId') || {}).value || '';
+        const res = await fetch('/kidobits/api/admin/lock/get' + (uid ? '?user_id=' + encodeURIComponent(uid) : ''), { cache: 'no-store' });
+        const data = await res.json();
+        if (!data.ok) throw new Error('load-failed');
+        adminLockData.rules = data.rules || {};
+        if (typeof data.bypass === 'object') adminLockData.bypass = data.bypass;
+        else if (uid) adminLockData.bypass[uid] = !!data.bypass;
+        renderAdminLockRules();
+        if (status) { status.textContent = 'โหลดแล้ว ✓'; status.className = 'text-[10px] font-bold text-emerald-600'; }
+      } catch (e) {
+        if (status) { status.textContent = 'โหลดไม่ได้'; status.className = 'text-[10px] font-bold text-rose-500'; }
+      }
+    }
+
+    function renderAdminLockRules() {
+      const box = document.getElementById('adminLockRulesList');
+      if (!box) return;
+      const subjects = ['phonics','math','chinese','coding','science','lifeSkills','englishExtra','mathLessons'];
+      box.innerHTML = subjects.map(sub => {
+        const on = adminLockData.rules[sub] !== false;
+        return `<label class="flex items-center justify-between gap-2 p-2 rounded-xl border-2 ${on ? 'border-purple-300 bg-purple-50' : 'border-slate-200 bg-white'}">
+          <span class="text-[11px] font-black text-slate-700">${sub}</span>
+          <input type="checkbox" data-lock-subject="${sub}" ${on ? 'checked' : ''} class="w-4 h-4 accent-[#6C5CE7]" />
+        </label>`;
+      }).join('');
+    }
+
+    async function adminBypassUser(val) {
+      const uid = (document.getElementById('lockUserId') || {}).value.trim();
+      if (!uid) { showToast('ใส่ User ID ก่อนครับ'); return; }
+      try {
+        const res = await fetch('/kidobits/api/admin/lock/set', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-Admin-Token': getAdminToken() },
+          body: JSON.stringify({ user_id: uid, bypass: val })
+        });
+        const data = await res.json();
+        if (!data.ok) { showToast(data.error === 'admin-unauthorized' ? 'Admin Token ไม่ถูกต้อง' : 'บันทึกไม่ได้'); return; }
+        showToast(val ? 'ปลดล็อกผู้ใช้แล้ว ✓' : 'ล็อกกลับแล้ว ✓');
+        adminLoadLock();
+      } catch (e) { showToast('เชื่อมต่อไม่ได้'); }
+    }
+
+    async function adminSaveRules() {
+      const rules = {};
+      document.querySelectorAll('[data-lock-subject]').forEach(cb => { rules[cb.getAttribute('data-lock-subject')] = cb.checked; });
+      try {
+        const res = await fetch('/kidobits/api/admin/lock/set', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-Admin-Token': getAdminToken() },
+          body: JSON.stringify({ rules })
+        });
+        const data = await res.json();
+        if (!data.ok) { showToast(data.error === 'admin-unauthorized' ? 'Admin Token ไม่ถูกต้อง' : 'บันทึกไม่ได้'); return; }
+        showToast('บันทึกกฎล็อกแล้ว ✓');
+        adminLoadLock();
+      } catch (e) { showToast('เชื่อมต่อไม่ได้'); }
+    }
   </script>
 </body>
 </html>

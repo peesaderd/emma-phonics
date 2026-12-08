@@ -1223,6 +1223,87 @@ def handle_curriculum_save(payload):
     return 200, {"ok": True, "saved": True, "user_id": user_id}
 
 
+# ------------------------------------------------- admin lock / unlock control
+# Admin-only controls for curriculum locks and the global bypass. Protected by
+# a shared secret set in KIDOBITS_ADMIN_SECRET (never embedded in the client).
+# The browser sends it as X-Admin-Token from the admin page.
+ADMIN_SECRET = os.environ.get("KIDOBITS_ADMIN_SECRET", "")
+LOCK_ADMIN_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "lock_admin.json")
+
+
+def _load_lock_admin():
+    if not os.path.exists(LOCK_ADMIN_FILE):
+        return {"rules": {}, "bypass": {}, "updated_at": 0}
+    try:
+        with open(LOCK_ADMIN_FILE, "r", encoding="utf-8") as f:
+            d = json.load(f)
+        return {
+            "rules": d.get("rules", {}),
+            "bypass": d.get("bypass", {}),
+            "updated_at": int(d.get("updated_at", 0))
+        }
+    except Exception as e:
+        print(f"[api] Error loading lock admin file: {e}")
+        return {"rules": {}, "bypass": {}, "updated_at": 0}
+
+
+def _save_lock_admin(data):
+    try:
+        os.makedirs(os.path.dirname(LOCK_ADMIN_FILE), exist_ok=True)
+        tmp = LOCK_ADMIN_FILE + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+        os.replace(tmp, LOCK_ADMIN_FILE)
+        return True
+    except Exception as e:
+        print(f"[api] Error saving lock admin file: {e}")
+        return False
+
+
+def _admin_authorized(headers):
+    if not ADMIN_SECRET:
+        return False
+    return (headers.get("X-Admin-Token") or "") == ADMIN_SECRET
+
+
+def handle_lock_admin_get(params):
+    data = _load_lock_admin()
+    uid = str(params.get("user_id") or "").strip()
+    return 200, {
+        "ok": True,
+        "rules": data["rules"],
+        "bypass": (data["bypass"].get(uid, False) if uid else data["bypass"]),
+        "updated_at": data["updated_at"]
+    }
+
+
+def handle_lock_admin_set(payload, headers):
+    if not _admin_authorized(headers):
+        return 403, {"ok": False, "error": "admin-unauthorized"}
+    data = _load_lock_admin()
+    rules = payload.get("rules")
+    if rules is not None:
+        if not isinstance(rules, dict):
+            return 400, {"ok": False, "error": "invalid-rules"}
+        for k, v in rules.items():
+            if not isinstance(v, bool):
+                return 400, {"ok": False, "error": "invalid-rule-value", "subject": k}
+        data["rules"].update(rules)
+    uid = str(payload.get("user_id") or "").strip()
+    if "bypass" in payload:
+        if not uid:
+            return 400, {"ok": False, "error": "missing-user-id"}
+        data["bypass"][uid] = bool(payload["bypass"])
+    if "bypass_all" in payload:
+        data["bypass"] = {k: bool(payload["bypass_all"]) for k in data["bypass"]}
+    data["updated_at"] = int(time.time())
+    with _PROGRESS_LOCK:
+        if not _save_lock_admin(data):
+            return 500, {"ok": False, "error": "save-failed"}
+    return 200, {"ok": True, "saved": True, "rules": data["rules"],
+                 "bypass": data["bypass"], "updated_at": data["updated_at"]}
+
+
 # ------------------------------------------------- curriculum content (single source of truth)
 # Subject lessons live in data/curriculum_content.json so the syllabus can grow
 # without rewriting the HTML pages. Pages fetch from here and fall back to the
@@ -1364,6 +1445,9 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/curriculum/content":
             self._json(*handle_curriculum_content(query))
             return
+        if path == "/admin/lock/get":
+            self._json(*handle_lock_admin_get(query))
+            return
         if path in ("/progress/get", "/progress", "/progress/all"):
             self._json(*handle_progress_get(query))
             return
@@ -1419,6 +1503,8 @@ class Handler(BaseHTTPRequestHandler):
             self._json(*handle_curriculum_save(payload))
         elif path == "/wallet/save":
             self._json(*handle_wallet_save(payload))
+        elif path == "/admin/lock/set":
+            self._json(*handle_lock_admin_set(payload, self.headers))
         else:
             self._json(404, {"ok": False, "error": "not-found", "path": path})
 

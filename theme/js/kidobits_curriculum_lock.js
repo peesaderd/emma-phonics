@@ -5,7 +5,27 @@
 
   const STORAGE_KEY = 'kidobits_curriculum_progression';
   const BYPASS_KEY = 'kidobits_curriculum_bypass';
+  const ADMIN_RULES_KEY = 'kidobits_admin_lock_rules';
   const STUDENT_KEY = 'kidobits_student_profile';
+
+  // Future backend admin toggle: { [subject]: boolean } (true = locked sequentially, false = open)
+  let adminLockRules = {};
+  let serverBypass = null; // authoritative admin-controlled bypass, null until fetched
+  try {
+    adminLockRules = JSON.parse(localStorage.getItem(ADMIN_RULES_KEY) || '{}') || {};
+  } catch (e) {}
+
+  function isSubjectLockEnabled(subject) {
+    if (adminLockRules && typeof adminLockRules[subject] === 'boolean') {
+      return adminLockRules[subject];
+    }
+    return true; // Default: lock ALL Core Curriculum subjects uniformly
+  }
+
+  function setAdminRules(rules) {
+    adminLockRules = Object.assign({}, adminLockRules, rules || {});
+    try { localStorage.setItem(ADMIN_RULES_KEY, JSON.stringify(adminLockRules)); } catch (e) {}
+  }
 
   const defaultState = {
     version: 2,
@@ -36,7 +56,14 @@
     science: { unlockedLevel: 1, levels: { 1: { unlockedMax: 1, completed: [] } } },
     lifeSkills: { unlockedLevel: 1, levels: { 1: { unlockedMax: 1, completed: [] } } },
     englishExtra: { unlockedLevel: 1, levels: { 1: { unlockedMax: 1, completed: [] } } },
-    mathLessons: { unlockedLevel: 1, levels: { 1: { unlockedMax: 1, completed: [] } } }
+    mathLessons: { unlockedLevel: 1, levels: { 1: { unlockedMax: 1, completed: [] } } },
+    phonicsBlends: { unlockedLevel: 1, levels: { 1: { unlockedMax: 1, completed: [] } } },
+    chinesePinyin: { unlockedLevel: 1, levels: { 1: { unlockedMax: 1, completed: [] } } },
+    chineseWriting: { unlockedLevel: 1, levels: { 1: { unlockedMax: 1, completed: [] } } },
+    englishWriting: { unlockedLevel: 1, levels: { 1: { unlockedMax: 1, completed: [] } } },
+    mathSpeed: { unlockedLevel: 1, levels: { 1: { unlockedMax: 1, completed: [] } } },
+    mathLogic: { unlockedLevel: 1, levels: { 1: { unlockedMax: 1, completed: [] } } },
+    brainGym: { unlockedLevel: 1, levels: { 1: { unlockedMax: 1, completed: [] } } }
   };
 
   let state = JSON.parse(JSON.stringify(defaultState));
@@ -59,7 +86,7 @@
     if (parsed.version === 2) return parsed;
 
     const migrated = JSON.parse(JSON.stringify(defaultState));
-    ['phonics', 'math', 'chinese', 'coding', 'science', 'lifeSkills', 'englishExtra', 'mathLessons'].forEach(sub => {
+    ['phonics', 'math', 'chinese', 'coding', 'science', 'lifeSkills', 'englishExtra', 'mathLessons', 'phonicsBlends', 'chinesePinyin', 'chineseWriting', 'englishWriting', 'mathSpeed', 'mathLogic', 'brainGym'].forEach(sub => {
       if (parsed[sub]) {
         const oldMax = parseInt(parsed[sub].unlockedMax, 10) || 1;
         const oldComp = Array.isArray(parsed[sub].completed) ? parsed[sub].completed : [];
@@ -221,8 +248,27 @@
     }, 300);
   }
 
+  async function fetchAdminLockState() {
+    try {
+      const uid = encodeURIComponent(currentUserId());
+      const res = await fetch(`${API_BASE}/admin/lock/get?user_id=${uid}`, { cache: 'no-store' });
+      const data = await res.json();
+      if (data && data.ok) {
+        if (data.rules && typeof data.rules === 'object') {
+          adminLockRules = Object.assign({}, adminLockRules, data.rules);
+          try { localStorage.setItem(ADMIN_RULES_KEY, JSON.stringify(adminLockRules)); } catch (e) {}
+        }
+        if (typeof data.bypass === 'boolean') {
+          serverBypass = data.bypass;
+          window.dispatchEvent(new CustomEvent('kidobits_lock_changed', { detail: { bypass: serverBypass } }));
+        }
+      }
+    } catch (e) {}
+  }
+
   async function loadFromCloud() {
     cloudUser = currentUserId();
+    fetchAdminLockState();
     try {
       const res = await fetch(`${API_BASE}/curriculum/get?user_id=${encodeURIComponent(cloudUser)}`);
       const data = await res.json();
@@ -249,10 +295,13 @@
   loadFromCloud();
 
   function isBypass() {
+    if (typeof serverBypass === 'boolean') return serverBypass;
     return localStorage.getItem(BYPASS_KEY) === 'true';
   }
 
   function setBypass(val) {
+    // Legacy local toggle kept only as an offline fallback. Admin-controlled
+    // bypass from the server always wins once admin state has loaded.
     if (val) localStorage.setItem(BYPASS_KEY, 'true');
     else localStorage.removeItem(BYPASS_KEY);
     saveState();
@@ -271,7 +320,7 @@
   }
 
   function isLevelUnlocked(subject, level) {
-    if (isBypass()) return true;
+    if (isBypass() || !isSubjectLockEnabled(subject)) return true;
     const lv = parseInt(level, 10) || 1;
     if (lv <= 1) return true;
     const sub = state[subject] || defaultState[subject];
@@ -294,7 +343,7 @@
 
   // Lesson Check (Supports both (subject, level, index) and (subject, lessonIdOrIndex))
   function isUnlocked(subject, arg1, arg2) {
-    if (isBypass()) return true;
+    if (isBypass() || !isSubjectLockEnabled(subject)) return true;
 
     let level = 1;
     let index = 1;
@@ -389,7 +438,11 @@
     }
 
     // If completed the final lesson of this level, unlock next level
-    if (nextIndex > 12) {
+    const LEVEL_MAX_LESSONS = {
+      phonics: { 1: 12, 2: 16, 3: 18 }
+    };
+    const maxForLevel = (LEVEL_MAX_LESSONS[subject] && LEVEL_MAX_LESSONS[subject][level]) || 12;
+    if (nextIndex > maxForLevel) {
       const nextLv = level + 1;
       if (nextLv <= 6 && nextLv > state[subject].unlockedLevel) {
         state[subject].unlockedLevel = nextLv;
@@ -527,9 +580,13 @@
     evaluatePlacement: evaluatePlacement,
     isBypass: isBypass,
     setBypass: setBypass,
+    isSubjectLockEnabled: isSubjectLockEnabled,
+    setAdminRules: setAdminRules,
+    getAdminRules: () => Object.assign({}, adminLockRules),
     reset: reset,
     shakeAndNotify: shakeAndNotify,
     getState: () => JSON.parse(JSON.stringify(state)),
-    syncFromCloud: loadFromCloud
+    syncFromCloud: loadFromCloud,
+    refreshAdminLock: fetchAdminLockState
   };
 })();
