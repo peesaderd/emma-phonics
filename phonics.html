@@ -118,7 +118,10 @@ function getMic(){
       // Auto next — praise stays visible for the child to read first
       setTimeout(function(){ if(idx<25){ idx++; render(); runAutoFlow(); } }, 2200);
     },
-    onNoMatch: function(heard){ stopMeter(); setHeard(heard); setStatus('❌ ฟังได้ยิน: '+heard+' — ลองใหม่'); },
+    onNoMatch: function(heard){
+      try { if (mic && mic.stop) mic.stop(); } catch(e){}
+      stopMeter(); setHeard(heard); setStatus('❌ ฟังได้ยิน: '+heard+' — ลองใหม่');
+    },
     onStatus: function(state,detail){
       var b=document.getElementById('azMicBtn');
       // No ear icon: green ring around the circle while listening.
@@ -146,12 +149,20 @@ function startMeter(){
     var ctx=new Ctx(), src=ctx.createMediaStreamSource(stream), an=ctx.createAnalyser();
     an.fftSize=256; src.connect(an);
     var data=new Uint8Array(an.frequencyBinCount);
+    var heardSpeech=false, lastVoice=Date.now();
     function tick(){
       an.getByteFrequencyData(data);
       var sum=0; for(var i=0;i<data.length;i++) sum+=data[i]*data[i];
       var rms=Math.sqrt(sum/data.length)/255;
       var fill=document.getElementById('azMeterFill');
       if(fill) fill.style.width=Math.min(100,Math.round(rms*260))+'%';
+      // VAD: once the child spoke, close the mic after ~600ms of silence.
+      if (rms > 0.06) { heardSpeech=true; lastVoice=Date.now(); }
+      if (heardSpeech && Date.now()-lastVoice > 600) {
+        try { if (mic && mic.isListening && mic.isListening()) mic.stop(); } catch(e){}
+        stopMeter();
+        return;
+      }
       meterRaf=requestAnimationFrame(tick);
     }
     tick();
