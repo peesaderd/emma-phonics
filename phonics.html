@@ -69,6 +69,10 @@ function render(){
   tb.appendChild(micBtn);
   var status = txt('p','text-xs font-black text-slate-600 mt-2','🎤 กดไมค์แล้วพูดตัวอักษรให้ครูฟัง');
   status.id='azStatus'; tb.appendChild(status);
+  // Live mic level bar (same AnalyserNode approach as the canonical lesson page)
+  var meter = el('div','w-full h-3 bg-white rounded-full overflow-hidden mt-2 border border-slate-200');
+  var meterFill = el('div','h-full bg-gradient-to-r from-emerald-400 to-emerald-600 rounded-full transition-all');
+  meterFill.id='azMeterFill'; meterFill.style.width='0%'; meter.appendChild(meterFill); tb.appendChild(meter);
   var heard = txt('p','text-[11px] font-bold text-slate-500 mt-1','ฟังได้ยิน: —');
   heard.id='azHeard'; tb.appendChild(heard);
   card.appendChild(tb);
@@ -105,13 +109,16 @@ function getMic(){
   mic = KidobitsEngine.createMicController({
     getTargetWords: function(){ return [AZ[idx].letter.toLowerCase(), AZ[idx].word.toLowerCase()]; },
     onMatch: function(heard, matched){
+      stopMeter();
       setHeard(heard);
-      setStatus('✅ ถูกต้อง! '+AZ[idx].letter+' '+AZ[idx].emoji+' ยอดเยี่ยมมาก!');
+      setStatus('✅ Great job! Correct 🎉 '+AZ[idx].letter+' '+AZ[idx].emoji);
       try { KidobitsWallet.addReward(1,2,{lessonId:'AZ_'+AZ[idx].letter,subject:'Phonics',title:'Letter '+AZ[idx].letter}); } catch(e){}
+      // Praise spoken after the target word (canonical lesson pattern)
+      if (window.KidobitsEngine && KidobitsEngine.speakEn) KidobitsEngine.speakEn('Great job!', 0.95);
       // Auto next — praise stays visible for the child to read first
       setTimeout(function(){ if(idx<25){ idx++; render(); runAutoFlow(); } }, 2200);
     },
-    onNoMatch: function(heard){ setHeard(heard); setStatus('❌ ฟังได้ยิน: '+heard+' — ลองใหม่'); },
+    onNoMatch: function(heard){ stopMeter(); setHeard(heard); setStatus('❌ ฟังได้ยิน: '+heard+' — ลองใหม่'); },
     onStatus: function(state,detail){
       var b=document.getElementById('azMicBtn');
       // No ear icon: green ring around the circle while listening.
@@ -124,6 +131,36 @@ function getMic(){
     }
   });
   return mic;
+}
+
+// Live level meter: AnalyserNode on a getUserMedia stream (same as canonical lesson page)
+var meterStream=null, meterRaf=null;
+function startMeter(){
+  stopMeter();
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+  navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:true}})
+  .then(function(stream){
+    meterStream=stream;
+    var Ctx=window.AudioContext||window.webkitAudioContext;
+    if(!Ctx) return;
+    var ctx=new Ctx(), src=ctx.createMediaStreamSource(stream), an=ctx.createAnalyser();
+    an.fftSize=256; src.connect(an);
+    var data=new Uint8Array(an.frequencyBinCount);
+    function tick(){
+      an.getByteFrequencyData(data);
+      var sum=0; for(var i=0;i<data.length;i++) sum+=data[i]*data[i];
+      var rms=Math.sqrt(sum/data.length)/255;
+      var fill=document.getElementById('azMeterFill');
+      if(fill) fill.style.width=Math.min(100,Math.round(rms*260))+'%';
+      meterRaf=requestAnimationFrame(tick);
+    }
+    tick();
+  }).catch(function(){});
+}
+function stopMeter(){
+  if(meterRaf){cancelAnimationFrame(meterRaf);meterRaf=null;}
+  if(meterStream){try{meterStream.getTracks().forEach(function(t){t.stop();});}catch(e){}meterStream=null;}
+  var fill=document.getElementById('azMeterFill'); if(fill) fill.style.width='0%';
 }
 
 function speak(onDone){
@@ -142,7 +179,7 @@ function runAutoFlow(){
   if (KidobitsEngine.unlockMobileSpeech) KidobitsEngine.unlockMobileSpeech();
   speak(function(){
     var m=getMic();
-    if(m) { setStatus('🎤 กำลังฟัง...'); m.startAfterSpeech(350); }
+    if(m) { setStatus('🎤 กำลังฟัง...'); startMeter(); m.startAfterSpeech(350); }
   });
 }
 function next(){ if(idx<25){ idx++; render(); runAutoFlow(); } }
