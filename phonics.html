@@ -2538,6 +2538,9 @@ button{
 </head>
 <body>
 <div id="root"></div>
+<script src="/js/kidobits_wallet.js"></script>
+<script src="/js/kidobits_lock.js"></script>
+<script src="/theme/js/kidobits_curriculum_lock.js"></script>
 <script>
 var AZ = [{"letter": "A", "word": "Apple", "emoji": "🍎", "thai": "แอะ"}, {"letter": "B", "word": "Ball", "emoji": "⚽", "thai": "เบอะ"}, {"letter": "C", "word": "Cat", "emoji": "🐱", "thai": "เคอะ"}, {"letter": "D", "word": "Dog", "emoji": "🐶", "thai": "เดอะ"}, {"letter": "E", "word": "Elephant", "emoji": "🐘", "thai": "เอะ"}, {"letter": "F", "word": "Fish", "emoji": "🐟", "thai": "เฟอะ"}, {"letter": "G", "word": "Grapes", "emoji": "🍇", "thai": "เกอะ"}, {"letter": "H", "word": "House", "emoji": "🏠", "thai": "เฮอะ"}, {"letter": "I", "word": "Ice Cream", "emoji": "🍦", "thai": "อิ"}, {"letter": "J", "word": "Juice", "emoji": "🧃", "thai": "เจอะ"}, {"letter": "K", "word": "Kite", "emoji": "🪁", "thai": "เคอะ"}, {"letter": "L", "word": "Lion", "emoji": "🦁", "thai": "เลอะ"}, {"letter": "M", "word": "Moon", "emoji": "🌙", "thai": "เมอะ"}, {"letter": "N", "word": "Nest", "emoji": "🪹", "thai": "เนอะ"}, {"letter": "O", "word": "Orange", "emoji": "🍊", "thai": "ออ"}, {"letter": "P", "word": "Penguin", "emoji": "🐧", "thai": "เพอะ"}, {"letter": "Q", "word": "Queen", "emoji": "👑", "thai": "ควอ"}, {"letter": "R", "word": "Rainbow", "emoji": "🌈", "thai": "เรอะ"}, {"letter": "S", "word": "Sun", "emoji": "☀️", "thai": "เซอะ"}, {"letter": "T", "word": "Tiger", "emoji": "🐯", "thai": "เทอะ"}, {"letter": "U", "word": "Umbrella", "emoji": "☂️", "thai": "อะ"}, {"letter": "V", "word": "Violin", "emoji": "🎻", "thai": "เวอะ"}, {"letter": "W", "word": "Whale", "emoji": "🐳", "thai": "เวอะ"}, {"letter": "X", "word": "Xylophone", "emoji": "🎵", "thai": "เอ็กซ์"}, {"letter": "Y", "word": "Yo-yo", "emoji": "🪀", "thai": "เยอะ"}, {"letter": "Z", "word": "Zebra", "emoji": "🦓", "thai": "ซี"}];
 var T = {"back": "\u2190 \u0e1a\u0e17\u0e40\u0e23\u0e35\u0e22\u0e19", "fire": "\uD83D\uDD25 5", "star": "\u2b50 0", "gem": "\ud83d\udc8e 0", "teach": "\u0e2a\u0e2d\u0e19\u0e19\u0e33", "listen": "\u0e1f\u0e31\u0e07\u0e40\u0e2a\u0e35\u0e22\u0e07", "badge": "\u0e04\u0e23\u0e39\u0e01\u0e33\u0e25\u0e31\u0e07\u0e1e\u0e39\u0e14\u0e19\u0e33 \ud83d\udd0a", "lead": "\u0e04\u0e23\u0e39\u0e40\u0e2d\u0e47\u0e21\u0e21\u0e48\u0e32\u0e2a\u0e2d\u0e19\u0e19\u0e33: ", "vu": "\u0e23\u0e30\u0e14\u0e31\u0e1a\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e44\u0e21\u0e04\u0e4c: ", "play": "\ud83d\udd0a \u0e1f\u0e31\u0e07\u0e40\u0e2a\u0e35\u0e22\u0e07", "mic": "\ud83c\udf99\ufe0f", "heard": "\u0e1f\u0e31\u0e07: ", "dot": "\u2022"};
@@ -2570,6 +2573,132 @@ function playUiClick(){
   }catch(e){}
 }
 
+// --- Stopwatch (⏱️) ---
+var kidobitsStopwatch = { startedAt: 0, elapsed: 0, running: false, timer: null, node: null };
+function swTick(){
+  if (!kidobitsStopwatch.running) return;
+  var secs = Math.floor((Date.now() - kidobitsStopwatch.startedAt) / 1000) + kidobitsStopwatch.elapsed;
+  var m = Math.floor(secs/60), ss = secs % 60;
+  var txt = '⏱️ ' + (m<10?'0':'')+m+':'+(ss<10?'0':'')+ss;
+  if (kidobitsStopwatch.node) kidobitsStopwatch.node.textContent = txt;
+}
+function swStart(){
+  var w = kidobitsStopwatch;
+  if (w.running) return;
+  w.running = true; w.startedAt = Date.now();
+  clearInterval(w.timer); w.timer = setInterval(swTick, 500); swTick();
+}
+function swPause(){
+  var w = kidobitsStopwatch;
+  if (!w.running) return;
+  w.elapsed += Math.floor((Date.now()-w.startedAt)/1000);
+  w.running = false; clearInterval(w.timer); swTick();
+}
+function swReset(){
+  var w = kidobitsStopwatch;
+  w.running=false; w.elapsed=0; w.startedAt=0; clearInterval(w.timer);
+  if (w.node) w.node.textContent='⏱️ 00:00';
+}
+function stopwatchUI(){
+  var box = el('div','flex items-center gap-1.5 bg-white border-2 border-slate-200 rounded-full px-2.5 py-1');
+  var label = txt('span','text-xs font-black text-slate-700','⏱️ 00:00');
+  kidobitsStopwatch.node = label;
+  var start = txt('button','w-6 h-6 rounded-full bg-emerald-500 text-white text-[10px] font-black','▶');
+  start.onclick = function(){ playUiClick(); swStart(); };
+  var pause = txt('button','w-6 h-6 rounded-full bg-amber-400 text-white text-[10px] font-black','⏸');
+  pause.onclick = function(){ playUiClick(); swPause(); };
+  var reset = txt('button','w-6 h-6 rounded-full bg-slate-200 text-slate-700 text-[10px] font-black','↺');
+  reset.onclick = function(){ playUiClick(); swReset(); };
+  box.appendChild(label); box.appendChild(start); box.appendChild(pause); box.appendChild(reset);
+  return box;
+}
+
+// --- Lock / Unlock (uses KidobitsLock when available, local fallback otherwise) ---
+function isPhonicsUnlocked(){
+  return localStorage.getItem('kidobits_az_locked') !== 'true';
+}
+function togglePhonicsLock(){
+  playUiClick();
+  var nowUnlocked = isPhonicsUnlocked();
+  var nextLocked = nowUnlocked; // unlocked -> lock; locked -> unlock
+  localStorage.setItem('kidobits_az_locked', nextLocked ? 'true' : 'false');
+  try { if (window.KidobitsLock && KidobitsLock.setAdminRules) KidobitsLock.setAdminRules({ phonics: !nextLocked }); } catch(e){}
+  render();
+}
+function lockUI(){
+  var unlocked = isPhonicsUnlocked();
+  var b = txt('button','w-9 h-9 rounded-full border-2 '+ (unlocked ? 'bg-emerald-50 border-emerald-300 text-emerald-700' : 'bg-rose-50 border-rose-300 text-rose-700') +' grid place-items-center text-sm font-black cursor-pointer', unlocked ? '🔓' : '🔒');
+  b.title = unlocked ? 'ล็อกบทเรียน' : 'ปลดล็อกบทเรียน';
+  b.onclick = togglePhonicsLock;
+  return b;
+}
+
+function kidobitsBackground(){
+  var bg = el('div','fixed inset-0 -z-10 pointer-events-none');
+  bg.style.background = 'radial-gradient(circle at 15% 10%, #FFE9F4 0%, transparent 45%), radial-gradient(circle at 85% 20%, #EDE7FF 0%, transparent 45%), radial-gradient(circle at 50% 90%, #DFF5FF 0%, transparent 50%), #FAF8F5';
+  return bg;
+}
+
+// --- Kid microphone: Web Speech API listens to the child saying the letter/word ---
+var azRecognizer = null, azListening = false, azHeard = '';
+function azSpeechSupported(){
+  return !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+}
+function azStopListening(){
+  azListening = false;
+  try { if (azRecognizer) azRecognizer.stop(); } catch(e){}
+  var b = document.getElementById('azMicBtn');
+  if (b) { b.textContent='🎤'; b.className='mt-2 w-14 h-14 rounded-full bg-[#FF5B6A] text-white grid place-items-center mx-auto text-2xl'; }
+}
+function azStartListening(){
+  if (!azSpeechSupported()) return;
+  if (azListening) { azStopListening(); return; }
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var rec;
+  try { rec = new SR(); } catch(e) { return; }
+  azRecognizer = rec;
+  rec.lang = 'en-US'; rec.continuous = false; rec.interimResults = true; rec.maxAlternatives = 3;
+  azListening = true; azHeard = '';
+  var b = document.getElementById('azMicBtn');
+  if (b) { b.textContent='👂'; b.className='mt-2 w-14 h-14 rounded-full bg-emerald-500 text-white grid place-items-center mx-auto text-2xl animate-pulse'; }
+  var setHeard = function(txt){
+    azHeard = txt;
+    var m = document.getElementById('azHeardText');
+    if (m) m.textContent = 'ฟังได้ยิน: ' + txt;
+  };
+  rec.onresult = function(e){
+    var live='';
+    for (var i=e.resultIndex;i<e.results.length;i++){ var r=e.results[i]; if (r[0] && r[0].transcript) live += r[0].transcript+' '; }
+    if (live) setHeard(live.trim().toLowerCase());
+    if (!e.results[e.results.length-1].isFinal) return;
+    var heard = (e.results[e.results.length-1][0].transcript||'').trim().toLowerCase();
+    var cur = AZ[idx];
+    var targets = [cur.letter.toLowerCase(), cur.word.toLowerCase()];
+    var hit = targets.some(function(t){ return heard === t || heard.indexOf(t) > -1 || t.indexOf(heard) > -1 && heard.length>1; });
+    var msg = document.getElementById('azMicFeedback');
+    if (hit) {
+      if (msg) { msg.textContent='✅ ถูกต้อง! '+cur.letter+' '+cur.emoji; msg.className='text-xs font-black text-emerald-700 mt-1'; }
+      try { if (window.KidobitsWallet) KidobitsWallet.addReward(1,2,{lessonId:'AZ_'+cur.letter,subject:'Phonics',title:'Letter '+cur.letter}); } catch(e){}
+      azStopListening();
+    } else {
+      if (msg) { msg.textContent='❌ ยังไม่ใช่ ลองพูด '+cur.letter+' ('+cur.word+') อีกครั้ง'; msg.className='text-xs font-black text-rose-600 mt-1'; }
+    }
+  };
+  rec.onerror = function(e){
+    azListening=false;
+    var msg=document.getElementById('azMicFeedback');
+    if (msg) { msg.textContent='⚠️ ไมค์ไม่ได้ยิน — อนุญาตให้ใช้ไมค์ใน browser แล้วลองใหม่ ('+(e.error||'error')+')'; msg.className='text-xs font-black text-amber-700 mt-1'; }
+    var b=document.getElementById('azMicBtn');
+    if (b) { b.textContent='🎤'; b.className='mt-2 w-14 h-14 rounded-full bg-[#FF5B6A] text-white grid place-items-center mx-auto text-2xl'; }
+  };
+  rec.onend = function(){
+    azListening=false;
+    var b=document.getElementById('azMicBtn');
+    if (b) { b.textContent='🎤'; b.className='mt-2 w-14 h-14 rounded-full bg-[#FF5B6A] text-white grid place-items-center mx-auto text-2xl'; }
+  };
+  try { rec.start(); } catch(e){}
+}
+
 function kidobitsHeader(){
   var h = el('header','sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100');
   var inner = el('div','max-w-md mx-auto px-4 py-2.5 flex items-center gap-2');
@@ -2580,6 +2709,8 @@ function kidobitsHeader(){
   inner.appendChild(title);
   var star = txt('span','bg-amber-50 text-amber-700 rounded-full px-2.5 py-1 text-xs font-black','⭐ 0');
   inner.appendChild(star);
+  inner.appendChild(stopwatchUI());
+  inner.appendChild(lockUI());
   var prof = el('button','w-9 h-9 rounded-full bg-slate-100 text-slate-600 grid place-items-center cursor-pointer','👤');
   prof.onclick = function(){ playUiClick(); location.href='/theme/theme_profile.html'; };
   inner.appendChild(prof);
@@ -2614,7 +2745,8 @@ function render(){
   var root = document.getElementById('root');
   root.innerHTML = '';
 
-  var wrap = el('div','min-h-screen bg-[#FFF7FB] pb-24');
+  var wrap = el('div','min-h-screen pb-24');
+  wrap.appendChild(kidobitsBackground());
   wrap.appendChild(kidobitsHeader());
   var box  = el('div','max-w-md mx-auto px-5 pt-5 pb-10');
 
@@ -2655,10 +2787,22 @@ function render(){
 
   var tb = el('div','bg-[#F0EFFF] rounded-[20px] p-3 mt-3');
   tb.appendChild(txt('p','font-extrabold text-sm', T.lead + cur.letter + ' \u2026 ' + cur.thai + ' \u2026 ' + cur.word));
-  var mic = txt('button','mt-2 w-14 h-14 rounded-full bg-[#FF5B6A] text-white grid place-items-center mx-auto text-2xl', T.mic);
-  mic.onclick = speak;
-  tb.appendChild(mic);
-  tb.appendChild(txt('p','text-xs font-bold mt-2', T.vu + '0%'));
+  var micRow = el('div','flex items-center justify-center gap-3 mt-2');
+  var teachMic = txt('button','w-11 h-11 rounded-full bg-[#8B7CFF] text-white grid place-items-center text-xl', '🔊');
+  teachMic.title = 'ฟังครูออกเสียง';
+  teachMic.onclick = speak;
+  var kidMic = txt('button','mt-0 w-14 h-14 rounded-full bg-[#FF5B6A] text-white grid place-items-center mx-auto text-2xl', azListening ? '👂' : '🎤');
+  kidMic.id = 'azMicBtn';
+  kidMic.title = 'กดแล้วพูดตัวอักษรให้ครูฟัง';
+  kidMic.onclick = azStartListening;
+  micRow.appendChild(teachMic); micRow.appendChild(kidMic);
+  tb.appendChild(micRow);
+  tb.appendChild(txt('p','text-xs font-bold mt-2', azSpeechSupported() ? '🎤 กดไมค์แล้วพูดตัวอักษรให้ครูฟัง' : '⚠️ browser นี้ไม่รองรับไมค์ Web Speech'));
+  tb.appendChild(txt('p','text-[11px] font-bold text-slate-500 mt-1','', ));
+  var heard = txt('p','text-[11px] font-bold text-slate-500 mt-1','ฟังได้ยิน: —');
+  heard.id='azHeardText'; tb.appendChild(heard);
+  var fb = txt('p','text-xs font-black text-slate-500 mt-1','');
+  fb.id='azMicFeedback'; tb.appendChild(fb);
   var track = el('div','h-3 bg-white rounded-full overflow-hidden mt-1');
   var bar = el('div','h-full bg-[#FF5B6A] rounded-full transition-all');
   bar.style.width = '0%';
@@ -2670,13 +2814,13 @@ function render(){
   var prev = txt('button','flex-1 bg-white border-2 py-3 rounded-full font-extrabold', '\u2190 Prev');
   prev.disabled = (idx === 0);
   if (idx === 0) prev.classList.add('opacity-40');
-  prev.onclick = function(){ if (idx > 0) { idx--; render(); speak(); } };
+  prev.onclick = function(){ if (idx > 0) { azStopListening(); idx--; render(); speak(); } };
   var lis = txt('button','flex-1 bg-[#FFC93C] py-3 rounded-full font-extrabold', T.play);
   lis.onclick = speak;
   var next = txt('button','flex-1 bg-black text-white py-3 rounded-full font-extrabold', 'Next \u2192');
   next.disabled = (idx === 25);
   if (idx === 25) next.classList.add('opacity-40');
-  next.onclick = function(){ if (idx < 25) { idx++; render(); speak(); } };
+  next.onclick = function(){ if (idx < 25) { azStopListening(); idx++; render(); speak(); } };
   nav.appendChild(prev); nav.appendChild(lis); nav.appendChild(next);
   card.appendChild(nav);
 
@@ -2687,7 +2831,7 @@ function render(){
   AZ.forEach(function(v, y){
     var cls = 'w-9 h-9 rounded-xl font-extrabold text-sm ' + (y === idx ? 'bg-black text-white' : 'bg-[#FFF0F5]');
     var b = txt('button', cls, v.letter);
-    b.onclick = function(){ idx = y; render(); speak(); };
+    b.onclick = function(){ azStopListening(); idx = y; render(); speak(); };
     chips.appendChild(b);
   });
   card.appendChild(chips);
@@ -2699,7 +2843,14 @@ function render(){
 }
 
 function speak(){
+  if (!isPhonicsUnlocked()) {
+    var m=document.getElementById('azMicFeedback');
+    if (m) { m.textContent='🔒 บทเรียนถูกล็อก — กดปุ่ม 🔓 เพื่อปลดล็อกก่อน'; m.className='text-xs font-black text-rose-700 mt-1'; }
+    return;
+  }
+  swStart();
   var cur = AZ[idx];
+  if (!kidobitsStopwatch.running) swStart();
   spoken = T.heard + cur.letter + ' \u2014 ' + cur.word + ' ' + String.fromCodePoint(0x1F50A);
   var m = document.querySelector('p.text-center.font-bold.mt-2');
   if (m) m.textContent = spoken;
