@@ -2651,7 +2651,15 @@ function azStopListening(){
   if (b) { b.textContent='🎤'; b.className='mt-2 w-14 h-14 rounded-full bg-[#FF5B6A] text-white grid place-items-center mx-auto text-2xl'; }
 }
 function azStartListening(){
-  if (!azSpeechSupported()) return;
+  if (!azSpeechSupported()) {
+    var msg=document.getElementById('azMicFeedback');
+    if (msg) { msg.textContent='⚠️ เครื่องนี้ไม่รองรับไมค์ — ใช้ช่องพิมพ์ด้านล่างแทนได้'; msg.className='text-xs font-black text-amber-700 mt-1'; }
+    var inp=document.getElementById('azTypeAnswer');
+    if (inp) inp.focus();
+    return;
+  }
+  var msgStart=document.getElementById('azMicFeedback');
+  if (msgStart) { msgStart.textContent='🎤 กำลังฟัง... พูดตอนนี้เลย'; msgStart.className='text-xs font-black text-indigo-700 mt-1'; }
   if (azListening) { azStopListening(); return; }
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   var rec;
@@ -2700,7 +2708,8 @@ function azStartListening(){
 }
 
 function kidobitsHeader(){
-  var h = el('header','sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100');
+  var h = el('header','fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm');
+  h.style.position='fixed'; h.style.top='0px'; h.style.left='0px'; h.style.right='0px'; h.style.zIndex='50';
   var inner = el('div','max-w-md mx-auto px-4 py-2.5 flex items-center gap-2');
   var logo = el('button','w-9 h-9 rounded-full bg-[#8B7CFF] text-white grid place-items-center font-black text-sm cursor-pointer','K');
   logo.onclick = function(){ playUiClick(); location.href='/theme/theme_home.html'; };
@@ -2745,7 +2754,7 @@ function render(){
   var root = document.getElementById('root');
   root.innerHTML = '';
 
-  var wrap = el('div','min-h-screen pb-24');
+  var wrap = el('div','min-h-screen pt-[96px] pb-28');
   wrap.appendChild(kidobitsBackground());
   wrap.appendChild(kidobitsHeader());
   var box  = el('div','max-w-md mx-auto px-5 pt-5 pb-10');
@@ -2803,6 +2812,26 @@ function render(){
   heard.id='azHeardText'; tb.appendChild(heard);
   var fb = txt('p','text-xs font-black text-slate-500 mt-1','');
   fb.id='azMicFeedback'; tb.appendChild(fb);
+  var typeRow = el('div','flex items-center gap-1.5 mt-2');
+  var inp = document.createElement('input');
+  inp.id='azTypeAnswer'; inp.type='text'; inp.placeholder='พิมพ์คำบนเครื่องแทนไมค์';
+  inp.className='flex-1 min-w-0 px-3 py-2 rounded-xl border-2 border-slate-200 text-xs font-bold outline-none focus:border-[#8B7CFF]';
+  var go = txt('button','px-3 py-2 rounded-xl bg-[#8B7CFF] text-white text-xs font-black','ตรวจ');
+  go.onclick = function(){
+    var heard=(inp.value||'').trim().toLowerCase();
+    if (!heard) return;
+    var c=AZ[idx]; var targets=[c.letter.toLowerCase(),c.word.toLowerCase()];
+    var hit=targets.some(function(t){return heard===t||heard.indexOf(t)>-1||(t.indexOf(heard)>-1&&heard.length>1);});
+    var f=document.getElementById('azMicFeedback');
+    if (hit) {
+      if(f){f.textContent='✅ ถูกต้อง! '+c.letter+' '+c.emoji;f.className='text-xs font-black text-emerald-700 mt-1';}
+      try{ if(window.KidobitsWallet) KidobitsWallet.addReward(1,2,{lessonId:'AZ_'+c.letter,subject:'Phonics',title:'Letter '+c.letter}); }catch(e){}
+      inp.value='';
+    } else {
+      if(f){f.textContent='❌ ยังไม่ใช่ ลอง '+c.letter+' ('+c.word+')';f.className='text-xs font-black text-rose-600 mt-1';}
+    }
+  };
+  typeRow.appendChild(inp); typeRow.appendChild(go); tb.appendChild(typeRow);
   var track = el('div','h-3 bg-white rounded-full overflow-hidden mt-1');
   var bar = el('div','h-full bg-[#FF5B6A] rounded-full transition-all');
   bar.style.width = '0%';
