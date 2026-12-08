@@ -147,7 +147,7 @@ function getMic(){
       answered = true;
       clearTimeout(reopenTimer);
       stopMeter();
-      setHeard(heard); setDebug(heard);
+      setHeard(heard); setDebug(heard+' (final)');
       setStatus('✅ Great job! Correct 🎉 '+AZ[idx].letter+' '+AZ[idx].emoji);
       try { KidobitsWallet.addReward(1,2,{lessonId:'AZ_'+AZ[idx].letter,subject:'Phonics',title:'Letter '+AZ[idx].letter}); } catch(e){}
       // Praise spoken after the target word (canonical lesson pattern)
@@ -167,8 +167,10 @@ function getMic(){
         b.textContent='🎤';
         b.style.boxShadow = state==='listening' ? '0 0 0 5px rgba(16,185,129,.45)' : '';
       }
-      if(state==='unsupported') setStatus('⚠️ เครื่องนี้ไม่รองรับไมค์');
+      if(state==='unsupported') { setStatus('⚠️ เครื่องนี้ไม่รองรับไมค์'); setDebug('unsupported'); }
       if(state==='error') { setStatus('⚠️ ไมค์ผิดพลาด ('+(detail||'')+') — อนุญาตไมค์ใน browser แล้วลองใหม่'); setDebug('error: '+(detail||'')); }
+      if(state==='listening') { setDebug('listening...'); }
+      if(state==='off') { setDebug('off (waiting for result)'); }
     }
   });
   return mic;
