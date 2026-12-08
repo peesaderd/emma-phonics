@@ -204,24 +204,26 @@ function stopMeter(){
   var fill=document.getElementById('azMeterFill'); if(fill) fill.style.width='0%';
 }
 
+// Pre-recorded triplet: one file per letter, ~1.9s vs 3.3-12.6s of live TTS.
 function speak(onDone){
-  // Speak the full triplet: letter + phonics sound + word (Ee • เอะ • Elephant).
+  var done = function(){ if(onDone) onDone(); };
+  try {
+    var a=new Audio('/audio/az/AZ_'+AZ[idx].letter+'.mp3?v=1');
+    a.onended=done;
+    a.onerror=function(){ speakLive(onDone); };
+    var p=a.play();
+    if(p&&p.catch) p.catch(function(){ speakLive(onDone); });
+    setTimeout(function(){ if(!a.ended&&!a.paused) return; }, 6000);
+    return;
+  } catch(e) { speakLive(onDone); }
+}
+function speakLive(onDone){
   var phrase = AZ[idx].letter + ' ... ' + AZ[idx].thai + ' ... ' + AZ[idx].word;
-  if (window.KidobitsEngine && window.KidobitsEngine.speakEn && window.KidobitsEngine.speakTh) {
-    KidobitsEngine.speakEn(AZ[idx].letter, 0.8, function(){
-      KidobitsEngine.speakTh(AZ[idx].thai, function(){
-        KidobitsEngine.speakEn(AZ[idx].word, 0.85, onDone);
-      });
-    });
-    return;
-  }
   if (window.KidobitsEngine && KidobitsEngine.speakEn) {
-    KidobitsEngine.speakEn(phrase, 0.8, onDone);
+    KidobitsEngine.speakEn(phrase, 0.85, onDone);
     return;
   }
-  var a=new Audio('/kidobits/audio/'+AZ[idx].letter+'.mp3?v=6');
-  a.onended=function(){ if(onDone)onDone(); };
-  a.play().catch(function(){ if(onDone)onDone(); });
+  if(onDone) onDone();
 }
 
 // Auto flow: speak -> wait 350ms -> open mic (per master template)
