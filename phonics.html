@@ -78,8 +78,8 @@ function render(){
         onStatus: function(state,detail){
           var b=document.getElementById('azMicBtn');
           if(b) b.textContent = state==='listening'?'👂':'🎤';
-          if(state==='unsupported') setStatus('⚠️ เครื่องนี้ไม่รองรับไมค์ — ใช้ช่องพิมพ์ด้านล่าง');
-          if(state==='error') setStatus('⚠️ ไมค์ผิดพลาด ('+(detail||'')+') — อนุญาตไมค์ใน browser หรือใช้ช่องพิมพ์');
+          if(state==='unsupported') setStatus('⚠️ เครื่องนี้ไม่รองรับไมค์');
+          if(state==='error') setStatus('⚠️ ไมค์ผิดพลาด ('+(detail||'')+') — อนุญาตไมค์ใน browser แล้วลองใหม่');
         }
       });
     }
@@ -91,18 +91,6 @@ function render(){
   status.id='azStatus'; tb.appendChild(status);
   var heard = txt('p','text-[11px] font-bold text-slate-500 mt-1','ฟังได้ยิน: —');
   heard.id='azHeard'; tb.appendChild(heard);
-  var row = el('div','flex items-center gap-1.5 mt-2');
-  var inp=document.createElement('input'); inp.id='azType'; inp.type='text'; inp.placeholder='พิมพ์คำแทนไมค์';
-  inp.className='flex-1 min-w-0 px-3 py-2 rounded-xl border-2 border-slate-200 text-xs font-bold outline-none';
-  var go=txt('button','px-3 py-2 rounded-xl bg-[#8B7CFF] text-white text-xs font-black','ตรวจ');
-  go.onclick=function(){
-    var h=(inp.value||'').trim().toLowerCase(); if(!h)return;
-    var targets=[AZ[idx].letter.toLowerCase(),AZ[idx].word.toLowerCase()];
-    var hit=targets.some(function(t){return h===t||h.indexOf(t)>-1||(t.indexOf(h)>-1&&h.length>1);});
-    if(hit){ setStatus('✅ ถูกต้อง! '+AZ[idx].letter+' '+AZ[idx].emoji); try{KidobitsWallet.addReward(1,2,{lessonId:'AZ_'+AZ[idx].letter,subject:'Phonics',title:'Letter '+AZ[idx].letter});}catch(e){} inp.value=''; }
-    else setStatus('❌ ยังไม่ใช่ — ลอง '+AZ[idx].letter+' ('+AZ[idx].word+')');
-  };
-  row.appendChild(inp); row.appendChild(go); tb.appendChild(row);
   card.appendChild(tb);
 
   var navRow = el('div','flex items-center gap-2 mt-3');
