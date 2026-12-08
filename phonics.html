@@ -117,6 +117,7 @@ function getMic(){
   if (!window.KidobitsEngine) return null;
   mic = KidobitsEngine.createMicController({
     getTargetWords: function(){ return [AZ[idx].letter.toLowerCase(), AZ[idx].word.toLowerCase()]; },
+    noRetry: true, // this page wants one listen per press, no silent auto-reopen
     onMatch: function(heard, matched){
       answered = true;
       clearTimeout(reopenTimer);
