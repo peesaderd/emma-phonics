@@ -90,6 +90,8 @@ function render(){
   meterFill.id='azMeterFill'; meterFill.style.width='0%'; meter.appendChild(meterFill); tb.appendChild(meter);
   var heard = txt('p','text-[11px] font-bold text-slate-500 mt-1','ฟังได้ยิน: —');
   heard.id='azHeard'; tb.appendChild(heard);
+  var dbg = txt('p','text-[10px] font-mono text-slate-400 mt-1','transcript: (waiting...)');
+  dbg.id='azDebug'; tb.appendChild(dbg);
   card.appendChild(tb);
 
   var navRow = el('div','flex items-center gap-2 mt-3');
@@ -130,6 +132,7 @@ function render(){
 }
 function setStatus(t){ var e=document.getElementById('azStatus'); if(e)e.textContent=t; }
 function setHeard(t){ var e=document.getElementById('azHeard'); if(e)e.textContent='ฟังได้ยิน: '+t; }
+function setDebug(t){ var e=document.getElementById('azDebug'); if(e)e.textContent='transcript: '+t; }
 
 function getMic(){
   if (mic) return mic;
@@ -144,7 +147,7 @@ function getMic(){
       answered = true;
       clearTimeout(reopenTimer);
       stopMeter();
-      setHeard(heard);
+      setHeard(heard); setDebug(heard);
       setStatus('✅ Great job! Correct 🎉 '+AZ[idx].letter+' '+AZ[idx].emoji);
       try { KidobitsWallet.addReward(1,2,{lessonId:'AZ_'+AZ[idx].letter,subject:'Phonics',title:'Letter '+AZ[idx].letter}); } catch(e){}
       // Praise spoken after the target word (canonical lesson pattern)
@@ -155,7 +158,7 @@ function getMic(){
     onNoMatch: function(heard){
       console.log('[AZ mic] NOMATCH heard=',JSON.stringify(heard),'target=',AZ[idx].letter,AZ[idx].word);
       // Let the engine close the mic; the child presses 🎤 to try again.
-      stopMeter(); setHeard(heard); setStatus('❌ ฟังได้ยิน: '+heard+' — กด 🎤 ลองใหม่');
+      stopMeter(); setHeard(heard); setDebug(heard); setStatus('❌ ฟังได้ยิน: '+heard+' — กด 🎤 ลองใหม่');
     },
     onStatus: function(state,detail){
       var b=document.getElementById('azMicBtn');
@@ -165,7 +168,7 @@ function getMic(){
         b.style.boxShadow = state==='listening' ? '0 0 0 5px rgba(16,185,129,.45)' : '';
       }
       if(state==='unsupported') setStatus('⚠️ เครื่องนี้ไม่รองรับไมค์');
-      if(state==='error') setStatus('⚠️ ไมค์ผิดพลาด ('+(detail||'')+') — อนุญาตไมค์ใน browser แล้วลองใหม่');
+      if(state==='error') { setStatus('⚠️ ไมค์ผิดพลาด ('+(detail||'')+') — อนุญาตไมค์ใน browser แล้วลองใหม่'); setDebug('error: '+(detail||'')); }
     }
   });
   return mic;
