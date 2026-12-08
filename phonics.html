@@ -205,8 +205,18 @@ function stopMeter(){
 }
 
 function speak(onDone){
+  // Speak the full triplet: letter + phonics sound + word (Ee • เอะ • Elephant).
+  var phrase = AZ[idx].letter + ' ... ' + AZ[idx].thai + ' ... ' + AZ[idx].word;
+  if (window.KidobitsEngine && window.KidobitsEngine.speakEn && window.KidobitsEngine.speakTh) {
+    KidobitsEngine.speakEn(AZ[idx].letter, 0.8, function(){
+      KidobitsEngine.speakTh(AZ[idx].thai, function(){
+        KidobitsEngine.speakEn(AZ[idx].word, 0.85, onDone);
+      });
+    });
+    return;
+  }
   if (window.KidobitsEngine && KidobitsEngine.speakEn) {
-    KidobitsEngine.speakEn(AZ[idx].letter+'. '+AZ[idx].word, 0.8, onDone);
+    KidobitsEngine.speakEn(phrase, 0.8, onDone);
     return;
   }
   var a=new Audio('/kidobits/audio/'+AZ[idx].letter+'.mp3?v=6');
