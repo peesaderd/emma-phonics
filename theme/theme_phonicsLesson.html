@@ -2252,17 +2252,13 @@
       }
     }
 
-    // Step 5: read prompting sentence once more slowly, then open the mic.
+    // Step 5: the audio script already read the sentence aloud, so do not
+    // read it a second time. Just wait a beat and open the mic.
     function readStep5AloudAndMic() {
       if (!currentItem || currentItem.step !== 5) return;
       const box = document.getElementById('mic-status-box-5');
-      if (box) box.innerHTML = `<span class="text-[#8B7CFF] font-bold">🔊 ฟังครูอ่านก่อนนะ...</span>`;
-      // Open the mic only after the sentence audio has actually finished,
-      // never on a fixed timer (that is what produced overlapping speech).
-      playSentenceAudio(() => {
-        if (!currentItem || currentItem.step !== 5) return;
-        setTimeout(startMicStep5, 500);
-      });
+      if (box) box.innerHTML = `<span class="text-[#8B7CFF] font-bold">🎙️ ถึงตาน้องแล้ว อ่านตามได้เลย...</span>`;
+      setTimeout(startMicStep5, 600);
     }
 
     // Step 5 sentence playback.
