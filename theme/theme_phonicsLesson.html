@@ -2257,29 +2257,55 @@
       if (!currentItem || currentItem.step !== 5) return;
       const box = document.getElementById('mic-status-box-5');
       if (box) box.innerHTML = `<span class="text-[#8B7CFF] font-bold">🔊 ฟังครูอ่านก่อนนะ...</span>`;
-      playSentenceAudio();
-      // Sentence audio is ~2s; allow a breath, then open the mic.
-      setTimeout(startMicStep5, 2500);
+      // Open the mic only after the sentence audio has actually finished,
+      // never on a fixed timer (that is what produced overlapping speech).
+      playSentenceAudio(() => {
+        if (!currentItem || currentItem.step !== 5) return;
+        setTimeout(startMicStep5, 500);
+      });
     }
 
-    function playSentenceAudio() {
-      if (!currentItem || currentItem.step !== 5) return;
+    // Step 5 sentence playback.
+    // Plays the recorded sentence ONCE and reports when it truly finished.
+    // No word-by-word fallback chain: that chain kept speaking while the mic
+    // opened, which is exactly what caused the overlapping audio.
+    function playSentenceAudio(onDone) {
+      if (!currentItem || currentItem.step !== 5) {
+        if (onDone) onDone();
+        return;
+      }
       unlockAudio();
       const lidClean = String(LID || "").toLowerCase().replace(".", "_");
       const sentAudio = currentItem.sentence_audio || `/kidobits/v2/audio/sent_${lidClean}.mp3`;
-      playAudio(sentAudio, `🔊 ${currentItem.sentence || currentItem.word}`, () => {}, (err) => {
-        if (currentItem && currentItem.words && currentItem.words.length) {
-          const wordList = currentItem.words.map(w => w.toLowerCase().replace(/[^a-z]/g, '')).filter(Boolean);
-          let wIdx = 0;
-          function playNextWord() {
-            if (wIdx < wordList.length) {
-              const curW = wordList[wIdx++];
-              playAudio(`/kidobits/v2/audio/word_${curW}.mp3`, `🔊 ${curW}`, playNextWord, playNextWord);
-            }
+      const sentenceText = currentItem.sentence || currentItem.word || '';
+      let settled = false;
+      const done = () => {
+        if (settled) return;
+        settled = true;
+        if (onDone) onDone();
+      };
+      playAudio(
+        sentAudio,
+        `🔊 ${sentenceText}`,
+        done,
+        () => {
+          // No recorded sentence: speak the whole sentence once via TTS.
+          if ('speechSynthesis' in window) {
+            try {
+              window.speechSynthesis.cancel();
+              const ut = new SpeechSynthesisUtterance(sentenceText);
+              ut.lang = 'en-US';
+              ut.rate = 0.8;
+              ut.onend = done;
+              ut.onerror = done;
+              window.speechSynthesis.speak(ut);
+              setTimeout(done, 6000);
+              return;
+            } catch (e) {}
           }
-          playNextWord();
+          done();
         }
-      });
+      );
     }
 
     async function startMicStep4() {
