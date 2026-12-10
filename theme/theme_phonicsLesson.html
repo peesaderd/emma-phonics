@@ -804,13 +804,19 @@
         if (onComplete) onComplete();
       };
 
-      // Safety ceiling: Ensure step advances to mic even if audio load hangs
+      // Last-resort guard only: if a file never fires `ended` (404 / dead
+      // network) we still advance. Normal flow always waits for real `ended`.
       const safetyCeiling = setTimeout(() => {
-        if (mySeq === scriptSeq) {
-          console.warn('playAudioScript safety ceiling reached -> calling onComplete');
-          callComplete();
+        if (mySeq !== scriptSeq) return;
+        const stillPlaying = currentAudio && !currentAudio.ended && !currentAudio.paused;
+        if (stillPlaying) {
+          // Audio is genuinely playing; let it finish instead of cutting it.
+          console.warn('playAudioScript ceiling hit while audio still playing -> waiting');
+          return;
         }
-      }, 5000);
+        console.warn('playAudioScript safety ceiling reached -> calling onComplete');
+        callComplete();
+      }, 20000);
 
       function playNextItem() {
         if (mySeq !== scriptSeq) {
@@ -848,7 +854,16 @@
         window.currentAudio = a;
 
         if (!wait) {
-          setTimeout(playNextItem, 250);
+          // `wait:false` means "do not block the queue", but never advance
+          // into the mic while this clip is still audibly playing.
+          const pumped = () => {
+            if (a.ended || (a.currentTime > 0 && a.duration && a.currentTime >= a.duration - 0.05)) {
+              playNextItem();
+            } else {
+              setTimeout(pumped, 250);
+            }
+          };
+          setTimeout(pumped, 250);
         }
       }
 
