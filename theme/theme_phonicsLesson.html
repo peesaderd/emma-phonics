@@ -950,7 +950,7 @@
           } else if (currentItem && currentItem.step === 4) {
             setTimeout(startMicStep4, 400);
           } else if (currentItem && currentItem.step === 5) {
-            setTimeout(startMicStep5, 400);
+            readStep5AloudAndMic();
           }
         });
       } catch (err) {
@@ -1112,7 +1112,7 @@
           } else if (currentItem && currentItem.step === 4) {
             setTimeout(startMicStep4, 400);
           } else if (currentItem && currentItem.step === 5) {
-            setTimeout(startMicStep5, 400);
+            readStep5AloudAndMic();
           }
         });
       } catch (err) {
@@ -1161,7 +1161,7 @@
           } else if (currentItem && currentItem.step === 4) {
             setTimeout(startMicStep4, 400);
           } else if (currentItem && currentItem.step === 5) {
-            setTimeout(startMicStep5, 400);
+            readStep5AloudAndMic();
           }
         });
       } catch (err) {
@@ -2250,6 +2250,16 @@
       } else {
         playAudio(`word_${clean}.mp3`, `🔊 ${clean}`);
       }
+    }
+
+    // Step 5: read prompting sentence once more slowly, then open the mic.
+    function readStep5AloudAndMic() {
+      if (!currentItem || currentItem.step !== 5) return;
+      const box = document.getElementById('mic-status-box-5');
+      if (box) box.innerHTML = `<span class="text-[#8B7CFF] font-bold">🔊 ฟังครูอ่านก่อนนะ...</span>`;
+      playSentenceAudio();
+      // Sentence audio is ~2s; allow a breath, then open the mic.
+      setTimeout(startMicStep5, 2500);
     }
 
     function playSentenceAudio() {
